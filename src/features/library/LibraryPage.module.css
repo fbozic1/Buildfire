@@ -127,7 +127,7 @@
 .note {
   margin: 12px 0 0;
   font-size: 14px;
-  color: var(--text-dim);
+  color: var(--text-muted);
 }
 
 .cards {
