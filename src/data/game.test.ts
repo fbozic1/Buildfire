@@ -40,10 +40,13 @@ describe("game-file data", () => {
     const status = { stagger: "physical", burn: "fire", decay: "earth", freeze: "water", shock: "air" } as const;
     for (const we of gameData.enemies) {
       const ge = e(we.slug); expect(ge.health, we.slug).toBe(we.health);
+      // No stun and no exhaust threshold: the wiki shows stagger immunity as 100, while the game encodes it as empty
+      // stagger threshold lists, not as a resistance. Warden is currently the only such enemy.
+      const staggerImmune = we.stunThreshold === null && we.exhaustThreshold === "";
       for (const k of ["physical", "fire", "earth", "water", "air"] as const)
         if (we.resistances[k] !== undefined) expect((ge.resistances.global + ge.resistances[k]) * 100, `${we.slug} ${k}`).toBeCloseTo(we.resistances[k]!, 0);
       for (const [k, el] of Object.entries(status) as [keyof typeof status, (typeof status)[keyof typeof status]][])
-        if (we.resistances[k] !== undefined) expect((ge.statusResistances.global + ge.statusResistances[el]) * 100, `${we.slug} ${k}`).toBeCloseTo(we.resistances[k]!, 0);
+        if (we.resistances[k] !== undefined && !(k === "stagger" && staggerImmune)) expect((ge.statusResistances.global + ge.statusResistances[el]) * 100, `${we.slug} ${k}`).toBeCloseTo(we.resistances[k]!, 0);
     }
   });
 
