@@ -25,3 +25,81 @@ export const EffectLineSchema = z.object({
   unit: EffectUnitSchema,
 });
 export type EffectLine = z.infer<typeof EffectLineSchema>;
+
+// Loadout items (weapons, beads, arcana, spells, magical items, melee weapons).
+
+export const ItemBaseShape = {
+  slug: SlugSchema,
+  name: z.string().min(1),
+  description: z.string(),
+  wikiUrl: z.string().url(),
+};
+
+export const RangeSchema = z.enum(["Close", "Medium", "Long", "Demonic"]);
+export type Range = z.infer<typeof RangeSchema>;
+
+export const TierSchema = z.enum(["very low", "low", "average", "medium", "high", "very high"]);
+export type Tier = z.infer<typeof TierSchema>;
+
+export const WeaponSchema = z.object({
+  ...ItemBaseShape,
+  weaponType: z.string(),
+  range: RangeSchema,
+  elements: z.array(ElementSchema),
+  fireMode: z.string(),
+  damage: z.number().positive(),
+  critDamagePct: z.number().min(100),
+  stunPower: TierSchema.nullable(),
+  stability: TierSchema.nullable(),
+  mobility: TierSchema.nullable(),
+  adsRange: z.number().min(0).nullable(),
+  hipfireRange: z.number().min(0).nullable(),
+  rateOfFire: z.number().positive(),
+  reloadSpeed: z.number().min(0),
+  magSize: z.number().int().positive(),
+  ammoReserves: z.number().int().min(0),
+});
+export type Weapon = z.infer<typeof WeaponSchema>;
+
+export const BeadSchema = z.object({
+  ...ItemBaseShape,
+  beadType: z.string(),
+  effects: z.array(EffectLineSchema),
+  requirements: z.array(RequirementSchema),
+  scalesWith: AttributeSchema.nullable(),
+});
+export type Bead = z.infer<typeof BeadSchema>;
+
+export const ArcanumSchema = z.object({
+  ...ItemBaseShape,
+  prophecyTypes: z.array(z.string()),
+  effects: z.array(EffectLineSchema),
+  effectsText: z.string(),
+});
+export type Arcanum = z.infer<typeof ArcanumSchema>;
+
+export const SpellSchema = z.object({
+  ...ItemBaseShape,
+  kind: z.enum(["Light", "Heavy"]),
+  elements: z.array(ElementSchema),
+  charges: z.number().int().positive(),
+  recharge: z.number().min(0),
+});
+export type Spell = z.infer<typeof SpellSchema>;
+
+export const MagicalItemSchema = z.object({
+  ...ItemBaseShape,
+  kind: z.enum(["Relic", "Fetish", "Ring"]),
+  element: ElementSchema.nullable(),
+});
+export type MagicalItem = z.infer<typeof MagicalItemSchema>;
+
+export const MeleeWeaponSchema = z.object({
+  ...ItemBaseShape,
+  element: ElementSchema.nullable(),
+  specialAttack: z.string(),
+  baseDamage: z.number().positive(),
+  chargedDamage: z.number().positive(),
+  specialDamage: z.string(),
+});
+export type MeleeWeapon = z.infer<typeof MeleeWeaponSchema>;
