@@ -43,7 +43,7 @@
 ## Sljedeći koraci
 
 1. **Faza 2b: podaci iz igre.**
-   1. **Izvoz mape `Witchfire/Content/Characters`** u `data-raw/game/0.9.6/`, istim postupkom kao prvi izvoz. Zatražen je 4. 12. 2026., a vlasnik ga još nije potvrdio. Prije brainstorminga provjeriti postoji li mapa; ako ne, podsjetiti vlasnika. Mapa bi trebala dati:
+   1. **Izvoz mape `Witchfire/Content/Characters`** u `data-raw/game/0.9.6/`, istim postupkom kao prvi izvoz. Zatražen je 4. 12. 2026. Vlasnik je odgovorio „Zapravo dam ti sve“, pa stiže cijela mapa `Characters`, a možda i više `Content`. Prije brainstorminga provjeriti što je stiglo pod `data-raw/game/0.9.6/Witchfire/Content/`; ako mape nema, podsjetiti vlasnika. Mapa bi trebala dati:
       - šteta na weak spot po neprijatelju (A-CRIT)
       - množitelje za Elite i Ascended (A-VARIANT)
       - oznake „powerful“ (A-POWERFUL)
