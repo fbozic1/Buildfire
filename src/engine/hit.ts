@@ -24,6 +24,8 @@ export type HitInput = {
   role: Role;
   baseDamage: number;
   effects: readonly ActiveEffect[];
+  /** Final Blessed Aim chance (base plus beads), computed by evaluate.ts. */
+  blessedChance: number;
   target: Target;
   statuses: StatusState;
   tormentKeys: ReadonlySet<TormentModifierKey>;
@@ -39,9 +41,9 @@ const clamp01 = (x: number) => Math.min(1, Math.max(0, x));
 const sumOf = (effects: readonly ActiveEffect[], type: ActiveEffect["effect"]["type"]) =>
   effects.reduce((acc, e) => (e.effect.type === type ? acc + e.value : acc), 0);
 
-// A-BLESSED: base Blessed Aim chance plus Blessed Aim beads.
-export function blessedAimChance(effects: readonly ActiveEffect[], track: AssumptionTracker): number {
-  return clamp01(track.value("A-BLESSED") + sumOf(effects, "blessedAim"));
+// A-BLESSED: base Blessed Aim chance (from attributes, or the player's override) plus Blessed Aim beads.
+export function blessedAimChance(base: number, effects: readonly ActiveEffect[]): number {
+  return clamp01(base + sumOf(effects, "blessedAim"));
 }
 
 export function critChances(w: number, pBA: number, tormentKeys: ReadonlySet<TormentModifierKey>): { crit: number; blessed: number } {
@@ -103,7 +105,7 @@ export function expectedHit(input: HitInput): HitBreakdown {
     critFactor = expectedCrit({ w: 0, pBA: 0, mc: 0, critBonus: 0, nonCritBonus, blessedBonus: 0, critOnly, noCrits });
   } else {
     const w = clamp01(track.value("A-WEAKSPOT"));
-    const pBA = blessedAimChance(effects, track);
+    const pBA = clamp01(input.blessedChance);
     const mc = critMultiplier(weapon.critDamagePct);
     track.use("A-CRIT");
     const blessedBonus = sumOf(effects, "blessedHits");

@@ -6,6 +6,7 @@ import { blessedAimChance, critChances, expectedHit } from "./hit";
 import { indexData } from "./lookup";
 import { isApproximate } from "./mathStatus";
 import { effectsFor, resolveBuild, resolveTormentKeys, type ResolvedBuild, type ResolvedWeapon } from "./resolve";
+import { playerStats } from "./stats";
 import { chainShare, computeStatuses, decayDps } from "./status";
 import { bossTarget, crowdTarget, enemyTarget, type Target } from "./target";
 import { effectiveHealth, timeToKill } from "./ttk";
@@ -22,6 +23,7 @@ export function evaluateBuild(build: Build, scenario: Scenario, data: GameData):
   const resolved: ResolvedBuild = resolveBuild(build, scenario, data, track, warnings);
   const keys = resolveTormentKeys(scenario, data, warnings);
   const index = indexData(data);
+  const stats = playerStats(build.attributes, data.game.stats, track);
   const referenceSlugs = REFERENCE_ENEMIES.filter((slug) => index.enemies.has(slug));
 
   // Targets: Main and Demonic on the chosen one, Backup on the other one.
@@ -60,16 +62,17 @@ export function evaluateBuild(build: Build, scenario: Scenario, data: GameData):
     const elements = data.elements;
     const cycle = fireCycle(weapon, role, effects, track);
     // Under noCrits nothing crits, so the crit assumptions are not read.
+    const blessedChance = keys.has("noCrits") ? 0 : blessedAimChance(track.optional("A-BLESSED") ?? stats.blessedAimChance, effects);
     const chances = keys.has("noCrits")
       ? { crit: 0, blessed: 0 }
-      : critChances(clamp01(track.value("A-WEAKSPOT")), blessedAimChance(effects, track), keys);
+      : critChances(clamp01(track.value("A-WEAKSPOT")), blessedChance, keys);
     const baseDamage = rw.override?.damage ?? weapon.damage;
     const measure = (at: Target) => {
       const statuses = computeStatuses({
         effects, target: at, critChance: chances.crit, blessedChance: chances.blessed, rateOfFire: cycle.rateOfFire,
         tormentKeys: keys, elements, track,
       });
-      const hit = expectedHit({ weapon, role, baseDamage, effects, target: at, statuses, tormentKeys: keys, elements, track });
+      const hit = expectedHit({ weapon, role, baseDamage, effects, blessedChance, target: at, statuses, tormentKeys: keys, elements, track });
       return { statuses, hit };
     };
 

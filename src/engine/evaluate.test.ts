@@ -101,6 +101,13 @@ describe("evaluateBuild", () => {
   });
   it("lists no crit assumptions under Torment VI", () =>
     expect(usedIds(cainBuild, scenarioWith({ torment: "vi" })).filter((id) => ["A-WEAKSPOT", "A-BLESSED", "A-CRIT"].includes(id))).toEqual([]));
+  it("raises DPS with Faith and lets A-BLESSED replace the computed chance", () => {
+    const dps = (b: Build, overrides: Record<string, number> = {}) =>
+      evaluateBuild(b, scenarioWith({ overrides }), gameData).main!.sustainedDps;
+    const faith = { ...angelus, attributes: { ...DEFAULT_ATTRIBUTES, Faith: 60 } };
+    expect(dps(faith)).toBeGreaterThan(dps(angelus));
+    expect(dps(faith, { "A-BLESSED": 0 })).toBeCloseTo(dps(angelus), 12);
+  });
   it("is deterministic", () => {
     const a = evaluateBuild(cainBuild, scenarioWith({ torment: "vii" }), gameData);
     expect(evaluateBuild(cainBuild, scenarioWith({ torment: "vii" }), gameData)).toEqual(a);

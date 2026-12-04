@@ -45,8 +45,11 @@ describe("assumption registry", () => {
   });
   it("has the planned defaults", () => {
     expect(["A-WEAKSPOT", "A-BLESSED", "A-CROWD", "A-T-RANGE", "A-T-DMG", "A-T-HEALTH", "A-T-POWER", "A-T1-SCOPE",
-      "A-POWERFUL", "A-DECAY-TICK", "A-UPTIME-STUN"].map(v)).toEqual([0.4, 0, 2, 0.5, 0.25, 1.5, 2, 1, 0, 5, 0]);
+      "A-POWERFUL", "A-DECAY-TICK", "A-UPTIME-STUN"].map(v)).toEqual([0.4, null, 2, 0.5, 0.25, 1.5, 2, 1, 0, 5, 0]);
     expect(["A-UPTIME-HIGH", "A-UPTIME-MEDIUM", "A-UPTIME-LOW", "A-UPTIME-RARE"].map(v)).toEqual([0.75, 0.5, 0.25, 0.1]);
+    expect(byId.get("A-BLESSED")).toMatchObject({ value: null, adjustable: true, range: [0, 1], display: "from Faith and Arsenal" });
+    expect(byId.get("A-ATTR-INPUT")).toMatchObject({ value: null, adjustable: false, status: "assumed" });
+    expect(byId.get("A-UPTO")?.status).toBe("game-files");
     for (const s of ["BURN", "FREEZE", "SHOCK", "DECAY"])
       expect(byId.get(`A-UPTIME-${s}`)).toMatchObject({ value: null, adjustable: true, range: [0, 1] });
   });

@@ -34,7 +34,7 @@ describe("expectedHit", () => {
   const gun = testWeapon();   // damage 10, crit 150 %
   const hit = (effects: ActiveEffect[], over: Partial<HitInput> = {}) => expectedHit({
     weapon: gun, role: "main", baseDamage: gun.damage, effects, target: crowdTarget(scenarioWith({}), tracker()),
-    statuses: noStatuses(), tormentKeys: new Set(), elements: gameData.elements, track: tracker(), ...over,
+    blessedChance: 0, statuses: noStatuses(), tormentKeys: new Set(), elements: gameData.elements, track: tracker(), ...over,
   });
   const dmg = (category: string, value: number, uptime = "always") => activeEffect({ type: "damage", category, value, uptime } as EffectInput);
   it("multiplies the parts", () => expect(hit([]).expected).toBeCloseTo(12, 12));
@@ -50,8 +50,8 @@ describe("expectedHit", () => {
     expect(hit([dmg("eliteAscended", 1)], { target: crowdTarget(scenarioWith({ variant: "elite" }), tracker()) }).bonusFactor).toBe(2);
     expect(hit([activeEffect({ type: "damage", category: "weapon", value: -0.25, appliesTo: "main" })], { role: "backup" }).bonusFactor).toBe(1);
   });
-  it("counts Blessed Aim beads", () =>
-    expect(hit([activeEffect({ type: "blessedAim", value: 0.2 }), activeEffect({ type: "blessedHits", value: 0.5 })]).critFactor).toBeCloseTo(1.35, 12));
+  it("uses the Blessed Aim chance it is given", () =>
+    expect(hit([activeEffect({ type: "blessedHits", value: 0.5 })], { blessedChance: 0.2 }).critFactor).toBeCloseTo(1.35, 12));
   it("applies physical resistance without going negative", () => {
     const enemy = (slug: string) => enemyTarget(slug, "normal", gameData, tracker(), null)!;
     expect(hit([], { target: enemy("grenadier") }).resistanceFactor).toBeCloseTo(0.65, 12);
@@ -75,7 +75,7 @@ describe("expectedHit", () => {
   it("records the assumptions it uses", () => {
     const track = tracker();
     hit([], { track });
-    expect(track.list().map((u) => u.id)).toEqual(["A-BLESSED", "A-CRIT", "A-FALLOFF", "A-WEAKSPOT"]);
+    expect(track.list().map((u) => u.id)).toEqual(["A-CRIT", "A-FALLOFF", "A-WEAKSPOT"]);
   });
   it("reads no crit assumptions under Torment VI and ignores Critical Burn", () => {
     const track = tracker();
