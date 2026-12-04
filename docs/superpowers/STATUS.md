@@ -6,8 +6,8 @@
 
 - **Dizajn je odobren:** [specs/2026-12-04-buildfire-design.md](specs/2026-12-04-buildfire-design.md)
 - **Faza 1 (temelji) je gotova i spojena u `main`** (4. 12. 2026.), prema [planu faze 1](plans/2026-12-04-buildfire-phase-1-foundations.md).
-- **Faza 2 (engine) je gotova** (4. 12. 2026.), prema [planu faze 2](plans/2026-12-04-buildfire-phase-2-engine.md).
-  - Rad je na grani `phase-2-engine`, koja čeka odluku vlasnika o spajanju u `main`.
+- **Faza 2 (engine) je gotova i spojena u `main`** (4. 12. 2026.), prema [planu faze 2](plans/2026-12-04-buildfire-phase-2-engine.md).
+  - Rad je išao na grani `phase-2-engine`. Spojena je fast-forwardom, a zatim obrisana.
   - Izvedena je Subagent-driven. Svaki od 10 taskova pregledao je zaseban reviewer, a Taskovi 8 i 9 trebali su po jednu rundu ispravaka.
   - Završni review cijele grane našao je 5 važnih stvari. Sve su ispravljene u jednom valu i ponovno pregledane.
 - **Stanje na kraju faze 2:**
@@ -39,7 +39,7 @@
 
 ## Sljedeći koraci
 
-1. **Spajanje faze 2 u `main`** čeka potvrdu vlasnika. Ako se tok ne promijeni, spaja se lokalno i briše granu, kao u fazi 1.
+1. **Podaci iz igre.** Kad analiza izvoza završi, slijedi prijedlog plana za izvor podataka `game-files` i kratak popis testova u igri. Vidi „Kasnije“.
 2. **Plan faze 3 (planer).** Prije pisanja plana treba odlučiti:
    - **Time to kill za odabranog neprijatelja.** `BuildResult` sada ima redove samo za tri referentna neprijatelja. Za cilj „enemy“ planer vjerojatno treba i red za odabranog neprijatelja.
    - **Oznake i bilješke za oružja.** Svih 21 Mysteria hook je `partial`, a 5 overrideova ima bilješku. Library za oružja ipak pokazuje samo ≈, pa treba odlučiti gdje se te bilješke prikazuju (picker, detalji oružja).
