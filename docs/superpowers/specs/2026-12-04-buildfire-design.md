@@ -77,6 +77,8 @@ Odobrene skice nalaze se u `.superpowers/brainstorm/1246-1796386026/content/` (`
 
 ## 6. Model izračuna
 
+> **Faza 2b** mijenja ovaj odjeljak: vidi [dizajn faze 2b](2026-12-04-buildfire-phase-2b-game-data-design.md). Gdje se razlikuju, vrijedi dizajn faze 2b.
+
 Ovo je srce projekta. Sav izračun živi u čistom TypeScript modulu (`engine`), bez Reacta, testiranom zasebno.
 
 ### 6.1 Ulazi
@@ -314,6 +316,8 @@ Za svaku kategoriju: popis sa pretragom i filterima (element, tip, range). Svaki
 
 ## 8. Podaci
 
+> **Faza 2b** mijenja ovaj odjeljak: vidi [dizajn faze 2b](2026-12-04-buildfire-phase-2b-game-data-design.md). Gdje se razlikuju, vrijedi dizajn faze 2b.
+
 - **Skripta** `npm run data:fetch -- --game-version <x.y.z>` (Node + TS):
   1. dohvati Cargo tablice preko `api.php?action=cargoquery`: Weapons, Beads, Arcana, Spells, MagicalItems, MeleeWeapons, Enemy, Alchemy, Prophecies, Omens
   2. parsira wikitext (npr. `[[Flesh]] 25<br>[[Blood]] 20` u uvjete, „Weapon damage: +10% / +13% / +15%“ u razine)
@@ -343,6 +347,8 @@ Za svaku kategoriju: popis sa pretragom i filterima (element, tip, range). Svaki
 - **UI:** testovi komponenti za ključne interakcije planera, plus smoke test (otvori planer, odaberi predmet, kopiraj link, otvori link).
 
 ## 10. Kasnije: podaci iz datoteka igre
+
+> **Faza 2b** mijenja ovaj odjeljak: vidi [dizajn faze 2b](2026-12-04-buildfire-phase-2b-game-data-design.md). Gdje se razlikuju, vrijedi dizajn faze 2b.
 
 Kad se napravi FModel izvoz i testovi prema [docs/game-data-guide.md](../../game-data-guide.md), dodaje se drugi izvor podataka (`source: game-files`). Isti zapisi dobivaju točne vrijednosti, a pretpostavke prelaze u `measured` ili `game-files`. Engine i UI se ne mijenjaju, pa je sloj podataka od početka zamjenjiv. Iz datoteka se uzimaju samo predmeti koji postoje na wikiju ili u igri, a neobjavljeni sadržaj nikad.
 

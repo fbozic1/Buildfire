@@ -43,11 +43,16 @@
 ## Sljedeći koraci
 
 1. **Faza 2b: podaci iz igre.**
-   1. **Izvoz mape `Witchfire/Content/Characters`** u `data-raw/game/0.9.6/`, istim postupkom kao prvi izvoz. Zatražen je 4. 12. 2026. Vlasnik je odgovorio „Zapravo dam ti sve“, pa stiže cijela mapa `Characters`, a možda i više `Content`. Prije brainstorminga provjeriti što je stiglo pod `data-raw/game/0.9.6/Witchfire/Content/`; ako mape nema, podsjetiti vlasnika. Mapa bi trebala dati:
-      - šteta na weak spot po neprijatelju (A-CRIT)
-      - množitelje za Elite i Ascended (A-VARIANT)
-      - oznake „powerful“ (A-POWERFUL)
-   2. **Brainstorming promjena modela** (skill `superpowers:brainstorming`), pitanje po pitanje s vlasnikom:
+   1. ✅ **Izvoz mape `Characters`** je stigao 4. 12. 2026.: 18.670 JSON datoteka, 719 MB, u `data-raw/game/0.9.6/Witchfire/Content/Characters`. Uz `Gameplay` nije izvezeno ništa drugo. Analizirale su ga dvije analize, a izvještaji su u `.superpowers/game-data/0.9.6/`:
+      - `enemies-report.md` i `enemies-extracted.json`: weak spot po neprijatelju, Elite i Ascended, rang, statusi
+      - `weapon-timing-report.md` i `weapon-timing-extracted.json`: reload i paljba iz montaža
+      - Kontroler je provjerio: Holy Sister ima glavu 1,5 i rep 2, Executioner glavu 1, Dimacher glavu 1,2. Graf `GetReloadPlayRate` postoji. Težine i rasponi statova i trajanja statusa po rangu odgovaraju.
+   2. ✅ **Brainstorming** (4. 12. 2026.). Odluke vlasnika:
+      - udaljenost: zadano svako oružje u svom dometu, po želji jedna udaljenost za sva; domet se prikazuje uz oružje
+      - podaci: skripta iz izvoza (`npm run data:game`)
+      - prijedlozi potvrđeni s „Sve štima“: atributi u DPS-u, Mysterium retci, razredi uptimea uz stvarna trajanja, stupnjevi bonusa, Tormenti iz datoteka (pojačanje statusa ×1 za igrača), igra ispred wikija, testovi ne blokiraju
+      - **Dizajn faze 2b je odobren** 4. 12. 2026.: [specs/2026-12-04-buildfire-phase-2b-game-data-design.md](specs/2026-12-04-buildfire-phase-2b-game-data-design.md). Builder check je postavio dva tehnička pitanja (redoslijed bonusa i granica, razine krivulja spellova). Oba su riješena iz podataka i upisana u dizajn. Glavni spec u §6, §8 i §10 upućuje na njega.
+   3. Teme iz brainstorminga (pokrivene dizajnom):
       - udaljenost do mete postaje parametar scenarija (pad štete; pravilo 18 m u Tormentima III i IV)
       - Mysterium mijenja i osnovne statove (retci Common–Legendary)
       - atributi ulaze u DPS (Weapon Handling skraćuje reload; Blessed Aim iz Faitha i Arsenala; Witchery produljuje statuse)
@@ -57,9 +62,9 @@
       - slaganje bonusa u stupnjevima
       - koje pretpostavke prelaze u status `game-files`, a koje ostaju
       - kako se iz `data-raw` dobivaju verzionirani podaci u `src/data/` (samo predmeti s wikija, samo brojke, sirovi izvoz nikad)
-   3. **Dopuna speca** (§6, §8, §10), zatim **plan faze 2b** (skill `superpowers:writing-plans`).
-   4. **Izvedba** Subagent-driven na grani `phase-2b-game-data`, uz završni review, pa spajanje u `main` uz potvrdu vlasnika.
-   5. **Kratak popis testova u igri**, samo za ono što datoteke ne odgovore. Sada je kandidata oko 25: 14 za oružja i 11 za ostalo. Nakon izvoza `Characters` bit će ih manje.
+   4. **Plan faze 2b** (skill `superpowers:writing-plans`) nakon odobrenja dizajna. Dizajn mijenja §6, §8 i §10 glavnog speca. U glavni spec ide kratka napomena koja upućuje na dizajn 2b.
+   5. **Izvedba** Subagent-driven na grani `phase-2b-game-data`, uz završni review, pa spajanje u `main` uz potvrdu vlasnika.
+   6. **Testovi u igri** su u dizajnu, §9: prvi krug G1–G10 i drugi krug G11–G21. U `docs/game-data-guide.md` ulaze kao dio faze 2b.
 2. **Plan faze 3 (planer)** dolazi nakon faze 2b. Prije pisanja plana treba odlučiti:
    - **Time to kill za odabranog neprijatelja.** `BuildResult` sada ima redove samo za tri referentna neprijatelja. Za cilj „enemy“ planer vjerojatno treba i red za odabranog neprijatelja.
    - **Oznake i bilješke za oružja.** Svih 21 Mysteria hook je `partial`, a 5 overrideova ima bilješku. Library za oružja ipak pokazuje samo ≈, pa treba odlučiti gdje se te bilješke prikazuju (picker, detalji oružja).
@@ -140,9 +145,15 @@
   - Dynamo Ring je 18 %.
   - Bead of Barachiel daje i +25 % snage statusa.
   - Cleansing Fire vjerojatno traži neprijatelja koji je i Elite i Ascended.
-- **Otvoreno:**
-  - šteta na weak spot po neprijatelju, Elite i Ascended, „powerful“ neprijatelji: treba izvoz `Characters`
-  - Decay tick, Shock lanci i Shock uz Burn, Burn od 25 % na neprijateljima: to je u kodu igre, pa ostaju testovi u igri
+- **Iz izvoza `Characters`** (`enemies-report.md`, `weapon-timing-report.md`):
+  - **Weak spot je po neprijatelju.** Crit = `b · (1 + (s − 1) · CSM)`. 49 od 62 ima glavu sa `s` 1,2 ✓ (Husk, Dimacher).
+    - Bez bonusa (`s` 1) su Executioner ✓, High Executioner, Warden, Sentinel i Master Sentinel.
+    - Holy Sister i Devotee imaju glavu 1,5 i rep 2 ✓.
+    - Posebni su Concelebrant, Spore-head, Stone Golem, Madman, Bonsaire i Spore-father.
+  - **Elite i Ascended:** učinci su u kodu igre. Jedini podvostručivači HP-a su Multiplicitive ×2, pa oboje zajedno vjerojatno daju ×3, a ne ×4.
+  - **„Powerful“** se čita iz lore tipa (Miniboss ili Boss). Stone Golem je Major, pa nije powerful. Za Propheta se ne zna.
+  - **Reload** je `ReloadTime`: montaža se ubrzava ✓ (`GetReloadPlayRate`). Shell reload iz praznog vjerojatno traje dulje (Echo ≈ 7,4 s umjesto 3,6 s). Koschei se iz praznog puni ≈ 4,2 s.
+- **Otvoreno (kod igre, testovi u igri):** Decay tick na neprijatelju (nije 1 s), pad Shock lanca (polje ne postoji), Burn od 25 % i kombinacije s Burnom (nisu 0).
 
 ## Odluke donesene tijekom faze 2
 
