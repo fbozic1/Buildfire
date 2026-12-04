@@ -45,7 +45,16 @@ describe("assumption registry", () => {
   });
   it("has the planned defaults", () => {
     expect(["A-WEAKSPOT", "A-BLESSED", "A-CROWD", "A-T-RANGE", "A-T-DMG", "A-T-HEALTH", "A-T-POWER", "A-T1-SCOPE",
-      "A-POWERFUL", "A-DECAY-TICK", "A-UPTIME-STUN"].map(v)).toEqual([0.4, null, 2, 0.5, 0.25, 1.5, 1, 1, null, 5, 0]);
+      "A-POWERFUL", "A-DECAY-TICK", "A-UPTIME-STUN"].map(v)).toEqual([0.4, null, 2, 0.5, 0.5, 1.5, 1, 1, null, 5, 0]);
+    expect(byId.get("A-T-DMG")).toMatchObject({ display: "×1.5", status: "game-files", adjustable: true, range: [0, 1] });
+    expect(byId.get("A-CRIT")).toMatchObject({
+      value: null, status: "assumed", display: "base × (1 + (weak spot − 1) × weapon factor)",
+      source: "https://witchfire.wiki.gg/wiki/Game_Mechanics#Critical_Hit",
+    });
+    expect(byId.get("A-CRIT")?.rationale).toContain("G1");
+    expect(byId.get("A-STACK")).toMatchObject({ display: "game stages; Freeze and Stun add up", status: "assumed" });
+    expect(byId.get("A-STACK")?.rationale).toContain("G5");
+    expect(byId.get("A-T1-SCOPE")?.rationale).toContain("TormentAbility_10 reads the player's weapon damage categories and is granted to the player.");
     expect(byId.get("A-POWERFUL")).toMatchObject({ value: null, adjustable: false, display: "Miniboss and Boss types" });
     expect(byId.get("A-VARIANT")?.display).toBe("×2 each, ×3 together");
     expect(byId.get("A-RES")?.status).toBe("game-files");
@@ -78,7 +87,7 @@ describe("elements", () => {
 describe("effect entry schema", () => {
   const entry = (over: object) => ({ kind: "bead", slug: "x", math: "in-math", note: "n", effects: [], ...over });
   it("fills defaults", () =>
-    expect(EffectEntrySchema.parse(entry({ effects: [{ type: "damage", category: "weapon", value: 0.1 }] })).effects[0])
+    expect(EffectEntrySchema.parse(entry({ effects: [{ type: "damage", category: "baseDamage", value: 0.1 }] })).effects[0])
       .toMatchObject({ uptime: "always", appliesTo: "all", minMysterium: 0, maxMysterium: 3 }));
   it.each([
     ["decay without tick", { effects: [{ type: "status", status: "decay", uptime: "low" }] }],
@@ -86,7 +95,8 @@ describe("effect entry schema", () => {
     ["in-math without effects", {}],
     ["not-in-math with effects", { math: "not-in-math", effects: [{ type: "blessedHits", value: 0.5 }] }],
     ["min above max Mysterium", { effects: [{ type: "blessedHits", value: 0.5, minMysterium: 3, maxMysterium: 1 }] }],
-    ["a trigger uptime outside status", { effects: [{ type: "damage", category: "weapon", value: 0.1, uptime: { on: "crit", seconds: 3 } }] }],
+    ["a trigger uptime outside status", { effects: [{ type: "damage", category: "baseDamage", value: 0.1, uptime: { on: "crit", seconds: 3 } }] }],
+    ["the retired weapon damage category", { effects: [{ type: "damage", category: "weapon", value: 0.1 }] }],
   ])("rejects %s", (_name, over) => expect(EffectEntrySchema.safeParse(entry(over)).success).toBe(false));
 });
 
@@ -141,7 +151,7 @@ describe("effect hooks", () => {
   });
   it("holds the planned arcana hooks", () => {
     const get = (slug: string) => gameData.effects.find((e) => e.kind === "arcanum" && e.slug === slug);
-    expect(get("firepower-boost")?.effects[0]).toMatchObject({ type: "damage", category: "weapon", value: [0.1, 0.13, 0.15], gameFields: { value: "arcanum.firepower-boost.damage" } });
+    expect(get("firepower-boost")?.effects[0]).toMatchObject({ type: "damage", category: "baseDamage", value: [0.1, 0.13, 0.15], gameFields: { value: "arcanum.firepower-boost.damage" } });
     expect(get("critical-burn")?.effects).toEqual([expect.objectContaining({ type: "critOnStatus", status: "burn" })]);
     expect(get("fire-rate-boost")?.effects[0]).toMatchObject({ type: "rateOfFire", value: [0.2, 0.25, 0.3], appliesTo: "nonAutomatic" });
     expect(get("anti-element")?.effects[0]).toMatchObject({ value: [0.1, 0.15, 0.2] });
@@ -150,6 +160,15 @@ describe("effect hooks", () => {
     expect(get("silent-secondary")?.effects[0]).toMatchObject({ type: "disableSlot", slot: "backup" });
     expect(get("putrefaction")).toMatchObject({ math: "not-in-math", effects: [] });
     expect(gameData.effects.filter((e) => e.kind === "arcanum")).toHaveLength(57);
+  });
+  it("put weapon damage hooks in the game's damage pools", () => {
+    const pool = (category: string) => gameData.effects
+      .filter((e) => e.effects.some((fx) => fx.type === "damage" && fx.category === category))
+      .map((e) => e.slug).sort();
+    expect(pool("baseDamage")).toEqual(["all-seeing-eye", "cricket", "fatum", "fertilizer", "firepower-boost", "frostbite",
+      "full-health-firepower", "full-of-magic", "hunger", "psychopomp", "range-sacrifice", "reload-slide"]);
+    expect(pool("baseDamageCurrent")).toEqual(["elemental-firepower", "empty-of-magic", "health-sacrifice", "revenge"]);
+    expect(pool("weaponPower")).toEqual(["bead-of-barachiel", "dulled-demonic", "dulled-primary", "dulled-secondary", "power-drain"]);
   });
 });
 

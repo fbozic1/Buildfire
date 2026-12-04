@@ -67,20 +67,20 @@ export function evaluateBuild(build: Build, scenario: Scenario, data: GameData):
       values: data.game.values, track,
     });
     const cycle = fireCycle(ws, role, effects, track, weapon);
-    // Under noCrits nothing crits, so the crit assumptions are not read.
+    // Under noCrits, or with a weapon that cannot crit, nothing crits, so the crit assumptions are not read.
+    const canCrit = !keys.has("noCrits") && !ws.noCrit;
     // A-BLESSED: beads add to the chance after the curve; listed when a bead does (or the player overrides the base).
-    if (!keys.has("noCrits") && effects.some((e) => e.effect.type === "blessedAim" && e.value !== 0)) track.use("A-BLESSED");
-    const blessedChance = keys.has("noCrits") ? 0 : blessedAimChance(track.optional("A-BLESSED") ?? stats.blessedAimChance, effects);
-    const chances = keys.has("noCrits")
-      ? { crit: 0, blessed: 0 }
-      : critChances(clamp01(track.value("A-WEAKSPOT")), blessedChance, keys);
-    const baseDamage = ws.damage;
+    if (canCrit && effects.some((e) => e.effect.type === "blessedAim" && e.value !== 0)) track.use("A-BLESSED");
+    const blessedChance = canCrit ? blessedAimChance(track.optional("A-BLESSED") ?? stats.blessedAimChance, effects) : 0;
+    const chances = canCrit
+      ? critChances(clamp01(track.value("A-WEAKSPOT")), blessedChance, keys)
+      : { crit: 0, blessed: 0 };
     const measure = (at: Target) => {
       const statuses = computeStatuses({
         effects, target: at, critChance: chances.crit, blessedChance: chances.blessed, rateOfFire: cycle.rateOfFire,
         tormentKeys: keys, elements, gameStatuses, elementalDuration: stats.elementalDuration, track,
       });
-      const hit = expectedHit({ weapon, role, baseDamage, effects, blessedChance, target: at, statuses, tormentKeys: keys, elements, gameStatuses, track });
+      const hit = expectedHit({ weapon, ws, role, effects, blessedChance, target: at, statuses, tormentKeys: keys, elements, gameStatuses, track });
       return { statuses, hit };
     };
 

@@ -6,7 +6,8 @@ import { ailmentPower, chainShare, computeStatuses, decayTickDamage } from "./st
 import { bossTarget } from "./target";
 import { DEFAULT_SCENARIO } from "./defaults";
 import { evaluateBuild } from "./evaluate";
-import { activeEffect, buildWith, tracker } from "./test-helpers";
+import { activeEffect, buildWith, scenarioWith, tracker } from "./test-helpers";
+import type { Scenario } from "./types";
 
 // Golden values from https://witchfire.wiki.gg/wiki/Elements (spec §9).
 const beadFx = (slug: string) =>
@@ -38,9 +39,10 @@ describe("wiki golden values", () => {
 });
 
 // Hand-computed with the neutral build: Crowd, w = 0.4, Blessed Aim 0, Mysterium 0 (spec §9).
-const solo = (slug: string, slot: "main" | "demonic" = "main") => {
+// The Crowd's standard weak spot (1, 1.2) gives 1 + 0.2 × CSM, the wiki's crit percentage (spec §6.5).
+const solo = (slug: string, slot: "main" | "demonic" = "main", scenario: Scenario = DEFAULT_SCENARIO) => {
   const weapons = slot === "main" ? { main: { slug, mysterium: 0 as const }, backup: null, demonic: null } : { main: null, backup: null, demonic: slug };
-  return evaluateBuild(buildWith({ weapons }), DEFAULT_SCENARIO, gameData)[slot]!;
+  return evaluateBuild(buildWith({ weapons }), scenario, gameData)[slot]!;
 };
 describe("hand-computed DPS", () => {
   it("All-Seeing Eye (bolt action)", () => {
@@ -54,4 +56,10 @@ describe("hand-computed DPS", () => {
   it("Vulture per full load", () => expect(solo("vulture", "demonic").ammoEconomy).toBeCloseTo((5 + 10) * 200 * 1.2, 9));
   it("Tempest uses the ramp average of the game files", () =>
     expect(solo("tempest", "demonic").ammoEconomy).toBeCloseTo((40 + 120) * 20.9625 * 1.12, 9));
+  it("All-Seeing Eye on a Holy Sister: head ×(1 + 0.5 × 1.7) = ×1.85, physical resistance 35 %", () =>
+    expect(solo("all-seeing-eye", "main", scenarioWith({ target: "enemy", enemy: "holy-sister" })).hit.expected)
+      .toBeCloseTo(38 * (0.6 + 0.4 * 1.85) * 0.65, 9));
+  it("Freeze and Stun share one stage: ×2.5, not ×3", () =>
+    expect(solo("all-seeing-eye", "main", scenarioWith({ overrides: { "A-UPTIME-FREEZE": 1, "A-UPTIME-STUN": 1 } })).hit.expected)
+      .toBeCloseTo(38 * 1.136 * 2.5, 9));
 });

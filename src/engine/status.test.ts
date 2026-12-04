@@ -92,11 +92,12 @@ describe("status damage", () => {
   const decay = (tick: number) => fx({ type: "status", status: "decay", uptime: "always", tick });
   const e = gameData.elements;
   const gs = gameData.game.statuses;
-  it("multiplies Burn, Freeze and Stun", () => {
+  it("counts only Burn, since Freeze and Stun join the hit's PostAdd stage", () => {
     const freeze = fx({ type: "status", status: "freeze", uptime: "always" });
     expect(hitStatusFactor(state([burn()]), e, gs)).toBe(1.25);
-    expect(hitStatusFactor(state([freeze]), e, gs)).toBe(1.5);
-    expect(hitStatusFactor(state([burn(), freeze]), e, gs)).toBe(1.875);
+    expect(hitStatusFactor(state([freeze]), e, gs)).toBe(1);
+    expect(hitStatusFactor(state([burn(), freeze]), e, gs)).toBe(1.25);
+    expect(hitStatusFactor({ ...state([burn()]), stunUptime: 1 }, e, gs)).toBe(1.25);
   });
   it("raises the Burn bonus ×2.3 on shocked targets", () => expect(hitStatusFactor(state([burn(), shock(0.3)]), e, gs)).toBeCloseTo(1.575, 12));
   it("chains Shock only to extra targets", () => {

@@ -140,7 +140,7 @@
     "effects": [
       {
         "type": "damage",
-        "category": "weapon",
+        "category": "weaponPower",
         "value": {
           "game": "bead.bead-of-barachiel.weaponPower"
         },
@@ -583,7 +583,7 @@
     "effects": [
       {
         "type": "damage",
-        "category": "weapon",
+        "category": "baseDamage",
         "value": 1,
         "uptime": "medium",
         "minMysterium": 1
@@ -638,7 +638,7 @@
     "effects": [
       {
         "type": "damage",
-        "category": "weapon",
+        "category": "baseDamage",
         "value": 0.5,
         "uptime": "low",
         "minMysterium": 3
@@ -682,7 +682,7 @@
     "effects": [
       {
         "type": "damage",
-        "category": "weapon",
+        "category": "baseDamage",
         "value": 0.4,
         "uptime": "medium",
         "minMysterium": 1
@@ -716,7 +716,7 @@
     "effects": [
       {
         "type": "damage",
-        "category": "weapon",
+        "category": "baseDamage",
         "value": 0.3,
         "uptime": "medium",
         "minMysterium": 1
@@ -780,7 +780,7 @@
     "effects": [
       {
         "type": "damage",
-        "category": "weapon",
+        "category": "baseDamage",
         "value": 0.6,
         "uptime": "medium",
         "minMysterium": 1
@@ -891,7 +891,7 @@
     "effects": [
       {
         "type": "damage",
-        "category": "weapon",
+        "category": "baseDamage",
         "value": 0.5,
         "uptime": "high",
         "minMysterium": 2
@@ -1069,7 +1069,7 @@
     "effects": [
       {
         "type": "damage",
-        "category": "weapon",
+        "category": "baseDamageCurrent",
         "value": {
           "game": "arcanum.elemental-firepower.damage"
         },
@@ -1102,7 +1102,7 @@
     "effects": [
       {
         "type": "damage",
-        "category": "weapon",
+        "category": "baseDamageCurrent",
         "value": {
           "game": "arcanum.empty-of-magic.damage"
         },
@@ -1134,7 +1134,7 @@
     "effects": [
       {
         "type": "damage",
-        "category": "weapon",
+        "category": "baseDamage",
         "value": {
           "game": "arcanum.fertilizer.damage"
         },
@@ -1182,7 +1182,7 @@
     "effects": [
       {
         "type": "damage",
-        "category": "weapon",
+        "category": "baseDamage",
         "value": {
           "game": "arcanum.firepower-boost.damage"
         },
@@ -1198,7 +1198,7 @@
     "effects": [
       {
         "type": "damage",
-        "category": "weapon",
+        "category": "baseDamage",
         "value": {
           "game": "arcanum.full-health-firepower.damage"
         },
@@ -1215,7 +1215,7 @@
     "effects": [
       {
         "type": "damage",
-        "category": "weapon",
+        "category": "baseDamage",
         "value": {
           "game": "arcanum.full-of-magic.damage"
         },
@@ -1232,7 +1232,7 @@
     "effects": [
       {
         "type": "damage",
-        "category": "weapon",
+        "category": "baseDamageCurrent",
         "value": {
           "game": "arcanum.health-sacrifice.damage"
         },
@@ -1326,7 +1326,7 @@
     "effects": [
       {
         "type": "damage",
-        "category": "weapon",
+        "category": "weaponPower",
         "value": {
           "game": "arcanum.power-drain.damage"
         },
@@ -1358,7 +1358,7 @@
     "effects": [
       {
         "type": "damage",
-        "category": "weapon",
+        "category": "baseDamage",
         "value": {
           "game": "arcanum.range-sacrifice.damage"
         },
@@ -1374,7 +1374,7 @@
     "effects": [
       {
         "type": "damage",
-        "category": "weapon",
+        "category": "baseDamage",
         "value": {
           "game": "arcanum.reload-slide.damage"
         },
@@ -1391,7 +1391,7 @@
     "effects": [
       {
         "type": "damage",
-        "category": "weapon",
+        "category": "baseDamageCurrent",
         "value": {
           "game": "arcanum.revenge.damage"
         },
@@ -1424,7 +1424,7 @@
     "effects": [
       {
         "type": "damage",
-        "category": "weapon",
+        "category": "weaponPower",
         "value": -0.25,
         "appliesTo": "main"
       }
@@ -1438,7 +1438,7 @@
     "effects": [
       {
         "type": "damage",
-        "category": "weapon",
+        "category": "weaponPower",
         "value": -0.25,
         "appliesTo": "backup"
       }
@@ -1452,7 +1452,7 @@
     "effects": [
       {
         "type": "damage",
-        "category": "weapon",
+        "category": "weaponPower",
         "value": -0.5,
         "appliesTo": "demonic"
       }

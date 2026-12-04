@@ -145,13 +145,10 @@ export function computeStatuses(input: StatusInput): StatusState {
   return { burn, freeze, shock, decay, stunUptime, anyUptime };
 }
 
-// https://witchfire.wiki.gg/wiki/Elements: Burn and Freeze raise the damage taken; Shock makes Burn hit harder (x2.3).
-export function hitStatusFactor(s: StatusState, elements: Elements, gameStatuses: GameStatuses): number {
-  return (
-    (1 + s.burn.expected * (1 + (elements.combos.shockBurnWeapon - 1) * s.shock.uptime)) *
-    (1 + s.freeze.expected) *
-    (1 + s.stunUptime * (gameStatuses.stun.damageTakenMultiplier - 1))
-  );
+// https://witchfire.wiki.gg/wiki/Elements: Burn raises the damage taken; Shock makes Burn hit harder (x2.3).
+// Freeze and Stun are not here: they add up in the hit's PostAdd stage (hit.ts, A-STACK).
+export function hitStatusFactor(s: StatusState, elements: Elements, _gameStatuses: GameStatuses): number {
+  return 1 + s.burn.expected * (1 + (elements.combos.shockBurnWeapon - 1) * s.shock.uptime);
 }
 
 // https://witchfire.wiki.gg/wiki/Elements#Shock: chains bounce to other targets, each bounce weaker; Air resistance reduces them.

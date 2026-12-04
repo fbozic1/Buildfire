@@ -22,7 +22,7 @@ describe("MathPage", () => {
     expect(within(weakspot).getByText("40 %")).toBeInTheDocument();
     expect(within(weakspot).getByText("assumed")).toBeInTheDocument();
     const crit = rows.find((r) => within(r).queryByText("A-CRIT"))!;
-    expect(within(crit).getByRole("link", { name: "wiki" })).toHaveAttribute("href", "https://witchfire.wiki.gg/wiki/Game_Mechanics#Critical_Hit");
+    expect(within(crit).getByRole("link", { name: "assumed" })).toHaveAttribute("href", "https://witchfire.wiki.gg/wiki/Game_Mechanics#Critical_Hit");
   });
 
   it("states the role metrics and the ailment power values", () => {

@@ -1,28 +1,17 @@
-import type { Elements, GameStatuses, TormentModifierKey, Weapon } from "../data/schema";
+import type { DamageCategory, Elements, GameStatuses, TormentModifierKey, Weapon } from "../data/schema";
 import { classUptime, type AssumptionTracker } from "./assumptions";
 import { appliesTo, type ActiveEffect } from "./resolve";
 import { hitStatusFactor, type StatusState } from "./status";
-import type { Target } from "./target";
+import type { Target, WeakSpot } from "./target";
 import type { HitBreakdown, Role } from "./types";
-
-export type CritParams = {
-  /** Weak-spot hit chance. */
-  w: number;
-  /** Blessed Aim chance. */
-  pBA: number;
-  /** Crit multiplier. */
-  mc: number;
-  critBonus: number;
-  nonCritBonus: number;
-  blessedBonus: number;
-  critOnly: boolean;
-  noCrits: boolean;
-};
+import type { WeaponStats } from "./weaponStats";
 
 export type HitInput = {
+  /** The wiki weapon: the non-automatic scope of damage effects and the Torment range rules read it. */
   weapon: Weapon;
+  /** The weapon's numbers; `damage` is the base damage D. */
+  ws: WeaponStats;
   role: Role;
-  baseDamage: number;
   effects: readonly ActiveEffect[];
   /** Final Blessed Aim chance (base plus beads), computed by evaluate.ts. */
   blessedChance: number;
@@ -34,8 +23,11 @@ export type HitInput = {
   track: AssumptionTracker;
 };
 
-// A-CRIT: the crit multiplier is the weapon's crit damage percentage (wiki: 38 x 1.34 ~ 51).
-export const critMultiplier = (critDamagePct: number): number => critDamagePct / 100;
+// A-CRIT: a crit on a section multiplies by its base × (1 + (crit − 1) × the weapon's CriticalSectionMultiplier).
+// On the standard weak spot (1, 1.2) this is the wiki's crit percentage (wiki: 38 × 1.34 ≈ 51).
+export function sectionMultiplier(spot: WeakSpot, csm: number): number {
+  return Math.max(0, spot.base * (1 + (spot.crit - 1) * csm));
+}
 
 const clamp01 = (x: number) => Math.min(1, Math.max(0, x));
 
@@ -52,26 +44,28 @@ export function critChances(w: number, pBA: number, tormentKeys: ReadonlySet<Tor
   return { crit: w + (1 - w) * pBA, blessed: (1 - w) * pBA };
 }
 
-export function expectedCrit(p: CritParams): number {
-  const n = 1 + p.nonCritBonus;
-  // Without crits only normal hits are left, and when only crits deal damage they deal nothing.
-  if (p.noCrits) return p.critOnly ? 0 : n;
-  const c = p.mc * (1 + p.critBonus);
-  return (p.critOnly ? 0 : (1 - p.w) * (1 - p.pBA) * n) + p.w * c + (1 - p.w) * p.pBA * c * (1 + p.blessedBonus);
-}
+/** Damage categories whose bonuses add up; bonuses on the current BaseDamage each multiply instead. */
+type Summed = Exclude<DamageCategory, "baseDamageCurrent">;
 
-type Bucket = "weapon" | "powerful" | "eliteAscended" | "burning" | "frozen" | "elemental" | "torment";
-const BUCKETS: readonly Bucket[] = ["weapon", "powerful", "eliteAscended", "burning", "frozen", "elemental", "torment"];
+/** A pool or stage multiplies by 1 plus its bonuses, never by less than 0. */
+const stage = (sum: number) => Math.max(0, 1 + sum);
 
+/**
+ * The expected damage of one hit, in the game's stages (spec 6.4):
+ * E_hit = B · P · Σ p_t · c_t · Q_t · E_el · T_I · (1 − r) · range rule.
+ * The breakdown: base = D, critFactor = Σ p_t · c_t, bonusFactor = B / D · P · T_I,
+ * statusFactor = E_el · (Σ p_t · c_t · Q_t) / (Σ p_t · c_t), so the factors multiply into `expected`.
+ */
 export function expectedHit(input: HitInput): HitBreakdown {
-  const { weapon, role, effects, target, statuses, tormentKeys, track } = input;
+  const { weapon, ws, role, effects, target, statuses, tormentKeys, gameStatuses, track } = input;
   const noCrits = tormentKeys.has("noCrits");
   const critOnly = tormentKeys.has("critOnly");
 
-  // Damage effects: value x uptime class x condition, summed per category.
-  const sums: Record<Bucket, number> = { weapon: 0, powerful: 0, eliteAscended: 0, burning: 0, frozen: 0, elemental: 0, torment: 0 };
-  let critBonus = 0;
-  let nonCritBonus = 0;
+  // Damage effects: value × uptime class × condition, added up per category.
+  const sums: Record<Summed, number> = {
+    baseDamage: 0, weaponPower: 0, crit: 0, nonCrit: 0, powerful: 0, eliteAscended: 0, burning: 0, frozen: 0, elemental: 0,
+  };
+  let currentValue = 1;
   let stacked = false;
   for (const e of effects) {
     const fx = e.effect;
@@ -87,39 +81,57 @@ export function expectedHit(input: HitInput): HitBreakdown {
       : fx.category === "eliteAscended" ? (target.eliteAndAscended ? 1 : 0)
       : 1;
     const amount = e.value * classUptime(fx.uptime, track) * condition;
-    if (fx.category === "crit") critBonus += amount;
-    else if (fx.category === "nonCrit") nonCritBonus += amount;
+    if (fx.category === "baseDamageCurrent") currentValue *= stage(amount);
     else sums[fx.category] += amount;
   }
-  // Torment I raises ranged damage; A-T1-SCOPE says whether it reaches the player's weapons.
+
+  // Freeze (with Torment power) and Stun come from the statuses and share the PostAdd stage;
+  // adding them up instead of multiplying is part of A-STACK.
+  const freeze = statuses.freeze.expected;
+  const stun = statuses.stunUptime * (gameStatuses.stun.damageTakenMultiplier - 1);
+  if (freeze > 0 && stun > 0) stacked = true;
+  // Torment I is a stage of its own, after the pure-damage modifiers; A-T1-SCOPE says whether it reaches your weapons.
+  let torment = 1;
   if (tormentKeys.has("rangedDamageUp") && track.value("A-T1-SCOPE") >= 0.5) {
-    sums.torment += track.value("A-T-DMG");
+    torment = stage(track.value("A-T-DMG"));
     stacked = true;
   }
-  // A-STACK: bonuses add within a category and multiply across categories.
+  // A-STACK: bonuses add up within a pool or stage, PostAdd included; pools and stages multiply.
   if (stacked) track.use("A-STACK");
-  const bonusFactor = BUCKETS.reduce((acc, b) => acc * Math.max(0, 1 + sums[b]), 1);
 
-  // Crits. Under Torment VI nothing crits, so the crit assumptions are not read.
-  let critFactor: number;
-  if (noCrits) {
-    critFactor = expectedCrit({ w: 0, pBA: 0, mc: 0, critBonus: 0, nonCritBonus, blessedBonus: 0, critOnly, noCrits });
-  } else {
-    const w = clamp01(track.value("A-WEAKSPOT"));
-    const pBA = clamp01(input.blessedChance);
-    const mc = critMultiplier(weapon.critDamagePct);
-    track.use("A-CRIT");
-    const blessedBonus = sumOf(effects, "blessedHits");
-    const params: CritParams = { w, pBA, mc, critBonus, nonCritBonus, blessedBonus, critOnly, noCrits };
-    critFactor = expectedCrit(params);
-    // Critical Burn: every hit on a burning enemy is critical (burn uptime only).
-    if (effects.some((e) => e.effect.type === "critOnStatus" && e.effect.status === "burn")) {
-      const c = mc * (1 + critBonus);
-      const allCrit = w * c + (1 - w) * c * (1 + pBA * blessedBonus);
-      const u = statuses.burn.uptime;
-      critFactor = (1 - u) * critFactor + u * allCrit;
-    }
+  // Kinds of hit: normal, weak spot (share w) and Blessed Aim, which crits like a weak-spot hit (A-WEAKSPOT).
+  // Under Torment VI, or with a weapon that cannot crit, only normal hits are left and no crit assumption is read.
+  const canCrit = !noCrits && !ws.noCrit;
+  const w = canCrit ? clamp01(track.value("A-WEAKSPOT")) : 0;
+  const p = canCrit ? clamp01(input.blessedChance) : 0;
+  if (canCrit) track.use("A-CRIT");
+  const blessedBonus = canCrit ? sumOf(effects, "blessedHits") : 0;
+  const cWeak = canCrit ? sectionMultiplier(target.weakSpot, ws.csm) * ws.cdm * stage(sums.crit) : 0;
+  const cBlessed = cWeak * (1 + blessedBonus);
+
+  // PostAdd: Freeze, Stun, Anti-Element and Cleansing Fire, and Blindfire on normal hits only.
+  const postAdd = freeze + stun + sums.elemental + sums.eliteAscended;
+  const qCrit = stage(postAdd);
+  const qNormal = stage(postAdd + sums.nonCrit);
+
+  const pNormal = critOnly ? 0 : (1 - w) * (1 - p);
+  const crits = w * cWeak + (1 - w) * p * cBlessed;
+  let critFactor = pNormal + crits;
+  let staged = pNormal * qNormal + crits * qCrit;
+  // Critical Burn: on a burning enemy every hit crits on the weak spot (burn uptime only).
+  if (canCrit && effects.some((e) => e.effect.type === "critOnStatus" && e.effect.status === "burn")) {
+    const allCrit = w * cWeak + (1 - w) * cWeak * (1 + p * blessedBonus);
+    const u = statuses.burn.uptime;
+    critFactor = (1 - u) * critFactor + u * allCrit;
+    staged = (1 - u) * staged + u * allCrit * qCrit;
   }
+
+  // Elements: Burn (raised by Shock) and the bonuses against burning and frozen enemies.
+  const elementFactor = hitStatusFactor(statuses, input.elements, gameStatuses) * stage(sums.burning) * stage(sums.frozen);
+  const statusFactor = elementFactor * (critFactor > 0 ? staged / critFactor : qNormal);
+
+  // B / D: BaseDamage from the base value, from the current value, and WeaponPower; then PreAdd and Torment I.
+  const bonusFactor = stage(sums.baseDamage) * currentValue * stage(sums.weaponPower) * stage(sums.powerful) * torment;
 
   const resistanceFactor = Math.max(0, 1 - (target.resistances.physical ?? 0) / 100);
 
@@ -129,8 +141,7 @@ export function expectedHit(input: HitInput): HitBreakdown {
   const rangeHit = (tormentKeys.has("rangeRuleClose") && !close) || (tormentKeys.has("rangeRuleFar") && close);
   const rangeFactor = rangeHit ? track.value("A-T-RANGE") : 1;
 
-  const statusFactor = hitStatusFactor(statuses, input.elements, input.gameStatuses);
-  const base = input.baseDamage;
+  const base = ws.damage;
   return {
     base, critFactor, bonusFactor, resistanceFactor, rangeFactor, statusFactor,
     expected: base * critFactor * bonusFactor * resistanceFactor * rangeFactor * statusFactor,

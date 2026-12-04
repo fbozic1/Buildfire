@@ -269,8 +269,11 @@ export const UptimeSchema = z.union([
 ]);
 export type Uptime = z.infer<typeof UptimeSchema>;
 
+// Damage pools and stages of the game (spec 6.4): the weapon's BaseDamage from the base value (summed) and from the
+// current value (each multiplies), WeaponPower, crit, PreAdd (powerful), PostAdd (nonCrit, eliteAscended, elemental)
+// and the elemental bonuses against burning and frozen enemies.
 export const DamageCategorySchema = z.enum([
-  "weapon", "crit", "nonCrit", "powerful", "eliteAscended", "burning", "frozen", "elemental",
+  "baseDamage", "baseDamageCurrent", "weaponPower", "crit", "nonCrit", "powerful", "eliteAscended", "burning", "frozen", "elemental",
 ]);
 export type DamageCategory = z.infer<typeof DamageCategorySchema>;
 
