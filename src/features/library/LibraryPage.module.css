@@ -195,6 +195,16 @@
   color: var(--text);
 }
 
+.mathLine {
+  margin: 0;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.mathLabel {
+  color: var(--gold);
+}
+
 .wikiLink {
   margin-top: auto;
   padding-top: 6px;

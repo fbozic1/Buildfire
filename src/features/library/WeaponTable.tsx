@@ -1,5 +1,8 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
+import { Link } from "react-router";
+import { gameData } from "../../data";
 import type { Weapon } from "../../data/schema";
+import { isApproximate, neutralSustainedDps } from "../../engine";
 import { ElementList } from "./ItemCard";
 import { sortWeapons, type WeaponSortKey } from "./search";
 import styles from "./LibraryPage.module.css";
@@ -19,11 +22,16 @@ const COLUMNS: readonly Column[] = [
   { label: "Reload", sortKey: "reloadSpeed", numeric: true },
   { label: "Mag", sortKey: "magSize", numeric: true },
   { label: "Reserves", sortKey: "ammoReserves", numeric: true },
+  { label: "DPS", sortKey: "dps", numeric: true },
 ];
 
 export function WeaponTable({ weapons }: { weapons: readonly Weapon[] }) {
   const [sort, setSort] = useState<{ key: WeaponSortKey; dir: "asc" | "desc" }>({ key: "name", dir: "asc" });
-  const rows = sortWeapons(weapons, sort.key, sort.dir);
+  const dps = useMemo(
+    () => new Map(weapons.flatMap((w) => { const v = neutralSustainedDps(gameData, w.slug); return v === null ? [] : [[w.slug, v] as const]; })),
+    [weapons],
+  );
+  const rows = sortWeapons(weapons, sort.key, sort.dir, dps);
   const toggle = (key: WeaponSortKey) =>
     setSort((s) => (s.key === key ? { key, dir: s.dir === "asc" ? "desc" : "asc" } : { key, dir: "asc" }));
 
@@ -75,12 +83,30 @@ export function WeaponTable({ weapons }: { weapons: readonly Weapon[] }) {
                 <td className={`num ${styles.numCell}`}>{w.reloadSpeed}</td>
                 <td className={`num ${styles.numCell}`}>{w.magSize}</td>
                 <td className={`num ${styles.numCell}`}>{w.ammoReserves}</td>
+                <td className={`num ${styles.numCell}`}>
+                  {dps.has(w.slug) ? (
+                    <>
+                      {isApproximate(gameData, w) && (
+                        <>
+                          <span className={styles.visuallyHidden}>approximate </span>≈
+                        </>
+                      )}
+                      {dps.get(w.slug)!.toFixed(1)}
+                    </>
+                  ) : (
+                    "—"
+                  )}
+                </td>
               </tr>
             ))}
           </tbody>
         </table>
       </div>
       <p className={styles.note}>Values as listed on the Witchfire Wiki.</p>
+      <p className={styles.note}>
+        DPS: sustained damage per second with no beads, spells, items or Mysteria, 40 % weak spot hits, against a Crowd. ≈ marks an
+        approximate fire mode. <Link to="/math">How it's calculated</Link>
+      </p>
     </>
   );
 }

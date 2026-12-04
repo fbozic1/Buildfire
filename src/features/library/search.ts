@@ -30,14 +30,25 @@ export function hasElement(item: { elements?: readonly Element[]; element?: Elem
   return item.elements?.includes(el) ?? item.element === el;
 }
 
-export type WeaponSortKey = "name" | "damage" | "critDamagePct" | "rateOfFire" | "reloadSpeed" | "magSize" | "ammoReserves";
+export type WeaponSortKey = "name" | "damage" | "critDamagePct" | "rateOfFire" | "reloadSpeed" | "magSize" | "ammoReserves" | "dps";
 
 const nameCollator = new Intl.Collator("en");
 
-export function sortWeapons(weapons: readonly Weapon[], key: WeaponSortKey, dir: "asc" | "desc"): Weapon[] {
+/** Sorts a copy of `weapons`. The "dps" key reads `dps` by slug (a missing entry counts as 0). */
+export function sortWeapons(
+  weapons: readonly Weapon[],
+  key: WeaponSortKey,
+  dir: "asc" | "desc",
+  dps: ReadonlyMap<string, number> = new Map(),
+): Weapon[] {
   const sign = dir === "asc" ? 1 : -1;
   return [...weapons].sort((a, b) => {
-    const byKey = key === "name" ? nameCollator.compare(a.name, b.name) : a[key] - b[key];
+    const byKey =
+      key === "name"
+        ? nameCollator.compare(a.name, b.name)
+        : key === "dps"
+          ? (dps.get(a.slug) ?? 0) - (dps.get(b.slug) ?? 0)
+          : a[key] - b[key];
     return byKey !== 0 ? sign * byKey : nameCollator.compare(a.name, b.name);
   });
 }

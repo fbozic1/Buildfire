@@ -64,17 +64,35 @@ describe("LibraryPage", () => {
     renderAt("/library/gnosis");
     expect(bodyRows()).toHaveLength(8);
   });
-  it("marks the rosary slots of the Gnosis levels with a note and shows the note", () => {
+  it("shows rosary slots per Gnosis level without notes", () => {
     renderAt("/library/gnosis");
-    const marked = bodyRows().filter((row) => within(row).queryByText("†"));
-    expect(marked.map((row) => within(row).getAllByRole("cell")[0]!.textContent)).toEqual(["V", "VI"]);
-    for (const row of marked) {
-      const rosarySlots = within(row).getAllByRole("cell")[1]!;
-      expect(within(rosarySlots).getByText("†")).toBeInTheDocument();
-      expect(within(rosarySlots).getByText("see note")).toBeInTheDocument();
-    }
-    const note = "Wiki pages disagree on rosary slots at this level; see assumption A-ROSARY-SLOTS.";
-    expect(screen.getByText(note)).toHaveTextContent(`† ${note}`);
+    expect(bodyRows().map((row) => within(row).getAllByRole("cell")[1]!.textContent)).toEqual(["1", "2", "3", "4", "4", "5", "5", "5"]);
+    expect(screen.queryByText("†")).not.toBeInTheDocument();
+  });
+  it("shows the math label on item cards", () => {
+    renderAt("/library/beads");
+    const card = (name: string) => screen.getByRole("article", { name });
+    expect(within(card("Ailment Power Bead I")).getByText(/Burn, Decay and Shock chains ×1\.25\./)).toHaveTextContent("In math: Burn, Decay and Shock chains ×1.25.");
+    expect(card("Bead of Barachiel")).toHaveTextContent("Partly in math: +25 % weapon damage after ammo pickups");
+    expect(card("Sprint Bead")).toHaveTextContent("Not in math");
+  });
+  it("leaves the math label off enemy cards and hides an empty damage value", () => {
+    renderAt("/library/enemies");
+    const bloater = screen.getByRole("article", { name: "Bloater" });
+    expect(bloater).toHaveTextContent("Gnosis 4 · Health 350");
+    expect(bloater).not.toHaveTextContent("Damage");
+    expect(bloater).not.toHaveTextContent("in math");
+  });
+  it("shows and sorts the neutral DPS of weapons", async () => {
+    const user = userEvent.setup();
+    renderAt("/library/weapons");
+    const dpsCell = (name: string) => within(bodyRows().find((r) => within(r).queryByRole("link", { name }))!).getAllByRole("cell").at(-1)!;
+    expect(dpsCell("All-Seeing Eye")).toHaveTextContent("25.9");
+    expect(dpsCell("Koschei")).toHaveTextContent(/^approximate ≈/);
+    await user.click(screen.getByRole("button", { name: /DPS/ }));
+    await user.click(screen.getByRole("button", { name: /DPS/ }));
+    const values = bodyRows().map((r) => Number(within(r).getAllByRole("cell").at(-1)!.textContent!.replace(/[^\d.]/g, "")));
+    expect(values).toEqual([...values].sort((a, b) => b - a));
   });
   it("counts the shown items", async () => {
     renderAt("/library/weapons");

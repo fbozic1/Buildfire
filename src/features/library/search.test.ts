@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { Weapon } from "../../data/schema";
+import { testWeapon } from "../../engine/test-helpers";
 import { isLibraryCategory } from "./categories";
 import { filterItems, hasElement, matchesQuery, sortWeapons } from "./search";
 
@@ -20,6 +21,11 @@ it("sortWeapons sorts without mutating; ties by name", () => {
   const input = [w("Rotweaver", 8), w("Vulture", 200), w("Hypnosis", 40), w("Amber", 40)];
   expect(sortWeapons(input, "damage", "desc").map((x) => x.name)).toEqual(["Vulture", "Amber", "Hypnosis", "Rotweaver"]);
   expect(input[0]!.name).toBe("Rotweaver");
+});
+it("sorts weapons by DPS from a map", () => {
+  const ws = [testWeapon({ slug: "a", name: "A" }), testWeapon({ slug: "b", name: "B" }), testWeapon({ slug: "c", name: "C" })];
+  const dps = new Map([["a", 5], ["b", 9], ["c", 5]]);
+  expect(sortWeapons(ws, "dps", "desc", dps).map((w) => w.slug)).toEqual(["b", "a", "c"]);
 });
 it("isLibraryCategory", () => {
   expect(isLibraryCategory("weapons")).toBe(true);

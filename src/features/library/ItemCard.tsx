@@ -1,4 +1,5 @@
 import { gameData } from "../../data";
+import { itemMathNote, itemMathStatus, type ItemKind } from "../../engine";
 import type { Arcanum, Bead, Element, Enemy, Incense, MagicalItem, MeleeWeapon, Prophecy, Resistances, Spell } from "../../data/schema";
 import styles from "./LibraryPage.module.css";
 
@@ -74,7 +75,7 @@ function details(props: CardProps): string[] {
         ...(exhaustThreshold ? [`Exhaust threshold ${exhaustThreshold}`] : []),
       ];
       return [
-        `Gnosis ${gnosis} · Health ${health} · Damage ${damage}`,
+        ["Gnosis " + gnosis, "Health " + health, ...(damage ? [`Damage ${damage}`] : [])].join(" · "),
         resistanceText(resistances),
         thresholds.join(" · "),
         variants.length > 0 ? `Variants: ${variants.join(", ")}` : "",
@@ -119,11 +120,35 @@ function elementsOf(props: CardProps): readonly Element[] {
   }
 }
 
+/** The engine's item kind for each Library category that has a math label (enemies have none). */
+const MATH_KIND: Partial<Record<CardProps["category"], ItemKind>> = {
+  beads: "bead",
+  arcana: "arcanum",
+  spells: "spell",
+  items: "magicalItem",
+  melee: "melee",
+  incense: "incense",
+  prophecies: "prophecy",
+};
+
+const MATH_LABELS = { "in-math": "In math", partial: "Partly in math", "not-in-math": "Not in math" } as const;
+
+function MathLine({ kind, slug }: { kind: ItemKind; slug: string }) {
+  const note = itemMathNote(gameData, kind, slug);
+  return (
+    <p className={styles.mathLine}>
+      <span className={styles.mathLabel}>{MATH_LABELS[itemMathStatus(gameData, kind, slug)]}</span>
+      {note && `: ${note}`}
+    </p>
+  );
+}
+
 export function ItemCard(props: CardProps) {
   const { item, category } = props;
   const titleId = `card-${category}-${item.slug}`;
   const kind = kindLabel(props);
   const elements = elementsOf(props);
+  const mathKind = MATH_KIND[category];
   const lines = [...textLines(item.description), ...details(props)];
   return (
     <article className={styles.card} aria-labelledby={titleId}>
@@ -137,6 +162,7 @@ export function ItemCard(props: CardProps) {
       {lines.map((line, i) => (
         <p key={i} className={styles.cardLine}>{line}</p>
       ))}
+      {mathKind && <MathLine kind={mathKind} slug={item.slug} />}
       <a className={styles.wikiLink} href={item.wikiUrl} target="_blank" rel="noreferrer noopener">Wiki ↗</a>
     </article>
   );

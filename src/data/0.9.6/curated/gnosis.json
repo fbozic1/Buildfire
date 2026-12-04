@@ -30,13 +30,11 @@
       "Irongate Castle Witch Vault",
       "Absorbing Surges",
       "Binding an additional Fallen Preyer"
-    ],
-    "notes": "Wiki pages disagree on rosary slots at this level; see assumption A-ROSARY-SLOTS."
+    ]
   },
   {
     "level": 6, "numeral": "VI", "rosarySlots": 5, "prophecySlots": 7,
-    "unlocks": ["Prophecy rows 3 and 6", "Torment VI", "Absorbing more Surges", "Binding an additional Fallen Preyer"],
-    "notes": "Wiki pages disagree on rosary slots at this level; see assumption A-ROSARY-SLOTS."
+    "unlocks": ["Prophecy rows 3 and 6", "Torment VI", "Absorbing more Surges", "Binding an additional Fallen Preyer"]
   },
   { "level": 7, "numeral": "VII", "rosarySlots": 5, "prophecySlots": 7, "unlocks": ["Torments VII and VIII"] }
 ]
