@@ -25,19 +25,26 @@ export function evaluateBuild(build: Build, scenario: Scenario, data: GameData):
   const referenceSlugs = REFERENCE_ENEMIES.filter((slug) => index.enemies.has(slug));
 
   // Targets: Main and Demonic on the chosen one, Backup on the other one.
-  let primary: Target | null = null;
+  // Crowd and Boss are built lazily so their assumptions are listed only when a weapon is measured on them.
+  type Lazy = { label: string; get: () => Target };
+  const lazy = (label: string, make: () => Target): Lazy => {
+    let cached: Target | null = null;
+    return { label, get: () => (cached ??= make()) };
+  };
+  const crowd = lazy("crowd", () => crowdTarget(scenario, track));
+  const boss = lazy("boss", () => bossTarget(track));
+  let enemy: Target | null = null;
   if (scenario.target === "enemy") {
     if (scenario.enemy === null) warnings.push({ code: "unknownItem" });
-    else primary = enemyTarget(scenario.enemy, scenario.variant, data, track, warnings);
+    else enemy = enemyTarget(scenario.enemy, scenario.variant, data, track, warnings);
   }
-  if (primary === null) primary = scenario.target === "boss" ? bossTarget(track) : crowdTarget(scenario, track);
-  const secondary: Target =
-    primary.kind === "crowd" ? bossTarget(track) : primary.kind === "boss" ? crowdTarget(scenario, track) : primary;
+  const primary: Lazy = enemy ? { label: enemy.label, get: () => enemy } : scenario.target === "boss" ? boss : crowd;
+  const secondary: Lazy = enemy ? primary : primary === crowd ? boss : crowd;
 
-  const disabledResult = (rw: ResolvedWeapon, role: Role, target: Target): WeaponResult => {
+  const disabledResult = (rw: ResolvedWeapon, role: Role, label: string): WeaponResult => {
     const none: StatusSummary = { uptime: 0, magnitude: 0 };
     return {
-      slug: rw.weapon.slug, role, target: target.label, approximate: isApproximate(data, rw.weapon), disabled: true,
+      slug: rw.weapon.slug, role, target: label, approximate: isApproximate(data, rw.weapon), disabled: true,
       hit: { base: 0, critFactor: 0, bonusFactor: 0, resistanceFactor: 0, rangeFactor: 0, statusFactor: 0, expected: 0 },
       statuses: { burn: { ...none }, freeze: { ...none }, shock: { ...none }, decay: { ...none }, stun: { ...none } },
       burstDps: 0, sustainedDps: 0, chainDps: 0, dotDps: 0, crowdHitDps: 0, ammoEconomy: 0,
@@ -45,8 +52,9 @@ export function evaluateBuild(build: Build, scenario: Scenario, data: GameData):
     };
   };
 
-  const evaluateWeapon = (rw: ResolvedWeapon, role: Role, target: Target): WeaponResult => {
-    if (resolved.disabled.has(role)) return disabledResult(rw, role, target);
+  const evaluateWeapon = (rw: ResolvedWeapon, role: Role, lazyTarget: Lazy): WeaponResult => {
+    if (resolved.disabled.has(role)) return disabledResult(rw, role, lazyTarget.label);
+    const target = lazyTarget.get();
     const { weapon } = rw;
     const effects = effectsFor(resolved, role);
     const elements = data.elements;
@@ -102,7 +110,7 @@ export function evaluateBuild(build: Build, scenario: Scenario, data: GameData):
     };
   };
 
-  const run = (role: Role, target: Target) => {
+  const run = (role: Role, target: Lazy) => {
     const rw = resolved.weapons[role];
     return rw ? evaluateWeapon(rw, role, target) : null;
   };

@@ -45,6 +45,11 @@ describe("evaluateBuild", () => {
       arcana: [{ slug: "silent-secondary", tier: 0 }] }), DEFAULT_SCENARIO, gameData);
     expect(r.backup).toMatchObject({ disabled: true, sustainedDps: 0, burstDps: 0 });
   });
+  it("does not list A-CROWD when nothing is measured on a Crowd", () => {
+    const r = evaluateBuild(buildWith({ weapons: { main: pick("angelus"), backup: null, demonic: null } }),
+      scenarioWith({ target: "boss" }), gameData);
+    expect(r.assumptionsUsed.map((u) => u.id)).not.toContain("A-CROWD");
+  });
   it("is deterministic", () => {
     const a = evaluateBuild(cainBuild, scenarioWith({ torment: "vii" }), gameData);
     expect(evaluateBuild(cainBuild, scenarioWith({ torment: "vii" }), gameData)).toEqual(a);

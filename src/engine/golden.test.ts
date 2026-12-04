@@ -37,7 +37,7 @@ describe("wiki golden values", () => {
   });
 });
 
-// Hand-computed with the neutral build: Crowd, w = 0.4, Blessed Aim 0, Mysterium 0 (spec ง9).
+// Hand-computed with the neutral build: Crowd, w = 0.4, Blessed Aim 0, Mysterium 0 (spec ยง9).
 const solo = (slug: string, slot: "main" | "demonic" = "main") => {
   const weapons = slot === "main" ? { main: { slug, mysterium: 0 as const }, backup: null, demonic: null } : { main: null, backup: null, demonic: slug };
   return evaluateBuild(buildWith({ weapons }), DEFAULT_SCENARIO, gameData)[slot]!;
