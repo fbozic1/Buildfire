@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 import { MemoryRouter, useLocation } from "react-router";
 import { describe, expect, it } from "vitest";
 import { AppRoutes } from "./AppRoutes";
@@ -13,8 +13,9 @@ describe("AppRoutes", () => {
   it("shows brand, nav and data version", () => {
     renderAt("/planner");
     expect(screen.getByRole("link", { name: "Buildfire" })).toBeInTheDocument();
+    const nav = screen.getByRole("navigation", { name: "Main" });
     for (const name of ["Planner", "Torments", "Library"]) {
-      expect(screen.getByRole("link", { name })).toBeInTheDocument();
+      expect(within(nav).getByRole("link", { name })).toBeInTheDocument();
     }
     expect(screen.getByText("game v0.9.6 · wiki data")).toBeInTheDocument();
   });

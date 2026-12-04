@@ -6,7 +6,7 @@
   --line-strong: #3a3129;
   --text: #e8dfcf;
   --text-muted: #9b907f;
-  --text-dim: #6d645a;
+  --text-dim: #6d645a; /* non-text and decorative use only: below 4.5:1 as text */
   --font-serif: "EB Garamond", Garamond, "Times New Roman", serif;
   --gold: #c8a464;
   --gold-bright: #e3c68b;

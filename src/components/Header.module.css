@@ -37,5 +37,5 @@
 .version {
   margin-left: auto;
   font-size: 14px;
-  color: var(--text-dim);
+  color: var(--text-muted);
 }

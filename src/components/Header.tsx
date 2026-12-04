@@ -12,7 +12,7 @@ export function Header() {
   return (
     <header className={styles.header}>
       <Link to="/" className={styles.brand}>Buildfire</Link>
-      <nav className={styles.nav}>
+      <nav aria-label="Main" className={styles.nav}>
         {NAV_ITEMS.map((item) => (
           <NavLink
             key={item.to}
