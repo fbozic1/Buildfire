@@ -893,5 +893,763 @@
         "minMysterium": 1
       }
     ]
+  },
+  {
+    "kind": "arcanum",
+    "slug": "accelerant",
+    "math": "in-math",
+    "note": "+15 / 25 % damage to burning enemies.",
+    "effects": [
+      {
+        "type": "damage",
+        "category": "burning",
+        "value": [
+          0.15,
+          0.25
+        ],
+        "line": "Damage to burning enemies"
+      }
+    ]
+  },
+  {
+    "kind": "arcanum",
+    "slug": "anti-element",
+    "math": "in-math",
+    "note": "+10 % damage to enemies under any status.",
+    "effects": [
+      {
+        "type": "damage",
+        "category": "elemental",
+        "value": [
+          0.1
+        ],
+        "line": "Weapon damage"
+      }
+    ]
+  },
+  {
+    "kind": "arcanum",
+    "slug": "blindfire",
+    "math": "in-math",
+    "note": "+10 / 20 % non-critical damage.",
+    "effects": [
+      {
+        "type": "damage",
+        "category": "nonCrit",
+        "value": [
+          0.1,
+          0.2
+        ],
+        "line": "Non-critical weapon damage"
+      }
+    ]
+  },
+  {
+    "kind": "arcanum",
+    "slug": "chaos-flame",
+    "math": "in-math",
+    "note": "10 / 20 % chance of double damage to burning enemies, counted as +10 / 20 %.",
+    "effects": [
+      {
+        "type": "damage",
+        "category": "burning",
+        "value": [
+          0.1,
+          0.2
+        ],
+        "line": "Chance per bullet"
+      }
+    ]
+  },
+  {
+    "kind": "arcanum",
+    "slug": "cleansing-fire",
+    "math": "in-math",
+    "note": "+50 / 75 / 100 % damage to Elite and Ascended enemies.",
+    "effects": [
+      {
+        "type": "damage",
+        "category": "eliteAscended",
+        "value": [
+          0.5,
+          0.75,
+          1
+        ],
+        "line": "Weapon damage"
+      }
+    ]
+  },
+  {
+    "kind": "arcanum",
+    "slug": "critical-burn",
+    "math": "in-math",
+    "note": "Every hit on a burning enemy counts as critical.",
+    "effects": [
+      {
+        "type": "critOnStatus",
+        "status": "burn"
+      }
+    ]
+  },
+  {
+    "kind": "arcanum",
+    "slug": "deadeye",
+    "math": "in-math",
+    "note": "+10 / 15 % critical damage.",
+    "effects": [
+      {
+        "type": "damage",
+        "category": "crit",
+        "value": [
+          0.1,
+          0.15
+        ],
+        "line": "Critical weapon damage"
+      }
+    ]
+  },
+  {
+    "kind": "arcanum",
+    "slug": "elemental-firepower",
+    "math": "partial",
+    "note": "+15 / 20 / 25 % damage after killing an enemy under a status (uptime medium).",
+    "effects": [
+      {
+        "type": "damage",
+        "category": "weapon",
+        "value": [
+          0.15,
+          0.2,
+          0.25
+        ],
+        "uptime": "medium",
+        "line": "Weapon damage"
+      }
+    ]
+  },
+  {
+    "kind": "arcanum",
+    "slug": "elemental-fire-rate",
+    "math": "partial",
+    "note": "+30 % fire rate for non-automatic weapons after such kills (uptime low).",
+    "effects": [
+      {
+        "type": "rateOfFire",
+        "value": [
+          0.3
+        ],
+        "uptime": "low",
+        "appliesTo": "nonAutomatic"
+      }
+    ]
+  },
+  {
+    "kind": "arcanum",
+    "slug": "empty-of-magic",
+    "math": "partial",
+    "note": "+20 % damage while all spells are drained (uptime low).",
+    "effects": [
+      {
+        "type": "damage",
+        "category": "weapon",
+        "value": [
+          0.2
+        ],
+        "uptime": "low",
+        "line": "Weapon damage"
+      }
+    ]
+  },
+  {
+    "kind": "arcanum",
+    "slug": "fast-reload",
+    "math": "in-math",
+    "note": "Reloads 30 / 60 % faster.",
+    "effects": [
+      {
+        "type": "reloadTime",
+        "value": [
+          -0.3,
+          -0.6
+        ],
+        "line": "Reload"
+      }
+    ]
+  },
+  {
+    "kind": "arcanum",
+    "slug": "fertilizer",
+    "math": "partial",
+    "note": "+10 / 20 % damage in the pool left by decayed enemies (uptime low).",
+    "effects": [
+      {
+        "type": "damage",
+        "category": "weapon",
+        "value": [
+          0.1,
+          0.2
+        ],
+        "uptime": "low",
+        "line": "Weapon damage"
+      }
+    ]
+  },
+  {
+    "kind": "arcanum",
+    "slug": "final-bullet",
+    "math": "in-math",
+    "note": "The last bullet of each magazine deals +100 / 150 / 200 %.",
+    "effects": [
+      {
+        "type": "finalBullet",
+        "value": [
+          1,
+          1.5,
+          2
+        ],
+        "line": "Final bullet damage"
+      }
+    ]
+  },
+  {
+    "kind": "arcanum",
+    "slug": "fire-rate-boost",
+    "math": "in-math",
+    "note": "+20 % fire rate for non-automatic weapons.",
+    "effects": [
+      {
+        "type": "rateOfFire",
+        "value": [
+          0.2
+        ],
+        "appliesTo": "nonAutomatic",
+        "line": "RPM"
+      }
+    ]
+  },
+  {
+    "kind": "arcanum",
+    "slug": "firepower-boost",
+    "math": "in-math",
+    "note": "+10 / 13 / 15 % weapon damage.",
+    "effects": [
+      {
+        "type": "damage",
+        "category": "weapon",
+        "value": [
+          0.1,
+          0.13,
+          0.15
+        ],
+        "line": "Weapon damage"
+      }
+    ]
+  },
+  {
+    "kind": "arcanum",
+    "slug": "full-health-firepower",
+    "math": "partial",
+    "note": "+10 / 13 / 15 % damage at full health (uptime medium).",
+    "effects": [
+      {
+        "type": "damage",
+        "category": "weapon",
+        "value": [
+          0.1,
+          0.13,
+          0.15
+        ],
+        "uptime": "medium",
+        "line": "Weapon damage"
+      }
+    ]
+  },
+  {
+    "kind": "arcanum",
+    "slug": "full-of-magic",
+    "math": "partial",
+    "note": "+10 / 13 / 15 % per fully charged spell; one charged spell is counted (uptime medium).",
+    "effects": [
+      {
+        "type": "damage",
+        "category": "weapon",
+        "value": [
+          0.1,
+          0.13,
+          0.15
+        ],
+        "uptime": "medium",
+        "line": "Weapon damage per charged spell"
+      }
+    ]
+  },
+  {
+    "kind": "arcanum",
+    "slug": "health-sacrifice",
+    "math": "in-math",
+    "note": "+20 / 25 % weapon damage; the health cost is not counted.",
+    "effects": [
+      {
+        "type": "damage",
+        "category": "weapon",
+        "value": [
+          0.2,
+          0.25
+        ],
+        "line": "Weapon damage"
+      }
+    ]
+  },
+  {
+    "kind": "arcanum",
+    "slug": "ignition",
+    "math": "partial",
+    "note": "Reloads 30 / 50 % faster after casting a Fire spell (uptime low).",
+    "effects": [
+      {
+        "type": "reloadTime",
+        "value": [
+          -0.3,
+          -0.5
+        ],
+        "uptime": "low",
+        "line": "Reload"
+      }
+    ]
+  },
+  {
+    "kind": "arcanum",
+    "slug": "large-magazine",
+    "math": "in-math",
+    "note": "+40 / 75 % magazine size.",
+    "effects": [
+      {
+        "type": "magSize",
+        "value": [
+          0.4,
+          0.75
+        ],
+        "line": "Magazine size"
+      }
+    ]
+  },
+  {
+    "kind": "arcanum",
+    "slug": "lasting-element",
+    "math": "in-math",
+    "note": "Statuses last 20 / 25 % longer.",
+    "effects": [
+      {
+        "type": "statusDuration",
+        "value": [
+          0.2,
+          0.25
+        ],
+        "line": "Elemental status effect duration"
+      }
+    ]
+  },
+  {
+    "kind": "arcanum",
+    "slug": "necrosis",
+    "math": "in-math",
+    "note": "+20 / 30 % Decay tick damage.",
+    "effects": [
+      {
+        "type": "decayTick",
+        "value": [
+          0.2,
+          0.3
+        ],
+        "line": "Tick damage"
+      }
+    ]
+  },
+  {
+    "kind": "arcanum",
+    "slug": "pagophobia",
+    "math": "in-math",
+    "note": "+20 % damage to frozen enemies.",
+    "effects": [
+      {
+        "type": "damage",
+        "category": "frozen",
+        "value": [
+          0.2
+        ],
+        "line": "Weapon damage to frozen enemies"
+      }
+    ]
+  },
+  {
+    "kind": "arcanum",
+    "slug": "power-drain",
+    "math": "partial",
+    "note": "+30 / 40 / 50 % damage while Stamina is drained (uptime rare).",
+    "effects": [
+      {
+        "type": "damage",
+        "category": "weapon",
+        "value": [
+          0.3,
+          0.4,
+          0.5
+        ],
+        "uptime": "rare"
+      }
+    ]
+  },
+  {
+    "kind": "arcanum",
+    "slug": "pyrolysis",
+    "math": "partial",
+    "note": "+15 / 25 % damage to burning enemies; the healing when Burn ends is not counted.",
+    "effects": [
+      {
+        "type": "damage",
+        "category": "burning",
+        "value": [
+          0.15,
+          0.25
+        ],
+        "line": "Damage to burning enemies"
+      }
+    ]
+  },
+  {
+    "kind": "arcanum",
+    "slug": "range-sacrifice",
+    "math": "in-math",
+    "note": "+20 % weapon damage; the range cost is not counted.",
+    "effects": [
+      {
+        "type": "damage",
+        "category": "weapon",
+        "value": [
+          0.2
+        ],
+        "line": "Weapon damage"
+      }
+    ]
+  },
+  {
+    "kind": "arcanum",
+    "slug": "reload-slide",
+    "math": "partial",
+    "note": "+20 % damage during a slide (uptime rare).",
+    "effects": [
+      {
+        "type": "damage",
+        "category": "weapon",
+        "value": [
+          0.2
+        ],
+        "uptime": "rare",
+        "line": "Weapon damage"
+      }
+    ]
+  },
+  {
+    "kind": "arcanum",
+    "slug": "revenge",
+    "math": "partial",
+    "note": "+25 % damage for 3 s after taking damage (uptime low).",
+    "effects": [
+      {
+        "type": "damage",
+        "category": "weapon",
+        "value": [
+          0.25
+        ],
+        "uptime": "low",
+        "line": "Weapon damage"
+      }
+    ]
+  },
+  {
+    "kind": "arcanum",
+    "slug": "weakened-enemies",
+    "math": "in-math",
+    "note": "Enemies have 10 / 15 % less health.",
+    "effects": [
+      {
+        "type": "enemyHealth",
+        "value": [
+          -0.1,
+          -0.15
+        ],
+        "line": "Enemy health"
+      }
+    ]
+  },
+  {
+    "kind": "arcanum",
+    "slug": "dulled-primary",
+    "math": "in-math",
+    "note": "Main weapon damage −25 %.",
+    "effects": [
+      {
+        "type": "damage",
+        "category": "weapon",
+        "value": -0.25,
+        "appliesTo": "main"
+      }
+    ]
+  },
+  {
+    "kind": "arcanum",
+    "slug": "dulled-secondary",
+    "math": "in-math",
+    "note": "Backup weapon damage −25 %.",
+    "effects": [
+      {
+        "type": "damage",
+        "category": "weapon",
+        "value": -0.25,
+        "appliesTo": "backup"
+      }
+    ]
+  },
+  {
+    "kind": "arcanum",
+    "slug": "dulled-demonic",
+    "math": "in-math",
+    "note": "Demonic weapon damage −50 %.",
+    "effects": [
+      {
+        "type": "damage",
+        "category": "weapon",
+        "value": -0.5,
+        "appliesTo": "demonic"
+      }
+    ]
+  },
+  {
+    "kind": "arcanum",
+    "slug": "depleted-primary",
+    "math": "in-math",
+    "note": "Main weapon ammo reserves −50 %.",
+    "effects": [
+      {
+        "type": "ammoReserves",
+        "value": -0.5,
+        "appliesTo": "main"
+      }
+    ]
+  },
+  {
+    "kind": "arcanum",
+    "slug": "depleted-secondary",
+    "math": "in-math",
+    "note": "Backup weapon ammo reserves −50 %.",
+    "effects": [
+      {
+        "type": "ammoReserves",
+        "value": -0.5,
+        "appliesTo": "backup"
+      }
+    ]
+  },
+  {
+    "kind": "arcanum",
+    "slug": "depleted-demonic",
+    "math": "in-math",
+    "note": "Demonic weapon ammo reserves −50 %.",
+    "effects": [
+      {
+        "type": "ammoReserves",
+        "value": -0.5,
+        "appliesTo": "demonic"
+      }
+    ]
+  },
+  {
+    "kind": "arcanum",
+    "slug": "silent-secondary",
+    "math": "in-math",
+    "note": "The Backup weapon cannot fire.",
+    "effects": [
+      {
+        "type": "disableSlot",
+        "slot": "backup"
+      }
+    ]
+  },
+  {
+    "kind": "arcanum",
+    "slug": "silent-demonic",
+    "math": "in-math",
+    "note": "The Demonic weapon cannot fire.",
+    "effects": [
+      {
+        "type": "disableSlot",
+        "slot": "demonic"
+      }
+    ]
+  },
+  {
+    "kind": "arcanum",
+    "slug": "silent-light-spell",
+    "math": "in-math",
+    "note": "The Light Spell and its statuses are lost.",
+    "effects": [
+      {
+        "type": "disableSlot",
+        "slot": "lightSpell"
+      }
+    ]
+  },
+  {
+    "kind": "arcanum",
+    "slug": "silent-heavy-spell",
+    "math": "in-math",
+    "note": "The Heavy Spell and its statuses are lost.",
+    "effects": [
+      {
+        "type": "disableSlot",
+        "slot": "heavySpell"
+      }
+    ]
+  },
+  {
+    "kind": "arcanum",
+    "slug": "silent-relic",
+    "math": "in-math",
+    "note": "The Relic's effects are lost.",
+    "effects": [
+      {
+        "type": "disableSlot",
+        "slot": "relic"
+      }
+    ]
+  },
+  {
+    "kind": "arcanum",
+    "slug": "silent-fetish",
+    "math": "in-math",
+    "note": "The Fetish's effects are lost.",
+    "effects": [
+      {
+        "type": "disableSlot",
+        "slot": "fetish"
+      }
+    ]
+  },
+  {
+    "kind": "arcanum",
+    "slug": "silent-ring",
+    "math": "in-math",
+    "note": "The Ring's effects are lost.",
+    "effects": [
+      {
+        "type": "disableSlot",
+        "slot": "ring"
+      }
+    ]
+  },
+  {
+    "kind": "arcanum",
+    "slug": "putrefaction",
+    "math": "not-in-math",
+    "note": "The final Decay tick depends on the enemy's max health.",
+    "effects": []
+  },
+  {
+    "kind": "arcanum",
+    "slug": "shattered-soul",
+    "math": "not-in-math",
+    "note": "Damage when Freeze ends depends on the enemy's max health.",
+    "effects": []
+  },
+  {
+    "kind": "arcanum",
+    "slug": "doomsday-clock",
+    "math": "not-in-math",
+    "note": "The endless low Decay after the main phase is not counted.",
+    "effects": []
+  },
+  {
+    "kind": "arcanum",
+    "slug": "flashover",
+    "math": "not-in-math",
+    "note": "Explosions on critical kills; kills are not counted.",
+    "effects": []
+  },
+  {
+    "kind": "arcanum",
+    "slug": "fire-orb",
+    "math": "not-in-math",
+    "note": "Explosions from burning kills; kills are not counted.",
+    "effects": []
+  },
+  {
+    "kind": "arcanum",
+    "slug": "kill-reload",
+    "math": "not-in-math",
+    "note": "Reloads on kills; kills are not counted.",
+    "effects": []
+  },
+  {
+    "kind": "arcanum",
+    "slug": "critical-chain",
+    "math": "not-in-math",
+    "note": "Extra bullets after two critical hits in a row are not counted.",
+    "effects": []
+  },
+  {
+    "kind": "arcanum",
+    "slug": "phantom-bullets",
+    "math": "not-in-math",
+    "note": "Missed bullets return; misses are not counted.",
+    "effects": []
+  },
+  {
+    "kind": "arcanum",
+    "slug": "chaos-reload",
+    "math": "not-in-math",
+    "note": "A random element after reloading is not counted.",
+    "effects": []
+  },
+  {
+    "kind": "arcanum",
+    "slug": "stormbringer",
+    "math": "not-in-math",
+    "note": "Lightning bolts from a spell aura; bolts are not counted.",
+    "effects": []
+  },
+  {
+    "kind": "arcanum",
+    "slug": "thunderbolt",
+    "math": "not-in-math",
+    "note": "Lightning bolt damage; bolts are not counted.",
+    "effects": []
+  },
+  {
+    "kind": "arcanum",
+    "slug": "perun",
+    "math": "not-in-math",
+    "note": "Extra lightning bolts on critical hits; bolts are not counted.",
+    "effects": []
+  },
+  {
+    "kind": "arcanum",
+    "slug": "more-bolt-jumps",
+    "math": "not-in-math",
+    "note": "Extra lightning bolt jumps; bolts are not counted.",
+    "effects": []
+  },
+  {
+    "kind": "arcanum",
+    "slug": "ice-statue",
+    "math": "not-in-math",
+    "note": "The wiki's numbers do not match this effect.",
+    "effects": []
+  },
+  {
+    "kind": "arcanum",
+    "slug": "pendulum",
+    "math": "not-in-math",
+    "note": "Depends on your current health.",
+    "effects": []
   }
 ]

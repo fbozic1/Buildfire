@@ -130,6 +130,16 @@ describe("effect hooks", () => {
     expect(get("weapon", "koschei")?.effects).toMatchObject([{ tick: 5, minMysterium: 1, maxMysterium: 2 }, { tick: 7, minMysterium: 3 }]);
     expect(get("bead", "demonic-ammo-bead")).toMatchObject({ math: "not-in-math", effects: [] });
   });
+  it("holds the planned arcana hooks", () => {
+    const get = (slug: string) => gameData.effects.find((e) => e.kind === "arcanum" && e.slug === slug);
+    expect(get("firepower-boost")?.effects[0]).toMatchObject({ type: "damage", category: "weapon", value: [0.1, 0.13, 0.15] });
+    expect(get("critical-burn")?.effects).toEqual([expect.objectContaining({ type: "critOnStatus", status: "burn" })]);
+    expect(get("fire-rate-boost")?.effects[0]).toMatchObject({ type: "rateOfFire", value: [0.2], appliesTo: "nonAutomatic" });
+    expect(get("dulled-demonic")?.effects[0]).toMatchObject({ type: "damage", value: -0.5, appliesTo: "demonic" });
+    expect(get("silent-secondary")?.effects[0]).toMatchObject({ type: "disableSlot", slot: "backup" });
+    expect(get("putrefaction")).toMatchObject({ math: "not-in-math", effects: [] });
+    expect(gameData.effects.filter((e) => e.kind === "arcanum")).toHaveLength(57);
+  });
 });
 
 describe("weapon overrides", () => {

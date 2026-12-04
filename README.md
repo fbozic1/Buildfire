@@ -26,3 +26,4 @@ The script prints a diff report against the existing snapshot of that version, o
 3. Change the import paths in `src/data/index.ts` to the new version folder.
 4. Update `CURRENT_GAME_VERSION` in `src/data/version.ts`. A test fails while it differs from the loaded data.
 5. Run `npm test` and `npm run build`.
+6. Run `npm test`. A failing "match the wiki lines they cite" test names a math hook whose wiki values changed; re-check it in `src/data/<version>/curated/effects.json`.
