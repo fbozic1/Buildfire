@@ -6,7 +6,7 @@ import { buildWith, scenarioWith } from "./test-helpers";
 import type { Build, Scenario } from "./types";
 
 const pick = (slug: string) => ({ slug, mysterium: 0 as const });
-const ids = (build: Build, scenario: Scenario = DEFAULT_SCENARIO) =>
+const usedIds = (build: Build, scenario: Scenario = DEFAULT_SCENARIO) =>
   evaluateBuild(build, scenario, gameData).assumptionsUsed.map((u) => u.id);
 describe("evaluateBuild", () => {
   const cainBuild = buildWith({ gnosis: 1, beads: ["bead-of-cain"], attributes: { ...DEFAULT_ATTRIBUTES, Faith: 100 },
@@ -22,8 +22,43 @@ describe("evaluateBuild", () => {
     expect([widow.main!.target, widow.backup!.target]).toEqual(["widow", "widow"]);
     expect(widow.main!.hit.resistanceFactor).toBeCloseTo(0.45, 12);
   });
+  it("adds Shock chains on a Crowd", () => {
+    // Lightning Bolt: chain 0.6 at uptime low 0.25, so Shock expected = 0.15; the 2 extra Crowd targets give
+    // chain share = 0.15 × (1 + 0.5) = 0.225. Angelus: E_hit = 13 × 1.072, hit DPS = 70 × E_hit ÷ (70 ÷ 8.3 + 4).
+    const r = evaluateBuild({ ...angelus, lightSpell: pick("lightning-bolt") }, DEFAULT_SCENARIO, gameData).main!;
+    const eHit = 13 * 1.072;
+    const hitDps = (70 * eHit) / (70 / 8.3 + 4);
+    const share = 0.25 * 0.6 * (1 + 0.5);
+    expect(r.chainDps).toBeCloseTo(hitDps * share, 9);
+    expect(r.sustainedDps).toBeCloseTo(hitDps * (1 + share), 9);
+    expect(r.burstDps).toBeCloseTo(eHit * 8.3 * (1 + share), 9);
+  });
+  it("lists A-SHOCK-BURN only when Shock chains meet Burn", () => {
+    const shocked = { ...angelus, lightSpell: pick("lightning-bolt") };
+    expect(usedIds(shocked)).not.toContain("A-SHOCK-BURN");
+    expect(usedIds({ ...shocked, heavySpell: pick("burning-stake") })).toContain("A-SHOCK-BURN");
+  });
+  it("adds All-Seeing Eye's hits on the other Crowd enemies", () => {
+    // M2: a crit deals 35 to each of the 2 extra targets; crit chance 0.4. Sustained shots per second
+    // 6 ÷ (6 ÷ 1 + 4) = 0.6, so crowd hits = 35 × 2 × 0.4 × 0.6 = 16.8; burst adds 35 × 2 × 0.4 × fire rate 1 = 28.
+    // Hit: E_hit = 38 × 1.136 × 1.5 (M1 +100 % at uptime medium 0.5).
+    const r = evaluateBuild(buildWith({ weapons: { main: { slug: "all-seeing-eye", mysterium: 2 }, backup: null, demonic: null } }),
+      DEFAULT_SCENARIO, gameData).main!;
+    const eHit = 38 * 1.136 * 1.5;
+    expect(r.crowdHitDps).toBeCloseTo(35 * 2 * 0.4 * (6 / (6 / 1 + 4)), 9);
+    expect(r.burstDps).toBeCloseTo(eHit * 1 + 35 * 2 * 0.4 * 1, 9);
+    expect(r.sustainedDps).toBeCloseTo((6 * eHit) / (6 / 1 + 4) + 16.8, 9);
+  });
   it("gives time to kill for the reference enemies", () =>
     expect(evaluateBuild(cainBuild, DEFAULT_SCENARIO, gameData).main!.ttk.map((t) => t.enemy)).toEqual(["swordsman", "grenadier", "galley-slave"]));
+  it("measures time to kill with each reference enemy's own resistances", () => {
+    // Grenadier (physical 35, health 440): E_hit = 13 × 1.072 × 0.65, so ⌈440 ÷ E_hit⌉ = ⌈48.57⌉ = 49 shots,
+    // the 48 after the first at 8.3 per second and no reload (48 < 70 in the magazine).
+    const shots = Math.ceil(440 / (13 * 1.072 * 0.65));
+    const row = evaluateBuild(angelus, DEFAULT_SCENARIO, gameData).main!.ttk.find((t) => t.enemy === "grenadier")!;
+    expect(row).toMatchObject({ variant: "normal", shots });
+    expect(row.seconds).toBeCloseTo((shots - 1) / 8.3 + Math.floor((shots - 1) / 70) * 4, 9);
+  });
   it("survives a messy build", () => {
     const r = evaluateBuild(buildWith({
       weapons: { main: pick("vulture"), backup: pick("echo"), demonic: "no-such-demonic" },
@@ -37,6 +72,11 @@ describe("evaluateBuild", () => {
     expect([r.main, r.demonic]).toEqual([null, null]);
     expect(r.backup!.target).toBe("boss");
     expect(Number.isFinite(r.backup!.sustainedDps)).toBe(true);
+  });
+  it("measures on the Crowd when the enemy target names no enemy", () => {
+    const r = evaluateBuild(cainBuild, scenarioWith({ target: "enemy", enemy: null }), gameData);
+    expect(r.warnings).toEqual([{ code: "unknownItem" }]);
+    expect([r.main!.target, r.backup!.target]).toEqual(["crowd", "boss"]);
   });
   it("returns zero damage and no time to kill when no hit can count", () => {
     const r = evaluateBuild(angelus, scenarioWith({ torment: "iv", overrides: { "A-WEAKSPOT": 0 } }), gameData).main!;
@@ -54,11 +94,13 @@ describe("evaluateBuild", () => {
     expect(r.backup).toMatchObject({ disabled: true, sustainedDps: 0, burstDps: 0 });
   });
   it("does not list A-CROWD when nothing is measured on a Crowd", () =>
-    expect(ids(angelus, scenarioWith({ target: "boss" }))).not.toContain("A-CROWD"));
+    expect(usedIds(angelus, scenarioWith({ target: "boss" }))).not.toContain("A-CROWD"));
   it("lists A-POWERFUL only when a powerful bonus uses it", () => {
-    expect(ids(angelus)).not.toContain("A-POWERFUL");
-    expect(ids(cainBuild)).toContain("A-POWERFUL");
+    expect(usedIds(angelus)).not.toContain("A-POWERFUL");
+    expect(usedIds(cainBuild)).toContain("A-POWERFUL");
   });
+  it("lists no crit assumptions under Torment VI", () =>
+    expect(usedIds(cainBuild, scenarioWith({ torment: "vi" })).filter((id) => ["A-WEAKSPOT", "A-BLESSED", "A-CRIT"].includes(id))).toEqual([]));
   it("is deterministic", () => {
     const a = evaluateBuild(cainBuild, scenarioWith({ torment: "vii" }), gameData);
     expect(evaluateBuild(cainBuild, scenarioWith({ torment: "vii" }), gameData)).toEqual(a);
