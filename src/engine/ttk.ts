@@ -27,5 +27,7 @@ export function timeToKill(health: number, perShot: number, c: CycleResult): Tim
   }
   const shots = Math.max(1, Math.ceil(health / perShot - 1e-9));
   const seconds = (shots - 1) / c.rateOfFire + Math.floor((shots - 1) / c.shotsPerMag) * c.reloadSeconds;
+  // Shots or seconds that overflow to Infinity (a vanishingly small hit) give no time to kill, like no damage.
+  if (!Number.isFinite(shots) || !Number.isFinite(seconds)) return { shots: null, seconds: null };
   return { shots, seconds };
 }

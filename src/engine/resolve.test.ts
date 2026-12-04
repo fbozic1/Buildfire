@@ -63,9 +63,11 @@ describe("resolveBuild", () => {
     expect(values(ignored.r, "bead-of-cain")).toEqual([0.25]);
     expect(ignored.track.list().map((u) => u.id)).toContain("A-UPTO");
   });
-  it("treats a non-finite attribute as 0 and a NaN tier as 0", () => {
+  it("treats a non-finite or negative attribute as 0 and a NaN tier as 0", () => {
     const bad = run({ gnosis: 1, beads: ["bead-of-cain"], attributes: { ...high, Faith: Number.NaN } });
     expect(values(bad.r, "bead-of-cain")[0]).toBeCloseTo(0.1, 10);
+    const negative = run({ gnosis: 1, beads: ["bead-of-cain"], attributes: { ...high, Faith: -100 } });
+    expect(values(negative.r, "bead-of-cain")[0]).toBeCloseTo(0.1, 10);
     const t = run({ arcana: [{ slug: "firepower-boost", tier: Number.NaN }] });
     expect(t.warnings).toEqual([{ code: "tierClamped", slug: "firepower-boost" }]);
     expect(values(t.r, "firepower-boost").every(Number.isFinite)).toBe(true);

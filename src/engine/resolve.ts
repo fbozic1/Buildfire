@@ -1,5 +1,5 @@
 import type {
-  AppliesTo, Attribute, Effect, EffectEntry, EffectKind, GameData, TormentModifierKey, Weapon, WeaponOverride,
+  AppliesTo, Effect, EffectEntry, EffectKind, GameData, TormentModifierKey, Weapon, WeaponOverride,
 } from "../data/schema";
 import type { AssumptionTracker } from "./assumptions";
 import { indexData } from "./lookup";
@@ -36,7 +36,8 @@ function scalarValue(
     track.use("A-UPTO");
     return v.max;
   }
-  const attr = finite(attributes[v.attribute as Attribute]);
+  // A non-finite or negative attribute counts as 0.
+  const attr = Math.max(0, finite(attributes[v.attribute]));
   return Math.min(v.max, v.base + v.perPoint * attr);
 }
 

@@ -55,6 +55,11 @@ describe("computeStatuses", () => {
     expect(s.burn).toMatchObject({ uptime: 0.6, expected: 0.15 });
     expect(s.decay.expected).toBe(0);
   });
+  it("keeps a status off an immune target even under an override", () => {
+    const golem = enemyTarget("stone-golem", "normal", gameData, tracker(), null)!;   // burn 100
+    expect(computeStatuses(input([], { target: golem, track: tracker({ "A-UPTIME-BURN": 1 }) })).burn)
+      .toMatchObject({ uptime: 0, expected: 0 });
+  });
   it("handles stun", () => {
     expect(computeStatuses(input([])).stunUptime).toBe(0);
     expect(computeStatuses(input([], { track: tracker({ "A-UPTIME-STUN": 0.5 }) })).stunUptime).toBe(0.5);

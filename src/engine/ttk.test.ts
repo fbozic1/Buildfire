@@ -21,6 +21,10 @@ describe("timeToKill", () => {
     expect(timeToKill(100, 0, c)).toEqual({ shots: null, seconds: null });
     expect(timeToKill(100, Number.NaN, c)).toEqual({ shots: null, seconds: null });
   });
+  it("returns null instead of an infinite time to kill", () => {
+    expect(timeToKill(200, 5e-324, c)).toEqual({ shots: null, seconds: null });
+    expect(timeToKill(1.7e308, 1, { ...c, rateOfFire: 0.1 })).toEqual({ shots: null, seconds: null });
+  });
   it("never needs fewer than one shot", () => {
     expect(timeToKill(0, 12, c)).toEqual({ shots: 1, seconds: 0 });
   });

@@ -103,6 +103,8 @@ export function computeStatuses(input: StatusInput): StatusState {
       else if (s === "freeze") base = elements.freeze.damageTaken * power;
       else base = 0;
     }
+    // An immune target (resistance 100 or more) never has the status, whatever the override says.
+    if ((target.resistances[s] ?? 0) >= 100) return { uptime: 0, expected: 0, strongest: base };
     return { uptime: override, expected: override * base, strongest: base };
   };
 
