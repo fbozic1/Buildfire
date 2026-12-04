@@ -62,7 +62,7 @@
       - slaganje bonusa u stupnjevima
       - koje pretpostavke prelaze u status `game-files`, a koje ostaju
       - kako se iz `data-raw` dobivaju verzionirani podaci u `src/data/` (samo predmeti s wikija, samo brojke, sirovi izvoz nikad)
-   4. **Plan faze 2b** (skill `superpowers:writing-plans`) nakon odobrenja dizajna. Dizajn mijenja §6, §8 i §10 glavnog speca. U glavni spec ide kratka napomena koja upućuje na dizajn 2b.
+   4. ✅ **Plan faze 2b** je napisan 4. 12. 2026.: [plans/2026-12-04-buildfire-phase-2b-game-data.md](plans/2026-12-04-buildfire-phase-2b-game-data.md). Ima 16 taskova: shemu, skriptu (3 taska), manifest i generirane podatke, hookove, engine (7 taskova), `#/math`, Library i vodič. Čeka pregled vlasnika i izbor načina izvedbe.
    5. **Izvedba** Subagent-driven na grani `phase-2b-game-data`, uz završni review, pa spajanje u `main` uz potvrdu vlasnika.
    6. **Testovi u igri** su u dizajnu, §9: prvi krug G1–G10 i drugi krug G11–G21. U `docs/game-data-guide.md` ulaze kao dio faze 2b.
 2. **Plan faze 3 (planer)** dolazi nakon faze 2b. Prije pisanja plana treba odlučiti:
