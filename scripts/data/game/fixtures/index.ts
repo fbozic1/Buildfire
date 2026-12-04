@@ -33,9 +33,30 @@ export const FIXTURE_MANIFEST: GameManifest = {
       },
     },
   ],
-  enemies: [],
+  enemies: [
+    {
+      slug: "test-husk",
+      enemyDataRow: "TestHusk",
+      blueprint: "Characters/Test/BP_TestHusk.json",
+      loreRow: "TestHusk",
+    },
+  ],
   gaps: [],
-  values: [],
+  values: [
+    {
+      key: "arcanum.test-arcanum.chance",
+      source: { kind: "curveRow", file: "Gameplay/Data/TestValueCurves.json", row: "Test.Value", levels: [1, 2, 3] },
+    },
+    {
+      key: "spell.test-spell.chain",
+      source: { kind: "field", ref: ref("Gameplay/Values/TestSpell.json", "Default__BP_TestSpell_C", "Properties.Power") },
+      transform: "shockChainFromPower",
+    },
+    {
+      key: "weapon.test-rifle.falloff",
+      source: { kind: "curveAsset", file: "Gameplay/Values/TestWhisperCurve.json", xScale: 0.01 },
+    },
+  ],
   stats: {
     file: "Gameplay/Player/Data/PlayerStatData.json",
     rows: {

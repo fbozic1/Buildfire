@@ -1,0 +1,33 @@
+[
+  {
+    "Type": "BlueprintGeneratedClass",
+    "Name": "BP_TestParent_C",
+    "Super": { "ObjectName": "BlueprintGeneratedClass'BPDimensionAICharacter_C'", "ObjectPath": "Witchfire/Content/Gameplay/AI/Bots/BPDimensionAICharacter.304" }
+  },
+  {
+    "Type": "DimensionBoneModifierComponent",
+    "Name": "BoneModifierComponent",
+    "Properties": {
+      "Sections": [
+        {
+          "SectionName": "Head",
+          "bHasCriticalInfo": true,
+          "CriticalInfo": { "BaseDamageMultiplier": 1.0, "CriticalDamageMultiplier": 1.2, "bDefaultCriticalSection": true },
+          "bHasHitPointsInfo": false
+        },
+        {
+          "SectionName": "Body",
+          "bHasCriticalInfo": false,
+          "CriticalInfo": { "BaseDamageMultiplier": 1.0, "CriticalDamageMultiplier": 1.2, "bDefaultCriticalSection": false }
+        },
+        {
+          "SectionName": "Shell",
+          "bHasCriticalInfo": false,
+          "CriticalInfo": { "BaseDamageMultiplier": 1.0, "CriticalDamageMultiplier": 1.0, "bDefaultCriticalSection": false },
+          "bHasHitPointsInfo": true,
+          "HitPointsInfo": { "HitPoints": 30.0, "bBlockDamage": true }
+        }
+      ]
+    }
+  }
+]

@@ -1,0 +1,16 @@
+[
+  {
+    "Type": "DataTable",
+    "Name": "EnemyData",
+    "Rows": {
+      "TestHusk": {
+        "MaxHealth": 120.0,
+        "Resistance": 0.1,
+        "PhysicalResistance": 0.2,
+        "FireResistance": -0.5,
+        "StatusResistance": 0.25,
+        "AirStatusResistance": 1.0
+      }
+    }
+  }
+]

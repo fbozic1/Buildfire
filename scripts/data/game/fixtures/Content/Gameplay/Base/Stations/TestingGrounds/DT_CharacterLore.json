@@ -1,0 +1,13 @@
+[
+  {
+    "Type": "DataTable",
+    "Name": "DT_CharacterLore",
+    "Rows": {
+      "TestHusk": {
+        "Name_2_AAAA": { "Key": "TestHusk", "LocalizedString": "Test Husk" },
+        "Type_11_BBBB": "E_LoreEnemyType::NewEnumerator3",
+        "PointsToUnlock_25_CCCC": 100
+      }
+    }
+  }
+]

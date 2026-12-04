@@ -1,0 +1,8 @@
+[
+  {
+    "Type": "BlueprintGeneratedClass",
+    "Name": "BP_TestHusk_C",
+    "Super": { "ObjectName": "BlueprintGeneratedClass'BP_TestParent_C'", "ObjectPath": "Witchfire/Content/Characters/Test/BP_TestParent.12" }
+  },
+  { "Type": "BP_TestHusk_C", "Name": "Default__BP_TestHusk_C", "Properties": {} }
+]

@@ -1,0 +1,13 @@
+[
+  {
+    "Type": "UserDefinedEnum",
+    "Name": "E_LoreEnemyType",
+    "Properties": {
+      "DisplayNameMap": [
+        { "Key": "NewEnumerator0", "Value": { "CultureInvariantString": "Minor" } },
+        { "Key": "NewEnumerator1", "Value": { "CultureInvariantString": "Major" } },
+        { "Key": "NewEnumerator3", "Value": { "CultureInvariantString": "Miniboss" } }
+      ]
+    }
+  }
+]
