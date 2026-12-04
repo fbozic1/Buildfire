@@ -358,6 +358,203 @@ export const EffectEntrySchema = z
 export type EffectEntry = z.infer<typeof EffectEntrySchema>;
 export type EffectEntryInput = z.input<typeof EffectEntrySchema>;
 
+// Numbers read from the game files (FModel export), produced by scripts/ and consumed by the engine.
+
+export const GameCurveKeySchema = z.object({
+  time: z.number(),
+  value: z.number(),
+  interp: z.enum(["linear", "constant", "cubic"]),
+  arriveTangent: z.number(),
+  leaveTangent: z.number(),
+});
+export type GameCurveKey = z.infer<typeof GameCurveKeySchema>;
+
+export const GameCurveSchema = z.object({ keys: z.array(GameCurveKeySchema).min(1) });
+export type GameCurve = z.infer<typeof GameCurveSchema>;
+
+export const MinMaxSchema = z.object({ min: z.number(), max: z.number() });
+export type MinMax = z.infer<typeof MinMaxSchema>;
+
+/** `max: null` means there is no upper bound. */
+export const ClampSchema = z.object({ min: z.number(), max: z.number().nullable() });
+export type Clamp = z.infer<typeof ClampSchema>;
+
+export const GameMontageSchema = z.object({
+  lengthS: z.number().positive(),
+  sequenceEndS: z.number().positive().nullable(),
+  source: z.string(),
+});
+export type GameMontage = z.infer<typeof GameMontageSchema>;
+
+export const ShellStepCountSchema = z.enum(["one", "clipMinusTwo", "clipMinusOne"]);
+export type ShellStepCount = z.infer<typeof ShellStepCountSchema>;
+
+const percentIndex = z.number().min(0).max(100);
+
+export const GameWeaponTierSchema = z.object({
+  rarity: z.enum(["Common", "Rare", "Epic", "Legendary"]),
+  clipSize: z.number().int().positive(),
+  pellets: z.number().int().positive(),
+  damageType: z.enum(["Physical", "Fire", "Water", "Air", "Earth"]),
+  indices: z.object({
+    damage: percentIndex,
+    rateOfFire: percentIndex,
+    reload: percentIndex,
+    range: percentIndex,
+  }),
+  source: z.string(),
+});
+export type GameWeaponTier = z.infer<typeof GameWeaponTierSchema>;
+
+export const GameWeaponSchema = z.object({
+  slug: SlugSchema,
+  source: z.string(),
+  firingMode: z.enum(["auto", "single", "burst"]),
+  damage: MinMaxSchema,
+  timeBetweenShotsMs: MinMaxSchema,
+  reloadTimeMs: MinMaxSchema,
+  baseRangeM: MinMaxSchema,
+  falloffRangeM: MinMaxSchema,
+  cutoffRangeM: MinMaxSchema,
+  falloffValue: z.number().min(0).max(1),
+  clamps: z.object({
+    damage: ClampSchema,
+    timeBetweenShotsMs: ClampSchema,
+    reloadTimeMs: ClampSchema,
+    baseRangeM: ClampSchema,
+  }),
+  burst: z.object({ size: z.number().min(2), delayS: z.number().min(0) }).nullable(),
+  autoReloadDelayS: z.number().min(0),
+  maxAmmo: z.number(),
+  csm: z.number().min(0),
+  cdm: z.number().positive(),
+  opticsMultiplier: z.number().positive(),
+  statModifiers: z.object({ reloadTimeMs: z.number(), maxAmmo: z.number(), rangeM: z.number() }),
+  tiers: z.array(GameWeaponTierSchema).min(1).max(4),
+  shellReload: z
+    .object({
+      oneShell: GameMontageSchema,
+      chain: z.array(z.object({ montage: GameMontageSchema, count: ShellStepCountSchema })).min(1),
+    })
+    .nullable(),
+});
+export type GameWeapon = z.infer<typeof GameWeaponSchema>;
+
+export const EnemyTypeSchema = z.enum(["Minor", "Major", "Miniboss", "Boss", "Whispered"]);
+export type EnemyType = z.infer<typeof EnemyTypeSchema>;
+
+export const GameSectionSchema = z.object({
+  name: z.string(),
+  critical: z
+    .object({ base: z.number(), crit: z.number(), isDefault: z.boolean(), enabled: z.boolean() })
+    .nullable(),
+  hitPoints: z.number().min(0),
+  blocksDamage: z.boolean(),
+});
+export type GameSection = z.infer<typeof GameSectionSchema>;
+
+const damageFactors = z.object({
+  global: z.number(),
+  physical: z.number(),
+  fire: z.number(),
+  earth: z.number(),
+  water: z.number(),
+  air: z.number(),
+});
+
+export const GameEnemySchema = z.object({
+  slug: SlugSchema,
+  source: z.string(),
+  blueprint: z.string(),
+  type: EnemyTypeSchema,
+  health: z.number().positive(),
+  resistances: damageFactors,
+  statusResistances: damageFactors,
+  sections: z.array(GameSectionSchema),
+  note: z.string().optional(),
+});
+export type GameEnemy = z.infer<typeof GameEnemySchema>;
+
+export const GameStatSchema = z.object({
+  weights: z.record(AttributeSchema, z.number()),
+  curve: GameCurveSchema,
+  normalized: z.boolean(),
+  min: z.number(),
+  max: z.number(),
+  source: z.string(),
+});
+export type GameStat = z.infer<typeof GameStatSchema>;
+
+export const GameStatsSchema = z.object({
+  blessedAim: GameStatSchema,
+  weaponHandling: GameStatSchema,
+  ammoReserves: GameStatSchema,
+  weaponRange: GameStatSchema,
+  elementalDuration: GameStatSchema,
+  blessedAimChance: z.object({ curve: GameCurveSchema, source: z.string() }),
+});
+export type GameStats = z.infer<typeof GameStatsSchema>;
+
+const nullableDuration = z.number().positive().nullable();
+export const GameDurationsSchema = z.object({
+  burn: nullableDuration,
+  shock: nullableDuration,
+  freeze: nullableDuration,
+  decay: nullableDuration,
+});
+export type GameDurations = z.infer<typeof GameDurationsSchema>;
+
+export const GameStatusesSchema = z.object({
+  durations: z.object({ normal: GameDurationsSchema, major: GameDurationsSchema, boss: GameDurationsSchema }),
+  shock: z.object({ share: z.number(), rangeM: z.number() }),
+  decay: z.object({ damagePerSecond: z.number() }),
+  freeze: z.object({ damageTakenMultiplier: z.number() }),
+  stun: z.object({ damageTakenMultiplier: z.number() }),
+  sources: z.record(z.string(), z.string()),
+});
+export type GameStatuses = z.infer<typeof GameStatusesSchema>;
+
+export const GameTormentsSchema = z.object({
+  rangedDamageMultiplier: z.number(),
+  healthUpCoefficient: z.number(),
+  healthDownCoefficient: z.number(),
+  statusPowerAdd: z.number(),
+  decayPowerAdd: z.number(),
+  rangeRuleM: z.number(),
+  exclusivePairs: z.array(z.tuple([TormentModifierKeySchema, TormentModifierKeySchema])),
+  sources: z.record(z.string(), z.string()),
+});
+export type GameTorments = z.infer<typeof GameTormentsSchema>;
+
+export const GameValueSchema = z.object({
+  value: z.union([z.number(), z.array(z.number()).min(1), GameCurveSchema]),
+  source: z.string(),
+});
+export type GameValue = z.infer<typeof GameValueSchema>;
+
+export const GameValuesSchema = z.record(
+  z.string().regex(/^(arcanum|bead|spell|item|weapon)\.[a-z0-9-]+\.[a-zA-Z0-9]+$/),
+  GameValueSchema,
+);
+export type GameValues = z.infer<typeof GameValuesSchema>;
+
+export const GameMetaSchema = z.object({
+  gameVersion: z.string().regex(/^\d+\.\d+\.\d+$/),
+  source: z.literal("game-files"),
+});
+export type GameMeta = z.infer<typeof GameMetaSchema>;
+
+export const GameFilesSchema = z.object({
+  meta: GameMetaSchema,
+  weapons: z.array(GameWeaponSchema),
+  enemies: z.array(GameEnemySchema),
+  stats: GameStatsSchema,
+  statuses: GameStatusesSchema,
+  torments: GameTormentsSchema,
+  values: GameValuesSchema,
+});
+export type GameFiles = z.infer<typeof GameFilesSchema>;
+
 export const GameDataSchema = z.object({
   meta: DataMetaSchema,
   weapons: z.array(WeaponSchema),
