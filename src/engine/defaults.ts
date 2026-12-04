@@ -20,6 +20,7 @@ export function emptyBuild(): Build {
 
 export const DEFAULT_SCENARIO: Scenario = {
   target: "crowd", enemy: null, variant: "normal", torment: null, alphaModifiers: [], ignoreAttributes: false, overrides: {},
+  distance: null,
 };
 
 export const REFERENCE_ENEMIES = ["swordsman", "grenadier", "galley-slave"] as const;

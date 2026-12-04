@@ -63,3 +63,18 @@ describe("hand-computed DPS", () => {
     expect(solo("all-seeing-eye", "main", scenarioWith({ overrides: { "A-UPTIME-FREEZE": 1, "A-UPTIME-STUN": 1 } })).hit.expected)
       .toBeCloseTo(38 * 1.136 * 2.5, 9));
 });
+
+// Hand-computed at a distance (spec §6.6): damage falls off past the aimed range, Torments III and IV check 18 m.
+describe("hand-computed hits at a distance", () => {
+  it("All-Seeing Eye at 33.6 m: full damage to 17 × 1.8 = 30.6 m, then 6 m down to 5 %, so ×(1 − 0.95 × 3 ÷ 6)", () =>
+    expect(solo("all-seeing-eye", "main", scenarioWith({ distance: 33.6 })).hit.expected).toBeCloseTo(38 * 1.136 * (1 - 0.95 * 0.5), 9));
+  it("Echo in Torment IV: 18 m is past 9 × 1.1 + 8 = 17.9 m, so the 10 % floor, and only weak-spot crits count", () => {
+    const r = solo("echo", "main", scenarioWith({ torment: "iv" }));
+    expect([r.distance, r.hit.falloffFactor, r.hit.rangeFactor]).toEqual([18, 0.1, 1]);
+    expect(r.hit.expected).toBeCloseTo(95 * 0.1 * 0.4 * 1.1, 9);
+  });
+  it("All-Seeing Eye in Torment III at 20 m: ×1.5 for ranged damage, ×0.5 past 18 m", () =>
+    expect(solo("all-seeing-eye", "main", scenarioWith({ torment: "iii", distance: 20 })).hit.expected).toBeCloseTo(38 * 1.136 * 1.5 * 0.5, 9));
+  it("Whisper at 12 m: 50 from its distance curve", () =>
+    expect(solo("whisper", "demonic", scenarioWith({ distance: 12 })).hit.expected).toBeCloseTo(50, 3));
+});

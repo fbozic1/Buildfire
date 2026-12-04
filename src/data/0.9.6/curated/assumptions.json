@@ -88,7 +88,7 @@
   {
     "id": "A-T-RANGE",
     "title": "Torment range penalty",
-    "explanation": "Damage factor for firearms outside the range a Torment allows; Close weapons count as close, all others as distant.",
+    "explanation": "Damage factor outside 18 m in Torment III and inside 18 m in Torment IV.",
     "value": 0.5,
     "display": "×0.5",
     "adjustable": true,
@@ -98,18 +98,29 @@
     ],
     "status": "assumed",
     "usedIn": "Torments III and IV",
-    "rationale": "The wiki only says \"normal damage only to close/distant enemies\"; the cut-off is about the reach of Close weapons."
+    "rationale": "TormentAbility_23 (Torment III, MaxRange 1800) and TormentAbility_22 (Torment IV, MinRange 1800) compare the distance from a shot's origin to the hit with 18 m (CheckDistance, then CanDealDamage), so the rule is a distance per hit, not a weapon class. How much damage a hit on the wrong side keeps is not in the files. In-game test G6."
   },
   {
     "id": "A-FALLOFF",
-    "title": "No damage falloff",
-    "explanation": "Targets are within effective range, so there is no damage falloff and every shotgun pellet hits.",
+    "title": "Damage falloff",
+    "explanation": "At a set distance a weapon deals full damage up to its aimed full-damage range, then drops linearly over its falloff range to its floor (5 % or 10 % of the damage), which holds up to the cut-off range (100 m); nothing lands beyond it. Without a set distance each weapon is measured within its full-damage range.",
     "value": null,
-    "display": "target in effective range",
+    "display": "linear drop to the weapon's floor",
     "adjustable": false,
     "status": "assumed",
     "usedIn": "Damage per hit",
-    "rationale": "The wiki has no falloff curves."
+    "rationale": "The weapon table (Archetypes) gives BaseRange, FalloffRange, FalloffValue and CutoffRange, and the tag Damage.Falloff.Ignore.Pure shows that hit damage falls off with range. The linear shape follows the radial attack sets (DamageFalloffMultiplier) and is assumed. In-game test G2."
+  },
+  {
+    "id": "A-ADS-RANGE",
+    "title": "Aimed range",
+    "explanation": "Aiming multiplies a weapon's full-damage range by its optics multiplier. A set distance uses the aimed range, since distant targets are shot while aiming.",
+    "value": null,
+    "display": "hip-fire range × optics multiplier",
+    "adjustable": false,
+    "status": "assumed",
+    "usedIn": "Damage falloff",
+    "rationale": "The weapon table (Archetypes) gives BaseRange, WeaponRangeStat_RangeModifier and OpticsMultiplier; for most weapons the wiki's aimed range is its hip-fire range times OpticsMultiplier (Hailstorm 67 ÷ 15 ≈ 4.5). In-game test G2."
   },
   {
     "id": "A-ROF",
@@ -416,16 +427,16 @@
     "id": "A-T-HEALTH",
     "title": "Torment health",
     "explanation": "Factor for \"more health\"; \"less health\" divides by it.",
-    "value": 1.5,
-    "display": "×1.5 more, ÷1.5 less",
+    "value": 2,
+    "display": "×2 more, ×0.5 less",
     "adjustable": true,
     "range": [
       1,
       3
     ],
-    "status": "assumed",
+    "status": "game-files",
     "usedIn": "Torments VI and VII",
-    "rationale": "The wiki gives no value."
+    "rationale": "TormentEffect_11 and TormentEffect_12 (Modifiers[0], AttributeBasedMagnitude Coefficient): \"more health\" adds 1 × the enemy's base MaxHealth and \"less health\" adds −0.5 ×, so health is ×2 and ×0.5. The two are reciprocal, so one factor covers both."
   },
   {
     "id": "A-T1-SCOPE",
@@ -464,10 +475,9 @@
     "value": null,
     "display": "1 · 2 · 3 · 4 · 4 · 5 · 5 · 5",
     "adjustable": false,
-    "status": "wiki",
-    "source": "https://witchfire.wiki.gg/wiki/Rosary",
+    "status": "game-files",
     "usedIn": "Beads",
-    "rationale": "The Rosary and Gnosis pages agree."
+    "rationale": "BeadSlotRequirements in BPDimensionPlayerCharacter gives Gnosis 0, 1, 2, 3 and 5 for the five slots."
   },
   {
     "id": "A-POWERFUL",

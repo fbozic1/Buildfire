@@ -172,7 +172,12 @@ export function resolveTormentKeys(scenario: Scenario, data: GameData, warnings:
   if (scenario.torment === null) return new Set();
   if (scenario.torment === "alpha") {
     if (scenario.alphaModifiers.length > 3) warnings.push({ code: "tooManyAlphaModifiers" });
-    return new Set(scenario.alphaModifiers.slice(0, 3));
+    const keys = new Set(scenario.alphaModifiers.slice(0, 3));
+    // The game never deals both modifiers of an exclusive pair; the pick is still measured as chosen.
+    if (data.game.torments.exclusivePairs.some(([a, b]) => keys.has(a) && keys.has(b))) {
+      warnings.push({ code: "incompatibleAlphaModifiers" });
+    }
+    return keys;
   }
   const torment = indexData(data).torments.get(scenario.torment);
   const keys = new Set<TormentModifierKey>();

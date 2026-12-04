@@ -41,6 +41,8 @@ export type Scenario = {
   alphaModifiers: TormentModifierKey[];
   ignoreAttributes: boolean;
   overrides: Readonly<Record<string, number>>;
+  /** One distance in metres for every weapon; null measures each weapon within its own full-damage range. */
+  distance: number | null;
 };
 
 // Results.
@@ -50,10 +52,14 @@ export type ResultStatusKey = "burn" | "freeze" | "shock" | "decay" | "stun";
 export type StatusSummary = { uptime: number; magnitude: number };
 
 export type HitBreakdown = {
+  /** D: the weapon's damage, or Whisper's damage at the distance from its curve. */
   base: number;
   critFactor: number;
   bonusFactor: number;
   resistanceFactor: number;
+  /** Damage falloff at the distance (A-FALLOFF); 1 for Whisper, whose curve already gives its damage. */
+  falloffFactor: number;
+  /** The 18 m rule of Torments III and IV (A-T-RANGE). */
   rangeFactor: number;
   statusFactor: number;
   expected: number;
@@ -68,6 +74,10 @@ export type WeaponResult = {
   target: string;
   approximate: boolean;
   disabled: boolean;
+  /** Full-damage range in metres, hip fire and aimed, with the build's Weapon Range stat. */
+  rangeM: { hip: number; aimed: number };
+  /** The distance the weapon was measured at; null is within its full-damage range. */
+  distance: number | null;
   hit: HitBreakdown;
   statuses: Record<ResultStatusKey, StatusSummary>;
   burstDps: number;
@@ -83,7 +93,7 @@ export type WeaponResult = {
 
 export type WarningCode =
   | "unknownItem" | "wrongSlot" | "duplicateItem" | "tooManyBeads" | "beadRequirementsUnmet"
-  | "tierClamped" | "mysteriumClamped" | "variantUnavailable" | "tooManyAlphaModifiers";
+  | "tierClamped" | "mysteriumClamped" | "variantUnavailable" | "tooManyAlphaModifiers" | "incompatibleAlphaModifiers";
 export type EngineWarning = { code: WarningCode; slug?: string };
 
 export type AssumptionUse = { id: string; value: number | null };

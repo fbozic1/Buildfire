@@ -2,14 +2,17 @@ import type { GameData } from "../data/schema";
 import { AssumptionTracker } from "./assumptions";
 import { DEFAULT_SCENARIO, REFERENCE_ENEMIES, emptyBuild } from "./defaults";
 import { ammoEconomy, burstHitDps, fireCycle, sustainedHitDps, sustainedShotsPerSecond } from "./cycle";
+import { evaluationDistance } from "./distance";
 import { blessedAimChance, critChances, expectedHit } from "./hit";
 import { indexData } from "./lookup";
 import { isApproximate } from "./mathStatus";
-import { effectsFor, resolveBuild, resolveTormentKeys, type ResolvedBuild, type ResolvedWeapon } from "./resolve";
-import { playerStats } from "./stats";
+import {
+  effectsFor, resolveBuild, resolveTormentKeys, type ActiveEffect, type ResolvedBuild, type ResolvedWeapon,
+} from "./resolve";
+import { playerStats, type PlayerStats } from "./stats";
 import { chainShare, computeStatuses, decayDps } from "./status";
 import { bossTarget, crowdTarget, enemyTarget, type Target } from "./target";
-import { weaponStats } from "./weaponStats";
+import { weaponStats, type WeaponStats } from "./weaponStats";
 import { effectiveHealth, timeToKill } from "./ttk";
 import type {
   Build, BuildResult, EngineWarning, ResultStatusKey, Role, Scenario, StatusSummary, TtkResult, WeaponResult,
@@ -18,11 +21,24 @@ import type {
 const clamp01 = (x: number) => Math.min(1, Math.max(0, x));
 const RESULT_STATUS_KEYS: readonly ResultStatusKey[] = ["burn", "freeze", "shock", "decay", "stun"];
 
+/** A weapon's numbers in a build: its game-file row at its Mysterium, with the build's hooks and stats. */
+function statsOfWeapon(
+  data: GameData, rw: ResolvedWeapon, role: Role, effects: readonly ActiveEffect[], stats: PlayerStats, track: AssumptionTracker,
+): WeaponStats {
+  return weaponStats({
+    weapon: rw.weapon, game: indexData(data).gameWeapons.get(rw.weapon.slug), override: rw.override, mysterium: rw.mysterium,
+    role, effects, stats, values: data.game.values, track,
+  });
+}
+
 export function evaluateBuild(build: Build, scenario: Scenario, data: GameData): BuildResult {
   const track = new AssumptionTracker(data.assumptions, scenario.overrides);
   const warnings: EngineWarning[] = [];
   const resolved: ResolvedBuild = resolveBuild(build, scenario, data, track, warnings);
   const keys = resolveTormentKeys(scenario, data, warnings);
+  // Every weapon is measured at the same distance: the scenario's, 18 m under Torment IV, or null for its own full-damage range.
+  const { rangeRuleM } = data.game.torments;
+  const distance = evaluationDistance(scenario.distance, keys, rangeRuleM);
   const index = indexData(data);
   const stats = playerStats(build.attributes, data.game.stats, track);
   const referenceSlugs = REFERENCE_ENEMIES.filter((slug) => index.enemies.has(slug));
@@ -48,7 +64,8 @@ export function evaluateBuild(build: Build, scenario: Scenario, data: GameData):
     const none: StatusSummary = { uptime: 0, magnitude: 0 };
     return {
       slug: rw.weapon.slug, role, target: label, approximate: isApproximate(data, rw.weapon), disabled: true,
-      hit: { base: 0, critFactor: 0, bonusFactor: 0, resistanceFactor: 0, rangeFactor: 0, statusFactor: 0, expected: 0 },
+      rangeM: { hip: 0, aimed: 0 }, distance,
+      hit: { base: 0, critFactor: 0, bonusFactor: 0, resistanceFactor: 0, falloffFactor: 0, rangeFactor: 0, statusFactor: 0, expected: 0 },
       statuses: { burn: { ...none }, freeze: { ...none }, shock: { ...none }, decay: { ...none }, stun: { ...none } },
       burstDps: 0, sustainedDps: 0, chainDps: 0, dotDps: 0, crowdHitDps: 0, ammoEconomy: 0,
       ttk: referenceSlugs.map((enemy) => ({ enemy, variant: "normal" as const, shots: null, seconds: null })),
@@ -62,10 +79,7 @@ export function evaluateBuild(build: Build, scenario: Scenario, data: GameData):
     const effects = effectsFor(resolved, role);
     const elements = data.elements;
     const gameStatuses = data.game.statuses;
-    const ws = weaponStats({
-      weapon, game: index.gameWeapons.get(weapon.slug), override: rw.override ?? null, mysterium: rw.mysterium, role, effects, stats,
-      values: data.game.values, track,
-    });
+    const ws = statsOfWeapon(data, rw, role, effects, stats, track);
     const cycle = fireCycle(ws, role, effects, track, weapon);
     // Under noCrits, or with a weapon that cannot crit, nothing crits, so the crit assumptions are not read.
     const canCrit = !keys.has("noCrits") && !ws.noCrit;
@@ -80,7 +94,9 @@ export function evaluateBuild(build: Build, scenario: Scenario, data: GameData):
         effects, target: at, critChance: chances.crit, blessedChance: chances.blessed, rateOfFire: cycle.rateOfFire,
         tormentKeys: keys, elements, gameStatuses, elementalDuration: stats.elementalDuration, track,
       });
-      const hit = expectedHit({ weapon, ws, role, effects, blessedChance, target: at, statuses, tormentKeys: keys, elements, gameStatuses, track });
+      const hit = expectedHit({
+        weapon, ws, role, effects, blessedChance, target: at, statuses, tormentKeys: keys, elements, gameStatuses, distance, rangeRuleM, track,
+      });
       return { statuses, hit };
     };
 
@@ -112,6 +128,7 @@ export function evaluateBuild(build: Build, scenario: Scenario, data: GameData):
 
     return {
       slug: weapon.slug, role, target: target.label, approximate: isApproximate(data, weapon), disabled: false,
+      rangeM: { hip: ws.rangeM.hip, aimed: ws.rangeM.aimed }, distance,
       hit, statuses: resultStatuses,
       burstDps: burstHitDps(hit.expected, cycle) * (1 + share) + dotDps + crowdPerShot * cycle.rateOfFire,
       sustainedDps: hitDps + chainDps + dotDps + crowdHitDps,
@@ -131,16 +148,35 @@ export function evaluateBuild(build: Build, scenario: Scenario, data: GameData):
   return { main, backup, demonic, assumptionsUsed: track.list(), warnings, ammoRelevant: keys.has("noAmmoDrops") };
 }
 
-/** Sustained DPS of one weapon in the neutral setup (Mysterium 0, empty build, default scenario); null for an unknown weapon. */
-export function neutralSustainedDps(data: GameData, weaponSlug: string): number | null {
-  const weapon = indexData(data).weapons.get(weaponSlug);
+/**
+ * The neutral setup of the Library: the weapon alone at Mysterium 0 in an empty build (attributes 0), measured in the
+ * default scenario (a Crowd, distance null); null for an unknown weapon.
+ */
+function neutralBuild(data: GameData, slug: string): { build: Build; role: Role } | null {
+  const weapon = indexData(data).weapons.get(slug);
   if (!weapon) return null;
   const demonic = weapon.range === "Demonic";
-  const build: Build = {
-    ...emptyBuild(),
-    weapons: demonic
-      ? { main: null, backup: null, demonic: weaponSlug }
-      : { main: { slug: weaponSlug, mysterium: 0 }, backup: null, demonic: null },
-  };
-  return evaluateBuild(build, DEFAULT_SCENARIO, data)[demonic ? "demonic" : "main"]?.sustainedDps ?? null;
+  const weapons: Build["weapons"] = demonic
+    ? { main: null, backup: null, demonic: slug }
+    : { main: { slug, mysterium: 0 }, backup: null, demonic: null };
+  return { build: { ...emptyBuild(), weapons }, role: demonic ? "demonic" : "main" };
+}
+
+/** Sustained DPS of one weapon in the neutral setup; null for an unknown weapon. */
+export function neutralSustainedDps(data: GameData, weaponSlug: string): number | null {
+  const neutral = neutralBuild(data, weaponSlug);
+  if (!neutral) return null;
+  return evaluateBuild(neutral.build, DEFAULT_SCENARIO, data)[neutral.role]?.sustainedDps ?? null;
+}
+
+/** The numbers of one weapon in the neutral setup, the same ones its neutral DPS uses; null for an unknown weapon. */
+export function neutralWeaponStats(data: GameData, slug: string): WeaponStats | null {
+  const neutral = neutralBuild(data, slug);
+  if (!neutral) return null;
+  const track = new AssumptionTracker(data.assumptions, DEFAULT_SCENARIO.overrides);
+  const resolved = resolveBuild(neutral.build, DEFAULT_SCENARIO, data, track, []);
+  const rw = resolved.weapons[neutral.role];
+  if (!rw) return null;
+  const stats = playerStats(neutral.build.attributes, data.game.stats, track);
+  return statsOfWeapon(data, rw, neutral.role, effectsFor(resolved, neutral.role), stats, track);
 }

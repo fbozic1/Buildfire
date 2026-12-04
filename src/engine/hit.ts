@@ -1,5 +1,6 @@
 import type { DamageCategory, Elements, GameStatuses, TormentModifierKey, Weapon } from "../data/schema";
 import { classUptime, type AssumptionTracker } from "./assumptions";
+import { damageAt, falloffFactor, tormentRangeFactor } from "./distance";
 import { appliesTo, type ActiveEffect } from "./resolve";
 import { hitStatusFactor, type StatusState } from "./status";
 import type { Target, WeakSpot } from "./target";
@@ -7,9 +8,9 @@ import type { HitBreakdown, Role } from "./types";
 import type { WeaponStats } from "./weaponStats";
 
 export type HitInput = {
-  /** The wiki weapon: the non-automatic scope of damage effects and the Torment range rules read it. */
+  /** The wiki weapon: the non-automatic scope of damage effects reads it. */
   weapon: Weapon;
-  /** The weapon's numbers; `damage` is the base damage D. */
+  /** The weapon's numbers; `damage` is the base damage D, or `damageCurve` gives it by distance (Whisper). */
   ws: WeaponStats;
   role: Role;
   effects: readonly ActiveEffect[];
@@ -20,6 +21,10 @@ export type HitInput = {
   tormentKeys: ReadonlySet<TormentModifierKey>;
   elements: Elements;
   gameStatuses: GameStatuses;
+  /** The distance the hit lands at, from evaluationDistance; null is within the weapon's full-damage range. */
+  distance: number | null;
+  /** The range rule of Torments III and IV in metres (game.torments.rangeRuleM). */
+  rangeRuleM: number;
   track: AssumptionTracker;
 };
 
@@ -52,8 +57,9 @@ const stage = (sum: number) => Math.max(0, 1 + sum);
 
 /**
  * The expected damage of one hit, in the game's stages (spec 6.4):
- * E_hit = B · P · Σ p_t · c_t · Q_t · E_el · T_I · (1 − r) · range rule.
- * The breakdown: base = D, critFactor = Σ p_t · c_t, bonusFactor = B / D · P · T_I,
+ * E_hit = B · P · Σ p_t · c_t · Q_t · E_el · T_I · (1 − r) · range rule, where B starts from D × falloff.
+ * The breakdown: base = D (Whisper: its curve at the distance), falloffFactor = falloff (Whisper: 1),
+ * critFactor = Σ p_t · c_t, bonusFactor = B / (D · falloff) · P · T_I, rangeFactor = the Torment range rule,
  * statusFactor = E_el · (Σ p_t · c_t · Q_t) / (Σ p_t · c_t), so the factors multiply into `expected`.
  */
 export function expectedHit(input: HitInput): HitBreakdown {
@@ -135,15 +141,14 @@ export function expectedHit(input: HitInput): HitBreakdown {
 
   const resistanceFactor = Math.max(0, 1 - (target.resistances.physical ?? 0) / 100);
 
-  // A-T-RANGE / A-FALLOFF: Torment range rules apply to close or far weapons; falloff itself is not modelled.
-  track.use("A-FALLOFF");
-  const close = weapon.range === "Close";
-  const rangeHit = (tormentKeys.has("rangeRuleClose") && !close) || (tormentKeys.has("rangeRuleFar") && close);
-  const rangeFactor = rangeHit ? track.value("A-T-RANGE") : 1;
+  // Distance (spec 6.6): Whisper's curve gives its damage at the distance; other weapons fall off past their aimed range.
+  const base = ws.damageCurve ? damageAt(ws, input.distance) : ws.damage;
+  const falloff = ws.damageCurve ? 1 : falloffFactor(input.distance, ws, track);
+  // Torments III and IV: a hit on the wrong side of the range rule keeps the A-T-RANGE share.
+  const rangeFactor = tormentRangeFactor(input.distance, tormentKeys, input.rangeRuleM, track);
 
-  const base = ws.damage;
   return {
-    base, critFactor, bonusFactor, resistanceFactor, rangeFactor, statusFactor,
-    expected: base * critFactor * bonusFactor * resistanceFactor * rangeFactor * statusFactor,
+    base, critFactor, bonusFactor, resistanceFactor, falloffFactor: falloff, rangeFactor, statusFactor,
+    expected: base * critFactor * bonusFactor * resistanceFactor * falloff * rangeFactor * statusFactor,
   };
 }

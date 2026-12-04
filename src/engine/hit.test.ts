@@ -9,17 +9,20 @@ import { bossTarget, crowdTarget, enemyTarget, STANDARD_WEAK_SPOT } from "./targ
 import { activeEffect, noStatuses, scenarioWith, testWeapon, tracker } from "./test-helpers";
 import { weaponStats } from "./weaponStats";
 
-// All-Seeing Eye at Mysterium 0 from the game files: damage 38, CriticalSectionMultiplier 1.7, CriticalDamageMultiplier 1.
+// All-Seeing Eye at Mysterium 0 from the game files: damage 38, CriticalSectionMultiplier 1.7, CriticalDamageMultiplier 1,
+// full damage to 17 × 1.8 = 30.6 m aimed, then 6 m down to 5 %.
 const ase = gameData.weapons.find((w) => w.slug === "all-seeing-eye")!;
-const aseStats = weaponStats({
-  weapon: ase, game: gameData.game.weapons.find((w) => w.slug === ase.slug), override: null, mysterium: 0, role: "main",
+const statsOf = (weapon: typeof ase) => weaponStats({
+  weapon, game: gameData.game.weapons.find((w) => w.slug === weapon.slug),
+  override: gameData.weaponOverrides.find((o) => o.slug === weapon.slug) ?? null, mysterium: 0, role: "main",
   effects: [], stats: playerStats(DEFAULT_ATTRIBUTES, gameData.game.stats, tracker()), values: gameData.game.values, track: tracker(),
 });
-/** One All-Seeing Eye hit on the Crowd; `keys` are the Torment modifiers. */
+const aseStats = statsOf(ase);
+/** One All-Seeing Eye hit on the Crowd within its full-damage range; `keys` are the Torment modifiers. */
 const hit = ({ keys = [], ...over }: Partial<HitInput> & { keys?: TormentModifierKey[] } = {}) => expectedHit({
   weapon: ase, ws: aseStats, role: "main", effects: [], blessedChance: 0, target: crowdTarget(scenarioWith({}), tracker()),
   statuses: noStatuses(), tormentKeys: new Set(keys), elements: gameData.elements, gameStatuses: gameData.game.statuses,
-  track: tracker(), ...over,
+  distance: null, rangeRuleM: gameData.game.torments.rangeRuleM, track: tracker(), ...over,
 });
 const bonus = (category: DamageCategory, value: number) => activeEffect({ type: "damage", category, value });
 const frozenAndStunned: StatusState = {
@@ -66,8 +69,28 @@ describe("expectedHit", () => {
   it("multiplies Torment I as its own stage", () => expect(hit({ keys: ["rangedDamageUp"] }).bonusFactor).toBeCloseTo(1.5, 12));
   it("never crits with a no-crit weapon", () => expect(hit({ ws: { ...aseStats, noCrit: true } }).critFactor).toBe(1));
   it("multiplies the breakdown into the expected hit", () => {
+    const product = (h: ReturnType<typeof hit>) =>
+      h.base * h.critFactor * h.bonusFactor * h.resistanceFactor * h.falloffFactor * h.rangeFactor * h.statusFactor;
     const h = hit({ effects: [bonus("powerful", 0.25)], target: bossTarget() });
-    expect(h.base * h.critFactor * h.bonusFactor * h.resistanceFactor * h.rangeFactor * h.statusFactor).toBeCloseTo(h.expected, 12);
+    expect(product(h)).toBeCloseTo(h.expected, 12);
+    // At 33.6 m in Torment III: halfway down the falloff and past 18 m.
+    const far = hit({ effects: [bonus("powerful", 0.25)], target: bossTarget(), keys: ["rangedDamageUp", "rangeRuleClose"], distance: 33.6 });
+    expect([far.falloffFactor, far.rangeFactor]).toEqual([expect.closeTo(1 - 0.95 * 0.5, 12), 0.5]);
+    expect(product(far)).toBeCloseTo(far.expected, 12);
+  });
+  it("lets damage fall off at a distance", () => {
+    const h = hit({ distance: 33.6 });
+    expect(h.base).toBe(38);
+    expect(h.falloffFactor).toBeCloseTo(1 - 0.95 * 0.5, 12);
+    expect(h.expected).toBeCloseTo(38 * (1 - 0.95 * 0.5) * (normal + weakSpot), 12);
+    expect([hit().falloffFactor, hit({ distance: 30.6 }).falloffFactor, hit({ distance: 150 }).expected]).toEqual([1, 1, 0]);
+  });
+  it("takes Whisper's damage from its distance curve, without falloff", () => {
+    const whisper = gameData.weapons.find((w) => w.slug === "whisper")!;
+    const h = (distance: number | null) => hit({ weapon: whisper, ws: statsOf(whisper), role: "demonic", distance });
+    expect([h(null).base, h(null).falloffFactor, h(null).expected]).toEqual([220, 1, 220]);
+    expect(h(12).base).toBeCloseTo(50, 3);
+    expect(h(12).falloffFactor).toBe(1);
   });
 
   it("multiplies the weapon power pool with the base damage pool", () => {
@@ -131,12 +154,15 @@ describe("expectedHit", () => {
     expect(hit({ target: enemy("stone-golem") }).resistanceFactor).toBeCloseTo(0.4, 12);
     expect(hit({ target: { ...enemy("husk"), resistances: { physical: 150 } } }).resistanceFactor).toBe(0);
   });
-  it("applies the Torment range rules", () => {
+  it("applies the Torment range rules by distance, not by weapon range", () => {
     const close = testWeapon({ range: "Close" });
-    expect(hit({ keys: ["rangeRuleClose"] }).rangeFactor).toBe(0.5);
-    expect(hit({ weapon: close, keys: ["rangeRuleClose"] }).rangeFactor).toBe(1);
-    expect(hit({ weapon: close, keys: ["rangeRuleFar"] }).rangeFactor).toBe(0.5);
-    expect(hit({ keys: ["rangeRuleClose"], track: tracker({ "A-T-RANGE": 0.3 }) }).rangeFactor).toBe(0.3);
+    expect(hit({ keys: ["rangeRuleClose"], distance: 20 }).rangeFactor).toBe(0.5);
+    expect(hit({ keys: ["rangeRuleClose"], distance: 18 }).rangeFactor).toBe(1);
+    expect(hit({ keys: ["rangeRuleClose"] }).rangeFactor).toBe(1);
+    expect(hit({ keys: ["rangeRuleFar"], distance: 10 }).rangeFactor).toBe(0.5);
+    expect(hit({ weapon: close, keys: ["rangeRuleFar"], distance: 20 }).rangeFactor).toBe(1);
+    expect(hit({ weapon: close, keys: ["rangeRuleClose"], distance: 20 }).rangeFactor).toBe(0.5);
+    expect(hit({ keys: ["rangeRuleClose"], distance: 20, track: tracker({ "A-T-RANGE": 0.3 }) }).rangeFactor).toBe(0.3);
   });
   it("applies Torment I to your weapons unless A-T1-SCOPE is 0", () => {
     expect(hit({ keys: ["rangedDamageUp"], track: tracker({ "A-T-DMG": 0.25 }) }).bonusFactor).toBe(1.25);
@@ -153,12 +179,17 @@ describe("expectedHit", () => {
     hit({ track, ...over });
     return track.list().map((u) => u.id);
   };
-  it("records the assumptions it uses", () => expect(ids()).toEqual(["A-CRIT", "A-FALLOFF", "A-WEAKSPOT"]));
+  it("records the assumptions it uses", () => expect(ids()).toEqual(["A-CRIT", "A-WEAKSPOT"]));
+  it("records the falloff assumptions only at a distance, and A-T-RANGE only when the penalty applies", () => {
+    expect(ids({ distance: 12 })).toEqual(["A-ADS-RANGE", "A-CRIT", "A-FALLOFF", "A-WEAKSPOT"]);
+    expect(ids({ keys: ["rangeRuleClose"], distance: 12 })).not.toContain("A-T-RANGE");
+    expect(ids({ keys: ["rangeRuleClose"], distance: 20 })).toContain("A-T-RANGE");
+  });
   it("reads no crit assumptions when nothing can crit, and ignores Critical Burn", () => {
     const track = tracker();
     expect(hit({ effects: [criticalBurn], keys: ["noCrits"], track, statuses: burning(1) }).critFactor).toBe(1);
-    expect(track.list().map((u) => u.id)).toEqual(["A-FALLOFF"]);
-    expect(ids({ ws: { ...aseStats, noCrit: true } })).toEqual(["A-FALLOFF"]);
+    expect(track.list().map((u) => u.id)).toEqual([]);
+    expect(ids({ ws: { ...aseStats, noCrit: true } })).toEqual([]);
   });
   it("records A-STACK when a damage bonus, Torment I, or Freeze with Stun applies", () => {
     expect(ids({ effects: [bonus("baseDamage", 0.1)] })).toContain("A-STACK");

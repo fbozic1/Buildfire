@@ -45,7 +45,7 @@ describe("assumption registry", () => {
   });
   it("has the planned defaults", () => {
     expect(["A-WEAKSPOT", "A-BLESSED", "A-CROWD", "A-T-RANGE", "A-T-DMG", "A-T-HEALTH", "A-T-POWER", "A-T1-SCOPE",
-      "A-POWERFUL", "A-DECAY-TICK", "A-UPTIME-STUN"].map(v)).toEqual([0.4, null, 2, 0.5, 0.5, 1.5, 1, 1, null, 5, 0]);
+      "A-POWERFUL", "A-DECAY-TICK", "A-UPTIME-STUN"].map(v)).toEqual([0.4, null, 2, 0.5, 0.5, 2, 1, 1, null, 5, 0]);
     expect(byId.get("A-T-DMG")).toMatchObject({ display: "×1.5", status: "game-files", adjustable: true, range: [0, 1] });
     expect(byId.get("A-CRIT")).toMatchObject({
       value: null, status: "assumed", display: "base × (1 + (weak spot − 1) × weapon factor)",
@@ -64,6 +64,22 @@ describe("assumption registry", () => {
     expect(byId.get("A-UPTO")?.status).toBe("game-files");
     for (const s of ["BURN", "FREEZE", "SHOCK", "DECAY"])
       expect(byId.get(`A-UPTIME-${s}`)).toMatchObject({ value: null, adjustable: true, range: [0, 1] });
+  });
+  it("describes distance, falloff and the Torment values from the game files", () => {
+    expect(byId.get("A-FALLOFF")).toMatchObject({ value: null, adjustable: false, status: "assumed", display: "linear drop to the weapon's floor" });
+    for (const field of ["BaseRange", "FalloffRange", "FalloffValue", "G2"]) expect(byId.get("A-FALLOFF")?.rationale).toContain(field);
+    expect(byId.get("A-ADS-RANGE")).toMatchObject({ value: null, adjustable: false, status: "assumed" });
+    for (const field of ["OpticsMultiplier", "G2"]) expect(byId.get("A-ADS-RANGE")?.rationale).toContain(field);
+    expect(byId.get("A-T-RANGE")).toMatchObject({
+      value: 0.5, display: "×0.5", status: "assumed",
+      explanation: "Damage factor outside 18 m in Torment III and inside 18 m in Torment IV.",
+    });
+    expect(byId.get("A-T-RANGE")?.rationale).toContain("G6");
+    expect(byId.get("A-T-HEALTH")).toMatchObject({ value: 2, display: "×2 more, ×0.5 less", status: "game-files", adjustable: true, range: [1, 3] });
+    // Read from the game files now, so the wiki link goes.
+    expect(byId.get("A-ROSARY-SLOTS")).toMatchObject({ status: "game-files", display: "1 · 2 · 3 · 4 · 4 · 5 · 5 · 5" });
+    expect(byId.get("A-ROSARY-SLOTS")).not.toHaveProperty("source");
+    for (const field of ["BeadSlotRequirements", "BPDimensionPlayerCharacter"]) expect(byId.get("A-ROSARY-SLOTS")?.rationale).toContain(field);
   });
   it("cites a source for every wiki-backed entry", () => {
     for (const a of gameData.assumptions) if (a.status === "wiki") expect(a.source, a.id).toBeDefined();

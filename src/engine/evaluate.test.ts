@@ -1,9 +1,11 @@
 import { describe, expect, it } from "vitest";
 import { gameData } from "../data";
 import { DEFAULT_ATTRIBUTES, DEFAULT_SCENARIO } from "./defaults";
-import { evaluateBuild, neutralSustainedDps } from "./evaluate";
-import { buildWith, scenarioWith } from "./test-helpers";
+import { evaluateBuild, neutralSustainedDps, neutralWeaponStats } from "./evaluate";
+import { playerStats } from "./stats";
+import { buildWith, scenarioWith, tracker } from "./test-helpers";
 import type { Build, Scenario } from "./types";
+import { weaponStats } from "./weaponStats";
 
 const pick = (slug: string) => ({ slug, mysterium: 0 as const });
 const usedIds = (build: Build, scenario: Scenario = DEFAULT_SCENARIO) =>
@@ -133,5 +135,79 @@ describe("evaluateBuild", () => {
     expect(neutralSustainedDps(gameData, "all-seeing-eye")).toBeCloseTo((6 * 38 * 1.136) / (6 / 1 + 4.25), 9);
     expect(neutralSustainedDps(gameData, "vulture")).toBeGreaterThan(0);
     expect(neutralSustainedDps(gameData, "no-such-gun")).toBeNull();
+  });
+  it("gives the neutral weapon numbers for the Library", () => {
+    expect(neutralWeaponStats(gameData, "all-seeing-eye")).toMatchObject({
+      damage: 38, rateOfFire: 1, clipSize: 6, reloadSeconds: 4, rangeM: { hip: 17, aimed: 30.6 }, falloff: { rangeM: 6, value: 0.05, cutoffM: 100 },
+    });
+    expect(neutralWeaponStats(gameData, "whisper")).toMatchObject({ damage: 220, noCrit: true });
+    expect(neutralWeaponStats(gameData, "no-such-gun")).toBeNull();
+  });
+  it("gives every weapon its numbers at Mysterium 0 with attributes 0", () => {
+    for (const weapon of gameData.weapons) {
+      const role = weapon.range === "Demonic" ? "demonic" : "main";
+      const expected = weaponStats({
+        weapon, game: gameData.game.weapons.find((g) => g.slug === weapon.slug),
+        override: gameData.weaponOverrides.find((o) => o.slug === weapon.slug) ?? null, mysterium: 0, role, effects: [],
+        stats: playerStats(DEFAULT_ATTRIBUTES, gameData.game.stats, tracker()), values: gameData.game.values, track: tracker(),
+      });
+      expect(neutralWeaponStats(gameData, weapon.slug), weapon.slug).toEqual(expected);
+    }
+  });
+});
+
+describe("distance", () => {
+  const solo = (slug: string, s: Partial<Scenario> = {}) => {
+    const demonic = gameData.weapons.find((w) => w.slug === slug)?.range === "Demonic";
+    const weapons = demonic ? { main: null, backup: null, demonic: slug } : { main: pick(slug), backup: null, demonic: null };
+    return evaluateBuild(buildWith({ weapons }), scenarioWith(s), gameData)[demonic ? "demonic" : "main"]!;
+  };
+  it("measures each weapon within its full-damage range by default", () => {
+    const r = solo("echo");
+    expect(r.distance).toBeNull();
+    expect([r.hit.falloffFactor, r.hit.rangeFactor]).toEqual([1, 1]);
+  });
+  it("puts every weapon at 18 m under Torment IV", () => {
+    const echo = solo("echo", { torment: "iv" });
+    expect(echo.distance).toBe(18);
+    expect(echo.hit.falloffFactor).toBeLessThan(1);
+    // Hailstorm aims to 15 × 4.5 = 67.5 m, so 18 m is within its full-damage range.
+    expect(solo("hailstorm", { torment: "iv" }).hit.falloffFactor).toBe(1);
+  });
+  it("gives each weapon its full-damage range", () => {
+    expect(solo("all-seeing-eye").rangeM).toEqual({ hip: 17, aimed: 30.6 });
+    expect(solo("hailstorm").rangeM).toEqual({ hip: 15, aimed: 67.5 });
+  });
+  it("uses a set distance for every weapon and ignores an invalid one", () => {
+    const r = evaluateBuild(buildWith({ weapons: { main: pick("echo"), backup: pick("hailstorm"), demonic: "whisper" } }),
+      scenarioWith({ distance: 30 }), gameData);
+    expect([r.main!.distance, r.backup!.distance, r.demonic!.distance]).toEqual([30, 30, 30]);
+    expect(r.main!.hit.falloffFactor).toBe(0.1);
+    expect(r.backup!.hit.falloffFactor).toBe(1);
+    // Whisper's own curve gives its damage by distance: 50 from 11 m.
+    expect(r.demonic!.hit.falloffFactor).toBe(1);
+    expect(r.demonic!.hit.base).toBeCloseTo(50, 3);
+    for (const distance of [-3, Number.NaN, Infinity]) expect(solo("echo", { distance }).distance).toBeNull();
+  });
+  it("applies the 18 m rule of Torment III only at a set distance", () => {
+    expect(solo("all-seeing-eye", { torment: "iii" }).hit.rangeFactor).toBe(1);
+    expect(solo("all-seeing-eye", { torment: "iii", distance: 18 }).hit.rangeFactor).toBe(1);
+    expect(solo("all-seeing-eye", { torment: "iii", distance: 20 }).hit.rangeFactor).toBe(0.5);
+    expect(solo("all-seeing-eye", { torment: "iv", distance: 10 }).hit.rangeFactor).toBe(0.5);
+  });
+  it("gives a finite DPS of at least 0 at 1000 m", () => {
+    const r = evaluateBuild(buildWith({ weapons: { main: pick("all-seeing-eye"), backup: pick("echo"), demonic: "whisper" } }),
+      scenarioWith({ distance: 1000 }), gameData);
+    for (const w of [r.main!, r.backup!, r.demonic!]) {
+      for (const dps of [w.sustainedDps, w.burstDps, w.ammoEconomy]) expect(Number.isFinite(dps) && dps >= 0, w.slug).toBe(true);
+      expect(w.distance).toBe(1000);
+    }
+    expect(r.main!.hit.falloffFactor).toBe(0);
+  });
+  it("lists the falloff assumptions only when a distance applies", () => {
+    const echo = buildWith({ weapons: { main: pick("echo"), backup: null, demonic: null } });
+    expect(usedIds(echo)).not.toContain("A-FALLOFF");
+    expect(usedIds(echo, scenarioWith({ distance: 12 }))).toEqual(expect.arrayContaining(["A-ADS-RANGE", "A-FALLOFF"]));
+    expect(usedIds(echo, scenarioWith({ torment: "iv" }))).toEqual(expect.arrayContaining(["A-ADS-RANGE", "A-FALLOFF"]));
   });
 });

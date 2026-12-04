@@ -119,8 +119,20 @@ describe("resolveTormentKeys", () => {
   it("reads the modifiers of a Torment", () => expect(keys({ torment: "vii" }).keys).toEqual(["burnPowerUp", "healthUp", "noAmmoDrops"]));
   it("is empty without a Torment", () => expect(keys({}).keys).toEqual([]));
   it("takes at most three Alpha modifiers", () => {
+    // Only Critical Hits and No Crits exclude each other in the game, so the pick also gets that warning.
     const a = keys({ torment: "alpha", alphaModifiers: ["critOnly", "noCrits", "healthUp", "noStun"] });
     expect(a.keys).toEqual(["critOnly", "healthUp", "noCrits"]);
-    expect(a.w).toEqual([{ code: "tooManyAlphaModifiers" }]);
+    expect(a.w).toEqual([{ code: "tooManyAlphaModifiers" }, { code: "incompatibleAlphaModifiers" }]);
+  });
+  it("warns about Alpha modifiers the game never combines, and keeps them", () => {
+    const a = keys({ torment: "alpha", alphaModifiers: ["healthUp", "healthDown"] });
+    expect(a.keys).toEqual(["healthDown", "healthUp"]);
+    expect(a.w).toEqual([{ code: "incompatibleAlphaModifiers" }]);
+    expect(keys({ torment: "alpha", alphaModifiers: ["rangeRuleClose", "noStun", "rangeRuleFar"] }).w)
+      .toEqual([{ code: "incompatibleAlphaModifiers" }]);
+  });
+  it("checks only the Alpha modifiers it takes", () => {
+    expect(keys({ torment: "alpha", alphaModifiers: ["healthUp", "critOnly", "rangeRuleFar"] }).w).toEqual([]);
+    expect(keys({ torment: "alpha", alphaModifiers: ["healthUp", "noStun", "critOnly", "healthDown"] }).w).toEqual([{ code: "tooManyAlphaModifiers" }]);
   });
 });
