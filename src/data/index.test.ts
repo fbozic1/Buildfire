@@ -1,8 +1,10 @@
 import { describe, expect, it } from "vitest";
 import { gameData } from "./index";
 import { COLLECTION_KEYS, TormentModifierSchema } from "./schema";
+import { CURRENT_GAME_VERSION } from "./version";
 
 describe("gameData", () => {
+  it("is the data of the current game version", () => expect(gameData.meta.gameVersion).toBe(CURRENT_GAME_VERSION));
   it("matches meta counts", () => {
     for (const key of COLLECTION_KEYS) expect(gameData[key].length, key).toBe(gameData.meta.counts[key]);
   });
