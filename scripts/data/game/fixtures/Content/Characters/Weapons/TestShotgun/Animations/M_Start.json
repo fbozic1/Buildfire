@@ -1,0 +1,7 @@
+[
+  { "Type": "AnimMontage", "Name": "M_Start", "Properties": { "SequenceLength": 3.2, "Notifies": [
+    { "NotifyName": "DimensionAnimNotifySFX", "Notify": { "ObjectName": "DimensionAnimNotifySFX'M_Start:DimensionAnimNotifySFX_0'" }, "LinkValue": 0.1 },
+    { "NotifyName": "DimensionAnimNotify", "Notify": { "ObjectName": "DimensionAnimNotify'M_Start:DimensionAnimNotify_1'" }, "LinkValue": 3.1 } ] } },
+  { "Type": "DimensionAnimNotifySFX", "Name": "DimensionAnimNotifySFX_0", "Properties": { "NotifyName": "Sound" } },
+  { "Type": "DimensionAnimNotify", "Name": "DimensionAnimNotify_1", "Properties": { "NotifyName": "ShellSequenceEnd" } }
+]

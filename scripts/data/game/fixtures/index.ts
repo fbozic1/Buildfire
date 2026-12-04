@@ -5,11 +5,34 @@ import type { GameManifest } from "../manifest";
 export const FIXTURE_ROOT = join(dirname(fileURLToPath(import.meta.url)), "Content");
 
 const P = "Gameplay/Torments";
+const W = "Gameplay/Weapons/Data";
 const ref = (file: string, object: string, path: string) => ({ file, object, path });
 
 export const FIXTURE_MANIFEST: GameManifest = {
   gameVersion: "0.0.1",
-  weapons: [],
+  weapons: [
+    {
+      slug: "test-rifle",
+      archetypeRow: "Test.Rifle",
+      attribFile: `${W}/TestAttribData.json`,
+      tierRows: ["TestRifle.Common", "TestRifle.Rare", "TestRifle.Epic", "TestRifle.Legendary"],
+    },
+    {
+      slug: "test-shotgun",
+      archetypeRow: "Test.Shotgun",
+      attribFile: `${W}/TestAttribData.json`,
+      tierRows: ["TestShotgun.Common", "TestShotgun.Rare", "TestShotgun.Epic", "TestShotgun.Legendary"],
+      shellReload: {
+        animationRow: "Test.Shotgun",
+        oneShell: "ReloadOneShell",
+        chain: [
+          { montage: "M_Reload", count: "one" },
+          { montage: "ReloadOneShell", count: "clipMinusTwo" },
+          { montage: "ReloadLast", count: "one" },
+        ],
+      },
+    },
+  ],
   enemies: [],
   gaps: [],
   values: [],

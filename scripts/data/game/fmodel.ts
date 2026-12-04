@@ -46,9 +46,9 @@ export function classDefaults(exports: FExport[], ctx: string): Record<string, u
   return found.Properties ?? {};
 }
 
-export function dataTableRow(exports: FExport[], row: string, ctx: string): Record<string, unknown> {
+export function dataTableRow(exports: FExport[], row: string, ctx: string, file = "(data table)"): Record<string, unknown> {
   const r = exports.find((e) => e.Rows !== undefined)?.Rows?.[row];
-  if (!isRecord(r)) throw new GameDataError(ctx, "(data table)", `Rows["${row}"]`, "row not found");
+  if (!isRecord(r)) throw new GameDataError(ctx, file, `Rows["${row}"]`, "row not found");
   return r;
 }
 

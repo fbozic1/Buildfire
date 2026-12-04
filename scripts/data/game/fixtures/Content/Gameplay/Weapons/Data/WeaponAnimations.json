@@ -1,0 +1,15 @@
+[
+  {
+    "Type": "DataTable",
+    "Name": "WeaponAnimations",
+    "Rows": {
+      "Test.Shotgun": {
+        "M_Reload": { "AssetPathName": "/Game/Characters/Weapons/TestShotgun/Animations/M_Start.M_Start", "SubPathString": "" },
+        "CustomMontages": [
+          { "Key": "ReloadOneShell", "Value": { "AssetPathName": "/Game/Characters/Weapons/TestShotgun/Animations/M_OneShell.M_OneShell", "SubPathString": "" } },
+          { "Key": "ReloadLast", "Value": { "AssetPathName": "/Game/Characters/Weapons/TestShotgun/Animations/M_Last.M_Last", "SubPathString": "" } }
+        ]
+      }
+    }
+  }
+]

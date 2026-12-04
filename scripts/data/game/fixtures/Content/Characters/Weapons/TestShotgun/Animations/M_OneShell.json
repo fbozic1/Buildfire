@@ -1,0 +1,7 @@
+[
+  { "Type": "AnimMontage", "Name": "M_OneShell", "Properties": { "SequenceLength": 0.7, "Notifies": [
+    { "NotifyName": "DimensionAnimNotifySFX", "Notify": { "ObjectName": "DimensionAnimNotifySFX'M_OneShell:DimensionAnimNotifySFX_0'" }, "LinkValue": 0.1 },
+    { "NotifyName": "DimensionAnimNotify", "Notify": { "ObjectName": "DimensionAnimNotify'M_OneShell:DimensionAnimNotify_1'" }, "LinkValue": 0.69 } ] } },
+  { "Type": "DimensionAnimNotifySFX", "Name": "DimensionAnimNotifySFX_0", "Properties": { "NotifyName": "Sound" } },
+  { "Type": "DimensionAnimNotify", "Name": "DimensionAnimNotify_1", "Properties": { "NotifyName": "BulletSequenceEnd" } }
+]
