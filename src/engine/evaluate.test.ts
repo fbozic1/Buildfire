@@ -24,14 +24,14 @@ describe("evaluateBuild", () => {
   });
   it("adds Shock chains on a Crowd", () => {
     // Lightning Bolt: chain 0.6 at uptime low 0.25, so Shock expected = 0.15; the 2 extra Crowd targets give
-    // chain share = 0.15 × (1 + 0.5) = 0.225. Angelus: E_hit = 13 × 1.072, hit DPS = 70 × E_hit ÷ (70 ÷ 8.3 + 4).
+    // chain share = 0.15 × (1 + 0.5) = 0.225. Angelus: E_hit = 13 × 1.072, hit DPS = 70 × E_hit ÷ (70 ÷ (1000/120) + 4).
     const r = evaluateBuild({ ...angelus, lightSpell: pick("lightning-bolt") }, DEFAULT_SCENARIO, gameData).main!;
     const eHit = 13 * 1.072;
-    const hitDps = (70 * eHit) / (70 / 8.3 + 4);
+    const hitDps = (70 * eHit) / (70 / (1000 / 120) + 4);
     const share = 0.25 * 0.6 * (1 + 0.5);
     expect(r.chainDps).toBeCloseTo(hitDps * share, 9);
     expect(r.sustainedDps).toBeCloseTo(hitDps * (1 + share), 9);
-    expect(r.burstDps).toBeCloseTo(eHit * 8.3 * (1 + share), 9);
+    expect(r.burstDps).toBeCloseTo(eHit * (1000 / 120) * (1 + share), 9);
   });
   it("lists A-SHOCK-BURN only when Shock chains meet Burn", () => {
     const shocked = { ...angelus, lightSpell: pick("lightning-bolt") };
@@ -40,24 +40,24 @@ describe("evaluateBuild", () => {
   });
   it("adds All-Seeing Eye's hits on the other Crowd enemies", () => {
     // M2: a crit deals 35 to each of the 2 extra targets; crit chance 0.4. Sustained shots per second
-    // 6 ÷ (6 ÷ 1 + 4) = 0.6, so crowd hits = 35 × 2 × 0.4 × 0.6 = 16.8; burst adds 35 × 2 × 0.4 × fire rate 1 = 28.
+    // 6 ÷ (6 ÷ 1 + 4.25) (reload 4 s plus the 0.25 s automatic delay), so crowd hits = 35 × 2 × 0.4 × 6 ÷ 10.25; burst adds 35 × 2 × 0.4 × fire rate 1 = 28.
     // Hit: E_hit = 38 × 1.136 × 1.5 (M1 +100 % at uptime medium 0.5).
     const r = evaluateBuild(buildWith({ weapons: { main: { slug: "all-seeing-eye", mysterium: 2 }, backup: null, demonic: null } }),
       DEFAULT_SCENARIO, gameData).main!;
     const eHit = 38 * 1.136 * 1.5;
-    expect(r.crowdHitDps).toBeCloseTo(35 * 2 * 0.4 * (6 / (6 / 1 + 4)), 9);
+    expect(r.crowdHitDps).toBeCloseTo(35 * 2 * 0.4 * (6 / (6 / 1 + 4.25)), 9);
     expect(r.burstDps).toBeCloseTo(eHit * 1 + 35 * 2 * 0.4 * 1, 9);
-    expect(r.sustainedDps).toBeCloseTo((6 * eHit) / (6 / 1 + 4) + 16.8, 9);
+    expect(r.sustainedDps).toBeCloseTo((6 * eHit) / (6 / 1 + 4.25) + 35 * 2 * 0.4 * (6 / (6 / 1 + 4.25)), 9);
   });
   it("gives time to kill for the reference enemies", () =>
     expect(evaluateBuild(cainBuild, DEFAULT_SCENARIO, gameData).main!.ttk.map((t) => t.enemy)).toEqual(["swordsman", "grenadier", "galley-slave"]));
   it("measures time to kill with each reference enemy's own resistances", () => {
     // Grenadier (physical 35, health 440): E_hit = 13 × 1.072 × 0.65, so ⌈440 ÷ E_hit⌉ = ⌈48.57⌉ = 49 shots,
-    // the 48 after the first at 8.3 per second and no reload (48 < 70 in the magazine).
+    // the 48 after the first at 1000/120 per second and no reload (48 < 70 in the magazine).
     const shots = Math.ceil(440 / (13 * 1.072 * 0.65));
     const row = evaluateBuild(angelus, DEFAULT_SCENARIO, gameData).main!.ttk.find((t) => t.enemy === "grenadier")!;
     expect(row).toMatchObject({ variant: "normal", shots });
-    expect(row.seconds).toBeCloseTo((shots - 1) / 8.3 + Math.floor((shots - 1) / 70) * 4, 9);
+    expect(row.seconds).toBeCloseTo((shots - 1) / (1000 / 120) + Math.floor((shots - 1) / 70) * 4, 9);
   });
   it("survives a messy build", () => {
     const r = evaluateBuild(buildWith({
@@ -130,7 +130,7 @@ describe("evaluateBuild", () => {
     expect(evaluateBuild(cainBuild, DEFAULT_SCENARIO, gameData).ammoRelevant).toBe(false);
   });
   it("gives the neutral DPS for the Library", () => {
-    expect(neutralSustainedDps(gameData, "all-seeing-eye")).toBeCloseTo((6 * 38 * 1.136) / 10, 9);
+    expect(neutralSustainedDps(gameData, "all-seeing-eye")).toBeCloseTo((6 * 38 * 1.136) / (6 / 1 + 4.25), 9);
     expect(neutralSustainedDps(gameData, "vulture")).toBeGreaterThan(0);
     expect(neutralSustainedDps(gameData, "no-such-gun")).toBeNull();
   });

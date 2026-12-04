@@ -125,25 +125,35 @@
   {
     "id": "A-RELOAD",
     "title": "Reload",
-    "explanation": "Reload speed is the time of a full reload in seconds.",
+    "explanation": "The time from an empty magazine to the next shot is the reload time plus the automatic reload delay (the pause before a weapon reloads by itself).",
     "value": null,
-    "display": "seconds per full reload",
+    "display": "reload time + automatic reload delay",
     "adjustable": false,
     "status": "assumed",
     "usedIn": "Fire cycle",
-    "rationale": "The wiki gives no unit."
+    "rationale": "Weapon table ReloadTime and AutoReloadDelay; weapon-timing-report.md; test G21 in the design spec section 9."
   },
   {
     "id": "A-SHELL",
     "title": "Shell-by-shell reload",
-    "explanation": "Shotguns and lever-action rifles with a reload speed under 1 load one shell at a time.",
+    "explanation": "Shell weapons reload as a chain of animation montages: an opening, one loop per missing shell and a closing, scaled by the weapon's per-shell reload time.",
     "value": null,
-    "display": "reload speed × magazine",
+    "display": "montage chain at the per-shell reload time",
     "adjustable": false,
-    "status": "wiki",
-    "source": "https://witchfire.wiki.gg/wiki/Echo",
+    "status": "assumed",
     "usedIn": "Fire cycle",
-    "rationale": "Weapon pages give 0.6 s per shell for Echo, Judgment, Psychopomp and Nemesis."
+    "rationale": "weapon-timing-report.md section 3.3 (reload montages and the shell chain); test G3 in the design spec section 9."
+  },
+  {
+    "id": "A-KOSCHEI",
+    "title": "Koschei's self-refill",
+    "explanation": "Koschei refills its magazine by itself after a delay, at a rate that eases from a slow start to a fast one; the refill time of an empty magazine is the reload.",
+    "value": null,
+    "display": "refill rate ramps from min to max",
+    "adjustable": false,
+    "status": "assumed",
+    "usedIn": "Fire cycle",
+    "rationale": "Koschei refill values (delay, min and max per second, ramp, ease power) in game/values.json; test G11 in the design spec section 9."
   },
   {
     "id": "A-HANDLING",

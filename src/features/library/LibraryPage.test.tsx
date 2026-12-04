@@ -87,7 +87,7 @@ describe("LibraryPage", () => {
     const user = userEvent.setup();
     renderAt("/library/weapons");
     const dpsCell = (name: string) => within(bodyRows().find((r) => within(r).queryByRole("link", { name }))!).getAllByRole("cell").at(-1)!;
-    expect(dpsCell("All-Seeing Eye")).toHaveTextContent("25.9");
+    expect(dpsCell("All-Seeing Eye")).toHaveTextContent("25.3");
     expect(dpsCell("Koschei")).toHaveTextContent(/^approximate ≈/);
     await user.click(screen.getByRole("button", { name: /DPS/ }));
     await user.click(screen.getByRole("button", { name: /DPS/ }));

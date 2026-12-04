@@ -9,6 +9,7 @@ import { effectsFor, resolveBuild, resolveTormentKeys, type ResolvedBuild, type 
 import { playerStats } from "./stats";
 import { chainShare, computeStatuses, decayDps } from "./status";
 import { bossTarget, crowdTarget, enemyTarget, type Target } from "./target";
+import { weaponStats } from "./weaponStats";
 import { effectiveHealth, timeToKill } from "./ttk";
 import type {
   Build, BuildResult, EngineWarning, ResultStatusKey, Role, Scenario, StatusSummary, TtkResult, WeaponResult,
@@ -60,7 +61,11 @@ export function evaluateBuild(build: Build, scenario: Scenario, data: GameData):
     const { weapon } = rw;
     const effects = effectsFor(resolved, role);
     const elements = data.elements;
-    const cycle = fireCycle(weapon, role, effects, track);
+    const ws = weaponStats({
+      weapon, game: index.gameWeapons.get(weapon.slug), override: rw.override ?? null, mysterium: rw.mysterium, role, effects, stats,
+      values: data.game.values, track,
+    });
+    const cycle = fireCycle(ws, role, effects, track, weapon);
     // Under noCrits nothing crits, so the crit assumptions are not read.
     // A-BLESSED: beads add to the chance after the curve; listed when a bead does (or the player overrides the base).
     if (!keys.has("noCrits") && effects.some((e) => e.effect.type === "blessedAim" && e.value !== 0)) track.use("A-BLESSED");
@@ -68,7 +73,7 @@ export function evaluateBuild(build: Build, scenario: Scenario, data: GameData):
     const chances = keys.has("noCrits")
       ? { crit: 0, blessed: 0 }
       : critChances(clamp01(track.value("A-WEAKSPOT")), blessedChance, keys);
-    const baseDamage = rw.override?.damage ?? weapon.damage;
+    const baseDamage = ws.damage;
     const measure = (at: Target) => {
       const statuses = computeStatuses({
         effects, target: at, critChance: chances.crit, blessedChance: chances.blessed, rateOfFire: cycle.rateOfFire,

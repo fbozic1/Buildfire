@@ -47,10 +47,11 @@ describe("hand-computed DPS", () => {
     const r = solo("all-seeing-eye");
     expect(r.hit.expected).toBeCloseTo(38 * (0.6 + 0.4 * 1.34), 9);
     expect(r.burstDps).toBeCloseTo(38 * 1.136 * 1, 9);
-    expect(r.sustainedDps).toBeCloseTo((6 * 38 * 1.136) / (6 / 1 + 4), 9);
+    expect(r.sustainedDps).toBeCloseTo((6 * 38 * 1.136) / (6 / 1 + 4.25), 9);
   });
-  it("Angelus (auto rifle)", () => expect(solo("angelus").sustainedDps).toBeCloseTo((70 * 13 * 1.072) / (70 / 8.3 + 4), 9));
-  it("Echo (shotgun, shell reload)", () => expect(solo("echo").sustainedDps).toBeCloseTo((6 * 95 * 1.04) / (6 / 1.7 + 0.6 * 6), 9));
+  it("Angelus (auto rifle)", () => expect(solo("angelus").sustainedDps).toBeCloseTo((70 * 13 * 1.072) / (70 / (1000 / 120) + 4), 9));
+  it("Echo (shotgun, shell reload)", () => expect(solo("echo").sustainedDps).toBeCloseTo((6 * 95 * 1.04) / (6 / (1000 / 560) + (3.1318927 + 4 * 0.69898856 + 2.75) / (0.7 / 0.6)), 9));
   it("Vulture per full load", () => expect(solo("vulture", "demonic").ammoEconomy).toBeCloseTo((5 + 10) * 200 * 1.2, 9));
-  it("Tempest uses its override damage", () => expect(solo("tempest", "demonic").ammoEconomy).toBeCloseTo((40 + 120) * 19.175 * 1.12, 9));
+  it("Tempest uses the ramp average of the game files", () =>
+    expect(solo("tempest", "demonic").ammoEconomy).toBeCloseTo((40 + 120) * 20.9625 * 1.12, 9));
 });

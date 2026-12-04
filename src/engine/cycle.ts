@@ -2,11 +2,13 @@ import type { Weapon } from "../data/schema";
 import { classUptime, type AssumptionTracker } from "./assumptions";
 import { appliesTo, type ActiveEffect } from "./resolve";
 import type { Role } from "./types";
+import type { WeaponStats } from "./weaponStats";
 
 export type CycleResult = {
   rateOfFire: number;
   magSize: number;
   shotsPerMag: number;
+  /** Seconds from an empty magazine to the next shot. */
   reloadSeconds: number;
   finalBulletBonus: number;
   totalShots: number;
@@ -14,11 +16,52 @@ export type CycleResult = {
   shellReload: boolean;
 };
 
-/** Shotguns and lever-action rifles with a slow reload load shell by shell. */
-export const isShellReload = (weapon: Weapon): boolean =>
-  (weapon.weaponType === "Shotgun" || weapon.weaponType === "Lever Action Rifle") && weapon.reloadSpeed < 1;
+const finitePositive = (n: number): number => (Number.isFinite(n) && n > 0 ? n : 0);
 
-export function fireCycle(weapon: Weapon, role: Role, effects: readonly ActiveEffect[], track: AssumptionTracker): CycleResult {
+/**
+ * A-SHELL: the reload of a shell weapon is a montage chain. Each repetition of a step that is not the last lasts
+ * until the sequence end (or the whole montage); the last step lasts its full length. The sum is scaled by the
+ * ratio of the base one-shell montage to the weapon's one-shell reload time.
+ */
+export function shellReloadSeconds(ws: WeaponStats, clipSize: number): number {
+  const shell = ws.shellReload;
+  if (!shell) return finitePositive(ws.reloadSeconds);
+  const n = Math.max(1, Math.floor(clipSize));
+  const rate = ws.reloadSeconds > 0 ? shell.oneShell.lengthS / ws.reloadSeconds : 0;
+  if (!(rate > 0)) return 0;
+  let total = 0;
+  shell.chain.forEach((step, i) => {
+    const count = step.count === "one" ? 1 : step.count === "clipMinusTwo" ? Math.max(0, n - 2) : Math.max(0, n - 1);
+    const last = i === shell.chain.length - 1;
+    total += count * (last ? step.montage.lengthS : step.montage.sequenceEndS ?? step.montage.lengthS);
+  });
+  return finitePositive(total / rate);
+}
+
+/** A-KOSCHEI: time to refill `rounds` rounds from empty at a rate that eases from min to max over the ramp. */
+export function refillSeconds(refill: NonNullable<WeaponStats["refill"]>, rounds: number): number {
+  const { delay, minPerSecond: lo, maxPerSecond: hi, rampSeconds: ramp, easePower: p } = refill;
+  const need = Math.max(0, rounds);
+  const rampFilled = lo * ramp + ((hi - lo) * ramp) / (p + 1);
+  let t: number;
+  if (need > rampFilled) t = hi > 0 ? ramp + (need - rampFilled) / hi : 0;
+  else {
+    const filled = (x: number) => lo * x + (x <= ramp ? ((hi - lo) * ramp * Math.pow(x / ramp, p + 1)) / (p + 1) : 0);
+    let a = 0;
+    let b = ramp;
+    for (let i = 0; i < 60; i++) {
+      const mid = (a + b) / 2;
+      if (filled(mid) < need) a = mid;
+      else b = mid;
+    }
+    t = (a + b) / 2;
+  }
+  return finitePositive(delay + t);
+}
+
+export function fireCycle(
+  ws: WeaponStats, role: Role, effects: readonly ActiveEffect[], track: AssumptionTracker, weapon?: Weapon,
+): CycleResult {
   const sum = (pick: (e: ActiveEffect) => number | null): number => {
     let total = 0;
     for (const e of effects) {
@@ -27,43 +70,34 @@ export function fireCycle(weapon: Weapon, role: Role, effects: readonly ActiveEf
     }
     return total;
   };
+  // Rate, magazine, reload, reserves and Weapon Handling are already in the weapon stats; only the hooks below apply here.
   const scoped = (e: ActiveEffect): boolean => {
     const eff = e.effect;
-    return !("appliesTo" in eff) || appliesTo(eff.appliesTo, role, weapon);
+    if (!("appliesTo" in eff)) return true;
+    return eff.appliesTo === "nonAutomatic" && !weapon ? false : appliesTo(eff.appliesTo, role, weapon as Weapon);
   };
-  const timed = (e: ActiveEffect): number => {
-    const eff = e.effect;
-    return eff.type === "rateOfFire" || eff.type === "reloadTime" || eff.type === "reloadFree" ? classUptime(eff.uptime, track) : 1;
-  };
-  const of = (type: ActiveEffect["effect"]["type"], weight: (e: ActiveEffect) => number = () => 1) =>
-    sum((e) => (e.effect.type === type && scoped(e) ? e.value * weight(e) : null));
 
   track.use("A-ROF");
   track.use("A-RELOAD");
-  track.use("A-HANDLING");
 
-  const rateOfFire = weapon.rateOfFire * Math.max(0, 1 + of("rateOfFire", timed));
-  const magSize = Math.max(1, Math.round(weapon.magSize * Math.max(0, 1 + of("magSize"))));
-
-  const shellReload = isShellReload(weapon);
-  if (shellReload) track.use("A-SHELL");
-  const baseReload = shellReload ? weapon.reloadSpeed * magSize : weapon.reloadSpeed;
+  const clipSize = Math.max(1, ws.clipSize);
+  const shell = ws.shellReload !== null;
+  if (shell) track.use("A-SHELL");
+  if (ws.refill) track.use("A-KOSCHEI");
+  const baseReload = shell ? shellReloadSeconds(ws, clipSize) : ws.refill ? refillSeconds(ws.refill, clipSize) : ws.reloadSeconds;
   let notFree = 1;
   for (const e of effects) {
-    if (e.effect.type === "reloadFree" && scoped(e)) notFree *= 1 - timed(e);
+    if (e.effect.type === "reloadFree" && scoped(e)) notFree *= 1 - classUptime(e.effect.uptime, track);
   }
-  const reloadSeconds = baseReload * Math.max(0, 1 + of("reloadTime", timed)) * notFree;
+  const reloadSeconds = (baseReload + (ws.refill ? 0 : ws.autoReloadDelay)) * notFree;
 
   const save = Math.max(0, Math.min(0.9, sum((e) => (e.effect.type === "ammoSaveChance" ? e.value : null))));
-  const shotsPerMag = magSize / (1 - save);
+  const shotsPerMag = clipSize / (1 - save);
   const finalBulletBonus = sum((e) => (e.effect.type === "finalBullet" ? e.value : null));
 
-  const reserves = weapon.ammoReserves * Math.max(0, 1 + of("ammoReserves"));
-  const totalAmmo = (magSize + reserves) * Math.max(0, 1 + of("totalAmmo"));
-
   return {
-    rateOfFire, magSize, shotsPerMag, reloadSeconds, finalBulletBonus,
-    totalShots: totalAmmo / (1 - save), magazines: totalAmmo / magSize, shellReload,
+    rateOfFire: ws.rateOfFire, magSize: clipSize, shotsPerMag, reloadSeconds, finalBulletBonus,
+    totalShots: (clipSize + ws.reserves) / (1 - save), magazines: (clipSize + ws.reserves) / clipSize, shellReload: shell,
   };
 }
 

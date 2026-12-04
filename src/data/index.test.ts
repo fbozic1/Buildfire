@@ -171,6 +171,9 @@ describe("weapon overrides", () => {
   });
   it("mark Whisper as unable to crit", () =>
     expect(gameData.weaponOverrides.find((o) => o.slug === "whisper")).toMatchObject({ noCrit: true, approximate: false }));
-  it("hold Tempest's average hip-fire damage", () =>
-    expect(gameData.weaponOverrides.find((o) => o.slug === "tempest")).toMatchObject({ damage: 19.175, approximate: false }));
+  it("leave Tempest's damage to the ramp computed from the game files", () => {
+    const tempest = gameData.weaponOverrides.find((o) => o.slug === "tempest");
+    expect(tempest).toMatchObject({ approximate: false });
+    expect(tempest).not.toHaveProperty("damage");
+  });
 });

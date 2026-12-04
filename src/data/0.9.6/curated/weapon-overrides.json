@@ -19,9 +19,8 @@
   },
   {
     "slug": "tempest",
-    "damage": 19.175,
     "approximate": false,
-    "note": "Hip fire ramps from 13 to 26 damage (+1 every 3 rounds); 19.175 is the average over a full 40-round magazine. The aimed beam is not counted.",
+    "note": "Hip fire ramps from ×1 to ×2 over 3 s of firing; the average over a magazine is computed. The aimed shot is not counted.",
     "source": "https://witchfire.wiki.gg/wiki/Tempest"
   },
   {

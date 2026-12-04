@@ -4,11 +4,18 @@ import type { TormentModifierKey } from "../data/schema";
 import { fireCycle } from "./cycle";
 import type { ActiveEffect } from "./resolve";
 import { bossTarget, enemyTarget, type Target } from "./target";
+import { DEFAULT_ATTRIBUTES } from "./defaults";
+import { playerStats } from "./stats";
 import { activeEffect, testWeapon, tracker } from "./test-helpers";
 import { effectiveHealth, timeToKill } from "./ttk";
 import type { Variant } from "./types";
+import { weaponStats } from "./weaponStats";
 
-const c = fireCycle(testWeapon(), "main", [], tracker());
+const gun = testWeapon();
+const c = fireCycle(weaponStats({
+  weapon: gun, game: undefined, override: null, mysterium: 0, role: "main", effects: [],
+  stats: playerStats(DEFAULT_ATTRIBUTES, gameData.game.stats, tracker()), values: gameData.game.values, track: tracker(),
+}), "main", [], tracker());
 describe("timeToKill", () => {
   it("counts shots and reloads from a full magazine", () => {
     expect(timeToKill(100, 12, c)).toEqual({ shots: 9, seconds: 0.8 });
