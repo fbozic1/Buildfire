@@ -1,0 +1,13 @@
+[
+  {
+    "Type": "BlueprintGeneratedClass",
+    "Name": "TestStunModifier_C"
+  },
+  {
+    "Type": "TestStunModifier_C",
+    "Name": "Default__TestStunModifier_C",
+    "Properties": {
+      "MultiplicationModifier": 2.0
+    }
+  }
+]

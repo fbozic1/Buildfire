@@ -1,0 +1,9 @@
+[
+  {
+    "Type": "TestTormentAbility_04_C",
+    "Name": "Default__TestTormentAbility_04_C",
+    "Properties": {
+      "StatusDamagePowerAdditiveModifier": 250.0
+    }
+  }
+]

@@ -1,0 +1,10 @@
+[
+  {
+    "Type": "CurveTable",
+    "Name": "TestCurveTable",
+    "Rows": {
+      "Test.Linear": { "InterpMode": "RCIM_Linear", "Keys": [{ "Time": 1.0, "Value": 10.0 }, { "Time": 3.0, "Value": 30.0 }] },
+      "Test.Constant": { "InterpMode": "RCIM_Constant", "Keys": [{ "Time": 1.0, "Value": 5.0 }] }
+    }
+  }
+]

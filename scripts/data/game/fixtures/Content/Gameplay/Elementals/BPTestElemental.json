@@ -1,0 +1,31 @@
+[
+  {
+    "Type": "BlueprintGeneratedClass",
+    "Name": "BPTestElemental_C"
+  },
+  {
+    "Type": "BPTestElemental_C",
+    "Name": "Default__BPTestElemental_C",
+    "Properties": {
+      "BaseStatusDurations": [
+        { "Key": "EDamageType::Air", "Value": 6.0 },
+        { "Key": "EDamageType::Water", "Value": 8.0 },
+        { "Key": "EDamageType::Earth", "Value": 5.0 }
+      ],
+      "BaseMajorStatusDurations": [
+        { "Key": "EDamageType::Fire", "Value": 7.0 },
+        { "Key": "EDamageType::Air", "Value": 4.0 },
+        { "Key": "EDamageType::Water", "Value": 3.0 },
+        { "Key": "EDamageType::Earth", "Value": 10.0 }
+      ],
+      "BaseBossStatusDurations": [
+        { "Key": "EDamageType::Air", "Value": 4.0 },
+        { "Key": "EDamageType::Water", "Value": 2.0 },
+        { "Key": "EDamageType::Earth", "Value": 15.0 }
+      ],
+      "BaseAirElectrocuteRange": 1500.0,
+      "BaseAirElectrocuteDamageModifier": 0.3,
+      "BaseEarthDamagePerSecond": 10.0
+    }
+  }
+]

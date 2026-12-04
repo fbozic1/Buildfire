@@ -1,0 +1,15 @@
+[
+  {
+    "Type": "BP_TestTormentManager_C",
+    "Name": "Default__BP_TestTormentManager_C",
+    "Properties": {
+      "RandomPortraitExclusionMap": [
+        { "Key": "WitchPortrait.12", "Value": { "Array": ["WitchPortrait.11"] } },
+        { "Key": "WitchPortrait.11", "Value": { "Array": ["WitchPortrait.12"] } },
+        { "Key": "WitchPortrait.20", "Value": { "Array": ["WitchPortrait.21"] } },
+        { "Key": "WitchPortrait.21", "Value": { "Array": ["WitchPortrait.20"] } },
+        { "Key": "WitchPortrait.99", "Value": { "Array": ["WitchPortrait.11"] } }
+      ]
+    }
+  }
+]

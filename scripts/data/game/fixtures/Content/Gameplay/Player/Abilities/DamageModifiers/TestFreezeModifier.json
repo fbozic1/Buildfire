@@ -1,0 +1,13 @@
+[
+  {
+    "Type": "BlueprintGeneratedClass",
+    "Name": "TestFreezeModifier_C"
+  },
+  {
+    "Type": "TestFreezeModifier_C",
+    "Name": "Default__TestFreezeModifier_C",
+    "Properties": {
+      "MultiplicationModifier": 1.5
+    }
+  }
+]

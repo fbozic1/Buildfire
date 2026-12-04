@@ -1,0 +1,14 @@
+[
+  {
+    "Type": "DataTable",
+    "Name": "PlayerStatData",
+    "Rows": {
+      "Stat.Main.TestAim": { "FleshWeight": 0.0, "MindWeight": 0.0, "BloodWeight": 0.0, "WitcheryWeight": 0.0, "ArsenalWeight": 0.4, "FaithWeight": 0.6, "bUseNormalizedCurve": true, "StatCurve": { "ObjectName": "CurveFloat'TestCurveA'", "ObjectPath": "Witchfire/Content/Gameplay/Player/Data/StatCurves/TestCurveA.0" }, "MinValue": 0.0, "MaxValue": 0.8 },
+      "Stat.Main.TestHandling": { "FleshWeight": 0.0, "MindWeight": 0.0, "BloodWeight": 0.5, "WitcheryWeight": 0.0, "ArsenalWeight": 0.5, "FaithWeight": 0.0, "bUseNormalizedCurve": true, "StatCurve": { "ObjectName": "CurveFloat'TestCurveA'", "ObjectPath": "Witchfire/Content/Gameplay/Player/Data/StatCurves/TestCurveA.0" }, "MinValue": 0.1, "MaxValue": 0.9 },
+      "Stat.Main.TestAmmo": { "FleshWeight": 0.0, "MindWeight": 0.0, "BloodWeight": 0.0, "WitcheryWeight": 0.0, "ArsenalWeight": 0.3, "FaithWeight": 0.0, "bUseNormalizedCurve": true, "StatCurve": { "ObjectName": "CurveFloat'TestCurveB'", "ObjectPath": "Witchfire/Content/Gameplay/Player/Data/StatCurves/TestCurveB.0" }, "MinValue": 0.0, "MaxValue": 1.0 },
+      "Stat.Main.TestRange": { "FleshWeight": 0.0, "MindWeight": 0.0, "BloodWeight": 0.0, "WitcheryWeight": 0.0, "ArsenalWeight": 1.0, "FaithWeight": 0.0, "bUseNormalizedCurve": false, "StatCurve": { "ObjectName": "CurveFloat'TestCurveB'", "ObjectPath": "Witchfire/Content/Gameplay/Player/Data/StatCurves/TestCurveB.0" }, "MinValue": 0.2, "MaxValue": 2.0 },
+      "Stat.Main.TestDuration": { "FleshWeight": 0.0, "MindWeight": 0.0, "BloodWeight": 0.0, "WitcheryWeight": 1.0, "ArsenalWeight": 0.0, "FaithWeight": 0.0, "bUseNormalizedCurve": true, "StatCurve": { "ObjectName": "CurveFloat'TestCurveA'", "ObjectPath": "Witchfire/Content/Gameplay/Player/Data/StatCurves/TestCurveA.0" }, "MinValue": 1.0, "MaxValue": 1.5 }
+
+    }
+  }
+]

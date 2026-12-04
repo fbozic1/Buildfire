@@ -1,0 +1,9 @@
+[
+  {
+    "Type": "TestTormentAbility_01_C",
+    "Name": "Default__TestTormentAbility_01_C",
+    "Properties": {
+      "DamageMultiplier": 1.7
+    }
+  }
+]

@@ -1,0 +1,19 @@
+[
+  {
+    "Type": "BPTestPlayer_C",
+    "Name": "BPTestPlayer_C",
+    "Properties": {
+      "SomethingElse": 1.0
+    }
+  },
+  {
+    "Type": "TestRandomComponent",
+    "Name": "RandomComponent",
+    "Properties": {
+      "BlessedAimChanceCurve": {
+        "ObjectName": "CurveFloat'TestChanceCurve'",
+        "ObjectPath": "Witchfire/Content/Gameplay/Player/Data/RandomComponentCurves/TestChanceCurve.0"
+      }
+    }
+  }
+]

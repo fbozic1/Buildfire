@@ -1,0 +1,9 @@
+[
+  {
+    "Type": "TestTormentEffect_02_C",
+    "Name": "Default__TestTormentEffect_02_C",
+    "Properties": {
+      "Modifiers": [{ "Magnitude": 0.9 }]
+    }
+  }
+]
