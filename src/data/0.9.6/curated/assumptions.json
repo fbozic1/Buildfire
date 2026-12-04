@@ -1,0 +1,466 @@
+[
+  {
+    "id": "A-WEAKSPOT",
+    "title": "Weak spot hits",
+    "explanation": "Share of hits that land on a weak spot.",
+    "value": 0.4,
+    "display": "40 %",
+    "adjustable": true,
+    "range": [
+      0,
+      1
+    ],
+    "status": "assumed",
+    "usedIn": "Crit chance",
+    "rationale": "A middle value between careless and perfect aim; set your own."
+  },
+  {
+    "id": "A-CRIT",
+    "title": "Crit multiplier",
+    "explanation": "A weapon's critical damage is a multiplier: 134 means ×1.34.",
+    "value": null,
+    "display": "critical damage ÷ 100",
+    "adjustable": false,
+    "status": "wiki",
+    "source": "https://witchfire.wiki.gg/wiki/Game_Mechanics#Critical_Hit",
+    "usedIn": "Crit damage",
+    "rationale": "The wiki's example: All-Seeing Eye deals 38, or 51 on a critical hit (38 × 1.34)."
+  },
+  {
+    "id": "A-BLESSED",
+    "title": "Base Blessed Aim",
+    "explanation": "Chance that a hit outside a weak spot counts as critical, before beads; beads add their listed bonus.",
+    "value": 0,
+    "display": "0 %",
+    "adjustable": true,
+    "range": [
+      0,
+      1
+    ],
+    "status": "assumed",
+    "usedIn": "Crit chance",
+    "rationale": "Faith and Arsenal raise it, but the wiki has no formula; enter the value from your stats screen."
+  },
+  {
+    "id": "A-STACK",
+    "title": "Bonus stacking",
+    "explanation": "Bonuses of the same category add up; different categories multiply.",
+    "value": null,
+    "display": "add within a category, multiply across",
+    "adjustable": false,
+    "status": "assumed",
+    "usedIn": "Damage per hit",
+    "rationale": "The wiki shows adding within a category (Accelerant with Pyrolysis is about +30 %); multiplying across categories is assumed."
+  },
+  {
+    "id": "A-UPTO",
+    "title": "\"Up to\" values",
+    "explanation": "When attributes are ignored, effects that grow with an attribute use their maximum.",
+    "value": null,
+    "display": "maximum",
+    "adjustable": false,
+    "status": "assumed",
+    "usedIn": "Torment builds",
+    "rationale": "Torment builds ignore your attributes, so they assume a fully grown bead."
+  },
+  {
+    "id": "A-RES",
+    "title": "Resistances",
+    "explanation": "Bullets are reduced by physical resistance, Decay by Earth and Shock chains by Air; status resistances shorten statuses.",
+    "value": null,
+    "display": "bullets use physical resistance",
+    "adjustable": false,
+    "status": "assumed",
+    "usedIn": "Damage per hit, statuses",
+    "rationale": "The wiki lists resistances per element and status but not how bullets with an element are treated."
+  },
+  {
+    "id": "A-T-RANGE",
+    "title": "Torment range penalty",
+    "explanation": "Damage factor for firearms outside the range a Torment allows; Close weapons count as close, all others as distant.",
+    "value": 0.5,
+    "display": "×0.5",
+    "adjustable": true,
+    "range": [
+      0,
+      1
+    ],
+    "status": "assumed",
+    "usedIn": "Torments III and IV",
+    "rationale": "The wiki only says \"normal damage only to close/distant enemies\"; the cut-off is about the reach of Close weapons."
+  },
+  {
+    "id": "A-FALLOFF",
+    "title": "No damage falloff",
+    "explanation": "Targets are within effective range, so there is no damage falloff and every shotgun pellet hits.",
+    "value": null,
+    "display": "target in effective range",
+    "adjustable": false,
+    "status": "assumed",
+    "usedIn": "Damage per hit",
+    "rationale": "The wiki has no falloff curves."
+  },
+  {
+    "id": "A-ROF",
+    "title": "Rate of fire",
+    "explanation": "The wiki's rate of fire is read as shots per second.",
+    "value": null,
+    "display": "shots per second",
+    "adjustable": false,
+    "status": "assumed",
+    "usedIn": "Fire cycle",
+    "rationale": "The wiki gives no unit."
+  },
+  {
+    "id": "A-RELOAD",
+    "title": "Reload",
+    "explanation": "Reload speed is the time of a full reload in seconds.",
+    "value": null,
+    "display": "seconds per full reload",
+    "adjustable": false,
+    "status": "assumed",
+    "usedIn": "Fire cycle",
+    "rationale": "The wiki gives no unit."
+  },
+  {
+    "id": "A-SHELL",
+    "title": "Shell-by-shell reload",
+    "explanation": "Shotguns and lever-action rifles with a reload speed under 1 load one shell at a time.",
+    "value": null,
+    "display": "reload speed × magazine",
+    "adjustable": false,
+    "status": "wiki",
+    "source": "https://witchfire.wiki.gg/wiki/Echo",
+    "usedIn": "Fire cycle",
+    "rationale": "Weapon pages give 0.6 s per shell for Echo, Judgment, Psychopomp and Nemesis."
+  },
+  {
+    "id": "A-HANDLING",
+    "title": "Weapon Handling",
+    "explanation": "Weapon Handling does not change reload time here.",
+    "value": null,
+    "display": "not counted",
+    "adjustable": false,
+    "status": "assumed",
+    "usedIn": "Fire cycle",
+    "rationale": "The wiki does not say how much it helps."
+  },
+  {
+    "id": "A-T-POWER",
+    "title": "\"Greatly increased\" status power",
+    "explanation": "Factor for status power in Torments that greatly increase it.",
+    "value": 2,
+    "display": "×2",
+    "adjustable": true,
+    "range": [
+      1,
+      5
+    ],
+    "status": "assumed",
+    "usedIn": "Torments V, VII and VIII",
+    "rationale": "Matches the strongest bead boost (Acute Ailment, ×2); the wiki gives no value."
+  },
+  {
+    "id": "A-UPTIME",
+    "title": "Status uptime",
+    "explanation": "Each status source has an uptime class; a duration factor d turns uptime u into 1 − (1 − u)^d.",
+    "value": null,
+    "display": "by source class",
+    "adjustable": false,
+    "status": "assumed",
+    "usedIn": "Statuses, conditional bonuses",
+    "rationale": "Spell and item charge is not time-based, so uptime cannot be computed from the wiki."
+  },
+  {
+    "id": "A-UPTIME-HIGH",
+    "title": "High uptime",
+    "explanation": "Uptime of sources that apply on most shots.",
+    "value": 0.75,
+    "display": "75 %",
+    "adjustable": true,
+    "range": [
+      0,
+      1
+    ],
+    "status": "assumed",
+    "usedIn": "Statuses, conditional bonuses",
+    "rationale": "Frequent, but not constant."
+  },
+  {
+    "id": "A-UPTIME-MEDIUM",
+    "title": "Medium uptime",
+    "explanation": "Uptime of sources that apply about half the time.",
+    "value": 0.5,
+    "display": "50 %",
+    "adjustable": true,
+    "range": [
+      0,
+      1
+    ],
+    "status": "assumed",
+    "usedIn": "Statuses, conditional bonuses",
+    "rationale": "A neutral middle value."
+  },
+  {
+    "id": "A-UPTIME-LOW",
+    "title": "Low uptime",
+    "explanation": "Uptime of sources that need a trigger such as a dash, a slide or a spell.",
+    "value": 0.25,
+    "display": "25 %",
+    "adjustable": true,
+    "range": [
+      0,
+      1
+    ],
+    "status": "assumed",
+    "usedIn": "Statuses, conditional bonuses",
+    "rationale": "Triggers are used between shots, not all the time."
+  },
+  {
+    "id": "A-UPTIME-RARE",
+    "title": "Rare uptime",
+    "explanation": "Uptime of sources that need a rare trigger.",
+    "value": 0.1,
+    "display": "10 %",
+    "adjustable": true,
+    "range": [
+      0,
+      1
+    ],
+    "status": "assumed",
+    "usedIn": "Statuses, conditional bonuses",
+    "rationale": "Rare triggers barely matter over a fight."
+  },
+  {
+    "id": "A-UPTIME-BURN",
+    "title": "Burn uptime",
+    "explanation": "Share of time the target burns; set it to replace the value from the build's sources.",
+    "value": null,
+    "display": "from sources",
+    "adjustable": true,
+    "range": [
+      0,
+      1
+    ],
+    "status": "assumed",
+    "usedIn": "Burn",
+    "rationale": "Lets you match what you see in game."
+  },
+  {
+    "id": "A-UPTIME-FREEZE",
+    "title": "Freeze uptime",
+    "explanation": "Share of time the target is frozen; set it to replace the value from the build's sources.",
+    "value": null,
+    "display": "from sources",
+    "adjustable": true,
+    "range": [
+      0,
+      1
+    ],
+    "status": "assumed",
+    "usedIn": "Freeze",
+    "rationale": "Lets you match what you see in game."
+  },
+  {
+    "id": "A-UPTIME-SHOCK",
+    "title": "Shock uptime",
+    "explanation": "Share of time the target is shocked; set it to replace the value from the build's sources.",
+    "value": null,
+    "display": "from sources",
+    "adjustable": true,
+    "range": [
+      0,
+      1
+    ],
+    "status": "assumed",
+    "usedIn": "Shock",
+    "rationale": "Lets you match what you see in game."
+  },
+  {
+    "id": "A-UPTIME-DECAY",
+    "title": "Decay uptime",
+    "explanation": "Share of time the target decays; set it to replace the value from the build's sources.",
+    "value": null,
+    "display": "from sources",
+    "adjustable": true,
+    "range": [
+      0,
+      1
+    ],
+    "status": "assumed",
+    "usedIn": "Decay",
+    "rationale": "Lets you match what you see in game."
+  },
+  {
+    "id": "A-UPTIME-STUN",
+    "title": "Stun uptime",
+    "explanation": "Share of time the target is hard-stunned and takes double damage.",
+    "value": 0,
+    "display": "0 %",
+    "adjustable": true,
+    "range": [
+      0,
+      1
+    ],
+    "status": "assumed",
+    "usedIn": "Stun",
+    "rationale": "The stun bar is too complex to model, so stun counts only when you set it."
+  },
+  {
+    "id": "A-STATUS-IND",
+    "title": "Independent statuses",
+    "explanation": "Statuses are treated as independent of each other.",
+    "value": null,
+    "display": "independent",
+    "adjustable": false,
+    "status": "assumed",
+    "usedIn": "Statuses",
+    "rationale": "The wiki gives no data on how often they overlap."
+  },
+  {
+    "id": "A-DECAY-TICK",
+    "title": "Decay tick rate",
+    "explanation": "Decay deals its tick damage this many times per second.",
+    "value": 5,
+    "display": "5 per second",
+    "adjustable": true,
+    "range": [
+      1,
+      10
+    ],
+    "status": "assumed",
+    "usedIn": "Decay",
+    "rationale": "All-Seeing Eye's 30 ticks at +50 % duration fit a 4 s Decay with 5 ticks per second."
+  },
+  {
+    "id": "A-SHOCK-BURN",
+    "title": "Shock with Burn",
+    "explanation": "Burn on a shocked target raises weapon damage (×2.3 on the Burn bonus), but its boost to Shock chains is not counted.",
+    "value": null,
+    "display": "chain boost not counted",
+    "adjustable": false,
+    "status": "assumed",
+    "usedIn": "Shock chains",
+    "rationale": "The wiki calls the chain formula approximate and inconsistent."
+  },
+  {
+    "id": "A-CROWD",
+    "title": "Crowd size",
+    "explanation": "A Crowd is the main target plus this many Minor enemies nearby.",
+    "value": 2,
+    "display": "2 extra Minor enemies",
+    "adjustable": true,
+    "range": [
+      0,
+      5
+    ],
+    "status": "assumed",
+    "usedIn": "Crowd target",
+    "rationale": "A small group is typical of combat encounters."
+  },
+  {
+    "id": "A-VARIANT",
+    "title": "Elite and Ascended health",
+    "explanation": "Elite and Ascended each double health; together they multiply to ×4.",
+    "value": null,
+    "display": "×2 each, ×4 together",
+    "adjustable": false,
+    "status": "assumed",
+    "usedIn": "Time to kill",
+    "rationale": "The wiki gives +100 % each and says they can combine, but not how."
+  },
+  {
+    "id": "A-GNOSIS-HP",
+    "title": "Enemy health",
+    "explanation": "Enemy health does not grow with Gnosis or World Corruption.",
+    "value": null,
+    "display": "fixed",
+    "adjustable": false,
+    "status": "assumed",
+    "usedIn": "Time to kill",
+    "rationale": "The wiki lists one health value per enemy."
+  },
+  {
+    "id": "A-T-HEALTH",
+    "title": "Torment health",
+    "explanation": "Factor for \"more health\"; \"less health\" divides by it.",
+    "value": 1.5,
+    "display": "×1.5 more, ÷1.5 less",
+    "adjustable": true,
+    "range": [
+      1,
+      3
+    ],
+    "status": "assumed",
+    "usedIn": "Torments VI and VII",
+    "rationale": "The wiki gives no value."
+  },
+  {
+    "id": "A-T1-SCOPE",
+    "title": "Torment ranged bonus",
+    "explanation": "Whether \"ranged non-spell attacks deal increased damage\" also boosts your firearms (1 = yes, 0 = no).",
+    "value": 1,
+    "display": "applies to you",
+    "adjustable": true,
+    "range": [
+      0,
+      1
+    ],
+    "status": "assumed",
+    "usedIn": "Torments I and III",
+    "rationale": "The wording covers everyone; the wiki's tip only talks about enemies."
+  },
+  {
+    "id": "A-T-DMG",
+    "title": "\"Increased damage\"",
+    "explanation": "Bonus for \"increased damage\" in Torment modifiers.",
+    "value": 0.25,
+    "display": "+25 %",
+    "adjustable": true,
+    "range": [
+      0,
+      1
+    ],
+    "status": "assumed",
+    "usedIn": "Torments I and III",
+    "rationale": "The wiki gives no value."
+  },
+  {
+    "id": "A-ROSARY-SLOTS",
+    "title": "Rosary slots",
+    "explanation": "Rosary slots for Gnosis 0 to VII: +1 at I, II, III and V.",
+    "value": null,
+    "display": "1 · 2 · 3 · 4 · 4 · 5 · 5 · 5",
+    "adjustable": false,
+    "status": "wiki",
+    "source": "https://witchfire.wiki.gg/wiki/Rosary",
+    "usedIn": "Beads",
+    "rationale": "The Rosary and Gnosis pages agree."
+  },
+  {
+    "id": "A-POWERFUL",
+    "title": "Powerful enemies",
+    "explanation": "Faithful and Familiar enemies are powerful, and so are other bosses with at least 1500 health; set 1 to count Elite and Ascended enemies too.",
+    "value": 0,
+    "display": "Faithful, Familiar, bosses",
+    "adjustable": true,
+    "range": [
+      0,
+      1
+    ],
+    "status": "assumed",
+    "usedIn": "Bonuses vs powerful enemies",
+    "rationale": "The Bead of Cain page names Faithful and Familiars; other bosses and variants are not mentioned."
+  },
+  {
+    "id": "A-TTK",
+    "title": "Time to kill",
+    "explanation": "Time to kill counts weapon hits only, starting with a full magazine; Decay and Shock chains are left out.",
+    "value": null,
+    "display": "weapon hits only",
+    "adjustable": false,
+    "status": "assumed",
+    "usedIn": "Time to kill",
+    "rationale": "Keeps the count exact and easy to check."
+  }
+]
