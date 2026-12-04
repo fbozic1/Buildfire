@@ -14,7 +14,14 @@
 
 - [ ] **1. Zapiši verziju igre.** Piše u glavnom izborniku igre ili u zadnjim patch notama na Steamu (npr. `0.9.6`).
 
-- [ ] **2. Preuzmi FModel** (besplatan alat otvorenog koda) s https://fmodel.app. Raspakiraj ga i pokreni `FModel.exe`. Ako Windows traži instalaciju .NET-a, instaliraj ono što ponudi.
+- [ ] **2. Preuzmi FModel** (besplatan alat otvorenog koda).
+  - Otvori <https://github.com/4sval/FModel/releases/latest> (na isto izdanje vodi i <https://fmodel.app>).
+  - Pod **Assets** preuzmi `FModel.zip` (oko 21 MB). Ne uzimaj „Source code (zip)“: to je izvorni kod sa `.slnx` datotekom, bez `FModel.exe`.
+  - Provjeri da je datoteka prava. U PowerShellu pokreni `Get-FileHash "$env:USERPROFILE\Downloads\FModel.zip" -Algorithm SHA256`. Rezultat mora biti jednak hashu (`sha256:…`) koji GitHub prikazuje uz `FModel.zip` pod Assets.
+  - Microsoft Defender ga može označiti kao `Program:Script/…!ml`. To je heuristika strojnog učenja. Ako se hash poklapa, datoteku smiješ vratiti iz karantene.
+  - Raspakiraj zip i pokreni `FModel.exe`.
+    - Ako Windows kaže „Windows je zaštitio vaše računalo“, odaberi *Više informacija* → *Svejedno pokreni*, jer program nije potpisan.
+    - Ako Windows traži instalaciju .NET-a, instaliraj ono što ponudi.
 
 - [ ] **3. Postavi igru.** Kod prvog pokretanja otvara se *Directory Selector* (kasnije ga nađeš u *Settings*).
   - Ako Witchfire nije prepoznat sam: *Add undetected game*, ime `Witchfire`, a putanja vodi do **glavne mape igre** (ne do mape `Paks`):
