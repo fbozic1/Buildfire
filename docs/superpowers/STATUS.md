@@ -5,6 +5,7 @@
 ## Gdje smo
 
 - **Dizajn je odobren:** [specs/2026-12-04-buildfire-design.md](specs/2026-12-04-buildfire-design.md)
+- **Plan faze 2 (engine) je napisan** i čeka pregled vlasnika. Vidi „Sljedeći koraci“.
 - **Faza 1 (temelji) je gotova i spojena u `main`** (4. 12. 2026.), prema [planu faze 1](plans/2026-12-04-buildfire-phase-1-foundations.md). Izvedena je Subagent-driven na grani `phase-1-foundations`: svaki task je pregledao zaseban reviewer, a cijelu granu na kraju završni reviewer. Svi nalazi koje je završni review tražio prije spajanja su ispravljeni i ponovno pregledani. Grana je nakon spajanja obrisana.
 - **Stanje na kraju faze 1:**
   - 119 testova prolazi, a typecheck i build su čisti.
@@ -17,15 +18,21 @@
 
 ## Sljedeći koraci
 
-1. **Faza 2, kad vlasnik kaže „nastavi“:** pokrenuti skill `writing-plans` za plan faze 2. Plan pokriva:
-   - engine i model izračuna (spec §6)
-   - registar pretpostavki (§6.9)
-   - stranicu „How it's calculated“ (§7.1)
-   - golden testove (§9)
-
-   Plan ide vlasniku na odobrenje, a nakon odobrenja vlasnik bira način izvođenja; u fazi 1 bio je Subagent-driven. U fazi 1 rad je išao na grani po fazi, spojenoj u `main` na kraju; izbor grane za fazu 2 potvrđuje se pri izvođenju.
-
-   Plan se oslanja na stvarni kod, prije svega na `src/data/schema.ts` i `src/data/0.9.6/`, i preuzima stavke iz odjeljka „Za sljedeće faze“ niže.
+1. **Plan faze 2 čeka pregled vlasnika.** Plan je napisan 4. 12. 2026. u [plans/2026-12-04-buildfire-phase-2-engine.md](plans/2026-12-04-buildfire-phase-2-engine.md) i commitan na `main`.
+   - **Što pokriva:**
+     - engine u `src/engine/`
+     - registar od 35 pretpostavki i kurirane hookove za beadove, arcana, spellove, predmete i Mysteria
+     - stranicu `#/math`
+     - oznake „in math“ i DPS stupac u Libraryju
+     - golden testove
+     - 10 taskova
+   - **Pri pregledu posebno provjeriti** odjeljak „Odluke plana“, s 15 odluka. Primjeri:
+     - A-POWERFUL bez Elite i Ascended, prema wikiju
+     - Mysterium i za spellove i predmete
+     - što se ne računa
+   - **Nakon pregleda** vlasnik bira način izvođenja: Subagent-driven (preporuka, kao u fazi 1) ili Native.
+   - **Grana:** prijedlog je `phase-2-engine`, spojena u `main` na kraju. Potvrđuje se pri izvođenju.
+   - Na drugom računalu nastavlja se istom rečenicom: „Učitaj memoriju i sesiju te skillove pa nastavi“. Vidi „Prelazak na drugo računalo“ niže.
 2. Faze 3–5 ići će jedna po jedna, svaka sa svojim planom nakon prethodne:
    - 3: planer
    - 4: optimizer i stranica Torments
@@ -130,3 +137,25 @@ Puni popis je u dizajnu, §5 (odluke iz razgovora) i §13 (prijedlozi koji se mo
 - **Odobrene skice:** `.superpowers/brainstorm/1246-1796386026/content/`, tj. `layout.html` (opcija A), `style.html` i `torments.html`. Mapa je izvan gita, a mockup server je ugašen.
 - **Wiki:** https://witchfire.wiki.gg. Cargo tablice: Weapons, Beads, Arcana, Spells, MagicalItems, MeleeWeapons, Enemy, Alchemy, Prophecies, Omens. Polja i posebnosti formata opisani su u planu faze 1, Task 4–6.
 - **CRLF se ne provjerava grepom**, nego naredbom `git show <rev>:<file> | tr -cd '\r' | wc -c`.
+
+## Prelazak na drugo računalo
+
+Projekt nema udaljeni repozitorij, a dio stanja nije u gitu. Zato se prenosi kao zip, bez `node_modules/` i `dist/`.
+
+- **Što zip mora sadržavati:**
+  - `.git/`, s poviješću i lokalnom git konfiguracijom: privremeni autor i `core.autocrlf=false`
+  - `.superpowers/`, s odobrenim skicama, koje nisu u gitu
+  - `.claude/skills/`
+  - sve ostale datoteke projekta
+- **Memorija Claude Codea** nije u projektu. Nalazi se u `%USERPROFILE%\.claude\projects\c--Projekti-Buildfire\memory\`, a ime mape izvedeno je iz putanje projekta.
+  - Na novom računalu projekt treba staviti na istu putanju, `C:\Projekti\Buildfire`.
+  - Projekt se jednom otvori s Claude Codeom, a zatim se `memory\` kopira u mapu koja se pojavi pod `%USERPROFILE%\.claude\projects\`.
+- **Sesija** (razgovor) je datoteka `<id>.jsonl` u istoj mapi. Nije potrebna, jer je trajno stanje u ovom dokumentu, u memoriji i u gitu. Ako se kopira, stari razgovor može se nastaviti preko `/resume`.
+- **Na novom računalu treba instalirati:**
+  - Node 26 i Git za Windows (s Git Bashom)
+  - VS Code s ekstenzijom Claude Code, uz prijavu istim računom
+- **Prije rada:**
+  1. Pokrenuti `npm ci`.
+  2. Pokrenuti `npm test`; očekivano je 119 testova.
+  3. Pokrenuti `git status`; stablo mora biti čisto.
+- **Ne pushati na GitHub** prije prepisivanja privremenog autora (vidi „Kasnije“).
