@@ -1,0 +1,18 @@
+import { GameDataSchema, type GameData } from "./schema";
+import meta from "./0.9.6/meta.json";
+import weapons from "./0.9.6/weapons.json";
+import beads from "./0.9.6/beads.json";
+import arcana from "./0.9.6/arcana.json";
+import spells from "./0.9.6/spells.json";
+import magicalItems from "./0.9.6/magical-items.json";
+import melee from "./0.9.6/melee.json";
+import enemies from "./0.9.6/enemies.json";
+import incense from "./0.9.6/incense.json";
+import prophecies from "./0.9.6/prophecies.json";
+import omens from "./0.9.6/omens.json";
+import gnosis from "./0.9.6/curated/gnosis.json";
+import torments from "./0.9.6/curated/torments.json";
+
+export const gameData: GameData = GameDataSchema.parse({
+  meta, weapons, beads, arcana, spells, magicalItems, melee, enemies, incense, prophecies, omens, gnosis, torments,
+});

@@ -1,0 +1,42 @@
+[
+  { "level": 0, "numeral": "0", "rosarySlots": 1, "prophecySlots": 0, "unlocks": [] },
+  {
+    "level": 1, "numeral": "I", "rosarySlots": 2, "prophecySlots": 0,
+    "unlocks": ["Soul Sigils", "Island of the Damned Witch Vault", "Hailstorm, Hangfire, Ice Stiletto, Lightning Bolt"]
+  },
+  {
+    "level": 2, "numeral": "II", "rosarySlots": 3, "prophecySlots": 0,
+    "unlocks": ["The Collector", "Basilisk, Duelist, Ricochet, Vulture"]
+  },
+  {
+    "level": 3, "numeral": "III", "rosarySlots": 4, "prophecySlots": 0,
+    "unlocks": [
+      "Profane Study (with the Profane Study Key)",
+      "World Corruption",
+      "Scarlet Coast and Velmorne Witch Vaults",
+      "Summoning of Fallen Preyers",
+      "All-Seeing Eye, Cornucopia, Nemesis"
+    ]
+  },
+  {
+    "level": 4, "numeral": "IV", "rosarySlots": 4, "prophecySlots": 3,
+    "unlocks": ["Prophecy rows 1, 4 and 7", "Prophecy Study", "The Wailing Tower", "Tempest, Scourge, Henbane"]
+  },
+  {
+    "level": 5, "numeral": "V", "rosarySlots": 5, "prophecySlots": 5,
+    "unlocks": [
+      "Prophecy rows 2 and 5",
+      "Torments I–V and Alpha",
+      "Irongate Castle Witch Vault",
+      "Absorbing Surges",
+      "Binding an additional Fallen Preyer"
+    ],
+    "notes": "Wiki pages disagree on rosary slots at this level; see assumption A-ROSARY-SLOTS."
+  },
+  {
+    "level": 6, "numeral": "VI", "rosarySlots": 5, "prophecySlots": 7,
+    "unlocks": ["Prophecy rows 3 and 6", "Torment VI", "Absorbing more Surges", "Binding an additional Fallen Preyer"],
+    "notes": "Wiki pages disagree on rosary slots at this level; see assumption A-ROSARY-SLOTS."
+  },
+  { "level": 7, "numeral": "VII", "rosarySlots": 5, "prophecySlots": 7, "unlocks": ["Torments VII and VIII"] }
+]

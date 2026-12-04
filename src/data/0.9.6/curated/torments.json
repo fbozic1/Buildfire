@@ -1,0 +1,283 @@
+[
+  {
+    "id": "i",
+    "name": "Torment I",
+    "gnosis": 5,
+    "regions": [
+      "Scarlet Coast"
+    ],
+    "firstReward": "Quickdraw Bead",
+    "modifiers": [
+      {
+        "text": "All ranged non-spell attacks deal increased damage",
+        "hook": "assumed",
+        "key": "rangedDamageUp"
+      }
+    ],
+    "randomModifierCount": 0,
+    "tips": [
+      "Close-range weapons can make enemies switch from ranged to melee attacks."
+    ]
+  },
+  {
+    "id": "ii",
+    "name": "Torment II",
+    "gnosis": 5,
+    "regions": [
+      "Scarlet Coast",
+      "Velmorne"
+    ],
+    "firstReward": "Buckler",
+    "modifiers": [
+      {
+        "text": "All melee attacks deal increased damage",
+        "hook": "not-in-math",
+        "key": null
+      },
+      {
+        "text": "Minimap is disabled",
+        "hook": "not-in-math",
+        "key": null
+      }
+    ],
+    "randomModifierCount": 0,
+    "tips": [
+      "The map still works while the minimap is off.",
+      "Melee damage is dangerous; a close-range shotgun-type weapon helps."
+    ]
+  },
+  {
+    "id": "iii",
+    "name": "Torment III",
+    "gnosis": 5,
+    "regions": [
+      "Irongate Castle",
+      "Velmorne"
+    ],
+    "firstReward": "Adrenaline Bead",
+    "modifiers": [
+      {
+        "text": "All ranged non-spell attacks deal increased damage",
+        "hook": "assumed",
+        "key": "rangedDamageUp"
+      },
+      {
+        "text": "Melee attacks and spells regenerate much slower",
+        "hook": "not-in-math",
+        "key": null
+      },
+      {
+        "text": "Firearms deal normal damage only to close enemies",
+        "hook": "assumed",
+        "key": "rangeRuleClose"
+      }
+    ],
+    "randomModifierCount": 0,
+    "tips": [
+      "Fatum and Rotweaver are very effective.",
+      "Yew is suggested."
+    ]
+  },
+  {
+    "id": "iv",
+    "name": "Torment IV",
+    "gnosis": 5,
+    "regions": [
+      "Irongate Castle",
+      "Witch Mountain"
+    ],
+    "firstReward": "Biting Tongue",
+    "modifiers": [
+      {
+        "text": "Killed enemies explode with three homing Decay bombs",
+        "hook": "not-in-math",
+        "key": null
+      },
+      {
+        "text": "A magical storm randomly applies Shock to everyone",
+        "hook": "not-in-math",
+        "key": null
+      },
+      {
+        "text": "Only Critical Hits inflict damage",
+        "hook": "in-math",
+        "key": "critOnly"
+      },
+      {
+        "text": "Firearms deal normal damage only to distant enemies",
+        "hook": "assumed",
+        "key": "rangeRuleFar"
+      }
+    ],
+    "randomModifierCount": 0,
+    "tips": [
+      "Ailment Immunity Bead cancels the storm and the Decay bombs.",
+      "Blessed Aim works with the crit-only rule.",
+      "Protective Devices are not affected by Torment modifiers."
+    ]
+  },
+  {
+    "id": "v",
+    "name": "Torment V",
+    "gnosis": 5,
+    "regions": [
+      "Velmorne"
+    ],
+    "firstReward": "Static Ring",
+    "modifiers": [
+      {
+        "text": "Freeze power is greatly increased. All enemy attacks apply Freeze",
+        "hook": "assumed",
+        "key": "freezePowerUp"
+      },
+      {
+        "text": "Decay power is greatly increased. All enemy attacks apply Decay",
+        "hook": "assumed",
+        "key": "decayPowerUp"
+      },
+      {
+        "text": "All combat areas are maximum danger tier",
+        "hook": "not-in-math",
+        "key": null
+      },
+      {
+        "text": "Increased number of Elite or Ascended enemies",
+        "hook": "not-in-math",
+        "key": null
+      }
+    ],
+    "randomModifierCount": 0,
+    "tips": [
+      "Ailment Immunity Bead cancels the first two modifiers.",
+      "All-Seeing Eye and Rotweaver (Decay) and Fatum (Freeze) are good for clearing.",
+      "Yew is suggested."
+    ]
+  },
+  {
+    "id": "vi",
+    "name": "Torment VI",
+    "gnosis": 6,
+    "regions": [
+      "Irongate Castle",
+      "Velmorne"
+    ],
+    "firstReward": "Tribunal",
+    "modifiers": [
+      {
+        "text": "Killed enemies explode",
+        "hook": "not-in-math",
+        "key": null
+      },
+      {
+        "text": "Everyone has less health",
+        "hook": "assumed",
+        "key": "healthDown"
+      },
+      {
+        "text": "Enemies cannot be knocked back or stunned",
+        "hook": "in-math",
+        "key": "noStun"
+      },
+      {
+        "text": "Weapons cannot deal Critical Hits",
+        "hook": "in-math",
+        "key": "noCrits"
+      }
+    ],
+    "randomModifierCount": 0,
+    "tips": [
+      "Stay at medium to far range.",
+      "Hangfire and Ricochet are suggested; Echo, Angelus, Freeze and Yew are also mentioned."
+    ]
+  },
+  {
+    "id": "vii",
+    "name": "Torment VII",
+    "gnosis": 7,
+    "regions": [
+      "Velmorne",
+      "Marshland"
+    ],
+    "firstReward": "Winter Nail",
+    "modifiers": [
+      {
+        "text": "Burn power is greatly increased. All enemy attacks apply Burn",
+        "hook": "assumed",
+        "key": "burnPowerUp"
+      },
+      {
+        "text": "Everyone has more health",
+        "hook": "assumed",
+        "key": "healthUp"
+      },
+      {
+        "text": "Every ten kills, a random enemy spawns nearby",
+        "hook": "not-in-math",
+        "key": null
+      },
+      {
+        "text": "The witch's magic periodically heals enemies",
+        "hook": "not-in-math",
+        "key": null
+      },
+      {
+        "text": "No ammo chests or drops from enemies",
+        "hook": "in-math",
+        "key": "noAmmoDrops"
+      }
+    ],
+    "randomModifierCount": 0,
+    "tips": [
+      "Ammo Preservation Bead with Ammo Reserves Bead I helps.",
+      "Burst damage is preferred.",
+      "Burning Stake, Torch Turrets and Standard and Demonic Ammo Packs help."
+    ]
+  },
+  {
+    "id": "viii",
+    "name": "Torment VIII",
+    "gnosis": 7,
+    "regions": [
+      "Scarlet Coast",
+      "Marshland"
+    ],
+    "firstReward": "Heart Eater",
+    "modifiers": [
+      {
+        "text": "Shock power is greatly increased. All enemy attacks apply Shock",
+        "hook": "assumed",
+        "key": "shockPowerUp"
+      },
+      {
+        "text": "Bleed slowly while below full health",
+        "hook": "not-in-math",
+        "key": null
+      },
+      {
+        "text": "All combat areas are maximum danger tier",
+        "hook": "not-in-math",
+        "key": null
+      }
+    ],
+    "randomModifierCount": 0,
+    "tips": [
+      "Painful Recharge with Conjurer Incense gives healing via bleed.",
+      "Bloodthirst Incense helps with a small-magazine weapon.",
+      "Ailment Immunity Bead removes the first modifier's downside."
+    ]
+  },
+  {
+    "id": "alpha",
+    "name": "Torment Alpha",
+    "gnosis": 5,
+    "regions": [
+      "Irongate Castle",
+      "Velmorne",
+      "Witch Mountain"
+    ],
+    "firstReward": null,
+    "modifiers": [],
+    "randomModifierCount": 3,
+    "tips": []
+  }
+]

@@ -173,3 +173,61 @@ export const DataMetaSchema = z.object({
   counts: z.record(z.string(), z.number().int().nonnegative()),
 });
 export type DataMeta = z.infer<typeof DataMetaSchema>;
+
+// Curated data (Gnosis levels and Torments) and the full game-data bundle.
+
+export const GnosisLevelSchema = z.object({
+  level: z.number().int().min(0).max(7),
+  numeral: z.enum(["0", "I", "II", "III", "IV", "V", "VI", "VII"]),
+  rosarySlots: z.number().int().min(1).max(5),
+  prophecySlots: z.number().int().min(0).max(7),
+  unlocks: z.array(z.string().min(1)),
+  notes: z.string().optional(),
+});
+export type GnosisLevel = z.infer<typeof GnosisLevelSchema>;
+
+export const TormentModifierKeySchema = z.enum([
+  "rangedDamageUp", "rangeRuleClose", "rangeRuleFar", "critOnly", "noCrits", "noStun", "noAmmoDrops",
+  "healthUp", "healthDown", "freezePowerUp", "decayPowerUp", "burnPowerUp", "shockPowerUp",
+]);
+export type TormentModifierKey = z.infer<typeof TormentModifierKeySchema>;
+
+export const TormentModifierSchema = z
+  .object({
+    text: z.string().min(1),
+    hook: z.enum(["in-math", "assumed", "not-in-math"]),
+    key: TormentModifierKeySchema.nullable(),
+  })
+  .refine((m) => (m.key === null) === (m.hook === "not-in-math"), {
+    message: "key must be null exactly when hook is not-in-math",
+  });
+export type TormentModifier = z.infer<typeof TormentModifierSchema>;
+
+export const TormentSchema = z.object({
+  id: z.enum(["i", "ii", "iii", "iv", "v", "vi", "vii", "viii", "alpha"]),
+  name: z.string().min(1),
+  gnosis: z.number().int().min(5).max(7),
+  regions: z.array(z.string().min(1)).min(1),
+  firstReward: z.string().min(1).nullable(),
+  modifiers: z.array(TormentModifierSchema),
+  randomModifierCount: z.number().int().min(0),
+  tips: z.array(z.string().min(1)),
+});
+export type Torment = z.infer<typeof TormentSchema>;
+
+export const GameDataSchema = z.object({
+  meta: DataMetaSchema,
+  weapons: z.array(WeaponSchema),
+  beads: z.array(BeadSchema),
+  arcana: z.array(ArcanumSchema),
+  spells: z.array(SpellSchema),
+  magicalItems: z.array(MagicalItemSchema),
+  melee: z.array(MeleeWeaponSchema),
+  enemies: z.array(EnemySchema),
+  incense: z.array(IncenseSchema),
+  prophecies: z.array(ProphecySchema),
+  omens: z.array(OmenSchema),
+  gnosis: z.array(GnosisLevelSchema).length(8),
+  torments: z.array(TormentSchema).length(9),
+});
+export type GameData = z.infer<typeof GameDataSchema>;
