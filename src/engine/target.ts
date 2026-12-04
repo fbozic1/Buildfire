@@ -60,9 +60,9 @@ export function bossTarget(): Target {
   };
 }
 
-const wikiType = (rank: Rank, health: number): EnemyType =>
-  rank === "Minor" ? "Minor" : rank === "Major" ? "Major" : rank === "Faithful" ? "Miniboss"
-  : rank === "Familiar" ? "Boss" : health >= 1500 ? "Miniboss" : "Major";
+// Plan decision 8: type of an enemy without game data, from its wiki rank ("Other" is Major).
+const wikiType = (rank: Rank): EnemyType =>
+  rank === "Minor" ? "Minor" : rank === "Faithful" ? "Miniboss" : rank === "Familiar" ? "Boss" : "Major";
 
 /** Percent resistances: bullets and elements from `resistances`, statuses from `statusResistances`. */
 function gameResistances(g: GameEnemy, wiki: Resistances): Resistances {
@@ -96,7 +96,7 @@ export function enemyTarget(
   }
   track.use("A-RES");
   const game = index.gameEnemies.get(slug);
-  const type = game?.type ?? wikiType(enemy.rank, enemy.health);
+  const type = game?.type ?? wikiType(enemy.rank);
   return {
     kind: "enemy", slug, label: slug, rank: enemy.rank, type, health: game?.health ?? enemy.health,
     powerful: isPowerful(type), weakSpot: game ? weakSpotOf(game.sections) : STANDARD_WEAK_SPOT,

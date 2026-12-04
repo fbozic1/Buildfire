@@ -44,6 +44,10 @@ describe("targets", () => {
     const data = { ...gameData, game: { ...gameData.game, enemies: [] } };
     expect(enemyTarget("anointer", "normal", data, tracker(), [])).toMatchObject({ type: "Miniboss", weakSpot: STANDARD_WEAK_SPOT, powerful: true });
   });
+  it("treats a wiki Other enemy without game data as a non-powerful Major", () => {
+    const data = { ...gameData, game: { ...gameData.game, enemies: [] } };
+    expect(enemyTarget("stone-golem", "normal", data, tracker(), [])).toMatchObject({ rank: "Other", type: "Major", powerful: false, durationRow: "major" });
+  });
   it("falls back to normal for variants an enemy lacks", () => {
     const warnings: EngineWarning[] = [];
     expect(enemyTarget("widow", "elite", gameData, tracker(), warnings)!.variant).toBe("normal");
