@@ -24,7 +24,7 @@
     "status": "assumed",
     "source": "https://witchfire.wiki.gg/wiki/Game_Mechanics#Critical_Hit",
     "usedIn": "Crit damage",
-    "rationale": "The numbers are in the game files: each enemy's weak spots (BoneModifierComponent sections, CriticalInfo BaseDamageMultiplier and CriticalDamageMultiplier) and each weapon's CriticalSectionMultiplier and CriticalDamageMultiplier (Archetypes); how they combine is assumed. On the standard weak spot (1 and 1.2) the rule gives the wiki's crit percentage for every weapon and the wiki's example: All-Seeing Eye deals 38, or 51 on a critical hit (38 × 1.34). In-game test G1."
+    "rationale": "The numbers are in the game files: each enemy's weak spots (BoneModifierComponent sections, CriticalInfo BaseDamageMultiplier and CriticalDamageMultiplier) and each weapon's CriticalSectionMultiplier and CriticalDamageMultiplier (Archetypes); how they combine is assumed. On the standard weak spot (1 and 1.2) the rule gives the wiki's crit percentage for every weapon that can crit and the wiki's example: All-Seeing Eye deals 38, or 51 on a critical hit (38 × 1.34). In-game test G1."
   },
   {
     "id": "A-BLESSED",
@@ -55,7 +55,7 @@
   {
     "id": "A-STACK",
     "title": "Bonus stacking",
-    "explanation": "Bonuses in one game pool or stage add up, and the pools and stages multiply; Freeze, Stun and the other PostAdd bonuses share one stage.",
+    "explanation": "Bonuses in one stage add up, except bonuses on the current BaseDamage (Health Sacrifice, Empty of Magic, Elemental Firepower, Revenge), which each multiply. Stages multiply. Freeze and Stun share a stage, so they give ×2.5.",
     "value": null,
     "display": "game stages; Freeze and Stun add up",
     "adjustable": false,
@@ -103,7 +103,7 @@
   {
     "id": "A-FALLOFF",
     "title": "Damage falloff",
-    "explanation": "At a set distance a weapon deals full damage up to its aimed full-damage range, then drops linearly over its falloff range to its floor (5 % or 10 % of the damage), which holds up to the cut-off range (100 m); nothing lands beyond it. Without a set distance each weapon is measured within its full-damage range.",
+    "explanation": "At a set distance a weapon deals full damage up to its aimed full-damage range, then drops linearly over its falloff range to its floor (5 % or 10 % of the damage), which holds up to the cut-off range (100 m); nothing lands beyond it. Without a set distance each weapon is measured within its full-damage range, except under Torment IV, where the default distance is 18 m and a weapon is not inside its own full-damage range.",
     "value": null,
     "display": "linear drop to the weapon's floor",
     "adjustable": false,

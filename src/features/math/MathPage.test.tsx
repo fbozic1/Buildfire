@@ -7,11 +7,42 @@ import { MathPage } from "./MathPage";
 const renderPage = () => render(<MemoryRouter><MathPage /></MemoryRouter>);
 
 describe("MathPage", () => {
-  it("shows the formulas", () => {
+  it("shows the formulas and the section headings", () => {
     renderPage();
     expect(screen.getByRole("heading", { level: 1, name: "How it's calculated" })).toBeInTheDocument();
-    for (const f of ["E_hit = D × crit × bonuses × (1 − resistance) × range × status", "uptime = 1 − (1 − u)^d",
+    for (const f of ["E_hit = D × bonuses × crit × status × resistance × falloff × Torment",
+      "weak spot = base × (1 + (multiplier − 1) × weapon factor)", "uptime = 1 − (1 − u)^d",
       "Decay tick with Burn = tick × (1 + Burn) × 1.5"]) expect(screen.getByText(f)).toBeInTheDocument();
+    for (const h of ["Damage per hit", "Critical hits", "Attributes", "Distance", "Fire cycle", "Status effects", "Targets", "Torments"]) {
+      expect(screen.getByRole("heading", { level: 2, name: h })).toBeInTheDocument();
+    }
+    expect(screen.getByText(/Numbers come from the game's files, from the Witchfire Wiki/)).toBeInTheDocument();
+  });
+
+  it("explains stages, crit, distance and the 18 m rule with numbers from the data", () => {
+    renderPage();
+    expect(screen.getByText(/so together they give/)).toHaveTextContent("×2.5");
+    expect(screen.getByText(/The standard weak spot has a base/)).toHaveTextContent("×1.34");
+    expect(screen.getByText(/Torment IV evaluates every weapon at 18 m/)).toBeInTheDocument();
+    expect(screen.getByText(/aimed range is the hip-fire range × the weapon's optics multiplier/)).toBeInTheDocument();
+    expect(screen.getByText(/Torment III and IV judge range/)).toHaveTextContent("18 m");
+  });
+
+  it("shows the attribute stats and the status durations from the game data", () => {
+    renderPage();
+    const stats = within(screen.getByRole("table", { name: "Attribute stats" }));
+    expect(stats.getByText("Elemental Duration")).toBeInTheDocument();
+    expect(screen.getByText(/Blessed Aim chance runs from 0 to 35 %/)).toBeInTheDocument();
+    const dur = screen.getByRole("table", { name: "Status durations by rank" });
+    const freeze = within(dur).getAllByRole("row").find((r) => within(r).queryByText("Freeze"))!;
+    expect(within(freeze).getAllByRole("cell").map((c) => c.textContent)).toEqual(["Freeze", "8 s", "3 s", "2 s"]);
+    const burn = within(dur).getAllByRole("row").find((r) => within(r).queryByText("Burn"))!;
+    expect(within(burn).getAllByRole("cell").map((c) => c.textContent)).toEqual(["Burn", "—", "7 s", "—"]);
+  });
+
+  it("describes torments from the data", () => {
+    renderPage();
+    expect(screen.getByText(/Torment I multiplies ranged damage by 1.5/)).toHaveTextContent("health ×2 and ×0.5");
   });
 
   it("lists every assumption with its default and status", () => {
@@ -23,6 +54,8 @@ describe("MathPage", () => {
     expect(within(weakspot).getByText("assumed")).toBeInTheDocument();
     const crit = rows.find((r) => within(r).queryByText("A-CRIT"))!;
     expect(within(crit).getByRole("link", { name: "assumed" })).toHaveAttribute("href", "https://witchfire.wiki.gg/wiki/Game_Mechanics#Critical_Hit");
+    for (const id of ["A-ATTR-INPUT", "A-MAXAMMO", "A-ADS-RANGE"]) expect(within(rows.find((r) => within(r).queryByText(id))!).getByText("assumed")).toBeInTheDocument();
+    expect(rows.some((r) => within(r).queryByText("game-files"))).toBe(true);
   });
 
   it("states the role metrics and the ailment power values", () => {
@@ -47,7 +80,7 @@ describe("MathPage", () => {
     expect(screen.getByText(/Decay ticks/)).toHaveTextContent("Decay ticks 5 times per second (A-DECAY-TICK),");
     expect(screen.getByText(/where Shock chains and crowd hits land/)).toHaveTextContent(
       "A Crowd is the main target plus 2 extra Minor enemies (A-CROWD), where Shock chains and crowd hits land. " +
-      "A Boss is one Familiar-rank enemy and counts as powerful.");
-    expect(screen.getByText("Attribute effects on stats, except the base Blessed Aim you enter")).toBeInTheDocument();
+      "A Boss is one Boss-type enemy and counts as powerful.");
+    expect(screen.getByText("Direct spell damage")).toBeInTheDocument();
   });
 });

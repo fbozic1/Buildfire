@@ -1,8 +1,10 @@
 import { gameData } from "../../data";
+import { STANDARD_WEAK_SPOT, sectionMultiplier } from "../../engine";
 import type { Assumption } from "../../data/schema";
 import styles from "./MathPage.module.css";
 
 const fmt = (n: number) => String(n);
+const round2 = (n: number) => fmt(Math.round(n * 100) / 100);
 const pct = (n: number) => `${fmt(Math.round(n * 1000) / 10)} %`;
 
 function Formula({ children }: { children: string }) {
@@ -29,6 +31,21 @@ function assumptionValue(id: string): number {
   return gameData.assumptions.find((a) => a.id === id)?.value ?? 0;
 }
 
+const STAT_ROWS = [
+  ["blessedAim", "Blessed Aim"],
+  ["weaponHandling", "Weapon Handling"],
+  ["ammoReserves", "Ammo Reserves"],
+  ["weaponRange", "Weapon Range"],
+  ["elementalDuration", "Elemental Duration"],
+] as const;
+const ATTRIBUTES = ["Flesh", "Blood", "Mind", "Witchery", "Arsenal", "Faith"] as const;
+const RANKS = [["normal", "Normal"], ["major", "Major"], ["boss", "Boss"]] as const;
+const STATUS_ROWS = [["shock", "Shock"], ["freeze", "Freeze"], ["decay", "Decay"], ["burn", "Burn"]] as const;
+
+function weightsText(weights: Record<string, number>): string {
+  return ATTRIBUTES.filter((k) => (weights[k] ?? 0) > 0).map((k) => `${k} ${fmt(weights[k] ?? 0)}`).join(" + ");
+}
+
 function StatusCell({ a }: { a: Assumption }) {
   const cls = `${styles.status} ${a.status === "assumed" ? styles.statusAssumed : a.status === "wiki" ? styles.statusWiki : ""}`;
   return a.source ? (
@@ -42,39 +59,97 @@ function StatusCell({ a }: { a: Assumption }) {
 
 export function MathPage() {
   const { burn, shock, combos } = gameData.elements;
-  const { freeze, stun } = gameData.game.statuses;
+  const { freeze, stun, durations } = gameData.game.statuses;
+  const { stats, torments } = gameData.game;
   const powerBead = ailmentPowerBonus("ailment-power-bead-i");
   const acuteBead = ailmentPowerBonus("acute-ailment-bead");
   const fatumChain = weaponShockChain("fatum");
   const decayTicks = assumptionValue("A-DECAY-TICK");
   const crowdExtra = assumptionValue("A-CROWD");
+  const sharedStage = freeze.damageTakenMultiplier + stun.damageTakenMultiplier - 1;
+  const allSeeingEye = round2(sectionMultiplier(STANDARD_WEAK_SPOT, 1.7));
+  const blessedMax = stats.blessedAimChance.curve.keys.find((k) => k.time === stats.blessedAim.max)?.value ?? 0;
+  const echo = gameData.game.weapons.find((w) => w.slug === "echo");
+  const echoAimed = echo ? Math.round(echo.baseRangeM.min * echo.opticsMultiplier * 10) / 10 : 0;
+  const echoFloor = echo ? pct(echo.falloffValue) : "";
 
   return (
     <section className={styles.page}>
       <h1 className={styles.title}>How it's calculated</h1>
       <p className={styles.lead}>
-        Every number comes from the Witchfire Wiki or from an assumption listed below. The same build always gives the same result.
+        Numbers come from the game's files, from the Witchfire Wiki, or from an assumption listed below. The same build always gives the same result.
       </p>
 
       <h2 className={styles.heading}>Damage per hit</h2>
-      <Formula>E_hit = D × crit × bonuses × (1 − resistance) × range × status</Formula>
+      <Formula>E_hit = D × bonuses × crit × status × resistance × falloff × Torment</Formula>
       <p className={styles.text}>
-        E_hit is the expected damage of one shot. D is the weapon's damage from the wiki, or an adjusted value for a few special fire modes, such as Tempest's average hip-fire damage. Resistance, range and status come from the target and the build.
+        E_hit is the expected damage of one shot. D is the weapon's damage, and the game applies the rest in stages, in this order:
+      </p>
+      <ol className={styles.list}>
+        <li>Base damage × damage falloff at the distance</li>
+        <li>BaseDamage bonuses from the base value (they add up)</li>
+        <li>BaseDamage bonuses from the current value: Health Sacrifice, Empty of Magic, Elemental Firepower, Revenge (each one multiplies)</li>
+        <li>WeaponPower bonuses (they add up)</li>
+        <li>Crit: weak spot and Blessed Aim, with bonuses to the critical damage multiplier</li>
+        <li>PreAdd bonuses, such as against powerful enemies (they add up)</li>
+        <li>PostAdd bonuses: Freeze, Stun, Blindfire, Anti-Element, Cleansing Fire (they add up)</li>
+        <li>Elements: Burn and the bonuses against burning or frozen enemies</li>
+        <li>Torment I</li>
+        <li>Target resistance</li>
+        <li>The range rule of Torment III and IV</li>
+      </ol>
+      <p className={styles.text}>
+        Bonuses in one stage add up, and the stages multiply (A-STACK). Freeze and Stun share a stage, so together they give ×{fmt(sharedStage)}.
       </p>
 
       <h2 className={styles.heading}>Critical hits</h2>
-      <Formula>crit = (1 − w)(1 − b) × n + w × c + (1 − w) × b × c × (1 + h)</Formula>
+      <Formula>weak spot = base × (1 + (multiplier − 1) × weapon factor)</Formula>
       <p className={styles.text}>
-        w is the share of your hits that land on a weak spot, b is the Blessed Aim chance, c is the critical damage multiplier, n is the normal-hit multiplier of 1, and h is the extra bonus that Blessed Hits Bead gives to Blessed Aim crits.
+        The standard weak spot has a base of {fmt(STANDARD_WEAK_SPOT.base)} and a multiplier of {fmt(STANDARD_WEAK_SPOT.crit)}, and most enemies have one. With All-Seeing Eye, whose weapon factor is 1.7, a critical hit therefore deals ×{allSeeingEye}. Enemies with other weak spots use their own numbers.
       </p>
       <p className={styles.text}>
-        On Torment IV only critical hits deal damage, so the normal-hit term is 0. On Torment VI weapons cannot crit, so crit is 1.
+        Hits on the weak spot and Blessed Aim crits both land on the enemy's main weak spot. A share of your hits is assumed to land there (A-WEAKSPOT), and Blessed Aim adds its own chance on top.
+      </p>
+      <p className={styles.text}>
+        On Torment IV only critical hits deal damage. On Torment VI weapons cannot crit.
       </p>
 
-      <h2 className={styles.heading}>Bonuses</h2>
-      <Formula>bonuses = Π (1 + Σ bonuses of one category)</Formula>
+      <h2 className={styles.heading}>Attributes</h2>
       <p className={styles.text}>
-        Bonuses inside one category add up, and the categories multiply each other. Bonuses that only apply to critical or non-critical hits sit inside crit.
+        Each stat is a weighted sum of your attributes, run through the game's curve (A-ATTR-INPUT). Blessed Aim chance runs from 0 to {pct(blessedMax)}.
+      </p>
+      <div className={styles.tableWrap}>
+        <table aria-label="Attribute stats" className={styles.table}>
+          <thead>
+            <tr>
+              <th scope="col">Stat</th>
+              <th scope="col">Weights</th>
+              <th scope="col">Range</th>
+            </tr>
+          </thead>
+          <tbody>
+            {STAT_ROWS.map(([key, label]) => (
+              <tr key={key}>
+                <td>{label}</td>
+                <td className="num">{weightsText(stats[key].weights)}</td>
+                <td className="num">{fmt(stats[key].min)} to {fmt(stats[key].max)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <h2 className={styles.heading}>Distance</h2>
+      <p className={styles.text}>
+        With no distance set, each weapon is measured inside its own full-damage range, so there is no falloff. With a distance set, every weapon is measured at that distance.
+      </p>
+      <Formula>falloff = 1 at or inside the aimed range, then a straight line down to the weapon's floor over its falloff range</Formula>
+      <p className={styles.text}>
+        The aimed range is the hip-fire range × the weapon's optics multiplier (A-ADS-RANGE). Nothing lands beyond the cut-off range.
+      </p>
+      <p className={styles.text}>
+        Torment III and IV judge range at {fmt(torments.rangeRuleM)} m. With no distance set, Torment IV evaluates every weapon at {fmt(torments.rangeRuleM)} m, so close-range weapons are on their falloff floor there
+        {echo ? ` (Echo: aimed range ${fmt(echoAimed)} m, floor ${echoFloor})` : ""}.
       </p>
 
       <h2 className={styles.heading}>Fire cycle</h2>
@@ -82,7 +157,10 @@ export function MathPage() {
       <Formula>sustained DPS = (magazine + final bullet bonus) × E_hit ÷ (magazine ÷ fire rate + reload)</Formula>
       <Formula>ammo per load = (magazine + reserves) × E_hit</Formula>
       <p className={styles.text}>
-        Burst DPS ignores reloading, and sustained DPS includes one reload per magazine. Ammo per load is the total damage you can deal before you run dry. Shotguns and lever-action rifles with a reload speed under 1 load one shell at a time, so their reload is reload speed × magazine.
+        Burst DPS ignores reloading, and sustained DPS includes one reload per magazine. Ammo per load is the total damage you can deal before you run dry.
+      </p>
+      <p className={styles.text}>
+        A shell reload is a chain of the game's animations: the start, one shell for each remaining round, and the last shell. Each animation is sped up so that one shell takes the weapon's reload time (A-SHELL). Koschei has no reload. It refills itself after a short pause in firing, loading faster the longer it goes (A-KOSCHEI). Weapons with an automatic reload delay wait that long before reloading on their own.
       </p>
       <Formula>DPS = hit DPS × (1 + chain share) + Decay DPS + crowd hits</Formula>
       <p className={styles.text}>
@@ -90,15 +168,39 @@ export function MathPage() {
       </p>
 
       <h2 className={styles.heading}>Status effects</h2>
+      <p className={styles.text}>
+        How long a status lasts depends on the enemy's rank. A dash means the game files have no duration for that rank, so rank makes no difference there (A-DURATION).
+      </p>
+      <div className={styles.tableWrap}>
+        <table aria-label="Status durations by rank" className={styles.table}>
+          <thead>
+            <tr>
+              <th scope="col">Status</th>
+              {RANKS.map(([, label]) => <th key={label} scope="col">{label}</th>)}
+            </tr>
+          </thead>
+          <tbody>
+            {STATUS_ROWS.map(([key, label]) => (
+              <tr key={key}>
+                <td>{label}</td>
+                {RANKS.map(([rank]) => {
+                  const d = durations[rank][key];
+                  return <td key={rank} className="num">{d === null ? "—" : `${fmt(d)} s`}</td>;
+                })}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
       <Formula>uptime = 1 − (1 − u)^d</Formula>
       <Formula>status = (1 + Burn) × (1 + Freeze) × (1 + Stun)</Formula>
       <Formula>{`Decay tick with Burn = tick × (1 + Burn) × ${fmt(combos.decayBurn)}`}</Formula>
       <p className={styles.text}>
-        u is the uptime assumed for a source and d is the duration factor, so longer effects stay up more often. When several sources give the same status, the strongest active one counts.
+        u is the uptime assumed for a source. d is the duration factor: the duration at the enemy's rank relative to a Normal enemy, times your Elemental Duration, beads and Lasting Element, so longer effects stay up more often (A-DURATION). When several sources give the same status, the strongest active one counts.
       </p>
       <p className={styles.text}>
         Burn adds {pct(burn.magnitude)} damage taken, multiplied by ailment power: 1 without beads, {fmt(1 + powerBead)} with Ailment Power Bead I, {fmt(1 + acuteBead)} with Acute Ailment Bead and {fmt(1 + powerBead + acuteBead)} with both.
-        Freeze adds {pct(freeze.damageTakenMultiplier - 1)} and Stun adds {pct(stun.damageTakenMultiplier - 1)}.
+        Freeze adds {pct(freeze.damageTakenMultiplier - 1)} and Stun adds {pct(stun.damageTakenMultiplier - 1)}, both from the game's files. Stun does not boost Decay.
       </p>
       <p className={styles.text}>
         Decay ticks {fmt(decayTicks)} times per second (A-DECAY-TICK), and a Decay tick on a burning target deals {fmt(combos.decayBurn)} times as much. Shock and Burn together multiply the Burn bonus of weapon hits by {fmt(combos.shockBurnWeapon)}.
@@ -109,7 +211,18 @@ export function MathPage() {
 
       <h2 className={styles.heading}>Targets</h2>
       <p className={styles.text}>
-        A Crowd is the main target plus {fmt(crowdExtra)} extra Minor enemies (A-CROWD), where Shock chains and crowd hits land. A Boss is one Familiar-rank enemy and counts as powerful. A specific enemy uses its own health, resistances and variants, and a variant it lacks counts as normal; Crowd and Boss ignore resistances. A resistance never makes damage negative.
+        An enemy's type is Minor, Major, Miniboss or Boss. Powerful means Miniboss or Boss (A-POWERFUL). Elite and Ascended variants have double health, and an enemy that is both has triple health (A-VARIANT). Cleansing Fire needs an enemy that is both Elite and Ascended.
+      </p>
+      <p className={styles.text}>
+        A Crowd is the main target plus {fmt(crowdExtra)} extra Minor enemies (A-CROWD), where Shock chains and crowd hits land. A Boss is one Boss-type enemy and counts as powerful. A specific enemy uses its own health, resistances and variants, and a variant it lacks counts as normal; Crowd and Boss ignore resistances. A resistance never makes damage negative.
+      </p>
+      <p className={styles.text}>
+        Not in the calculation: shields that block hits, breakable parts that fall away, and periods when an enemy is immune.
+      </p>
+
+      <h2 className={styles.heading}>Torments</h2>
+      <p className={styles.text}>
+        Torment I multiplies ranged damage by {fmt(torments.rangedDamageMultiplier)}. Torments change enemy health: health ×{fmt(1 + torments.healthUpCoefficient)} and ×{fmt(1 + torments.healthDownCoefficient)}. By default the status power boost of the higher Torments applies only to enemies' own statuses, not yours (A-T-POWER).
       </p>
 
       <h2 className={styles.heading}>Time to kill</h2>
@@ -129,7 +242,7 @@ export function MathPage() {
         <li>Melee</li>
         <li>Incense</li>
         <li>Prophecies and omens</li>
-        <li>Attribute effects on stats, except the base Blessed Aim you enter</li>
+        <li>The explosion when Burn and Freeze meet, and Freeze blocking Stun</li>
         <li>Effects that depend on kills, lightning bolts, maximum health, misses or your own health</li>
       </ul>
 
