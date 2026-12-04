@@ -2,13 +2,13 @@
   {
     "slug": "judgment",
     "approximate": false,
-    "note": "Charged shots need Mysterium II and are not counted; uncharged fire uses the generic model.",
+    "note": "Charged shots (Mysterium II, up to ×1.8 after 0.7 s) are not counted; uncharged fire uses the generic model.",
     "source": "https://witchfire.wiki.gg/wiki/Judgment"
   },
   {
     "slug": "martyr",
     "approximate": true,
-    "note": "Hip fire is counted; aimed rail shots (single shot, ×3 damage) are not.",
+    "note": "Hip fire is counted; aimed nails (×2 damage when powered) are not.",
     "source": "https://witchfire.wiki.gg/wiki/Martyr"
   },
   {
@@ -29,5 +29,18 @@
     "approximate": true,
     "note": "Damage grows with flight time, up to ×2 after 1.5 s; base damage is used.",
     "source": "https://witchfire.wiki.gg/wiki/Falling_Star"
+  },
+  {
+    "slug": "whisper",
+    "noCrit": true,
+    "approximate": false,
+    "note": "Radial damage by distance (220 up to 5 m, 50 from 11 m); it cannot crit.",
+    "source": "https://witchfire.wiki.gg/wiki/Whisper"
+  },
+  {
+    "slug": "hypnosis",
+    "approximate": false,
+    "note": "Perfect shots after a 1.3 s charge (Mysterium) are not counted.",
+    "source": "https://witchfire.wiki.gg/wiki/Hypnosis"
   }
 ]

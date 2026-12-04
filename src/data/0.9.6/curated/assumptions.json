@@ -114,13 +114,13 @@
   {
     "id": "A-ROF",
     "title": "Rate of fire",
-    "explanation": "The wiki's rate of fire is read as shots per second.",
+    "explanation": "Rate of fire is 1000 divided by the time between shots from the game files (bursts include the delay between bursts).",
     "value": null,
-    "display": "shots per second",
+    "display": "1000 ÷ time between shots",
     "adjustable": false,
-    "status": "assumed",
+    "status": "game-files",
     "usedIn": "Fire cycle",
-    "rationale": "The wiki gives no unit."
+    "rationale": "Weapon table TimeBetweenShots (min and max, by the tier row's rate-of-fire rating); G-tests on fire rate in the design spec section 9."
   },
   {
     "id": "A-RELOAD",
@@ -148,13 +148,13 @@
   {
     "id": "A-HANDLING",
     "title": "Weapon Handling",
-    "explanation": "Weapon Handling does not change reload time here.",
+    "explanation": "Weapon Handling shortens reload by its value times the weapon's own reload modifier.",
     "value": null,
-    "display": "not counted",
+    "display": "Weapon Handling × the weapon's reload modifier",
     "adjustable": false,
     "status": "assumed",
     "usedIn": "Fire cycle",
-    "rationale": "The wiki does not say how much it helps."
+    "rationale": "Weapon table StatModifiers.ReloadTime applied to the Weapon Handling stat; checked by the reload tests in design spec section 9."
   },
   {
     "id": "A-T-POWER",
@@ -473,5 +473,49 @@
     "status": "assumed",
     "usedIn": "Time to kill",
     "rationale": "Keeps the count exact and easy to check."
+  },
+  {
+    "id": "A-TIER-INDEX",
+    "title": "Tier rating picks a point in the range",
+    "explanation": "A rating of 0 to 100 in the weapon's tier row picks a point in the game-file range (0 is the weaker end).",
+    "value": null,
+    "display": "Tier rating picks a point in the range",
+    "adjustable": false,
+    "status": "assumed",
+    "usedIn": "Weapon numbers",
+    "rationale": "Weapon table min/max ranges and the tier rows' indices; confirmed by comparing weapon numbers in game (design spec section 9)."
+  },
+  {
+    "id": "A-CLAMP",
+    "title": "Limits apply to the final value",
+    "explanation": "The weapon's limits apply to the final value, after Weapon Handling and bonuses.",
+    "value": null,
+    "display": "Limits apply to the final value",
+    "adjustable": false,
+    "status": "assumed",
+    "usedIn": "Weapon numbers",
+    "rationale": "Weapon table Clamp fields; confirmed by in-game reload and fire rate checks (design spec section 9)."
+  },
+  {
+    "id": "A-PELLETS",
+    "title": "Damage per shot, all pellets hit",
+    "explanation": "Damage is counted per shot and every pellet hits.",
+    "value": null,
+    "display": "Damage per shot, all pellets hit",
+    "adjustable": false,
+    "status": "assumed",
+    "usedIn": "Weapon numbers",
+    "rationale": "Weapon tier rows (pellets); confirmed by an in-game shotgun test (design spec section 9)."
+  },
+  {
+    "id": "A-MAXAMMO",
+    "title": "MaxAmmo is total ammo",
+    "explanation": "MaxAmmo is the total ammunition; a larger magazine is filled from the reserves.",
+    "value": null,
+    "display": "MaxAmmo is total ammo",
+    "adjustable": false,
+    "status": "assumed",
+    "usedIn": "Weapon numbers",
+    "rationale": "Weapon table MaxAmmo; confirmed by an in-game Large Magazine test (design spec section 9)."
   }
 ]

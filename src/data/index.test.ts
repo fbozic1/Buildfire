@@ -169,6 +169,8 @@ describe("weapon overrides", () => {
   it("point at existing weapons", () => {
     for (const o of gameData.weaponOverrides) expect(gameData.weapons.some((w) => w.slug === o.slug), o.slug).toBe(true);
   });
+  it("mark Whisper as unable to crit", () =>
+    expect(gameData.weaponOverrides.find((o) => o.slug === "whisper")).toMatchObject({ noCrit: true, approximate: false }));
   it("hold Tempest's average hip-fire damage", () =>
     expect(gameData.weaponOverrides.find((o) => o.slug === "tempest")).toMatchObject({ damage: 19.175, approximate: false }));
 });

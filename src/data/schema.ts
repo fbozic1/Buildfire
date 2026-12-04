@@ -252,6 +252,7 @@ export type Elements = z.infer<typeof ElementsSchema>;
 export const WeaponOverrideSchema = z.object({
   slug: SlugSchema,
   damage: z.number().positive().optional(),
+  noCrit: z.boolean().optional(),
   approximate: z.boolean(),
   note: z.string().min(1),
   source: z.url(),
