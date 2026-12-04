@@ -62,8 +62,13 @@
       - slaganje bonusa u stupnjevima
       - koje pretpostavke prelaze u status `game-files`, a koje ostaju
       - kako se iz `data-raw` dobivaju verzionirani podaci u `src/data/` (samo predmeti s wikija, samo brojke, sirovi izvoz nikad)
-   4. ✅ **Plan faze 2b** je napisan 4. 12. 2026.: [plans/2026-12-04-buildfire-phase-2b-game-data.md](plans/2026-12-04-buildfire-phase-2b-game-data.md). Ima 16 taskova: shemu, skriptu (3 taska), manifest i generirane podatke, hookove, engine (7 taskova), `#/math`, Library i vodič. Čeka pregled vlasnika i izbor načina izvedbe.
-   5. **Izvedba** Subagent-driven na grani `phase-2b-game-data`, uz završni review, pa spajanje u `main` uz potvrdu vlasnika.
+   4. ✅ **Plan faze 2b** je napisan 4. 12. 2026.: [plans/2026-12-04-buildfire-phase-2b-game-data.md](plans/2026-12-04-buildfire-phase-2b-game-data.md). Ima 16 taskova: shemu, skriptu (3 taska), manifest i generirane podatke, hookove, engine (7 taskova), `#/math`, Library i vodič. Vlasnik je odabrao izvedbu **Subagent-driven** (4. 12. 2026.), uz compact prije početka.
+   5. **Izvedba** Subagent-driven na grani `phase-2b-game-data`, uz završni review, pa spajanje u `main` uz potvrdu vlasnika. Nastavlja se riječju „nastavi“ nakon compacta:
+      1. Učitati skill `superpowers:subagent-driven-development` s planom.
+      2. Napraviti granu `phase-2b-game-data` iz `main`, kao u fazi 2 (radi se u istom checkoutu).
+      3. Ledger i preflight provjera prema skillu.
+      4. U svaki dispatch staviti: bez Co-Authored-By, provjeru CR i UTF-8, Vitest iz `C:/Projekti/Buildfire`, pravila za `data-raw` (samo čitanje), nikad gašenje procesa po imenu i obavezan RED korak.
+      5. Modeli: Sonnet za većinu taskova i reviewa, Opus za Task 5 (manifest i stvarni izvoz) i integracijske taskove 12–13, najjači model za završni review.
    6. **Testovi u igri** su u dizajnu, §9: prvi krug G1–G10 i drugi krug G11–G21. U `docs/game-data-guide.md` ulaze kao dio faze 2b.
 2. **Plan faze 3 (planer)** dolazi nakon faze 2b. Prije pisanja plana treba odlučiti:
    - **Time to kill za odabranog neprijatelja.** `BuildResult` sada ima redove samo za tri referentna neprijatelja. Za cilj „enemy“ planer vjerojatno treba i red za odabranog neprijatelja.
