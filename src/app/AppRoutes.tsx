@@ -2,6 +2,7 @@ import { Link, Navigate, Outlet, Route, Routes } from "react-router";
 import { Footer } from "../components/Footer";
 import { Header } from "../components/Header";
 import { LibraryPage } from "../features/library/LibraryPage";
+import { MathPage } from "../features/math/MathPage";
 import { Placeholder } from "./Placeholder";
 
 function Layout() {
@@ -34,7 +35,7 @@ export function AppRoutes() {
         <Route path="torments" element={<Placeholder title="Torments" />} />
         <Route path="library" element={<Navigate to="/library/weapons" replace />} />
         <Route path="library/:category" element={<LibraryPage />} />
-        <Route path="math" element={<Placeholder title="How it's calculated" />} />
+        <Route path="math" element={<MathPage />} />
         <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>

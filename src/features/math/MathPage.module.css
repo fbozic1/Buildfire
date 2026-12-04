@@ -1,0 +1,110 @@
+.page {
+  padding-top: 8px;
+  max-width: 1100px;
+}
+
+.title {
+  margin: 24px 0 16px;
+  font-size: 32px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--gold-bright);
+}
+
+.lead {
+  margin: 0 0 8px;
+  color: var(--text);
+}
+
+.heading {
+  margin: 32px 0 12px;
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--gold-bright);
+}
+
+.text {
+  margin: 8px 0;
+  max-width: 75ch;
+  color: var(--text);
+}
+
+.formula {
+  margin: 8px 0;
+  padding: 10px 14px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  overflow-x: auto;
+}
+
+.formula code {
+  font-family: var(--font-serif);
+  font-variant-numeric: lining-nums tabular-nums;
+  color: var(--text);
+}
+
+.list {
+  margin: 8px 0;
+  padding-left: 22px;
+}
+
+.tableWrap {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: var(--panel);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table th,
+.table td {
+  padding: 8px 12px;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--line);
+}
+
+.table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.table thead th {
+  background: var(--panel-2);
+  border-bottom-color: var(--line-strong);
+  white-space: nowrap;
+}
+
+.subLine {
+  display: block;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.noWrap {
+  white-space: nowrap;
+}
+
+.status {
+  display: inline-block;
+  padding: 1px 8px;
+  border: 1px solid var(--line-strong);
+  border-radius: 3px;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.statusWiki {
+  color: var(--gold);
+  border-color: var(--gold);
+}
+
+.statusAssumed {
+  color: var(--warn-text);
+  background: var(--warn-bg);
+  border-color: var(--warn-text);
+}
