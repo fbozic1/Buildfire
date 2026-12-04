@@ -1,1 +1,33 @@
-[]
+[
+  {
+    "slug": "judgment",
+    "approximate": false,
+    "note": "Charged shots need Mysterium II and are not counted; uncharged fire uses the generic model.",
+    "source": "https://witchfire.wiki.gg/wiki/Judgment"
+  },
+  {
+    "slug": "martyr",
+    "approximate": true,
+    "note": "Hip fire is counted; aimed rail shots (single shot, ×3 damage) are not.",
+    "source": "https://witchfire.wiki.gg/wiki/Martyr"
+  },
+  {
+    "slug": "koschei",
+    "approximate": true,
+    "note": "Burst fire and the self-loading reload use the generic model.",
+    "source": "https://witchfire.wiki.gg/wiki/Koschei"
+  },
+  {
+    "slug": "tempest",
+    "damage": 19.175,
+    "approximate": false,
+    "note": "Hip fire ramps from 13 to 26 damage (+1 every 3 rounds); 19.175 is the average over a full 40-round magazine. The aimed beam is not counted.",
+    "source": "https://witchfire.wiki.gg/wiki/Tempest"
+  },
+  {
+    "slug": "falling-star",
+    "approximate": true,
+    "note": "Damage grows with flight time, up to ×2 after 1.5 s; base damage is used.",
+    "source": "https://witchfire.wiki.gg/wiki/Falling_Star"
+  }
+]

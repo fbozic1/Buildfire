@@ -1,1 +1,897 @@
-[]
+[
+  {
+    "kind": "bead",
+    "slug": "ailment-power-bead-i",
+    "math": "in-math",
+    "note": "Burn, Decay and Shock chains ×1.25.",
+    "effects": [
+      {
+        "type": "ailmentPower",
+        "value": 0.25,
+        "line": "Ailment Power"
+      }
+    ]
+  },
+  {
+    "kind": "bead",
+    "slug": "acute-ailment-bead",
+    "math": "in-math",
+    "note": "Burn, Decay and Shock chains ×2; statuses last 70 % shorter.",
+    "effects": [
+      {
+        "type": "ailmentPower",
+        "value": 1
+      },
+      {
+        "type": "statusDuration",
+        "value": -0.7
+      }
+    ]
+  },
+  {
+    "kind": "bead",
+    "slug": "elemental-duration-bead-i",
+    "math": "in-math",
+    "note": "Statuses last 25 % longer, which raises their uptime.",
+    "effects": [
+      {
+        "type": "statusDuration",
+        "value": 0.25,
+        "line": "Elemental Duration"
+      }
+    ]
+  },
+  {
+    "kind": "bead",
+    "slug": "blessed-aim-bead-i",
+    "math": "in-math",
+    "note": "+15 % chance that a hit outside a weak spot is critical.",
+    "effects": [
+      {
+        "type": "blessedAim",
+        "value": 0.15,
+        "line": "Blessed Aim"
+      }
+    ]
+  },
+  {
+    "kind": "bead",
+    "slug": "blessed-aim-bead-ii",
+    "math": "in-math",
+    "note": "+20 % chance that a hit outside a weak spot is critical.",
+    "effects": [
+      {
+        "type": "blessedAim",
+        "value": 0.2,
+        "line": "Blessed Aim"
+      }
+    ]
+  },
+  {
+    "kind": "bead",
+    "slug": "blessed-hits-bead",
+    "math": "in-math",
+    "note": "Blessed Aim hits deal +50 % damage.",
+    "effects": [
+      {
+        "type": "blessedHits",
+        "value": 0.5
+      }
+    ]
+  },
+  {
+    "kind": "bead",
+    "slug": "blessed-fire-bead",
+    "math": "in-math",
+    "note": "Blessed Aim hits ignite for 3 s (Burn +25 %, not boosted by beads).",
+    "effects": [
+      {
+        "type": "status",
+        "status": "burn",
+        "magnitude": 0.25,
+        "affectedByBeads": false,
+        "uptime": {
+          "on": "blessed",
+          "seconds": 3
+        }
+      }
+    ]
+  },
+  {
+    "kind": "bead",
+    "slug": "bead-of-cain",
+    "math": "in-math",
+    "note": "+10 % plus 0.15 % per Faith point (max +25 %) against powerful enemies.",
+    "effects": [
+      {
+        "type": "damage",
+        "category": "powerful",
+        "value": {
+          "attribute": "Faith",
+          "base": 0.1,
+          "perPoint": 0.0015,
+          "max": 0.25
+        },
+        "line": "Damage to powerful enemies"
+      }
+    ]
+  },
+  {
+    "kind": "bead",
+    "slug": "bead-of-barachiel",
+    "math": "partial",
+    "note": "+25 % weapon damage after ammo pickups (uptime low); the extra ammo is not counted.",
+    "effects": [
+      {
+        "type": "damage",
+        "category": "weapon",
+        "value": 0.25,
+        "uptime": "low"
+      }
+    ]
+  },
+  {
+    "kind": "bead",
+    "slug": "ammo-reserves-bead-i",
+    "math": "in-math",
+    "note": "+20 % total ammo, Demonic weapons included.",
+    "effects": [
+      {
+        "type": "totalAmmo",
+        "value": 0.2,
+        "line": "Ammo Reserves"
+      }
+    ]
+  },
+  {
+    "kind": "bead",
+    "slug": "ammo-preservation-bead",
+    "math": "in-math",
+    "note": "25 % chance that a shot uses no ammo.",
+    "effects": [
+      {
+        "type": "ammoSaveChance",
+        "value": 0.25
+      }
+    ]
+  },
+  {
+    "kind": "bead",
+    "slug": "demonic-ammo-bead",
+    "math": "not-in-math",
+    "note": "Extra Demonic ammo at the start of an expedition, not per load.",
+    "effects": []
+  },
+  {
+    "kind": "magicalItem",
+    "slug": "painted-tooth",
+    "math": "partial",
+    "note": "Critical hits on full-health enemies apply Burn (uptime low); the bonus ignition damage is not counted.",
+    "effects": [
+      {
+        "type": "status",
+        "status": "burn",
+        "uptime": "low"
+      }
+    ]
+  },
+  {
+    "kind": "magicalItem",
+    "slug": "crown-of-fire",
+    "math": "partial",
+    "note": "Dashing gives the weapon Fire for a short time (Burn, uptime low).",
+    "effects": [
+      {
+        "type": "status",
+        "status": "burn",
+        "uptime": "low"
+      }
+    ]
+  },
+  {
+    "kind": "magicalItem",
+    "slug": "meteor-ring",
+    "math": "partial",
+    "note": "Sliding leaves a burning trail (Burn, uptime low); the trail damage is not counted.",
+    "effects": [
+      {
+        "type": "status",
+        "status": "burn",
+        "uptime": "low"
+      }
+    ]
+  },
+  {
+    "kind": "magicalItem",
+    "slug": "static-ring",
+    "math": "partial",
+    "note": "Sliding leaves a mote that applies Shock (chains 30 %, uptime low); the mote damage is not counted.",
+    "effects": [
+      {
+        "type": "status",
+        "status": "shock",
+        "chain": 0.3,
+        "uptime": "low"
+      }
+    ]
+  },
+  {
+    "kind": "magicalItem",
+    "slug": "dynamo-ring",
+    "math": "partial",
+    "note": "Dashing shocks the last enemy you hit (chains 17.5 %, uptime low).",
+    "effects": [
+      {
+        "type": "status",
+        "status": "shock",
+        "chain": 0.175,
+        "uptime": "low"
+      }
+    ]
+  },
+  {
+    "kind": "magicalItem",
+    "slug": "eye-of-the-madwoman",
+    "math": "partial",
+    "note": "Near-death enemies are struck and shocked (chains 15 %, uptime low); the strike is not counted.",
+    "effects": [
+      {
+        "type": "status",
+        "status": "shock",
+        "chain": 0.15,
+        "uptime": "low"
+      }
+    ]
+  },
+  {
+    "kind": "magicalItem",
+    "slug": "parasite",
+    "math": "partial",
+    "note": "Curses the nearest enemy with Decay (2 per tick, not boosted by beads); growth after jumps is not counted.",
+    "effects": [
+      {
+        "type": "status",
+        "status": "decay",
+        "tick": 2,
+        "affectedByBeads": false,
+        "uptime": "high"
+      }
+    ]
+  },
+  {
+    "kind": "spell",
+    "slug": "burning-stake",
+    "math": "partial",
+    "note": "Ignites enemies near the stake (Burn 25 / 31.25 / 37.5 % by Mysterium, uptime medium); the explosion is not counted.",
+    "effects": [
+      {
+        "type": "status",
+        "status": "burn",
+        "magnitude": 0.25,
+        "uptime": "medium",
+        "maxMysterium": 1
+      },
+      {
+        "type": "status",
+        "status": "burn",
+        "magnitude": 0.3125,
+        "uptime": "medium",
+        "minMysterium": 2,
+        "maxMysterium": 2
+      },
+      {
+        "type": "status",
+        "status": "burn",
+        "magnitude": 0.375,
+        "uptime": "medium",
+        "minMysterium": 3
+      }
+    ]
+  },
+  {
+    "kind": "spell",
+    "slug": "fireballs",
+    "math": "partial",
+    "note": "Burn +37.5 % (uptime low); direct hits are not counted.",
+    "effects": [
+      {
+        "type": "status",
+        "status": "burn",
+        "magnitude": 0.375,
+        "uptime": "low"
+      }
+    ]
+  },
+  {
+    "kind": "spell",
+    "slug": "firebreath",
+    "math": "partial",
+    "note": "Applies Burn (uptime low); its damage is not counted.",
+    "effects": [
+      {
+        "type": "status",
+        "status": "burn",
+        "uptime": "low"
+      }
+    ]
+  },
+  {
+    "kind": "spell",
+    "slug": "pyre-skull",
+    "math": "partial",
+    "note": "The flame turret applies Burn (uptime medium); its damage is not counted.",
+    "effects": [
+      {
+        "type": "status",
+        "status": "burn",
+        "uptime": "medium"
+      }
+    ]
+  },
+  {
+    "kind": "spell",
+    "slug": "rotten-fiend",
+    "math": "partial",
+    "note": "The summoned Grenadier applies Decay (5 per tick) and Burn; its attacks are not counted.",
+    "effects": [
+      {
+        "type": "status",
+        "status": "decay",
+        "tick": 5,
+        "uptime": "medium"
+      },
+      {
+        "type": "status",
+        "status": "burn",
+        "uptime": "low"
+      }
+    ]
+  },
+  {
+    "kind": "spell",
+    "slug": "miasma",
+    "math": "partial",
+    "note": "Decays nearby enemies (8.23 per tick on average: 428 over 52 ticks, uptime medium).",
+    "effects": [
+      {
+        "type": "status",
+        "status": "decay",
+        "tick": 8.23,
+        "uptime": "medium"
+      }
+    ]
+  },
+  {
+    "kind": "spell",
+    "slug": "blight-cyst",
+    "math": "partial",
+    "note": "Shooting the cyst applies Decay (2 per tick when shot at once, uptime low); the blast is not counted.",
+    "effects": [
+      {
+        "type": "status",
+        "status": "decay",
+        "tick": 2,
+        "uptime": "low"
+      }
+    ]
+  },
+  {
+    "kind": "spell",
+    "slug": "stigma-diabolicum",
+    "math": "partial",
+    "note": "An extra weak spot (×1.25 / 1.29 / 1.35 by Mysterium, uptime medium); from Mysterium II it also applies Decay (4 per tick).",
+    "effects": [
+      {
+        "type": "damage",
+        "category": "crit",
+        "value": 0.25,
+        "uptime": "medium",
+        "maxMysterium": 1
+      },
+      {
+        "type": "damage",
+        "category": "crit",
+        "value": 0.29,
+        "uptime": "medium",
+        "minMysterium": 2,
+        "maxMysterium": 2
+      },
+      {
+        "type": "damage",
+        "category": "crit",
+        "value": 0.35,
+        "uptime": "medium",
+        "minMysterium": 3
+      },
+      {
+        "type": "status",
+        "status": "decay",
+        "tick": 4,
+        "uptime": "medium",
+        "minMysterium": 2
+      }
+    ]
+  },
+  {
+    "kind": "spell",
+    "slug": "frost-cone",
+    "math": "partial",
+    "note": "Freezes enemies in its path (uptime low).",
+    "effects": [
+      {
+        "type": "status",
+        "status": "freeze",
+        "uptime": "low"
+      }
+    ]
+  },
+  {
+    "kind": "spell",
+    "slug": "ice-stiletto",
+    "math": "partial",
+    "note": "Freezes the target (uptime low).",
+    "effects": [
+      {
+        "type": "status",
+        "status": "freeze",
+        "uptime": "low"
+      }
+    ]
+  },
+  {
+    "kind": "spell",
+    "slug": "ice-sphere",
+    "math": "partial",
+    "note": "Freezes enemies that enter it (uptime low).",
+    "effects": [
+      {
+        "type": "status",
+        "status": "freeze",
+        "uptime": "low"
+      }
+    ]
+  },
+  {
+    "kind": "spell",
+    "slug": "winter-nail",
+    "math": "partial",
+    "note": "Falling icicles freeze nearby enemies (uptime low); their damage is not counted.",
+    "effects": [
+      {
+        "type": "status",
+        "status": "freeze",
+        "uptime": "low"
+      }
+    ]
+  },
+  {
+    "kind": "spell",
+    "slug": "lightning-bolt",
+    "math": "partial",
+    "note": "Applies Shock (chains 60 %, uptime low); the bolt is not counted.",
+    "effects": [
+      {
+        "type": "status",
+        "status": "shock",
+        "chain": 0.6,
+        "uptime": "low"
+      }
+    ]
+  },
+  {
+    "kind": "spell",
+    "slug": "stormball",
+    "math": "partial",
+    "note": "Applies Shock (chains 37.5 %, uptime low); its damage is not counted.",
+    "effects": [
+      {
+        "type": "status",
+        "status": "shock",
+        "chain": 0.375,
+        "uptime": "low"
+      }
+    ]
+  },
+  {
+    "kind": "spell",
+    "slug": "iron-cross",
+    "math": "partial",
+    "note": "Binds and shocks nearby enemies (chains 30 %, uptime medium).",
+    "effects": [
+      {
+        "type": "status",
+        "status": "shock",
+        "chain": 0.3,
+        "uptime": "medium"
+      }
+    ]
+  },
+  {
+    "kind": "spell",
+    "slug": "cornucopia",
+    "math": "partial",
+    "note": "While active the last bullet comes back, so standard weapons skip reloads (uptime low).",
+    "effects": [
+      {
+        "type": "reloadFree",
+        "uptime": "low",
+        "appliesTo": "standard"
+      }
+    ]
+  },
+  {
+    "kind": "weapon",
+    "slug": "all-seeing-eye",
+    "math": "partial",
+    "note": "M1: +100 % damage above 75 % or below 25 % health (uptime medium). M2: critical hits deal 35 to the other Crowd targets. M3's Decay is not counted.",
+    "effects": [
+      {
+        "type": "damage",
+        "category": "weapon",
+        "value": 1,
+        "uptime": "medium",
+        "minMysterium": 1
+      },
+      {
+        "type": "crowdHitOnCrit",
+        "damage": 35,
+        "minMysterium": 2
+      }
+    ]
+  },
+  {
+    "kind": "weapon",
+    "slug": "basilisk",
+    "math": "partial",
+    "note": "M1: critical hits light the scope for 3 s (Burn 50 %, not boosted by beads). M2 and M3 are not counted.",
+    "effects": [
+      {
+        "type": "status",
+        "status": "burn",
+        "magnitude": 0.5,
+        "affectedByBeads": false,
+        "uptime": {
+          "on": "crit",
+          "seconds": 3
+        },
+        "minMysterium": 1
+      }
+    ]
+  },
+  {
+    "kind": "weapon",
+    "slug": "corpse-eater",
+    "math": "partial",
+    "note": "M1: aimed critical hits apply Decay (4 per tick, not boosted by beads, uptime medium); hip-fire bonuses are not counted.",
+    "effects": [
+      {
+        "type": "status",
+        "status": "decay",
+        "tick": 4,
+        "affectedByBeads": false,
+        "uptime": "medium",
+        "minMysterium": 1
+      }
+    ]
+  },
+  {
+    "kind": "weapon",
+    "slug": "cricket",
+    "math": "partial",
+    "note": "M3: dashing after a kill gives +50 % damage (uptime low).",
+    "effects": [
+      {
+        "type": "damage",
+        "category": "weapon",
+        "value": 0.5,
+        "uptime": "low",
+        "minMysterium": 3
+      }
+    ]
+  },
+  {
+    "kind": "weapon",
+    "slug": "duelist",
+    "math": "partial",
+    "note": "M2: winning a duel adds Burn to bullets (uptime low); duels are not counted.",
+    "effects": [
+      {
+        "type": "status",
+        "status": "burn",
+        "uptime": "low",
+        "minMysterium": 2
+      }
+    ]
+  },
+  {
+    "kind": "weapon",
+    "slug": "echo",
+    "math": "partial",
+    "note": "M1: pellets explode and apply Burn (+12.5 %, uptime high); explosion damage is not counted.",
+    "effects": [
+      {
+        "type": "status",
+        "status": "burn",
+        "magnitude": 0.125,
+        "uptime": "high",
+        "minMysterium": 1
+      }
+    ]
+  },
+  {
+    "kind": "weapon",
+    "slug": "fatum",
+    "math": "partial",
+    "note": "M1: rings add up to +40 % damage (uptime medium). M2: matched rings add Burn, Freeze or Shock (chains 75 %), each with uptime low.",
+    "effects": [
+      {
+        "type": "damage",
+        "category": "weapon",
+        "value": 0.4,
+        "uptime": "medium",
+        "minMysterium": 1
+      },
+      {
+        "type": "status",
+        "status": "burn",
+        "uptime": "low",
+        "minMysterium": 2
+      },
+      {
+        "type": "status",
+        "status": "freeze",
+        "uptime": "low",
+        "minMysterium": 2
+      },
+      {
+        "type": "status",
+        "status": "shock",
+        "chain": 0.75,
+        "uptime": "low",
+        "minMysterium": 2
+      }
+    ]
+  },
+  {
+    "kind": "weapon",
+    "slug": "frostbite",
+    "math": "partial",
+    "note": "M1: a well-timed reload gives +30 % for three shots (uptime medium). M2: perfect reloads add Freeze (uptime low).",
+    "effects": [
+      {
+        "type": "damage",
+        "category": "weapon",
+        "value": 0.3,
+        "uptime": "medium",
+        "minMysterium": 1
+      },
+      {
+        "type": "status",
+        "status": "freeze",
+        "uptime": "low",
+        "minMysterium": 2
+      }
+    ]
+  },
+  {
+    "kind": "weapon",
+    "slug": "hailstorm",
+    "math": "partial",
+    "note": "M3: every third critical hit in a row freezes the target (uptime low).",
+    "effects": [
+      {
+        "type": "status",
+        "status": "freeze",
+        "uptime": "low",
+        "minMysterium": 3
+      }
+    ]
+  },
+  {
+    "kind": "weapon",
+    "slug": "hangfire",
+    "math": "partial",
+    "note": "M3: bullet explosions apply Burn (uptime medium); explosion damage is not counted.",
+    "effects": [
+      {
+        "type": "status",
+        "status": "burn",
+        "uptime": "medium",
+        "minMysterium": 3
+      }
+    ]
+  },
+  {
+    "kind": "weapon",
+    "slug": "heart-eater",
+    "math": "partial",
+    "note": "M1: shots on the spawned weak spot deal +87 % (uptime low).",
+    "effects": [
+      {
+        "type": "damage",
+        "category": "crit",
+        "value": 0.87,
+        "uptime": "low",
+        "minMysterium": 1
+      }
+    ]
+  },
+  {
+    "kind": "weapon",
+    "slug": "hunger",
+    "math": "partial",
+    "note": "M1: charged bullets deal +60 % (uptime medium). M3: the first bullet after a perfect magazine freezes (uptime rare).",
+    "effects": [
+      {
+        "type": "damage",
+        "category": "weapon",
+        "value": 0.6,
+        "uptime": "medium",
+        "minMysterium": 1
+      },
+      {
+        "type": "status",
+        "status": "freeze",
+        "uptime": "rare",
+        "minMysterium": 3
+      }
+    ]
+  },
+  {
+    "kind": "weapon",
+    "slug": "hypnosis",
+    "math": "partial",
+    "note": "M3: perfect shots apply Shock (chains 30 %, uptime medium); charged shots are not counted.",
+    "effects": [
+      {
+        "type": "status",
+        "status": "shock",
+        "chain": 0.3,
+        "uptime": "medium",
+        "minMysterium": 3
+      }
+    ]
+  },
+  {
+    "kind": "weapon",
+    "slug": "judgment",
+    "math": "partial",
+    "note": "M3: fully charged hip-fire shots apply Decay (5 per tick, uptime low); charging is not counted.",
+    "effects": [
+      {
+        "type": "status",
+        "status": "decay",
+        "tick": 5,
+        "uptime": "low",
+        "minMysterium": 3
+      }
+    ]
+  },
+  {
+    "kind": "weapon",
+    "slug": "koschei",
+    "math": "partial",
+    "note": "M1: the bone swarm applies Decay (5 per tick, 7 from M3, uptime medium).",
+    "effects": [
+      {
+        "type": "status",
+        "status": "decay",
+        "tick": 5,
+        "uptime": "medium",
+        "minMysterium": 1,
+        "maxMysterium": 2
+      },
+      {
+        "type": "status",
+        "status": "decay",
+        "tick": 7,
+        "uptime": "medium",
+        "minMysterium": 3
+      }
+    ]
+  },
+  {
+    "kind": "weapon",
+    "slug": "midas",
+    "math": "partial",
+    "note": "M2: overheated bullets apply Burn (uptime medium); heat damage changes are not counted.",
+    "effects": [
+      {
+        "type": "status",
+        "status": "burn",
+        "uptime": "medium",
+        "minMysterium": 2
+      }
+    ]
+  },
+  {
+    "kind": "weapon",
+    "slug": "nemesis",
+    "math": "partial",
+    "note": "M1: marked enemies take ×1.5 critical damage (uptime medium). M3: marking applies Burn (+12.5 %, not boosted by beads).",
+    "effects": [
+      {
+        "type": "damage",
+        "category": "crit",
+        "value": 0.5,
+        "uptime": "medium",
+        "minMysterium": 1
+      },
+      {
+        "type": "status",
+        "status": "burn",
+        "magnitude": 0.125,
+        "affectedByBeads": false,
+        "uptime": "medium",
+        "minMysterium": 3
+      }
+    ]
+  },
+  {
+    "kind": "weapon",
+    "slug": "psychopomp",
+    "math": "partial",
+    "note": "M2: consecutive shots on one enemy build up to +50 % (uptime high).",
+    "effects": [
+      {
+        "type": "damage",
+        "category": "weapon",
+        "value": 0.5,
+        "uptime": "high",
+        "minMysterium": 2
+      }
+    ]
+  },
+  {
+    "kind": "weapon",
+    "slug": "rotweaver",
+    "math": "partial",
+    "note": "M1: shots apply Decay (5 per tick, 8 with a full gauge; 6.5 used, uptime high).",
+    "effects": [
+      {
+        "type": "status",
+        "status": "decay",
+        "tick": 6.5,
+        "uptime": "high",
+        "minMysterium": 1
+      }
+    ]
+  },
+  {
+    "kind": "weapon",
+    "slug": "striga",
+    "math": "partial",
+    "note": "M2: the stake's shockwave applies Burn (uptime medium). M3: critical hits shock nearby enemies (chains 30 %, uptime medium).",
+    "effects": [
+      {
+        "type": "status",
+        "status": "burn",
+        "uptime": "medium",
+        "minMysterium": 2
+      },
+      {
+        "type": "status",
+        "status": "shock",
+        "chain": 0.3,
+        "uptime": "medium",
+        "minMysterium": 3
+      }
+    ]
+  },
+  {
+    "kind": "weapon",
+    "slug": "tribunal",
+    "math": "partial",
+    "note": "M1: dash- or slide-charged shots chain lightning at 50 % (not boosted by beads, uptime low).",
+    "effects": [
+      {
+        "type": "status",
+        "status": "shock",
+        "chain": 0.5,
+        "affectedByBeads": false,
+        "uptime": "low",
+        "minMysterium": 1
+      }
+    ]
+  }
+]

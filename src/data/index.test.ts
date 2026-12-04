@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { gameData } from "./index";
-import { AssumptionSchema, COLLECTION_KEYS, EffectEntrySchema, TormentModifierSchema } from "./schema";
+import { AssumptionSchema, COLLECTION_KEYS, EffectEntrySchema, TormentModifierSchema, type EffectEntry } from "./schema";
 import { CURRENT_GAME_VERSION } from "./version";
 
 describe("gameData", () => {
@@ -82,4 +82,60 @@ describe("effect entry schema", () => {
     ["min above max Mysterium", { effects: [{ type: "blessedHits", value: 0.5, minMysterium: 3, maxMysterium: 1 }] }],
     ["a trigger uptime outside status", { effects: [{ type: "damage", category: "weapon", value: 0.1, uptime: { on: "crit", seconds: 3 } }] }],
   ])("rejects %s", (_name, over) => expect(EffectEntrySchema.safeParse(entry(over)).success).toBe(false));
+});
+
+const COLLECTION_OF = { bead: "beads", arcanum: "arcana", spell: "spells", magicalItem: "magicalItems", weapon: "weapons" } as const;
+const lineOf = (e: EffectEntry, label: string) => {
+  const item = e.kind === "bead" ? gameData.beads.find((b) => b.slug === e.slug)
+    : e.kind === "arcanum" ? gameData.arcana.find((a) => a.slug === e.slug) : undefined;
+  return item?.effects.find((l) => l.label === label);
+};
+
+describe("effect hooks", () => {
+  it("point at existing items, once per kind and slug", () => {
+    const keys = gameData.effects.map((e) => `${e.kind}:${e.slug}`);
+    expect(new Set(keys).size).toBe(keys.length);
+    for (const e of gameData.effects)
+      expect(gameData[COLLECTION_OF[e.kind]].some((i) => i.slug === e.slug), `${e.kind}:${e.slug}`).toBe(true);
+  });
+  it("use tier lists only for arcana and Mysterium gates only for weapons, spells and items", () => {
+    for (const e of gameData.effects)
+      for (const fx of e.effects) {
+        if ("value" in fx && Array.isArray(fx.value)) expect(e.kind, e.slug).toBe("arcanum");
+        if (fx.minMysterium > 0 || fx.maxMysterium < 3) expect(["weapon", "spell", "magicalItem"], e.slug).toContain(e.kind);
+      }
+  });
+  it("give Mysteria only to standard weapons", () => {
+    for (const e of gameData.effects.filter((x) => x.kind === "weapon"))
+      expect(gameData.weapons.find((w) => w.slug === e.slug)?.range, e.slug).not.toBe("Demonic");
+  });
+  it("match the wiki lines they cite", () => {
+    for (const e of gameData.effects)
+      for (const fx of e.effects) {
+        if (!fx.line || !("value" in fx)) continue;
+        const line = lineOf(e, fx.line);
+        expect(line, `${e.slug}: ${fx.line}`).toBeDefined();
+        const wiki = line!.values.map((x) => x / 100);
+        const ours = Array.isArray(fx.value) ? fx.value : typeof fx.value === "number" ? [fx.value] : [fx.value.max];
+        expect(ours.length, e.slug).toBe(Array.isArray(fx.value) ? wiki.length : 1);
+        ours.forEach((x, i) => expect(x, e.slug).toBeCloseTo(Array.isArray(fx.value) ? wiki[i]! : wiki[wiki.length - 1]!, 10));
+      }
+  });
+  it("hold the planned bead, spell and weapon hooks", () => {
+    const get = (kind: string, slug: string) => gameData.effects.find((e) => e.kind === kind && e.slug === slug);
+    expect(get("bead", "acute-ailment-bead")?.effects).toMatchObject([{ type: "ailmentPower", value: 1 }, { type: "statusDuration", value: -0.7 }]);
+    expect(get("bead", "bead-of-cain")?.effects[0]).toMatchObject({ category: "powerful", value: { attribute: "Faith", base: 0.1, perPoint: 0.0015, max: 0.25 } });
+    expect(get("bead", "blessed-fire-bead")?.effects[0]).toMatchObject({ status: "burn", affectedByBeads: false, uptime: { on: "blessed", seconds: 3 } });
+    expect(get("spell", "burning-stake")?.effects.map((x) => "magnitude" in x && x.magnitude)).toEqual([0.25, 0.3125, 0.375]);
+    expect(get("weapon", "koschei")?.effects).toMatchObject([{ tick: 5, minMysterium: 1, maxMysterium: 2 }, { tick: 7, minMysterium: 3 }]);
+    expect(get("bead", "demonic-ammo-bead")).toMatchObject({ math: "not-in-math", effects: [] });
+  });
+});
+
+describe("weapon overrides", () => {
+  it("point at existing weapons", () => {
+    for (const o of gameData.weaponOverrides) expect(gameData.weapons.some((w) => w.slug === o.slug), o.slug).toBe(true);
+  });
+  it("hold Tempest's average hip-fire damage", () =>
+    expect(gameData.weaponOverrides.find((o) => o.slug === "tempest")).toMatchObject({ damage: 19.175, approximate: false }));
 });
