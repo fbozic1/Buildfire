@@ -6,12 +6,11 @@ export function toJson(value: unknown): string {
 
 type Rec = { id: string; value: unknown };
 
-function numbers(v: unknown, prefix: string, out: Map<string, number>): void {
-  if (typeof v === "number") out.set(prefix, v);
-  else if (Array.isArray(v)) v.forEach((x, i) => numbers(x, `${prefix}[${i}]`, out));
+function leaves(v: unknown, prefix: string, out: Map<string, string>): void {
+  if (Array.isArray(v)) v.forEach((x, i) => leaves(x, `${prefix}[${i}]`, out));
   else if (typeof v === "object" && v !== null) {
-    for (const [k, x] of Object.entries(v)) numbers(x, prefix ? `${prefix}.${k}` : k, out);
-  }
+    for (const [k, x] of Object.entries(v)) leaves(x, prefix ? `${prefix}.${k}` : k, out);
+  } else out.set(prefix, v === null ? "null" : typeof v === "string" ? JSON.stringify(v) : String(v));
 }
 
 function records(f: GameFiles): Map<string, Rec[]> {
@@ -42,13 +41,14 @@ export function diffGameFiles(prev: GameFiles | undefined, next: GameFiles): str
         if (!wholeFile) lines.push(`+ ${r.id}`);
         continue;
       }
-      const a = new Map<string, number>();
-      const b = new Map<string, number>();
-      numbers(old.value, "", a);
-      numbers(r.value, "", b);
-      for (const [path, nv] of b) {
-        const ov = a.get(path);
-        if (ov !== undefined && ov !== nv) lines.push(`${file} ${r.id} ${path} ${ov} → ${nv}`);
+      const a = new Map<string, string>();
+      const b = new Map<string, string>();
+      leaves(old.value, "", a);
+      leaves(r.value, "", b);
+      for (const path of [...new Set([...a.keys(), ...b.keys()])].sort()) {
+        const ov = a.get(path) ?? "(none)";
+        const nv = b.get(path) ?? "(none)";
+        if (ov !== nv) lines.push([file, r.id, path, `${ov} → ${nv}`].filter((x) => x !== "").join(" "));
       }
     }
     for (const r of prevRecs) if (!nextById.has(r.id) && !wholeFile) lines.push(`- ${r.id}`);

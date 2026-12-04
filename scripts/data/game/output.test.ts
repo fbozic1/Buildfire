@@ -32,4 +32,25 @@ describe("output", () => {
     expect(diffGameFiles(base(), next)).toEqual(["+ new-gun"]);
     expect(diffGameFiles(next, base())).toEqual(["- new-gun"]);
   });
+  it("reports null to number, added curve keys, booleans and exclusive pairs", () => {
+    const stat = (burn: number | null, keys: number, normalized: boolean) => ({
+      curve: { keys: Array.from({ length: keys }, (_, i) => ({ time: i, value: 0 })) },
+      normalized,
+      burn,
+    });
+    const mk = (burn: number | null, keys: number, normalized: boolean, pairs: string[][]): GameFiles => ({
+      ...base(),
+      stats: { blessedAim: stat(burn, keys, normalized) } as unknown as GameFiles["stats"],
+      torments: { rangeRuleM: 18, exclusivePairs: pairs } as unknown as GameFiles["torments"],
+    });
+    const prev = mk(null, 1, true, [["a", "b"]]);
+    const next = mk(7, 2, false, [["a", "c"]]);
+    expect(diffGameFiles(prev, next)).toEqual([
+      "stats blessedAim burn null → 7",
+      "stats blessedAim curve.keys[1].time (none) → 1",
+      "stats blessedAim curve.keys[1].value (none) → 0",
+      "stats blessedAim normalized true → false",
+      'torments exclusivePairs [0][1] "b" → "c"',
+    ]);
+  });
 });
