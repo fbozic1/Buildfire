@@ -31,4 +31,23 @@ describe("MathPage", () => {
     const power = screen.getByText(/multiplied by ailment power/);
     expect(power).toHaveTextContent("1.25 with Ailment Power Bead I, 2 with Acute Ailment Bead and 2.25 with both");
   });
+
+  it("adds Shock chains, Decay and crowd hits to the weapon's own hits", () => {
+    renderPage();
+    expect(screen.getByText("DPS = hit DPS × (1 + chain share) + Decay DPS + crowd hits")).toBeInTheDocument();
+    expect(screen.getByText(/burst and sustained DPS shown/)).toHaveTextContent(
+      "The burst and sustained DPS shown add Shock chains, Decay and hits on other Crowd enemies to the weapon's own hits.");
+  });
+
+  it("explains Shock chains, Decay ticks and targets with the numbers from the data", () => {
+    renderPage();
+    expect(screen.queryByText(/Shock lance/)).toBeNull();
+    expect(screen.getByText(/Shock chains hit the next enemy/)).toHaveTextContent("Shock chains hit the next enemy for a share of each hit " +
+      "(75 % for Fatum), and each further jump deals 50 % as much as the one before; chains count only for a Crowd.");
+    expect(screen.getByText(/Decay ticks/)).toHaveTextContent("Decay ticks 5 times per second (A-DECAY-TICK),");
+    expect(screen.getByText(/where Shock chains and crowd hits land/)).toHaveTextContent(
+      "A Crowd is the main target plus 2 extra Minor enemies (A-CROWD), where Shock chains and crowd hits land. " +
+      "A Boss is one Familiar-rank enemy and counts as powerful.");
+    expect(screen.getByText("Attribute effects on stats, except the base Blessed Aim you enter")).toBeInTheDocument();
+  });
 });

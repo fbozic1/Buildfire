@@ -19,6 +19,16 @@ function ailmentPowerBonus(slug: string): number {
   return effect && "value" in effect && typeof effect.value === "number" ? effect.value : 0;
 }
 
+function weaponShockChain(slug: string): number {
+  const entry = gameData.effects.find((e) => e.kind === "weapon" && e.slug === slug);
+  const effect = entry?.effects.find((e) => e.type === "status" && e.status === "shock");
+  return effect?.type === "status" ? (effect.chain ?? 0) : 0;
+}
+
+function assumptionValue(id: string): number {
+  return gameData.assumptions.find((a) => a.id === id)?.value ?? 0;
+}
+
 function StatusCell({ a }: { a: Assumption }) {
   const cls = `${styles.status} ${a.status === "assumed" ? styles.statusAssumed : a.status === "wiki" ? styles.statusWiki : ""}`;
   return a.source ? (
@@ -34,6 +44,9 @@ export function MathPage() {
   const { burn, freeze, stun, shock, combos } = gameData.elements;
   const powerBead = ailmentPowerBonus("ailment-power-bead-i");
   const acuteBead = ailmentPowerBonus("acute-ailment-bead");
+  const fatumChain = weaponShockChain("fatum");
+  const decayTicks = assumptionValue("A-DECAY-TICK");
+  const crowdExtra = assumptionValue("A-CROWD");
 
   return (
     <section className={styles.page}>
@@ -70,6 +83,10 @@ export function MathPage() {
       <p className={styles.text}>
         Burst DPS ignores reloading, and sustained DPS includes one reload per magazine. Ammo per load is the total damage you can deal before you run dry. Shotguns and lever-action rifles with a reload speed under 1 load one shell at a time, so their reload is reload speed × magazine.
       </p>
+      <Formula>DPS = hit DPS × (1 + chain share) + Decay DPS + crowd hits</Formula>
+      <p className={styles.text}>
+        The burst and sustained DPS shown add Shock chains, Decay and hits on other Crowd enemies to the weapon's own hits.
+      </p>
 
       <h2 className={styles.heading}>Status effects</h2>
       <Formula>uptime = 1 − (1 − u)^d</Formula>
@@ -83,15 +100,15 @@ export function MathPage() {
         Freeze adds {pct(freeze.damageTaken)} and Stun adds {pct(stun.damageTaken)}.
       </p>
       <p className={styles.text}>
-        Decay ticks 5 times per second, and a Decay tick on a burning target deals {fmt(combos.decayBurn)} times as much. Shock and Burn together multiply the Burn bonus of weapon hits by {fmt(combos.shockBurnWeapon)}.
+        Decay ticks {fmt(decayTicks)} times per second (A-DECAY-TICK), and a Decay tick on a burning target deals {fmt(combos.decayBurn)} times as much. Shock and Burn together multiply the Burn bonus of weapon hits by {fmt(combos.shockBurnWeapon)}.
       </p>
       <p className={styles.text}>
-        A Shock lance deals c on the first target, then c/{fmt(1 / shock.bounceFactor)} and so on down the chain, and this chain is counted only for a Crowd.
+        Shock chains hit the next enemy for a share of each hit ({pct(fatumChain)} for Fatum), and each further jump deals {pct(shock.bounceFactor)} as much as the one before; chains count only for a Crowd.
       </p>
 
       <h2 className={styles.heading}>Targets</h2>
       <p className={styles.text}>
-        Crowd is a group of average enemies, Boss is a single large enemy, and a specific enemy uses its own health, resistances and variant. A resistance never makes damage negative.
+        A Crowd is the main target plus {fmt(crowdExtra)} extra Minor enemies (A-CROWD), where Shock chains and crowd hits land. A Boss is one Familiar-rank enemy and counts as powerful. A specific enemy uses its own health, resistances and variants, and a variant it lacks counts as normal; Crowd and Boss ignore resistances. A resistance never makes damage negative.
       </p>
 
       <h2 className={styles.heading}>Time to kill</h2>
@@ -111,7 +128,7 @@ export function MathPage() {
         <li>Melee</li>
         <li>Incense</li>
         <li>Prophecies and omens</li>
-        <li>Attribute effects on stats, except the Blessed Aim that is listed</li>
+        <li>Attribute effects on stats, except the base Blessed Aim you enter</li>
         <li>Effects that depend on kills, lightning bolts, maximum health, misses or your own health</li>
       </ul>
 
