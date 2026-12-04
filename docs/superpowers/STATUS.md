@@ -39,6 +39,10 @@
 - **Podaci iz igre su izvezeni i analizirani** (4. 12. 2026.), vidi „Nalazi iz podataka igre“.
   - Analiza je pokazala da se mijenja i sam model, a ne samo brojke.
   - **Odluka vlasnika (4. 12. 2026.):** prvo se radi faza 2b (podaci iz igre), a tek onda faza 3 (planer).
+- **Faza 2b se izvodi** (4. 12. 2026.) na grani `phase-2b-game-data`, Subagent-driven.
+  - Gotovi su i pregledani taskovi 1–15 od 16 (zadnji commit taska je `b008f49`).
+  - Stanje na grani: 423 testa prolaze, a typecheck i build su čisti. `npm run data:game -- --game-version 0.9.6` ponovno pokrenut ne mijenja ništa.
+  - Ostaju Task 16 (vodič za izvoz i testove u igri), završni review cijele grane i spajanje u `main` uz potvrdu vlasnika.
 
 ## Sljedeći koraci
 
@@ -63,17 +67,27 @@
       - koje pretpostavke prelaze u status `game-files`, a koje ostaju
       - kako se iz `data-raw` dobivaju verzionirani podaci u `src/data/` (samo predmeti s wikija, samo brojke, sirovi izvoz nikad)
    4. ✅ **Plan faze 2b** je napisan 4. 12. 2026.: [plans/2026-12-04-buildfire-phase-2b-game-data.md](plans/2026-12-04-buildfire-phase-2b-game-data.md). Ima 16 taskova: shemu, skriptu (3 taska), manifest i generirane podatke, hookove, engine (7 taskova), `#/math`, Library i vodič. Vlasnik je odabrao izvedbu **Subagent-driven** (4. 12. 2026.), uz compact prije početka.
-   5. **Izvedba** Subagent-driven na grani `phase-2b-game-data`, uz završni review, pa spajanje u `main` uz potvrdu vlasnika. Nastavlja se riječju „nastavi“ nakon compacta:
-      1. Učitati skill `superpowers:subagent-driven-development` s planom.
-      2. Napraviti granu `phase-2b-game-data` iz `main`, kao u fazi 2 (radi se u istom checkoutu).
-      3. Ledger i preflight provjera prema skillu.
-      4. U svaki dispatch staviti: bez Co-Authored-By, provjeru CR i UTF-8, Vitest iz `C:/Projekti/Buildfire`, pravila za `data-raw` (samo čitanje), nikad gašenje procesa po imenu i obavezan RED korak.
-      5. Modeli: Sonnet za većinu taskova i reviewa, Opus za Task 5 (manifest i stvarni izvoz) i integracijske taskove 12–13, najjači model za završni review.
-   6. **Testovi u igri** su u dizajnu, §9: prvi krug G1–G10 i drugi krug G11–G21. U `docs/game-data-guide.md` ulaze kao dio faze 2b.
-2. **Plan faze 3 (planer)** dolazi nakon faze 2b. Prije pisanja plana treba odlučiti:
-   - **Time to kill za odabranog neprijatelja.** `BuildResult` sada ima redove samo za tri referentna neprijatelja. Za cilj „enemy“ planer vjerojatno treba i red za odabranog neprijatelja.
-   - **Oznake i bilješke za oružja.** Svih 21 Mysteria hook je `partial`, a 5 overrideova ima bilješku. Library za oružja ipak pokazuje samo ≈, pa treba odlučiti gdje se te bilješke prikazuju (picker, detalji oružja).
-   - **Dekoder linka (zod) obavezno provjerava** polja koja engine ne provjerava jer ih tipovi isključuju:
+   5. **Izvedba** Subagent-driven na grani `phase-2b-game-data` traje (stanje 4. 12. 2026.: taskovi 1–15 gotovi, zastanak prije Taska 16 zbog compacta). Nastavlja se riječju „nastavi“:
+      1. Učitati skill `superpowers:subagent-driven-development` s planom. Ledger postoji: `.superpowers/sdd/2026-12-04-buildfire-phase-2b-game-data/progress.md` (izvan gita). Prvo pročitati `references/resuming.md` iz skilla, pa vjerovati ledgeru i `git log`.
+      2. Sljedeći je Task 16 (brief `task-16-brief.md` je već u istoj mapi). Vodič je na hrvatskom, rodno neutralan, a čitatelju se obraća u drugom licu.
+      3. Zatim završni review cijele grane, prema `references/final-review.md`, na najjačem modelu (Fable, kao u fazi 2). Reviewer dobiva popis odgođenih sitnica iz ledgera.
+      4. Na kraju završna provjera iz plana, pa `superpowers:finishing-a-development-branch`. Spajanje u `main` samo uz potvrdu vlasnika.
+      5. Pravila za dispatch ostaju ista: bez Co-Authored-By, provjera CR i UTF-8, Vitest iz `C:/Projekti/Buildfire`, `data-raw` samo za čitanje, nikad gašenje procesa po imenu, obavezan RED korak. Za screenshotove agent pokreće vlastiti vite na portu 5174 (`--strictPort`, po potrebi `--bypass-lock`) i gasi ga po PID-u. Na portu 5173 radi tuđi server, koji se ne dira.
+      6. Modeli: Sonnet za većinu taskova i reviewa, Opus za Taskove 5, 12 i 13 i njihove reviewe, Fable za završni review.
+   6. **Testovi u igri** su u dizajnu, §9: prvi krug G1–G10 i drugi krug G11–G22. U `docs/game-data-guide.md` ulaze u Tasku 16.
+   7. **Odluke donesene tijekom izvedbe faze 2b.** Puni popis R1–R18 je u ledgeru. Za kasnije faze važne su ove:
+      - **R8:** tip neprijatelja čita se preko enuma `E_LoreEnemyType`, jer redak lore tablice ima `NewEnumeratorN`, a ne ime tipa.
+      - **R11:** wiki stagger 100 kod Wardena je imunitet. Igra ga bilježi praznim pragovima, ne otpornošću. Engine stagger ne čita. Faza koja prikazuje stagger iz podataka igre mora prazne pragove tretirati kao imunitet.
+      - **R12:** Anti-Element, Blindfire i Cleansing Fire u igri su množitelji. Hook ih čita s `"excess": true` (vrijednost − 1), a `values.json` ostaje činjenica.
+      - **R13:** vrijednost krivulje statova manja od 1e-6 računa se kao 0. Krivulje počinju od 1,1374318e-8, što je artefakt editora.
+      - **R15:** `HitInput` zadržava `weapon` zbog pravila `nonAutomatic`.
+      - **R17:** granica od 100 m (cutoff) provjerava se prije dometa nišanjenja.
+      - **Napomena za fazu 4:** `scenario.ignoreAttributes` danas samo ukida uvjete beadova i uzima vrijednosti „up to“. Statovi igrača uvijek idu iz atributa builda. Optimizer treba odlučiti smije li zastavica utjecati i na statove.
+2. **Plan faze 3 (planer)** dolazi nakon faze 2b. **Vlasnik je 4. 12. 2026. odlučio** (svaki put preporučenu opciju):
+   - **Time to kill:** kad je meta konkretni neprijatelj, njegov red TTK-a dolazi prvi, a tri referentna neprijatelja ostaju ispod za usporedbu. `BuildResult` zato treba i red za odabranog neprijatelja.
+   - **Bilješke oružja** (što nije uračunato, npr. nabijeni pucnji Judgmenta) prikazuju se ispod DPS-a opremljenog oružja i kao drugi red u pickeru. Šest oružja ima takvu bilješku.
+   - **Neispravne vrijednosti u linku** (Gnosis izvan raspona, nepoznata varijanta, Torment ili vrsta mete): build se ipak otvara, svaka neispravna vrijednost vraća se na zadanu, a ista traka kao za promijenjene predmete navodi što je vraćeno.
+   - Ostaje i dalje: **dekoder linka (zod) obavezno provjerava** polja koja engine ne provjerava jer ih tipovi isključuju:
      - Gnosis 0–VII
      - varijantu
      - id Tormenta i Alpha modifikatore
