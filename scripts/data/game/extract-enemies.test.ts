@@ -33,6 +33,11 @@ describe("extractEnemies", () => {
     expect(husk!.sections[0]).toMatchObject({ hitPoints: 0, blocksDamage: false });
   });
 
+  it("orders enemies by code point, not by locale", () => {
+    const entries = ["test-husk", "Test-husk"].map((slug) => ({ ...FIXTURE_MANIFEST.enemies[0]!, slug }));
+    expect(extractEnemies(FIXTURE_ROOT, entries).map((x) => x.slug)).toEqual(["Test-husk", "test-husk"]);
+  });
+
   it("names the slug, file and field of a missing row", () => {
     const bad = [{ ...FIXTURE_MANIFEST.enemies[0]!, enemyDataRow: "Missing" }];
     expect(() => extractEnemies(FIXTURE_ROOT, bad)).toThrow(GameDataError);

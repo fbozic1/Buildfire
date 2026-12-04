@@ -99,5 +99,5 @@ function extractOne(root: string, entry: EnemyEntry): GameEnemy {
 }
 
 export function extractEnemies(root: string, entries: EnemyEntry[]): GameEnemy[] {
-  return entries.map((e) => extractOne(root, e)).sort((a, b) => a.slug.localeCompare(b.slug));
+  return entries.map((e) => extractOne(root, e)).sort((a, b) => (a.slug < b.slug ? -1 : a.slug > b.slug ? 1 : 0));
 }

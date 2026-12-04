@@ -6,7 +6,8 @@
       "FloatCurve": {
         "Keys": [
           { "Time": 0.0, "Value": 1.0, "InterpMode": "RCIM_Cubic", "TangentWeightMode": "RCTWM_WeightedNone", "ArriveTangent": 0.0, "LeaveTangent": 0.02 },
-          { "Time": 500.0, "Value": 2.0, "InterpMode": "RCIM_Linear", "TangentWeightMode": "RCTWM_WeightedNone", "ArriveTangent": 0.02, "LeaveTangent": 0.0 }
+          { "Time": 500.0, "Value": 2.0, "InterpMode": "RCIM_Linear", "TangentWeightMode": "RCTWM_WeightedNone", "ArriveTangent": 0.02, "LeaveTangent": 0.0 },
+          { "Time": 1120.0, "Value": 1.5, "InterpMode": "RCIM_Linear", "TangentWeightMode": "RCTWM_WeightedNone", "ArriveTangent": -0.0057, "LeaveTangent": 0.0 }
         ]
       }
     }

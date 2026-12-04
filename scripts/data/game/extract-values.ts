@@ -3,18 +3,20 @@ import { evalCurve } from "../../../src/engine/curves";
 import { GameDataError, curveAsset, curveTableCurve, dataTableRow, readExports, readRefNumber } from "./fmodel";
 import type { ValueEntry } from "./manifest";
 
-// Curve evaluation and the division leave float noise (0.15000000000000002); 12 significant digits drop it.
+// Curve evaluation, the division and unit conversion leave float noise (0.15000000000000002); 12 significant digits drop it.
 const tidy = (n: number) => Number(n.toPrecision(12));
 
 const SHOCK_NOTE = " × shock share / 100";
 
+// Times are divided by 1 / xScale (cm → m divides by 100); tangents are per unit of time, so they are multiplied by it.
 function scaleCurve(curve: GameCurve, xScale: number): GameCurve {
+  const perUnit = 1 / xScale;
   return {
     keys: curve.keys.map((k) => ({
       ...k,
-      time: k.time * xScale,
-      arriveTangent: k.arriveTangent / xScale,
-      leaveTangent: k.leaveTangent / xScale,
+      time: tidy(k.time / perUnit),
+      arriveTangent: tidy(k.arriveTangent * perUnit),
+      leaveTangent: tidy(k.leaveTangent * perUnit),
     })),
   };
 }
@@ -50,6 +52,7 @@ function readOne(root: string, entry: ValueEntry, shockShare: number): GameValue
 
 export function extractValues(root: string, entries: ValueEntry[], shockShare: number): GameValues {
   const out: GameValues = {};
-  for (const entry of [...entries].sort((a, b) => a.key.localeCompare(b.key))) out[entry.key] = readOne(root, entry, shockShare);
+  const sorted = [...entries].sort((a, b) => (a.key < b.key ? -1 : a.key > b.key ? 1 : 0));
+  for (const entry of sorted) out[entry.key] = readOne(root, entry, shockShare);
   return out;
 }
