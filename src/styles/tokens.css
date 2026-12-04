@@ -1,0 +1,21 @@
+:root {
+  --bg: #0c0b0d;
+  --panel: #141215;
+  --panel-2: #1a1716;
+  --line: #262019;
+  --line-strong: #3a3129;
+  --text: #e8dfcf;
+  --text-muted: #9b907f;
+  --text-dim: #6d645a;
+  --font-serif: "EB Garamond", Garamond, "Times New Roman", serif;
+  --gold: #c8a464;
+  --gold-bright: #e3c68b;
+  --gold-glow: rgba(200, 164, 100, 0.32);
+  --warn-line: #5a2a26;
+  --warn-text: #e0b4a8;
+  --warn-bg: #1a1012;
+  --el-fire: #e08a3c;
+  --el-earth: #97a85c;
+  --el-water: #a8d8e6;
+  --el-air: #8fb8e0;
+}

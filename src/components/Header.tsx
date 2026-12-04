@@ -1,0 +1,29 @@
+import { Link, NavLink } from "react-router";
+import { CURRENT_GAME_VERSION } from "../data/version";
+import styles from "./Header.module.css";
+
+const NAV_ITEMS = [
+  { to: "/planner", label: "Planner" },
+  { to: "/torments", label: "Torments" },
+  { to: "/library", label: "Library" },
+];
+
+export function Header() {
+  return (
+    <header className={styles.header}>
+      <Link to="/" className={styles.brand}>Buildfire</Link>
+      <nav className={styles.nav}>
+        {NAV_ITEMS.map((item) => (
+          <NavLink
+            key={item.to}
+            to={item.to}
+            className={({ isActive }) => (isActive ? `${styles.link} ${styles.active}` : styles.link)}
+          >
+            {item.label}
+          </NavLink>
+        ))}
+      </nav>
+      <span className={styles.version}>game v{CURRENT_GAME_VERSION} · wiki data</span>
+    </header>
+  );
+}

@@ -1,3 +1,10 @@
+import { HashRouter } from "react-router";
+import { AppRoutes } from "./AppRoutes";
+
 export function App() {
-  return <h1>Buildfire</h1>;
+  return (
+    <HashRouter>
+      <AppRoutes />
+    </HashRouter>
+  );
 }
