@@ -17,7 +17,15 @@
 
 ## Sljedeći koraci
 
-1. Napisati plan faze 2 (engine i model izračuna, spec §6) sa `superpowers:writing-plans`. Plan se oslanja na stvarni kod, prije svega `src/data/schema.ts`, i preuzima stavke iz odjeljka „Za sljedeće faze“ niže.
+1. **Faza 2, kad vlasnik kaže „nastavi“:** pokrenuti skill `writing-plans` za plan faze 2. Plan pokriva:
+   - engine i model izračuna (spec §6)
+   - registar pretpostavki (§6.9)
+   - stranicu „How it's calculated“ (§7.1)
+   - golden testove (§9)
+
+   Plan ide vlasniku na odobrenje, a nakon odobrenja vlasnik bira način izvođenja; u fazi 1 bio je Subagent-driven. U fazi 1 rad je išao na grani po fazi, spojenoj u `main` na kraju; izbor grane za fazu 2 potvrđuje se pri izvođenju.
+
+   Plan se oslanja na stvarni kod, prije svega na `src/data/schema.ts` i `src/data/0.9.6/`, i preuzima stavke iz odjeljka „Za sljedeće faze“ niže.
 2. Faze 3–5 ići će jedna po jedna, svaka sa svojim planom nakon prethodne:
    - 3: planer
    - 4: optimizer i stranica Torments
@@ -71,6 +79,30 @@ Stavke iz reviewa koje nisu blokirale spajanje:
   - mobilni prikaz
 - **Sitnice u testovima i kodu, bez utjecaja na korisnika:** nekoliko rupa u pokrivenosti testovima i stilske sitnice. Završni reviewer ih je pregledao i ocijenio da mogu čekati.
 
+## Iskustva iz izvođenja faze 1 (za sljedeće faze)
+
+- **Modeli:**
+  - Implementeri i task-revieweri na Sonnetu bili su dovoljni; većina taskova trajala je 1–3 minute.
+  - Završni review cijele grane, na najjačem modelu, našao je 7 važnih stvari koje task-revieweri nisu. Dio su bile rupe u samom planu, npr. Library nije prikazivao statove koje spec §7.4 traži.
+  - Pouka: pri pisanju plana faze 2 svaki relevantni odjeljak speca izričito provjeriti prema taskovima.
+- **Dispatch:**
+  - Svaki agent dobiva brief taska i datoteku s globalnim ograničenjima, uključujući pravilo bez Co-Authored-By.
+  - Nakon svakog taska provjeravaju se trailer i krajevi redova.
+  - Review paketi ne sadrže lockfile ni generirani JSON; podaci se provjeravaju skriptom.
+- **Vizualna provjera bez preglednika:**
+  1. U pozadini pokrenuti `npx vite --port 5173 --strictPort`.
+  2. Snimiti screenshot naredbom `"/c/Program Files (x86)/Microsoft/Edge/Application/msedge.exe" --headless=new --disable-gpu --hide-scrollbars --window-size=1280,900 --virtual-time-budget=5000 --screenshot=<putanja.png> "http://localhost:5173/#/<ruta>"`.
+  3. PNG se pročita i usporedi sa skicama.
+- **Verzije paketa** su novije nego što plan pretpostavlja. Kod pisanja plana provjeriti stvarni API:
+  - react-router 8
+  - zod 4, gdje je `z.url()` umjesto zastarjelog `z.string().url()`
+  - TypeScript 7
+  - Vitest 5
+- **Git Bash:**
+  - `grep` ne vidi CR u datotekama.
+  - Naredba `bc` ne postoji.
+- **Kontrast:** tekst mora imati najmanje 4,5:1 (spec §7.6). Za prigušeni tekst koristi se `--text-muted`, a `--text-dim` samo za ukrase.
+
 ## Ključne odluke
 
 Puni popis je u dizajnu, §5 (odluke iz razgovora) i §13 (prijedlozi koji se mogu mijenjati).
@@ -97,4 +129,4 @@ Puni popis je u dizajnu, §5 (odluke iz razgovora) i §13 (prijedlozi koji se mo
 - Skillovi u `.claude/skills/` su isti kao superpowers plugin skillovi.
 - **Odobrene skice:** `.superpowers/brainstorm/1246-1796386026/content/`, tj. `layout.html` (opcija A), `style.html` i `torments.html`. Mapa je izvan gita, a mockup server je ugašen.
 - **Wiki:** https://witchfire.wiki.gg. Cargo tablice: Weapons, Beads, Arcana, Spells, MagicalItems, MeleeWeapons, Enemy, Alchemy, Prophecies, Omens. Polja i posebnosti formata opisani su u planu faze 1, Task 4–6.
-- **Grep u Git Bashu ne vidi CR znakove u datotekama.** Za provjeru CRLF koristi se `git show <rev>:<file> | tr -cd '\r' | wc -c`.
+- **CRLF se ne provjerava grepom**, nego naredbom `git show <rev>:<file> | tr -cd '\r' | wc -c`.
