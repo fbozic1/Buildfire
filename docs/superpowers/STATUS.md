@@ -36,11 +36,31 @@
     - Tablica oružja ima DPS stupac; ≈ označava približan način paljbe.
     - Neprijatelji bez podatka o šteti ne prikazuju prazno „Damage“.
     - Gnosis više nema oznaku †.
+- **Podaci iz igre su izvezeni i analizirani** (4. 12. 2026.), vidi „Nalazi iz podataka igre“.
+  - Analiza je pokazala da se mijenja i sam model, a ne samo brojke.
+  - **Odluka vlasnika (4. 12. 2026.):** prvo se radi faza 2b (podaci iz igre), a tek onda faza 3 (planer).
 
 ## Sljedeći koraci
 
-1. **Podaci iz igre.** Kad analiza izvoza završi, slijedi prijedlog plana za izvor podataka `game-files` i kratak popis testova u igri. Vidi „Kasnije“.
-2. **Plan faze 3 (planer).** Prije pisanja plana treba odlučiti:
+1. **Faza 2b: podaci iz igre.**
+   1. **Izvoz mape `Witchfire/Content/Characters`** u `data-raw/game/0.9.6/`, istim postupkom kao prvi izvoz. Zatražen je 4. 12. 2026., a vlasnik ga još nije potvrdio. Prije brainstorminga provjeriti postoji li mapa; ako ne, podsjetiti vlasnika. Mapa bi trebala dati:
+      - šteta na weak spot po neprijatelju (A-CRIT)
+      - množitelje za Elite i Ascended (A-VARIANT)
+      - oznake „powerful“ (A-POWERFUL)
+   2. **Brainstorming promjena modela** (skill `superpowers:brainstorming`), pitanje po pitanje s vlasnikom:
+      - udaljenost do mete postaje parametar scenarija (pad štete; pravilo 18 m u Tormentima III i IV)
+      - Mysterium mijenja i osnovne statove (retci Common–Legendary)
+      - atributi ulaze u DPS (Weapon Handling skraćuje reload; Blessed Aim iz Faitha i Arsenala; Witchery produljuje statuse)
+      - vrijednosti Tormenta
+      - trajanje statusa po rangu neprijatelja
+      - posebnosti pojedinih oružja i pelleti sačmarica
+      - slaganje bonusa u stupnjevima
+      - koje pretpostavke prelaze u status `game-files`, a koje ostaju
+      - kako se iz `data-raw` dobivaju verzionirani podaci u `src/data/` (samo predmeti s wikija, samo brojke, sirovi izvoz nikad)
+   3. **Dopuna speca** (§6, §8, §10), zatim **plan faze 2b** (skill `superpowers:writing-plans`).
+   4. **Izvedba** Subagent-driven na grani `phase-2b-game-data`, uz završni review, pa spajanje u `main` uz potvrdu vlasnika.
+   5. **Kratak popis testova u igri**, samo za ono što datoteke ne odgovore. Sada je kandidata oko 25: 14 za oružja i 11 za ostalo. Nakon izvoza `Characters` bit će ih manje.
+2. **Plan faze 3 (planer)** dolazi nakon faze 2b. Prije pisanja plana treba odlučiti:
    - **Time to kill za odabranog neprijatelja.** `BuildResult` sada ima redove samo za tri referentna neprijatelja. Za cilj „enemy“ planer vjerojatno treba i red za odabranog neprijatelja.
    - **Oznake i bilješke za oružja.** Svih 21 Mysteria hook je `partial`, a 5 overrideova ima bilješku. Library za oružja ipak pokazuje samo ≈, pa treba odlučiti gdje se te bilješke prikazuju (picker, detalji oružja).
    - **Dekoder linka (zod) obavezno provjerava** polja koja engine ne provjerava jer ih tipovi isključuju:
@@ -55,6 +75,74 @@
 3. Faze 4 i 5 idu svaka sa svojim planom, nakon prethodne:
    - 4: optimizer i stranica Torments
    - 5: dorada i objava
+
+## Nalazi iz podataka igre (0.9.6)
+
+**Izvor nalaza.** Dvije analize iz 4. 12. 2026. Puni izvještaji s izvorima (datoteka i polje) su u `.superpowers/game-data/0.9.6/`: `weapons-report.md`, `stats-report.md` i `*-extracted.json`. Mapa je izvan gita.
+
+- Oznaka ✓ znači da je kontroler brojku sam provjerio u sirovim datotekama.
+- Ostalo je nalaz analize koji još nije neovisno provjeren.
+
+### Gdje su podaci
+
+- Oružja:
+  - `Weapons/Data/Archetypes.json`: redak `<Tip>.<Varijanta>`, npr. `AutoRifle.Heavy` = Angelus, `BoltActionRifle.Light` = All-Seeing Eye.
+  - `Weapons/Data/<Tip>AttribData.json`: retci po razini (Common, Rare, Epic, Legendary, Blessed).
+  - Imena se čitaju iz `Inventory/Data/Weapons/*ItemData.json` i `Localization`.
+- Atributi: `Player/Data/StatCurves` i `Player/Data/PlayerStatData.json`.
+- Tormenti: `Torments/TormentModifiersData.json`, `Abilities/` i `Effects/`.
+
+### Potvrđeno (wiki i engine su u pravu)
+
+- Šteta, spremnik i rezerva za svih 30 oružja. Rezerva je `MaxAmmo − ClipSize` ✓.
+- Crit postotak s wikija = 100 + 20 × `CriticalSectionMultiplier` ✓ (Angelus 0,9 → 118; All-Seeing Eye 1,7 → 134). `CriticalDamageMultiplier` je svugdje 1.
+- Brzina paljbe = 1000 / `TimeBetweenShots` (ms) ✓, a reload je trajanje cijelog punjenja u ms ✓.
+- Shell reload imaju točno Psychopomp, Echo, Judgment i Nemesis, uz 0,6 s po metku.
+- Freeze ×1,5 i Stun ×2, a Stun ne pojačava štetu kroz vrijeme.
+- Metci nanose fizičku štetu, osim Tempesta (Air).
+- „Up to“ znači vrijednost na atributu 100: Bead of Cain daje točno 0,10 + 0,0015 po bodu Faitha.
+- Rosary slotovi, uvjeti beadova, HP neprijatelja i popisi modifikatora Tormenta odgovaraju wikiju. HP ne raste s Gnosisom.
+
+### Mijenja model ili brojke
+
+- **Mysterium mijenja osnovne statove.** Razine Common, Rare, Epic i Legendary odgovaraju Mysteriumu 0–III, a Blessed je peta razina koje nema na wikiju.
+  - Ocjena 0–100 u retku razine bira točku između `Min` i `Max` arhetipa.
+  - Primjer ✓: Hangfire ima `TimeBetweenShots` 450–550 ms, pa puca 1,82 puta u sekundi na M0, a 2,2 (vrijednost s wikija) tek na M1 i M3.
+- **Atributi ulaze u DPS:**
+  - Weapon Handling (Arsenal i Blood) skraćuje reload ✓; `WeaponHandlingStat_ReloadTimeModifier` je do −2000 ms.
+  - Blessed Aim je krivulja od 0,9 × Faith + 0,1 × Arsenal (0–35 %).
+  - Witchery povećava faktor trajanja statusa (1,07–1,5). Acute Ailment Bead od njega oduzima 0,7.
+- **Šteta pada s udaljenošću** ✓: `BaseRange`, `FalloffRange`, `CutoffRange` i `FalloffValue` (0,1 ili 0,05). Točnu krivulju treba izmjeriti u igri.
+- **Tormenti:**
+  - „Increased damage“ je ×1,5 ✓, a ne +25 % (`TormentAbility_10`).
+  - „More health“ je ×2, a „less health“ ×0,5 ✓, a ne ×1,5 (`TormentEffect_11/12`).
+  - Pravilo dometa u III i IV gleda udaljenost pogotka od 18 m, a ne tip oružja. Kazna izvan dometa nije u podacima; ime polja sugerira da šteta uopće nema.
+  - Snaga statusa raste za +300. Nije jasno vrijedi li to i za igračeve statuse.
+- **Trajanje statusa ovisi o rangu neprijatelja** (običan, Major, boss):
+  - Shock 6 / 4 / 4 s
+  - Freeze 8 / 3 / 2 s
+  - Decay 5 / 10 / 15 s
+- **Pojedina oružja:**
+  - Tribunal puca 1,67 puta u sekundi.
+  - Striga ima reload iznad svog ograničenja.
+  - Tempest u prosjeku nanosi oko 21 po metku, a ne 19,175.
+  - Koschei sam puni spremnik.
+  - Martyr ima ×2, a ne ×3.
+  - Whisper nanosi radijalnu štetu.
+  - Sačmarice ispaljuju 6, 8 ili 12 pelleta.
+- **Slaganje bonusa:**
+  - Bonusi na istu vrijednost u igri se zbrajaju.
+  - Freeze, Stun i neki arcana u istom su stupnju, pa se možda zbrajaju umjesto množe.
+  - Burn zajedno s Freezeom izaziva eksploziju, što proturječi pretpostavci A-STATUS-IND.
+- **Wiki se ponegdje razlikuje od igre:**
+  - Full Health Firepower je 15 / 20 / 25 %.
+  - Stormball po razini daje 22,5 / 30 / 37,5 %.
+  - Dynamo Ring je 18 %.
+  - Bead of Barachiel daje i +25 % snage statusa.
+  - Cleansing Fire vjerojatno traži neprijatelja koji je i Elite i Ascended.
+- **Otvoreno:**
+  - šteta na weak spot po neprijatelju, Elite i Ascended, „powerful“ neprijatelji: treba izvoz `Characters`
+  - Decay tick, Shock lanci i Shock uz Burn, Burn od 25 % na neprijateljima: to je u kodu igre, pa ostaju testovi u igri
 
 ## Odluke donesene tijekom faze 2
 
@@ -193,8 +281,8 @@ Puni popis je u dizajnu, §5 (odluke iz razgovora) i §13 (prijedlozi koji se mo
 - **Podaci iz igre:** izvoz FModelom i testovi u igri rade se prema [../game-data-guide.md](../game-data-guide.md).
   - FModel je 4. 12. 2026. preuzet na novom računalu: službeni `FModel.zip`, izdanje „nov-2026“. SHA-256 se poklapa s GitHubom.
   - **Izvoz je napravljen 4. 12. 2026.** u `data-raw/game/0.9.6/Witchfire/Content/Gameplay`: 8.762 JSON datoteke, 258 MB. Mapa je u `.gitignore` i ne objavljuje se.
-  - **Analiza je u tijeku.** Dvije zasebne analize (oružja; atributi, statusi, beadovi, Tormenti i neprijatelji) pišu izvještaje u `.superpowers/game-data/0.9.6/`, izvan gita.
-  - Iz izvještaja nastaje plan za izvor podataka `game-files` i kratki popis testova u igri samo za ono što datoteke ne odgovaraju. Pretpostavke tada prelaze u `game-files` ili `measured`.
+  - **Analiza je gotova** (4. 12. 2026.); sažetak je u „Nalazi iz podataka igre“, a izvještaji su u `.superpowers/game-data/0.9.6/`, izvan gita.
+  - Slijedi faza 2b (vidi „Sljedeći koraci“). U njoj pretpostavke prelaze u status `game-files` ili `measured`.
   - **Fontovi igre** (mapa `Gameplay/UI/Fonts`, prema vlasniku): Ballet, CrimsonPro, IMFellDWPica i NotoSerif. Stranica sada koristi EB Garamond, odobren u dizajnu. Svi navedeni fontovi postoje i kao besplatni Google Fonts pod licencom OFL, pa vlasnik može odlučiti želi li stranicu bliže igri.
 - **Faza 5:** odluka o hostingu (GitHub Pages ili Cloudflare Pages) i licenci koda.
 - **Git autor prije objave:** commitovi zasad idu s privremenim autorom `Buildfire dev <buildfire-dev@localhost>` (lokalna postavka repozitorija, po izboru vlasnika). Prije prvog pusha na GitHub treba postaviti pravo ime i email te prepisati autora u svim commitovima, npr. `git rebase --root --rebase-merges --exec "git commit --amend --no-edit --reset-author"`.
