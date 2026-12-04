@@ -17,4 +17,12 @@ Game data comes from the Witchfire Wiki (https://witchfire.wiki.gg) Cargo API an
 npm run data:fetch -- --game-version <x.y.z>
 ```
 
-The script prints a diff report against the previous data version. Review that report before committing. Wiki-derived data is licensed under CC BY-SA 4.0, see `src/data/LICENSE-DATA.md`.
+The script prints a diff report against the existing snapshot of that version, or else against the previous data version. Review that report before committing. Wiki-derived data is licensed under CC BY-SA 4.0, see `src/data/LICENSE-DATA.md`.
+
+### New game version
+
+1. Run `npm run data:fetch -- --game-version <x.y.z>` and review the printed diff.
+2. Copy `src/data/<old>/curated/` to `src/data/<x.y.z>/curated/` and update it for the new version.
+3. Change the import paths in `src/data/index.ts` to the new version folder.
+4. Update `CURRENT_GAME_VERSION` in `src/data/version.ts`. A test fails while it differs from the loaded data.
+5. Run `npm test` and `npm run build`.

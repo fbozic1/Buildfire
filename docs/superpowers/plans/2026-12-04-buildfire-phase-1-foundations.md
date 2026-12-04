@@ -30,7 +30,7 @@
 - `data-raw/` i `.superpowers/` su u `.gitignore`. Sirovi izvozi iz igre nikad se ne commitaju.
 - Zod sheme u `src/data/schema.ts` su jedini izvor tipova podataka.
 - Testovi u `scripts/**` počinju linijom `// @vitest-environment node`.
-- Commit poruke završavaju linijom `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`.
+- Commit poruke nemaju Co-Authored-By ni drugu AI atribuciju (uputa vlasnika repozitorija, 4. 12. 2026.).
 
 ## Review Focus
 
