@@ -46,6 +46,19 @@ function readDataSet(dir: string): DataSet {
   return set;
 }
 
+/**
+ * The data set a fetch is compared with: the existing snapshot of the same version (a refresh), else the highest
+ * lower version. A version folder that holds only curated/ has no snapshot yet.
+ */
+function findComparison(dataDir: string, gameVersion: string): { header: string; data: DataSet } | undefined {
+  const existing = readDataSet(join(dataDir, gameVersion));
+  if (Object.keys(existing).length > 0) {
+    return { header: `Changes since the existing ${gameVersion} snapshot:`, data: existing };
+  }
+  const previous = findPreviousVersion(dataDir, gameVersion);
+  return previous ? { header: `Changes since ${previous}:`, data: readDataSet(join(dataDir, previous)) } : undefined;
+}
+
 export async function run(opts: { gameVersion: string; dataDir: string; fetchImpl?: typeof fetch }): Promise<void> {
   const next: Record<string, { slug: string }[]> = {};
   for (const spec of TABLES) {
@@ -60,6 +73,9 @@ export async function run(opts: { gameVersion: string; dataDir: string; fetchImp
   }
 
   const counts = Object.fromEntries(TABLES.map((spec) => [spec.key, next[spec.key]?.length ?? 0]));
+  // Checked after all tables, so a broken row or a duplicate slug is reported first.
+  const empty = TABLES.filter((spec) => counts[spec.key] === 0).map((spec) => spec.key);
+  if (empty.length > 0) throw new Error(`No rows in ${empty.join(", ")}`);
   const meta = DataMetaSchema.parse({
     gameVersion: opts.gameVersion,
     source: "wiki",
@@ -68,16 +84,18 @@ export async function run(opts: { gameVersion: string; dataDir: string; fetchImp
     counts,
   });
 
+  // Read before writing: a refresh of the same version is compared with the files it replaces.
+  const comparison = findComparison(opts.dataDir, opts.gameVersion);
+
   // Only now, when every table has passed, is anything written. A curated/ subfolder is never touched.
   const outDir = join(opts.dataDir, opts.gameVersion);
   mkdirSync(outDir, { recursive: true });
   for (const spec of TABLES) writeFileSync(join(outDir, spec.file), `${JSON.stringify(next[spec.key], null, 2)}\n`);
   writeFileSync(join(outDir, "meta.json"), `${JSON.stringify(meta, null, 2)}\n`);
 
-  const previous = findPreviousVersion(opts.dataDir, opts.gameVersion);
-  if (previous) {
-    console.log(`Changes since ${previous}:`);
-    console.log(formatDiff(diffDataSets(readDataSet(join(opts.dataDir, previous)), next as DataSet)));
+  if (comparison) {
+    console.log(comparison.header);
+    console.log(formatDiff(diffDataSets(comparison.data, next as DataSet)));
   } else {
     console.log("No previous data version to compare.");
   }

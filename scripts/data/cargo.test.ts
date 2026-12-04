@@ -30,4 +30,14 @@ describe("fetchCargoTable", () => {
     await expect(fetchCargoTable("Weapons", ["name"], { fetchImpl: fetchImpl as unknown as typeof fetch }))
       .rejects.toThrow("Cargo Weapons: HTTP 503");
   });
+  it.each(["{}", "null", '{"cargoquery":"none"}', '{"cargoquery":[{}]}'])("throws on the malformed response %s", async (body) => {
+    const fetchImpl = vi.fn(async () => new Response(body));
+    await expect(fetchCargoTable("Weapons", ["name"], { fetchImpl: fetchImpl as unknown as typeof fetch }))
+      .rejects.toThrow("Cargo Weapons: malformed response");
+  });
+  it("throws on invalid JSON", async () => {
+    const fetchImpl = vi.fn(async () => new Response("<!DOCTYPE html><title>Server error</title>"));
+    await expect(fetchCargoTable("Weapons", ["name"], { fetchImpl: fetchImpl as unknown as typeof fetch }))
+      .rejects.toThrow("Cargo Weapons: invalid JSON");
+  });
 });
