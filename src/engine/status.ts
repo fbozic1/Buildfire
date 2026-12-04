@@ -1,4 +1,4 @@
-import type { Elements, StatusKey, TormentModifierKey } from "../data/schema";
+import type { Elements, GameStatuses, StatusKey, TormentModifierKey } from "../data/schema";
 import { classUptime, type AssumptionTracker } from "./assumptions";
 import type { ActiveEffect } from "./resolve";
 import type { Target } from "./target";
@@ -16,6 +16,8 @@ export type StatusInput = {
   rateOfFire: number;
   tormentKeys: ReadonlySet<TormentModifierKey>;
   elements: Elements;
+  gameStatuses: GameStatuses;
+  elementalDuration: number;
   track: AssumptionTracker;
 };
 
@@ -52,9 +54,25 @@ const sumOf = (effects: readonly ActiveEffect[], type: ActiveEffect["effect"]["t
 // https://witchfire.wiki.gg/wiki/Elements: Ailment Power beads add to a shared multiplier.
 export const ailmentPower = (effects: readonly ActiveEffect[]): number => 1 + sumOf(effects, "ailmentPower");
 
-// Status duration is additive (Acute Ailment Bead -70 %, patch 0.8.1) and shortened by the target's resistance.
-export const durationFactor = (effects: readonly ActiveEffect[], resistance: number | undefined): number =>
-  Math.max(0, 1 + sumOf(effects, "statusDuration")) * Math.max(0, 1 - (resistance ?? 0) / 100);
+const durationSum = (effects: readonly ActiveEffect[], mode: "relative" | "flat" | "separate") =>
+  effects.reduce((acc, e) => (e.effect.type === "statusDuration" && e.effect.mode === mode ? acc + e.value : acc), 0);
+
+// A-DURATION: max(0, ED · (1 + Σ relative) + Σ flat) · max(0, 1 + Σ separate), shortened by the target's resistance.
+// Elemental Duration (Witchery) scales the relative part; flat effects (Acute Ailment Bead -70 %) add to it.
+export const durationFactor = (
+  effects: readonly ActiveEffect[], elementalDuration: number, resistance: number | undefined,
+): number =>
+  Math.max(0, elementalDuration * (1 + durationSum(effects, "relative")) + durationSum(effects, "flat")) *
+  Math.max(0, 1 + durationSum(effects, "separate")) *
+  Math.max(0, 1 - (resistance ?? 0) / 100);
+
+// A-DURATION: a status lasts a different time on each enemy rank (game.statuses.durations); 1 when a row is unknown.
+export function rankDurationRatio(status: StatusKey, row: Target["durationRow"], gameStatuses: GameStatuses): number {
+  const at = gameStatuses.durations[row][status];
+  const base = gameStatuses.durations.normal[status];
+  if (at === null || base === null || !(base > 0)) return 1;
+  return at / base;
+}
 
 const STATUSES: readonly StatusKey[] = ["burn", "freeze", "shock", "decay"];
 const POWER_KEY: Record<StatusKey, TormentModifierKey> = {
@@ -68,10 +86,17 @@ export function computeStatuses(input: StatusInput): StatusState {
   const { effects, target, elements, track } = input;
   const ap = ailmentPower(effects);
   const tickBonus = 1 + sumOf(effects, "decayTick");
+  const freezeTaken = input.gameStatuses.freeze.damageTakenMultiplier - 1;
+  // Barachiel's weapon status power raises the magnitude of statuses that come from the weapon.
+  const weaponPower = effects.some((e) => e.effect.type === "weaponStatusPower")
+    ? 1 + effects.reduce((acc, e) => (e.effect.type === "weaponStatusPower" ? acc + e.value * classUptime(e.effect.uptime, track) : acc), 0)
+    : 1;
 
   const compute = (s: StatusKey): StatusLine => {
     const own = effects.filter((e) => e.effect.type === "status" && e.effect.status === s);
-    const d = durationFactor(effects, target.resistances[s]);
+    const d = rankDurationRatio(s, target.durationRow, input.gameStatuses) *
+      durationFactor(effects, input.elementalDuration, target.resistances[s]);
+    if (own.length > 0) track.use("A-DURATION");
     const override = track.optional(UPTIME_ID[s]);
     // A-T-POWER: Torments that greatly increase a status' power.
     const power = input.tormentKeys.has(POWER_KEY[s]) && (own.length > 0 || override !== null) ? track.value("A-T-POWER") : 1;
@@ -88,9 +113,10 @@ export function computeStatuses(input: StatusInput): StatusState {
       }
       let value: number;
       if (s === "burn") value = (f.magnitude ?? elements.burn.magnitude) * beads(f.affectedByBeads) * power;
-      else if (s === "freeze") value = (f.magnitude ?? elements.freeze.damageTaken) * power;
+      else if (s === "freeze") value = (f.magnitude ?? freezeTaken) * power;
       else if (s === "shock") value = (f.chain ?? 0) * beads(f.affectedByBeads) * power;
       else value = (f.tick ?? 0) * beads(f.affectedByBeads) * power * tickBonus;
+      if (e.source.kind === "weapon") value *= weaponPower;
       return [{ value, uptime: coverage(u0, d) }];
     });
     const line = expectedStrongest(sources);
@@ -100,7 +126,7 @@ export function computeStatuses(input: StatusInput): StatusState {
     let base = line.strongest;
     if (sources.length === 0) {
       if (s === "burn") base = elements.burn.magnitude * ap * power;
-      else if (s === "freeze") base = elements.freeze.damageTaken * power;
+      else if (s === "freeze") base = freezeTaken * power;
       else base = 0;
     }
     // An immune target (resistance 100 or more) never has the status, whatever the override says.
@@ -120,11 +146,11 @@ export function computeStatuses(input: StatusInput): StatusState {
 }
 
 // https://witchfire.wiki.gg/wiki/Elements: Burn and Freeze raise the damage taken; Shock makes Burn hit harder (x2.3).
-export function hitStatusFactor(s: StatusState, elements: Elements): number {
+export function hitStatusFactor(s: StatusState, elements: Elements, gameStatuses: GameStatuses): number {
   return (
     (1 + s.burn.expected * (1 + (elements.combos.shockBurnWeapon - 1) * s.shock.uptime)) *
     (1 + s.freeze.expected) *
-    (1 + s.stunUptime * elements.stun.damageTaken)
+    (1 + s.stunUptime * (gameStatuses.stun.damageTakenMultiplier - 1))
   );
 }
 
@@ -138,19 +164,23 @@ export function chainShare(
 }
 
 // https://witchfire.wiki.gg/wiki/Elements#Decay_and_Burn: Burn raises Decay damage; Earth resistance reduces it.
-export function decayTickDamage(s: StatusState, elements: Elements, earthResistance: number | undefined): number {
+// Stun does not boost it: StunDamageBoostModifier blocks Damage.DamageOverTime (plan decision 10).
+export function decayTickDamage(
+  s: StatusState, elements: Elements, _gameStatuses: GameStatuses, earthResistance: number | undefined,
+): number {
   const { decayBurn } = elements.combos;
   return (
     s.decay.expected *
     (1 + (decayBurn - 1) * s.burn.uptime + decayBurn * s.burn.expected) *
     (1 + s.freeze.expected) *
-    (1 + s.stunUptime * elements.stun.damageTaken) *
     Math.max(0, 1 - (earthResistance ?? 0) / 100)
   );
 }
 
 // A-DECAY-TICK: Decay ticks several times per second.
-export function decayDps(s: StatusState, elements: Elements, earthResistance: number | undefined, track: AssumptionTracker): number {
+export function decayDps(
+  s: StatusState, elements: Elements, gameStatuses: GameStatuses, earthResistance: number | undefined, track: AssumptionTracker,
+): number {
   if (!(s.decay.expected > 0)) return 0;
-  return decayTickDamage(s, elements, earthResistance) * track.value("A-DECAY-TICK");
+  return decayTickDamage(s, elements, gameStatuses, earthResistance) * track.value("A-DECAY-TICK");
 }

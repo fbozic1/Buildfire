@@ -61,6 +61,7 @@ export function evaluateBuild(build: Build, scenario: Scenario, data: GameData):
     const { weapon } = rw;
     const effects = effectsFor(resolved, role);
     const elements = data.elements;
+    const gameStatuses = data.game.statuses;
     const ws = weaponStats({
       weapon, game: index.gameWeapons.get(weapon.slug), override: rw.override ?? null, mysterium: rw.mysterium, role, effects, stats,
       values: data.game.values, track,
@@ -77,9 +78,9 @@ export function evaluateBuild(build: Build, scenario: Scenario, data: GameData):
     const measure = (at: Target) => {
       const statuses = computeStatuses({
         effects, target: at, critChance: chances.crit, blessedChance: chances.blessed, rateOfFire: cycle.rateOfFire,
-        tormentKeys: keys, elements, track,
+        tormentKeys: keys, elements, gameStatuses, elementalDuration: stats.elementalDuration, track,
       });
-      const hit = expectedHit({ weapon, role, baseDamage, effects, blessedChance, target: at, statuses, tormentKeys: keys, elements, track });
+      const hit = expectedHit({ weapon, role, baseDamage, effects, blessedChance, target: at, statuses, tormentKeys: keys, elements, gameStatuses, track });
       return { statuses, hit };
     };
 
@@ -89,7 +90,7 @@ export function evaluateBuild(build: Build, scenario: Scenario, data: GameData):
 
     const hitDps = sustainedHitDps(hit.expected, cycle);
     const chainDps = hitDps * share;
-    const dotDps = decayDps(statuses, elements, target.resistances.earth, track);
+    const dotDps = decayDps(statuses, elements, gameStatuses, target.resistances.earth, track);
     const crowdDamage = effects.reduce((acc, e) => (e.effect.type === "crowdHitOnCrit" ? acc + e.effect.damage : acc), 0);
     const crowdPerShot = crowdDamage * target.extraTargets * chances.crit;
     const crowdHitDps = crowdPerShot * sustainedShotsPerSecond(cycle);
@@ -106,7 +107,7 @@ export function evaluateBuild(build: Build, scenario: Scenario, data: GameData):
 
     const summary = (line: { uptime: number; strongest: number }): StatusSummary => ({ uptime: line.uptime, magnitude: line.strongest });
     const resultStatuses = Object.fromEntries(RESULT_STATUS_KEYS.map((k) => [k, k === "stun"
-      ? { uptime: statuses.stunUptime, magnitude: elements.stun.damageTaken }
+      ? { uptime: statuses.stunUptime, magnitude: gameStatuses.stun.damageTakenMultiplier - 1 }
       : summary(statuses[k])])) as Record<ResultStatusKey, StatusSummary>;
 
     return {

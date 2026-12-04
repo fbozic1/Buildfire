@@ -242,8 +242,6 @@ export type Assumption = z.infer<typeof AssumptionSchema>;
 
 export const ElementsSchema = z.object({
   burn: z.object({ magnitude: z.number().positive(), source: z.url() }),
-  freeze: z.object({ damageTaken: z.number().positive(), source: z.url() }),
-  stun: z.object({ damageTaken: z.number().positive(), source: z.url() }),
   shock: z.object({ bounceFactor: z.number().positive().max(1), source: z.url() }),
   combos: z.object({ decayBurn: z.number().positive(), shockBurnWeapon: z.number().positive(), source: z.url() }),
 });
@@ -313,7 +311,11 @@ export const EffectSchema = z.discriminatedUnion("type", [
     chain: z.number().positive().optional(), affectedByBeads: z.boolean().default(true),
   }),
   z.object({ ...mysteriumShape, type: z.literal("ailmentPower"), value: EffectValueSchema }),
-  z.object({ ...mysteriumShape, type: z.literal("statusDuration"), value: EffectValueSchema }),
+  z.object({
+    ...mysteriumShape, type: z.literal("statusDuration"), value: EffectValueSchema,
+    mode: z.enum(["relative", "flat", "separate"]).default("relative"),
+  }),
+  z.object({ ...mysteriumShape, type: z.literal("weaponStatusPower"), value: EffectValueSchema, uptime: uptimeClass }),
   z.object({ ...mysteriumShape, type: z.literal("decayTick"), value: EffectValueSchema }),
   z.object({ ...mysteriumShape, type: z.literal("rateOfFire"), value: EffectValueSchema, uptime: uptimeClass, appliesTo }),
   z.object({ ...mysteriumShape, type: z.literal("reloadTime"), value: EffectValueSchema, uptime: uptimeClass, appliesTo }),

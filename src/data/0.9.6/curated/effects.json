@@ -30,7 +30,8 @@
         "type": "statusDuration",
         "value": {
           "game": "bead.acute-ailment-bead.statusDuration"
-        }
+        },
+        "mode": "flat"
       }
     ]
   },
@@ -45,6 +46,7 @@
         "value": {
           "game": "bead.elemental-duration-bead-i.statusDuration"
         },
+        "mode": "relative",
         "line": "Elemental Duration"
       }
     ]
@@ -134,13 +136,20 @@
     "kind": "bead",
     "slug": "bead-of-barachiel",
     "math": "partial",
-    "note": "+25 % weapon damage after ammo pickups (uptime low); the extra ammo is not counted.",
+    "note": "+25 % weapon damage after ammo pickups (uptime low), and +25 % weapon status power; the extra ammo is not counted.",
     "effects": [
       {
         "type": "damage",
         "category": "weapon",
         "value": {
           "game": "bead.bead-of-barachiel.weaponPower"
+        },
+        "uptime": "low"
+      },
+      {
+        "type": "weaponStatusPower",
+        "value": {
+          "game": "bead.bead-of-barachiel.weaponStatusPower"
         },
         "uptime": "low"
       }
@@ -1273,6 +1282,7 @@
         "value": {
           "game": "arcanum.lasting-element.statusDuration"
         },
+        "mode": "separate",
         "line": "Elemental status effect duration"
       }
     ]

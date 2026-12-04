@@ -1,7 +1,5 @@
 {
   "burn": { "magnitude": 0.25, "source": "https://witchfire.wiki.gg/wiki/Elements#Burn" },
-  "freeze": { "damageTaken": 0.5, "source": "https://witchfire.wiki.gg/wiki/Elements#Freeze" },
-  "stun": { "damageTaken": 1, "source": "https://witchfire.wiki.gg/wiki/Game_Mechanics#Stun" },
   "shock": { "bounceFactor": 0.5, "source": "https://witchfire.wiki.gg/wiki/Elements#Shock" },
   "combos": { "decayBurn": 1.5, "shockBurnWeapon": 2.3, "source": "https://witchfire.wiki.gg/wiki/Elements#Elemental_Combinations" }
 }

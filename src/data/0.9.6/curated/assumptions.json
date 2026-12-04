@@ -170,8 +170,8 @@
     "id": "A-T-POWER",
     "title": "\"Greatly increased\" status power",
     "explanation": "Factor for status power in Torments that greatly increase it.",
-    "value": 2,
-    "display": "×2",
+    "value": 1,
+    "display": "×1 (enemies' statuses only)",
     "adjustable": true,
     "range": [
       1,
@@ -179,7 +179,7 @@
     ],
     "status": "assumed",
     "usedIn": "Torments V, VII and VIII",
-    "rationale": "Matches the strongest bead boost (Acute Ailment, ×2); the wiki gives no value."
+    "rationale": "TormentAbility_Base_01_04: ProcessStatusDamages compares the source with the player, so the boost reaches enemies' statuses only; tested in game by G7."
   },
   {
     "id": "A-UPTIME",
@@ -191,6 +191,17 @@
     "status": "assumed",
     "usedIn": "Statuses, conditional bonuses",
     "rationale": "Spell and item charge is not time-based, so uptime cannot be computed from the wiki."
+  },
+  {
+    "id": "A-DURATION",
+    "title": "Status duration",
+    "explanation": "A status lasts the enemy rank's duration from the game files times a duration factor: Witchery's Elemental Duration times (1 + relative effects) plus flat effects, times (1 + separate effects).",
+    "value": null,
+    "display": "from game files and effects",
+    "adjustable": false,
+    "status": "assumed",
+    "usedIn": "Statuses",
+    "rationale": "The per-rank durations are read from game.statuses (durations by normal, major and boss row), but how Witchery, beads and Lasting Element combine is an interpretation; checked by in-game test G9."
   },
   {
     "id": "A-UPTIME-HIGH",
@@ -351,7 +362,7 @@
     ],
     "status": "assumed",
     "usedIn": "Decay",
-    "rationale": "All-Seeing Eye's 30 ticks at +50 % duration fit a 4 s Decay with 5 ticks per second."
+    "rationale": "All-Seeing Eye's 30 ticks at +50 % duration fit a 4 s Decay with 5 ticks per second. The enemy's tick interval is not 1 s (the player's component overrides it); its value is in native code."
   },
   {
     "id": "A-SHOCK-BURN",

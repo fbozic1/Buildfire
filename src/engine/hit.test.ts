@@ -34,7 +34,7 @@ describe("expectedHit", () => {
   const gun = testWeapon();   // damage 10, crit 150 %
   const hit = (effects: ActiveEffect[], over: Partial<HitInput> = {}) => expectedHit({
     weapon: gun, role: "main", baseDamage: gun.damage, effects, target: crowdTarget(scenarioWith({}), tracker()),
-    blessedChance: 0, statuses: noStatuses(), tormentKeys: new Set(), elements: gameData.elements, track: tracker(), ...over,
+    blessedChance: 0, statuses: noStatuses(), tormentKeys: new Set(), elements: gameData.elements, gameStatuses: gameData.game.statuses, track: tracker(), ...over,
   });
   const dmg = (category: string, value: number, uptime = "always") => activeEffect({ type: "damage", category, value, uptime } as EffectInput);
   it("multiplies the parts", () => expect(hit([]).expected).toBeCloseTo(12, 12));

@@ -45,7 +45,7 @@ describe("assumption registry", () => {
   });
   it("has the planned defaults", () => {
     expect(["A-WEAKSPOT", "A-BLESSED", "A-CROWD", "A-T-RANGE", "A-T-DMG", "A-T-HEALTH", "A-T-POWER", "A-T1-SCOPE",
-      "A-POWERFUL", "A-DECAY-TICK", "A-UPTIME-STUN"].map(v)).toEqual([0.4, null, 2, 0.5, 0.25, 1.5, 2, 1, null, 5, 0]);
+      "A-POWERFUL", "A-DECAY-TICK", "A-UPTIME-STUN"].map(v)).toEqual([0.4, null, 2, 0.5, 0.25, 1.5, 1, 1, null, 5, 0]);
     expect(byId.get("A-POWERFUL")).toMatchObject({ value: null, adjustable: false, display: "Miniboss and Boss types" });
     expect(byId.get("A-VARIANT")?.display).toBe("×2 each, ×3 together");
     expect(byId.get("A-RES")?.status).toBe("game-files");
@@ -70,7 +70,7 @@ describe("assumption registry", () => {
 describe("elements", () => {
   it("holds the wiki constants", () =>
     expect(gameData.elements).toMatchObject({
-      burn: { magnitude: 0.25 }, freeze: { damageTaken: 0.5 }, stun: { damageTaken: 1 },
+      burn: { magnitude: 0.25 },
       shock: { bounceFactor: 0.5 }, combos: { decayBurn: 1.5, shockBurnWeapon: 2.3 },
     }));
 });

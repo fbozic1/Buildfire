@@ -17,7 +17,7 @@ const apb = beadFx("ailment-power-bead-i");
 const acute = beadFx("acute-ailment-bead");
 const state = (effects: ActiveEffect[]) => computeStatuses({
   effects, target: bossTarget(), critChance: 0, blessedChance: 0, rateOfFire: 1,
-  tormentKeys: new Set(), elements: gameData.elements, track: tracker(),
+  tormentKeys: new Set(), elements: gameData.elements, gameStatuses: gameData.game.statuses, elementalDuration: 1, track: tracker(),
 });
 const always = (over: object) => activeEffect({ type: "status", uptime: "always", ...over } as EffectInput);
 
@@ -28,7 +28,7 @@ describe("wiki golden values", () => {
     expect([[], apb, acute, [...apb, ...acute]].map((b) => state([always({ status: "burn" }), ...b]).burn.expected))
       .toEqual([0.25, 0.3125, 0.5, 0.5625]));
   it("Decay with Burn: 15 × 1.25 × 1.5 = 28.125", () =>
-    expect(decayTickDamage(state([always({ status: "decay", tick: 15 }), always({ status: "burn" })]), gameData.elements, undefined))
+    expect(decayTickDamage(state([always({ status: "decay", tick: 15 }), always({ status: "burn" })]), gameData.elements, gameData.game.statuses, undefined))
       .toBeCloseTo(28.125, 12));
   it("Shock bounces: Fatum 75 % then 37.5 %", () => {
     const fatum = state([always({ status: "shock", chain: 0.75 })]);

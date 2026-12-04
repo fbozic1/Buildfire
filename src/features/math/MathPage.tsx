@@ -41,7 +41,8 @@ function StatusCell({ a }: { a: Assumption }) {
 }
 
 export function MathPage() {
-  const { burn, freeze, stun, shock, combos } = gameData.elements;
+  const { burn, shock, combos } = gameData.elements;
+  const { freeze, stun } = gameData.game.statuses;
   const powerBead = ailmentPowerBonus("ailment-power-bead-i");
   const acuteBead = ailmentPowerBonus("acute-ailment-bead");
   const fatumChain = weaponShockChain("fatum");
@@ -97,7 +98,7 @@ export function MathPage() {
       </p>
       <p className={styles.text}>
         Burn adds {pct(burn.magnitude)} damage taken, multiplied by ailment power: 1 without beads, {fmt(1 + powerBead)} with Ailment Power Bead I, {fmt(1 + acuteBead)} with Acute Ailment Bead and {fmt(1 + powerBead + acuteBead)} with both.
-        Freeze adds {pct(freeze.damageTaken)} and Stun adds {pct(stun.damageTaken)}.
+        Freeze adds {pct(freeze.damageTakenMultiplier - 1)} and Stun adds {pct(stun.damageTakenMultiplier - 1)}.
       </p>
       <p className={styles.text}>
         Decay ticks {fmt(decayTicks)} times per second (A-DECAY-TICK), and a Decay tick on a burning target deals {fmt(combos.decayBurn)} times as much. Shock and Burn together multiply the Burn bonus of weapon hits by {fmt(combos.shockBurnWeapon)}.

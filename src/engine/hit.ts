@@ -1,4 +1,4 @@
-import type { Elements, TormentModifierKey, Weapon } from "../data/schema";
+import type { Elements, GameStatuses, TormentModifierKey, Weapon } from "../data/schema";
 import { classUptime, type AssumptionTracker } from "./assumptions";
 import { appliesTo, type ActiveEffect } from "./resolve";
 import { hitStatusFactor, type StatusState } from "./status";
@@ -30,6 +30,7 @@ export type HitInput = {
   statuses: StatusState;
   tormentKeys: ReadonlySet<TormentModifierKey>;
   elements: Elements;
+  gameStatuses: GameStatuses;
   track: AssumptionTracker;
 };
 
@@ -128,7 +129,7 @@ export function expectedHit(input: HitInput): HitBreakdown {
   const rangeHit = (tormentKeys.has("rangeRuleClose") && !close) || (tormentKeys.has("rangeRuleFar") && close);
   const rangeFactor = rangeHit ? track.value("A-T-RANGE") : 1;
 
-  const statusFactor = hitStatusFactor(statuses, input.elements);
+  const statusFactor = hitStatusFactor(statuses, input.elements, input.gameStatuses);
   const base = input.baseDamage;
   return {
     base, critFactor, bonusFactor, resistanceFactor, rangeFactor, statusFactor,
