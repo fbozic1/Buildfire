@@ -47,7 +47,8 @@ describe("expectedHit", () => {
     expect(hit([dmg("weapon", 0.4, "medium")]).bonusFactor).toBeCloseTo(1.2, 12);
     expect(hit([dmg("burning", 0.25)], { statuses: { ...noStatuses(), burn: { uptime: 0.5, expected: 0.125, strongest: 0.25 } } }).bonusFactor).toBeCloseTo(1.125, 12);
     expect(hit([dmg("elemental", 0.1)], { statuses: { ...noStatuses(), anyUptime: 0.75 } }).bonusFactor).toBeCloseTo(1.075, 12);
-    expect(hit([dmg("eliteAscended", 1)], { target: crowdTarget(scenarioWith({ variant: "elite" }), tracker()) }).bonusFactor).toBe(2);
+    expect(hit([dmg("eliteAscended", 1)], { target: crowdTarget(scenarioWith({ variant: "eliteAscended" }), tracker()) }).bonusFactor).toBe(2);
+    expect(hit([dmg("eliteAscended", 1)], { target: crowdTarget(scenarioWith({ variant: "elite" }), tracker()) }).bonusFactor).toBe(1);
     expect(hit([activeEffect({ type: "damage", category: "weapon", value: -0.25, appliesTo: "main" })], { role: "backup" }).bonusFactor).toBe(1);
   });
   it("uses the Blessed Aim chance it is given", () =>

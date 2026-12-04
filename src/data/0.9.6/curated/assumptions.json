@@ -2,7 +2,7 @@
   {
     "id": "A-WEAKSPOT",
     "title": "Weak spot hits",
-    "explanation": "Share of hits that land on a weak spot.",
+    "explanation": "Share of hits that land on the enemy's main weak spot.",
     "value": 0.4,
     "display": "40 %",
     "adjustable": true,
@@ -81,9 +81,9 @@
     "value": null,
     "display": "bullets use physical resistance",
     "adjustable": false,
-    "status": "assumed",
+    "status": "game-files",
     "usedIn": "Damage per hit, statuses",
-    "rationale": "The wiki lists resistances per element and status but not how bullets with an element are treated."
+    "rationale": "A bullet is physical damage, except Tempest (Air). The shown resistance is the global factor plus the elemental one, read from the enemy files."
   },
   {
     "id": "A-T-RANGE",
@@ -382,13 +382,13 @@
   {
     "id": "A-VARIANT",
     "title": "Elite and Ascended health",
-    "explanation": "Elite and Ascended each double health; together they multiply to ×4.",
+    "explanation": "Elite and Ascended each double health; together they triple it.",
     "value": null,
-    "display": "×2 each, ×4 together",
+    "display": "×2 each, ×3 together",
     "adjustable": false,
     "status": "assumed",
     "usedIn": "Time to kill",
-    "rationale": "The wiki gives +100 % each and says they can combine, but not how."
+    "rationale": "The wiki gives +100 % each and says they can combine; in-game test G8 checks the combined health."
   },
   {
     "id": "A-GNOSIS-HP",
@@ -399,7 +399,7 @@
     "adjustable": false,
     "status": "assumed",
     "usedIn": "Time to kill",
-    "rationale": "The wiki lists one health value per enemy."
+    "rationale": "The wiki lists one health value per enemy. No health scaling field, curve or effect in the export."
   },
   {
     "id": "A-T-HEALTH",
@@ -461,17 +461,13 @@
   {
     "id": "A-POWERFUL",
     "title": "Powerful enemies",
-    "explanation": "Faithful and Familiar enemies are powerful, and so are other bosses with at least 1500 health; set 1 to count Elite and Ascended enemies too.",
-    "value": 0,
-    "display": "Faithful, Familiar, bosses",
-    "adjustable": true,
-    "range": [
-      0,
-      1
-    ],
+    "explanation": "Miniboss, Boss and Whispered enemies are powerful; Elite and Ascended variants do not change that.",
+    "value": null,
+    "display": "Miniboss and Boss types",
+    "adjustable": false,
     "status": "assumed",
     "usedIn": "Bonuses vs powerful enemies",
-    "rationale": "The Bead of Cain page names Faithful and Familiars; other bosses and variants are not mentioned."
+    "rationale": "Cain's AllowedModifiers and the lore table; in-game test G20."
   },
   {
     "id": "A-TTK",

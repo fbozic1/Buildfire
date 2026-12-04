@@ -1,7 +1,10 @@
-import type { GameData, Rank, Resistances } from "../data/schema";
+import type { EnemyType, GameData, GameEnemy, GameSection, Rank, Resistances } from "../data/schema";
 import type { AssumptionTracker } from "./assumptions";
 import { indexData } from "./lookup";
 import type { EngineWarning, Scenario, TargetKind, Variant } from "./types";
+
+export type WeakSpot = { base: number; crit: number };
+export const STANDARD_WEAK_SPOT: WeakSpot = { base: 1, crit: 1.2 };
 
 export type Target = {
   kind: TargetKind;
@@ -9,26 +12,41 @@ export type Target = {
   /** "crowd", "boss" or an enemy slug. */
   label: string;
   rank: Rank;
+  type: EnemyType;
   health: number | null;
   powerful: boolean;
-  eliteOrAscended: boolean;
+  weakSpot: WeakSpot;
+  durationRow: "normal" | "major" | "boss";
+  /** Only both variants together (Cleansing Fire, spec 6.9). */
+  eliteAndAscended: boolean;
   variant: Variant;
   resistances: Resistances;
   extraTargets: number;
 };
 
-/**
- * A-POWERFUL: Elite and Ascended variants count as powerful only when the player switches the flag on.
- * Targets only peek at it; the hit lists it when a powerful bonus applies.
- */
-const variantPowerful = (variant: Variant, track: AssumptionTracker) =>
-  variant !== "normal" && (track.peek("A-POWERFUL") ?? 0) >= 0.5;
+/** The main weak spot: the default critical section (enabled or not), else the one with the highest crit, else standard. */
+export function weakSpotOf(sections: readonly GameSection[]): WeakSpot {
+  let best: WeakSpot | null = null;
+  for (const s of sections) {
+    const c = s.critical;
+    if (!c) continue;
+    if (c.isDefault) return { base: c.base, crit: c.crit };
+    if (!best || c.crit > best.crit) best = { base: c.base, crit: c.crit };
+  }
+  return best ?? STANDARD_WEAK_SPOT;
+}
+
+// A-POWERFUL: Miniboss, Boss and Whispered enemies are powerful; variants do not change that.
+const isPowerful = (type: EnemyType) => type === "Miniboss" || type === "Boss" || type === "Whispered";
+
+const durationRowOf = (type: EnemyType): Target["durationRow"] =>
+  type === "Minor" ? "normal" : type === "Major" ? "major" : "boss";
 
 export function crowdTarget(scenario: Scenario, track: AssumptionTracker): Target {
   return {
-    kind: "crowd", slug: null, label: "crowd", rank: "Minor", health: null,
-    powerful: variantPowerful(scenario.variant, track),
-    eliteOrAscended: scenario.variant !== "normal", variant: scenario.variant, resistances: {},
+    kind: "crowd", slug: null, label: "crowd", rank: "Minor", type: "Minor", health: null, powerful: false,
+    weakSpot: STANDARD_WEAK_SPOT, durationRow: "normal", eliteAndAscended: scenario.variant === "eliteAscended",
+    variant: scenario.variant, resistances: {},
     // A-CROWD: how many extra targets a crowd offers to chains.
     extraTargets: Math.round(track.value("A-CROWD")),
   };
@@ -36,15 +54,34 @@ export function crowdTarget(scenario: Scenario, track: AssumptionTracker): Targe
 
 export function bossTarget(): Target {
   return {
-    kind: "boss", slug: null, label: "boss", rank: "Familiar", health: null, powerful: true,
-    eliteOrAscended: false, variant: "normal", resistances: {}, extraTargets: 0,
+    kind: "boss", slug: null, label: "boss", rank: "Familiar", type: "Boss", health: null, powerful: true,
+    weakSpot: STANDARD_WEAK_SPOT, durationRow: "boss", eliteAndAscended: false, variant: "normal",
+    resistances: {}, extraTargets: 0,
+  };
+}
+
+const wikiType = (rank: Rank, health: number): EnemyType =>
+  rank === "Minor" ? "Minor" : rank === "Major" ? "Major" : rank === "Faithful" ? "Miniboss"
+  : rank === "Familiar" ? "Boss" : health >= 1500 ? "Miniboss" : "Major";
+
+/** Percent resistances: bullets and elements from `resistances`, statuses from `statusResistances`. */
+function gameResistances(g: GameEnemy, wiki: Resistances): Resistances {
+  const r = g.resistances, s = g.statusResistances;
+  const pct = (a: number, b: number) => (a + b) * 100;
+  return {
+    ...(wiki.stun !== undefined ? { stun: wiki.stun } : {}),
+    physical: pct(r.global, r.physical), fire: pct(r.global, r.fire), earth: pct(r.global, r.earth),
+    water: pct(r.global, r.water), air: pct(r.global, r.air),
+    burn: pct(s.global, s.fire), freeze: pct(s.global, s.water), shock: pct(s.global, s.air),
+    decay: pct(s.global, s.earth), stagger: pct(s.global, s.physical),
   };
 }
 
 export function enemyTarget(
   slug: string, variant: Variant, data: GameData, track: AssumptionTracker, warnings: EngineWarning[] | null,
 ): Target | null {
-  const enemy = indexData(data).enemies.get(slug);
+  const index = indexData(data);
+  const enemy = index.enemies.get(slug);
   if (!enemy) {
     warnings?.push({ code: "unknownItem", slug });
     return null;
@@ -58,18 +95,19 @@ export function enemyTarget(
     warnings?.push({ code: "variantUnavailable", slug });
   }
   track.use("A-RES");
-  // A-POWERFUL: Faithful and Familiar enemies, and "Other" enemies with at least 1500 HP.
-  const powerful =
-    enemy.rank === "Faithful" || enemy.rank === "Familiar" || (enemy.rank === "Other" && enemy.health >= 1500) ||
-    variantPowerful(actual, track);
+  const game = index.gameEnemies.get(slug);
+  const type = game?.type ?? wikiType(enemy.rank, enemy.health);
   return {
-    kind: "enemy", slug, label: slug, rank: enemy.rank, health: enemy.health, powerful,
-    eliteOrAscended: actual !== "normal", variant: actual, resistances: enemy.resistances, extraTargets: 0,
+    kind: "enemy", slug, label: slug, rank: enemy.rank, type, health: game?.health ?? enemy.health,
+    powerful: isPowerful(type), weakSpot: game ? weakSpotOf(game.sections) : STANDARD_WEAK_SPOT,
+    durationRow: durationRowOf(type), eliteAndAscended: actual === "eliteAscended", variant: actual,
+    resistances: game ? gameResistances(game, enemy.resistances) : enemy.resistances, extraTargets: 0,
   };
 }
 
+/** A-VARIANT: Elite and Ascended each double health, together they triple it. */
 export function variantHealthMultiplier(v: Variant, track: AssumptionTracker): number {
   if (v === "normal") return 1;
   track.use("A-VARIANT");
-  return v === "eliteAscended" ? 4 : 2;
+  return v === "eliteAscended" ? 3 : 2;
 }

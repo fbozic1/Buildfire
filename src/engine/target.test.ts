@@ -1,29 +1,48 @@
 import { describe, expect, it } from "vitest";
 import { gameData } from "../data";
-import { bossTarget, crowdTarget, enemyTarget, variantHealthMultiplier } from "./target";
+import { bossTarget, crowdTarget, enemyTarget, STANDARD_WEAK_SPOT, variantHealthMultiplier, weakSpotOf } from "./target";
 import { scenarioWith, tracker } from "./test-helpers";
 import type { EngineWarning, Variant } from "./types";
 
 describe("targets", () => {
   it("builds the generic targets", () => {
     expect(crowdTarget(scenarioWith({ variant: "elite" }), tracker())).toMatchObject(
-      { kind: "crowd", label: "crowd", rank: "Minor", powerful: false, eliteOrAscended: true, variant: "elite", extraTargets: 2, resistances: {} });
+      { kind: "crowd", label: "crowd", rank: "Minor", type: "Minor", powerful: false, weakSpot: STANDARD_WEAK_SPOT, durationRow: "normal",
+        eliteAndAscended: false, variant: "elite", extraTargets: 2, resistances: {} });
+    expect(crowdTarget(scenarioWith({ variant: "eliteAscended" }), tracker()).eliteAndAscended).toBe(true);
     expect(bossTarget()).toMatchObject(
-      { kind: "boss", label: "boss", rank: "Familiar", powerful: true, eliteOrAscended: false, variant: "normal", extraTargets: 0 });
+      { kind: "boss", label: "boss", rank: "Familiar", type: "Boss", powerful: true, weakSpot: STANDARD_WEAK_SPOT, durationRow: "boss",
+        eliteAndAscended: false, variant: "normal", extraTargets: 0 });
     expect(crowdTarget(scenarioWith({}), tracker({ "A-CROWD": 3.6 })).extraTargets).toBe(4);
   });
-  it("marks powerful enemies", () => {
-    const p = (slug: string, v: Variant = "normal", o = {}) => enemyTarget(slug, v, gameData, tracker(o), null)!.powerful;
-    expect([p("anointer"), p("widow"), p("watch-commander"), p("sentinel"), p("handgunner")]).toEqual([true, true, true, false, false]);
-    expect(p("handgunner", "elite")).toBe(false);
-    expect(p("handgunner", "elite", { "A-POWERFUL": 1 })).toBe(true);
+  const t = (slug: string, v: Variant = "normal") => enemyTarget(slug, v, gameData, tracker(), [])!;
+  it("reads weak spots", () => {
+    expect(t("husk").weakSpot).toEqual({ base: 1, crit: 1.2 });
+    expect(t("holy-sister").weakSpot).toEqual({ base: 1, crit: 1.5 });
+    expect(t("executioner").weakSpot.crit).toBe(1);
+    expect(weakSpotOf([])).toEqual(STANDARD_WEAK_SPOT);
   });
-  it("decides powerful targets without recording A-POWERFUL", () => {
-    const t = tracker({ "A-POWERFUL": 1 });
-    expect(crowdTarget(scenarioWith({ variant: "elite" }), t).powerful).toBe(true);
-    expect(enemyTarget("handgunner", "elite", gameData, t, null)!.powerful).toBe(true);
-    expect(enemyTarget("widow", "normal", gameData, t, null)!.powerful).toBe(true);
-    expect(t.list().map((u) => u.id)).not.toContain("A-POWERFUL");
+  it("counts Miniboss, Boss and Whispered as powerful", () =>
+    expect(["stone-golem", "anointer", "dimacher", "prophet-of-the-whispering-god", "warden"].map((s) => t(s).powerful)).toEqual([false, true, true, true, false]));
+  it("does not make variants powerful and does not record A-POWERFUL", () => {
+    const tr = tracker({ "A-POWERFUL": 1 });
+    expect(crowdTarget(scenarioWith({ variant: "elite" }), tr).powerful).toBe(false);
+    expect(enemyTarget("handgunner", "elite", gameData, tr, null)!.powerful).toBe(false);
+    expect(tr.list().map((u) => u.id)).not.toContain("A-POWERFUL");
+  });
+  it("maps types to duration rows", () => expect([t("husk"), t("grenadier"), t("anointer")].map((x) => x.durationRow)).toEqual(["normal", "major", "boss"]));
+  it("reads resistances from the game files", () => {
+    const g = gameData.game.enemies.find((e) => e.slug === "husk")!;
+    expect(t("husk").resistances).toMatchObject({
+      physical: (g.resistances.global + g.resistances.physical) * 100, burn: (g.statusResistances.global + g.statusResistances.fire) * 100,
+    });
+    expect(t("husk").health).toBe(g.health);
+  });
+  it("multiplies variant health", () =>
+    expect((["normal", "elite", "ascended", "eliteAscended"] as const).map((v) => variantHealthMultiplier(v, tracker()))).toEqual([1, 2, 2, 3]));
+  it("falls back to wiki data", () => {
+    const data = { ...gameData, game: { ...gameData.game, enemies: [] } };
+    expect(enemyTarget("anointer", "normal", data, tracker(), [])).toMatchObject({ type: "Miniboss", weakSpot: STANDARD_WEAK_SPOT, powerful: true });
   });
   it("falls back to normal for variants an enemy lacks", () => {
     const warnings: EngineWarning[] = [];
@@ -33,6 +52,4 @@ describe("targets", () => {
     expect(enemyTarget("no-such-enemy", "normal", gameData, tracker(), warnings)).toBeNull();
     expect(warnings).toEqual([{ code: "variantUnavailable", slug: "widow" }, { code: "unknownItem", slug: "no-such-enemy" }]);
   });
-  it("multiplies variant health", () =>
-    expect((["normal", "elite", "ascended", "eliteAscended"] as const).map((v) => variantHealthMultiplier(v, tracker()))).toEqual([1, 2, 2, 4]));
 });

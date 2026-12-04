@@ -30,8 +30,8 @@ describe("AssumptionTracker", () => {
     expect(t.list()).toEqual([{ id: "A-UPTIME-BURN", value: 0.6 }]);
   });
   it("peeks at values without recording them", () => {
-    const t = tracker({ "A-POWERFUL": 1, "A-WEAKSPOT": 5 });
-    expect([t.peek("A-POWERFUL"), t.peek("A-WEAKSPOT"), t.peek("A-CROWD"), t.peek("A-STACK")]).toEqual([1, 1, 2, null]);
+    const t = tracker({ "A-T-DMG": 0.3, "A-WEAKSPOT": 5 });
+    expect([t.peek("A-T-DMG"), t.peek("A-WEAKSPOT"), t.peek("A-CROWD"), t.peek("A-STACK")]).toEqual([0.3, 1, 2, null]);
     expect(t.list()).toEqual([]);
     expect(() => t.peek("A-NOPE")).toThrow();
   });

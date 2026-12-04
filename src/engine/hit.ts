@@ -83,7 +83,7 @@ export function expectedHit(input: HitInput): HitBreakdown {
       : fx.category === "frozen" ? statuses.freeze.uptime
       : fx.category === "elemental" ? statuses.anyUptime
       : fx.category === "powerful" ? (target.powerful ? 1 : 0)
-      : fx.category === "eliteAscended" ? (target.eliteOrAscended ? 1 : 0)
+      : fx.category === "eliteAscended" ? (target.eliteAndAscended ? 1 : 0)
       : 1;
     const amount = e.value * classUptime(fx.uptime, track) * condition;
     if (fx.category === "crit") critBonus += amount;
