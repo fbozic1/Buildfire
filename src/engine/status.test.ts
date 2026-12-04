@@ -10,7 +10,7 @@ import { activeEffect, tracker } from "./test-helpers";
 
 const fx = activeEffect;
 const input = (effects: ActiveEffect[], over: Partial<StatusInput> = {}): StatusInput => ({
-  effects, target: bossTarget(tracker()), critChance: 0.4, blessedChance: 0, rateOfFire: 10,
+  effects, target: bossTarget(), critChance: 0.4, blessedChance: 0, rateOfFire: 10,
   tormentKeys: new Set(), elements: gameData.elements, track: tracker(), ...over,
 });
 const burn = (over = {}) => fx({ type: "status", status: "burn", uptime: "always", ...over });

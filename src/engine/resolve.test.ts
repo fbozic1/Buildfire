@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { gameData } from "../data";
 import { effectsFor, resolveBuild, resolveTormentKeys, type ResolvedBuild } from "./resolve";
 import { buildWith, scenarioWith, tracker } from "./test-helpers";
-import type { Build, EngineWarning, Scenario } from "./types";
+import type { Build, EngineWarning, Mysterium, Scenario } from "./types";
 
 const run = (b: Partial<Build>, s: Partial<Scenario> = {}) => {
   const warnings: EngineWarning[] = [];
@@ -25,6 +25,34 @@ describe("resolveBuild", () => {
     expect(r.effects.filter((e) => e.source.slug === "burning-stake").map((e) => e.effect)).toMatchObject([{ status: "burn", magnitude: 0.3125 }]);
     expect(r.effects.filter((e) => e.source.slug === "koschei")).toMatchObject([{ scope: "main", effect: { status: "decay", tick: 7 } }]);
     expect(effectsFor(r, "backup").some((e) => e.source.slug === "koschei")).toBe(false);
+  });
+  it("clamps an out-of-range Mysterium into 0–3 with a warning", () => {
+    // Burning Stake's Burn is 25 % at M0–1, 31.25 % at M2 and 37.5 % at M3.
+    const stake = (mysterium: number) => {
+      const { r, warnings } = run({ heavySpell: { slug: "burning-stake", mysterium: mysterium as Mysterium } });
+      return { burn: r.effects.map((e) => (e.effect.type === "status" ? e.effect.magnitude : null)), warnings };
+    };
+    const clamped = [{ code: "mysteriumClamped", slug: "burning-stake" }];
+    expect(stake(5)).toEqual({ burn: [0.375], warnings: clamped });
+    expect(stake(-1)).toEqual({ burn: [0.25], warnings: clamped });
+    expect(stake(Number.NaN)).toEqual({ burn: [0.25], warnings: clamped });
+    expect(stake(1.5)).toEqual({ burn: [0.25], warnings: clamped });
+    expect(stake(2)).toEqual({ burn: [0.3125], warnings: [] });
+  });
+  it("clamps weapon and item Mysteria too and warns in pick order", () => {
+    const { r, warnings } = run({
+      weapons: { main: { slug: "koschei", mysterium: 5 as Mysterium }, backup: null, demonic: null },
+      heavySpell: { slug: "burning-stake", mysterium: Number.NaN as Mysterium },
+      relic: { slug: "painted-tooth", mysterium: 1.5 as Mysterium },
+      beads: ["no-such-bead"], arcana: [{ slug: "firepower-boost", tier: 7 }],
+    });
+    expect(r.weapons.main!.mysterium).toBe(3);
+    expect(r.effects.filter((e) => e.source.slug === "koschei").map((e) => e.effect)).toMatchObject([{ status: "decay", tick: 7 }]);
+    expect(warnings).toEqual([
+      { code: "mysteriumClamped", slug: "koschei" }, { code: "mysteriumClamped", slug: "burning-stake" },
+      { code: "mysteriumClamped", slug: "painted-tooth" }, { code: "unknownItem", slug: "no-such-bead" },
+      { code: "tierClamped", slug: "firepower-boost" },
+    ]);
   });
   it("scales Bead of Cain with Faith and uses its maximum when attributes are ignored", () => {
     const faith = (Faith: number) => values(run({ gnosis: 1, beads: ["bead-of-cain"], attributes: { ...high, Faith } }).r, "bead-of-cain")[0];

@@ -23,6 +23,12 @@ describe("AssumptionTracker", () => {
     expect([t.optional("A-UPTIME-BURN"), t.optional("A-UPTIME-FREEZE")]).toEqual([0.6, null]);
     expect(t.list()).toEqual([{ id: "A-UPTIME-BURN", value: 0.6 }]);
   });
+  it("peeks at values without recording them", () => {
+    const t = tracker({ "A-POWERFUL": 1, "A-WEAKSPOT": 5 });
+    expect([t.peek("A-POWERFUL"), t.peek("A-WEAKSPOT"), t.peek("A-CROWD"), t.peek("A-STACK")]).toEqual([1, 1, 2, null]);
+    expect(t.list()).toEqual([]);
+    expect(() => t.peek("A-NOPE")).toThrow();
+  });
   it("throws on unknown ids and on value() of a rule", () => {
     expect(() => tracker().value("A-NOPE")).toThrow();
     expect(() => tracker().value("A-STACK")).toThrow();

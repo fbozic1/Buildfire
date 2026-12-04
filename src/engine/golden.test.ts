@@ -16,7 +16,7 @@ const beadFx = (slug: string) =>
 const apb = beadFx("ailment-power-bead-i");
 const acute = beadFx("acute-ailment-bead");
 const state = (effects: ActiveEffect[]) => computeStatuses({
-  effects, target: bossTarget(tracker()), critChance: 0, blessedChance: 0, rateOfFire: 1,
+  effects, target: bossTarget(), critChance: 0, blessedChance: 0, rateOfFire: 1,
   tormentKeys: new Set(), elements: gameData.elements, track: tracker(),
 });
 const always = (over: object) => activeEffect({ type: "status", uptime: "always", ...over } as EffectInput);

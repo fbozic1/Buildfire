@@ -32,7 +32,7 @@ export function evaluateBuild(build: Build, scenario: Scenario, data: GameData):
     return { label, get: () => (cached ??= make()) };
   };
   const crowd = lazy("crowd", () => crowdTarget(scenario, track));
-  const boss = lazy("boss", () => bossTarget(track));
+  const boss = lazy("boss", bossTarget);
   let enemy: Target | null = null;
   if (scenario.target === "enemy") {
     if (scenario.enemy === null) warnings.push({ code: "unknownItem" });

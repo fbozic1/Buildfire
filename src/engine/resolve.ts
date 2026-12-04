@@ -46,6 +46,13 @@ export function resolveBuild(
   const index = indexData(data);
   const tagged: Tagged[] = [];
   const warn = (code: EngineWarning["code"], slug?: string) => warnings.push(slug === undefined ? { code } : { code, slug });
+  // A Mysterium outside the integers 0–3 (from an old or edited link) is clamped into that range, NaN as 0.
+  const mysteriumOf = (slug: string, mysterium: number): Mysterium => {
+    const floored = Math.floor(mysterium);
+    const clamped = (Number.isNaN(floored) ? 0 : Math.min(3, Math.max(0, floored))) as Mysterium;
+    if (clamped !== mysterium) warn("mysteriumClamped", slug);
+    return clamped;
+  };
 
   const addEntry = (
     kind: EffectKind, slug: string, mysterium: number, tier: number, scope: "shared" | Role, slot: Slot | null,
@@ -67,8 +74,9 @@ export function resolveBuild(
     if (!weapon) return warn("unknownItem", slug);
     if ((weapon.range === "Demonic") !== (role === "demonic")) return warn("wrongSlot", slug);
     if (role === "backup" && weapons.main?.weapon.slug === slug) return warn("duplicateItem", slug);
-    weapons[role] = { weapon, mysterium, override: index.overrides.get(slug) ?? null };
-    addEntry("weapon", slug, mysterium, 0, role, role);
+    const m = mysteriumOf(slug, mysterium);
+    weapons[role] = { weapon, mysterium: m, override: index.overrides.get(slug) ?? null };
+    addEntry("weapon", slug, m, 0, role, role);
   };
   if (build.weapons.main) pickWeapon("main", build.weapons.main.slug, build.weapons.main.mysterium);
   if (build.weapons.backup) pickWeapon("backup", build.weapons.backup.slug, build.weapons.backup.mysterium);
@@ -80,14 +88,14 @@ export function resolveBuild(
     const spell = index.spells.get(pick.slug);
     if (!spell) return warn("unknownItem", pick.slug);
     if (spell.kind !== kind) return warn("wrongSlot", pick.slug);
-    addEntry("spell", pick.slug, pick.mysterium, 0, "shared", slot);
+    addEntry("spell", pick.slug, mysteriumOf(pick.slug, pick.mysterium), 0, "shared", slot);
   };
   const pickItem = (slot: "relic" | "fetish" | "ring", pick: ItemPick | null, kind: "Relic" | "Fetish" | "Ring") => {
     if (!pick) return;
     const item = index.magicalItems.get(pick.slug);
     if (!item) return warn("unknownItem", pick.slug);
     if (item.kind !== kind) return warn("wrongSlot", pick.slug);
-    addEntry("magicalItem", pick.slug, pick.mysterium, 0, "shared", slot);
+    addEntry("magicalItem", pick.slug, mysteriumOf(pick.slug, pick.mysterium), 0, "shared", slot);
   };
   pickSpell("lightSpell", build.lightSpell, "Light");
   pickSpell("heavySpell", build.heavySpell, "Heavy");

@@ -51,7 +51,8 @@ export function critChances(w: number, pBA: number, tormentKeys: ReadonlySet<Tor
 
 export function expectedCrit(p: CritParams): number {
   const n = 1 + p.nonCritBonus;
-  if (p.noCrits) return n;
+  // Without crits only normal hits are left, and when only crits deal damage they deal nothing.
+  if (p.noCrits) return p.critOnly ? 0 : n;
   const c = p.mc * (1 + p.critBonus);
   return (p.critOnly ? 0 : (1 - p.w) * (1 - p.pBA) * n) + p.w * c + (1 - p.w) * p.pBA * c * (1 + p.blessedBonus);
 }
@@ -73,6 +74,8 @@ export function expectedHit(input: HitInput): HitBreakdown {
     const fx = e.effect;
     if (fx.type !== "damage" || !appliesTo(fx.appliesTo, role, weapon)) continue;
     stacked = true;
+    // A-POWERFUL decides which targets count as powerful, so it is listed where a powerful bonus applies.
+    if (fx.category === "powerful") track.use("A-POWERFUL");
     const condition =
       fx.category === "burning" ? statuses.burn.uptime
       : fx.category === "frozen" ? statuses.freeze.uptime

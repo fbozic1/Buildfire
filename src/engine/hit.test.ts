@@ -14,6 +14,8 @@ describe("expectedCrit", () => {
   it("adds Blessed Aim and Blessed Hits", () => expect(expectedCrit({ ...base, pBA: 0.2, blessedBonus: 0.5 })).toBeCloseTo(0.48 + 0.6 + 0.27, 12));
   it("drops non-critical hits under Torment IV", () => expect(expectedCrit({ ...base, pBA: 0.2, critOnly: true })).toBeCloseTo(0.78, 12));
   it("has no crits under Torment VI", () => expect(expectedCrit({ ...base, nonCritBonus: 0.2, noCrits: true })).toBeCloseTo(1.2, 12));
+  it("deals nothing when only crits count and nothing can crit", () =>
+    expect(expectedCrit({ ...base, critOnly: true, noCrits: true })).toBe(0));
   it("applies crit and non-crit bonuses to their own hits", () =>
     expect(expectedCrit({ ...base, critBonus: 0.15, nonCritBonus: 0.2 })).toBeCloseTo(0.72 + 0.69, 12));
   it("matches the wiki example 38 × 1.34 ≈ 51", () => expect(Math.round(38 * critMultiplier(134))).toBe(51));
@@ -38,7 +40,7 @@ describe("expectedHit", () => {
   it("multiplies the parts", () => expect(hit([]).expected).toBeCloseTo(12, 12));
   it("adds within a category and multiplies across", () => {
     const effects = [dmg("weapon", 0.1), dmg("weapon", 0.15), dmg("powerful", 0.25)];
-    expect(hit(effects, { target: bossTarget(tracker()) }).bonusFactor).toBeCloseTo(1.5625, 12);
+    expect(hit(effects, { target: bossTarget() }).bonusFactor).toBeCloseTo(1.5625, 12);
     expect(hit(effects).bonusFactor).toBeCloseTo(1.25, 12);
   });
   it("weights conditional bonuses", () => {
@@ -82,14 +84,19 @@ describe("expectedHit", () => {
     expect(r.critFactor).toBe(1);
     expect(track.list().map((u) => u.id)).toEqual(["A-FALLOFF"]);
   });
+  const ids = (effects: ActiveEffect[], over: Partial<HitInput> = {}) => {
+    const track = tracker();
+    hit(effects, { track, ...over });
+    return track.list().map((u) => u.id);
+  };
   it("records A-STACK only when a damage effect applies", () => {
-    const ids = (effects: ActiveEffect[], over: Partial<HitInput> = {}) => {
-      const track = tracker();
-      hit(effects, { track, ...over });
-      return track.list().map((u) => u.id);
-    };
     expect(ids([dmg("weapon", 0.1)])).toContain("A-STACK");
     expect(ids([activeEffect({ type: "damage", category: "weapon", value: 0.1, appliesTo: "main" })], { role: "backup" })).not.toContain("A-STACK");
     expect(ids([], { tormentKeys: new Set(["rangedDamageUp"]) })).toContain("A-STACK");
+  });
+  it("records A-POWERFUL only when a powerful bonus applies", () => {
+    expect(ids([dmg("powerful", 0.25)])).toContain("A-POWERFUL");
+    expect(ids([activeEffect({ type: "damage", category: "powerful", value: 0.25, appliesTo: "main" })], { role: "backup" })).not.toContain("A-POWERFUL");
+    expect(ids([dmg("weapon", 0.1)], { target: bossTarget() })).not.toContain("A-POWERFUL");
   });
 });

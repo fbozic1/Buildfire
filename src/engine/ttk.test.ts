@@ -34,6 +34,6 @@ describe("effectiveHealth", () => {
     expect(hp(swordsman(), ["healthUp"])).toBe(300);
     expect(hp(swordsman(), ["healthDown"])).toBeCloseTo(200 / 1.5, 9);
     expect(hp(swordsman(), [], [activeEffect({ type: "enemyHealth", value: -0.1 })])).toBeCloseTo(180, 9);
-    expect(hp(bossTarget(tracker()))).toBeNull();
+    expect(hp(bossTarget())).toBeNull();
   });
 });

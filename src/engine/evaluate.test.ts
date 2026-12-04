@@ -3,11 +3,15 @@ import { gameData } from "../data";
 import { DEFAULT_ATTRIBUTES, DEFAULT_SCENARIO } from "./defaults";
 import { evaluateBuild, neutralSustainedDps } from "./evaluate";
 import { buildWith, scenarioWith } from "./test-helpers";
+import type { Build, Scenario } from "./types";
 
 const pick = (slug: string) => ({ slug, mysterium: 0 as const });
+const ids = (build: Build, scenario: Scenario = DEFAULT_SCENARIO) =>
+  evaluateBuild(build, scenario, gameData).assumptionsUsed.map((u) => u.id);
 describe("evaluateBuild", () => {
   const cainBuild = buildWith({ gnosis: 1, beads: ["bead-of-cain"], attributes: { ...DEFAULT_ATTRIBUTES, Faith: 100 },
     weapons: { main: pick("angelus"), backup: pick("midas"), demonic: "vulture" } });
+  const angelus = buildWith({ weapons: { main: pick("angelus"), backup: null, demonic: null } });
   it("measures Main on the chosen target and Backup on the other one", () => {
     const crowd = evaluateBuild(cainBuild, DEFAULT_SCENARIO, gameData);
     expect([crowd.main!.target, crowd.backup!.target, crowd.demonic!.target]).toEqual(["crowd", "boss", "crowd"]);
@@ -35,20 +39,25 @@ describe("evaluateBuild", () => {
     expect(Number.isFinite(r.backup!.sustainedDps)).toBe(true);
   });
   it("returns zero damage and no time to kill when no hit can count", () => {
-    const r = evaluateBuild(buildWith({ weapons: { main: pick("angelus"), backup: null, demonic: null } }),
-      scenarioWith({ torment: "iv", overrides: { "A-WEAKSPOT": 0 } }), gameData).main!;
+    const r = evaluateBuild(angelus, scenarioWith({ torment: "iv", overrides: { "A-WEAKSPOT": 0 } }), gameData).main!;
     expect([r.burstDps, r.sustainedDps, r.ammoEconomy]).toEqual([0, 0, 0]);
     expect(r.ttk.every((t) => t.shots === null && t.seconds === null)).toBe(true);
+  });
+  it("deals no damage when only crits count and nothing can crit", () => {
+    const r = evaluateBuild(angelus, scenarioWith({ torment: "alpha", alphaModifiers: ["critOnly", "noCrits"] }), gameData).main!;
+    expect([r.burstDps, r.sustainedDps, r.ammoEconomy]).toEqual([0, 0, 0]);
+    expect(r.ttk.map((t) => [t.shots, t.seconds])).toEqual([[null, null], [null, null], [null, null]]);
   });
   it("zeroes a silenced Backup weapon", () => {
     const r = evaluateBuild(buildWith({ weapons: { main: pick("angelus"), backup: pick("midas"), demonic: null },
       arcana: [{ slug: "silent-secondary", tier: 0 }] }), DEFAULT_SCENARIO, gameData);
     expect(r.backup).toMatchObject({ disabled: true, sustainedDps: 0, burstDps: 0 });
   });
-  it("does not list A-CROWD when nothing is measured on a Crowd", () => {
-    const r = evaluateBuild(buildWith({ weapons: { main: pick("angelus"), backup: null, demonic: null } }),
-      scenarioWith({ target: "boss" }), gameData);
-    expect(r.assumptionsUsed.map((u) => u.id)).not.toContain("A-CROWD");
+  it("does not list A-CROWD when nothing is measured on a Crowd", () =>
+    expect(ids(angelus, scenarioWith({ target: "boss" }))).not.toContain("A-CROWD"));
+  it("lists A-POWERFUL only when a powerful bonus uses it", () => {
+    expect(ids(angelus)).not.toContain("A-POWERFUL");
+    expect(ids(cainBuild)).toContain("A-POWERFUL");
   });
   it("is deterministic", () => {
     const a = evaluateBuild(cainBuild, scenarioWith({ torment: "vii" }), gameData);

@@ -17,9 +17,12 @@ export type Target = {
   extraTargets: number;
 };
 
-/** A-POWERFUL: Elite and Ascended variants count as powerful only when the player switches the flag on. */
+/**
+ * A-POWERFUL: Elite and Ascended variants count as powerful only when the player switches the flag on.
+ * Targets only peek at it; the hit lists it when a powerful bonus applies.
+ */
 const variantPowerful = (variant: Variant, track: AssumptionTracker) =>
-  variant !== "normal" && track.value("A-POWERFUL") >= 0.5;
+  variant !== "normal" && (track.peek("A-POWERFUL") ?? 0) >= 0.5;
 
 export function crowdTarget(scenario: Scenario, track: AssumptionTracker): Target {
   return {
@@ -31,8 +34,7 @@ export function crowdTarget(scenario: Scenario, track: AssumptionTracker): Targe
   };
 }
 
-export function bossTarget(track: AssumptionTracker): Target {
-  track.use("A-POWERFUL");
+export function bossTarget(): Target {
   return {
     kind: "boss", slug: null, label: "boss", rank: "Familiar", health: null, powerful: true,
     eliteOrAscended: false, variant: "normal", resistances: {}, extraTargets: 0,
@@ -55,7 +57,6 @@ export function enemyTarget(
     actual = "normal";
     warnings?.push({ code: "variantUnavailable", slug });
   }
-  track.use("A-POWERFUL");
   track.use("A-RES");
   // A-POWERFUL: Faithful and Familiar enemies, and "Other" enemies with at least 1500 HP.
   const powerful =

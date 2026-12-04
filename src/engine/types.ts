@@ -83,7 +83,7 @@ export type WeaponResult = {
 
 export type WarningCode =
   | "unknownItem" | "wrongSlot" | "duplicateItem" | "tooManyBeads" | "beadRequirementsUnmet"
-  | "tierClamped" | "variantUnavailable" | "tooManyAlphaModifiers";
+  | "tierClamped" | "mysteriumClamped" | "variantUnavailable" | "tooManyAlphaModifiers";
 export type EngineWarning = { code: WarningCode; slug?: string };
 
 export type AssumptionUse = { id: string; value: number | null };

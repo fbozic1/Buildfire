@@ -42,6 +42,11 @@ export class AssumptionTracker {
     this.used.set(id, this.current(this.entry(id)));
   }
 
+  /** The value value() or optional() would return, without recording a use. */
+  peek(id: string): number | null {
+    return this.current(this.entry(id));
+  }
+
   list(): AssumptionUse[] {
     return [...this.used.keys()].sort((a, b) => (a < b ? -1 : a > b ? 1 : 0)).map((id) => ({ id, value: this.used.get(id) ?? null }));
   }
