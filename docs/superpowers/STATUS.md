@@ -5,8 +5,7 @@
 ## Gdje smo
 
 - **Dizajn je odobren:** [specs/2026-12-04-buildfire-design.md](specs/2026-12-04-buildfire-design.md)
-- **Faza 1 (temelji) je gotova** na grani `phase-1-foundations`, prema [planu faze 1](plans/2026-12-04-buildfire-phase-1-foundations.md). Izvedena je Subagent-driven: svaki task je pregledao zaseban reviewer, a cijelu granu na kraju završni reviewer. Svi nalazi koje je završni review tražio prije spajanja su ispravljeni i ponovno pregledani.
-- **Grana čeka odluku vlasnika o spajanju u `main`.** `main` zasad ima samo početni commit s `docs/` i `.claude/skills/`.
+- **Faza 1 (temelji) je gotova i spojena u `main`** (4. 12. 2026.), prema [planu faze 1](plans/2026-12-04-buildfire-phase-1-foundations.md). Izvedena je Subagent-driven na grani `phase-1-foundations`: svaki task je pregledao zaseban reviewer, a cijelu granu na kraju završni reviewer. Svi nalazi koje je završni review tražio prije spajanja su ispravljeni i ponovno pregledani. Grana je nakon spajanja obrisana.
 - **Stanje na kraju faze 1:**
   - 119 testova prolazi, a typecheck i build su čisti.
   - Podaci za 0.9.6 povučeni su s wikija: 30 oružja, 55 beadova, 121 arcanum, 19 spellova, 26 magičnih predmeta, 6 melee oružja, 62 neprijatelja, 18 incensea, 18 prophecies i 11 omena.
@@ -18,9 +17,8 @@
 
 ## Sljedeći koraci
 
-1. Spojiti `phase-1-foundations` u `main`, kako odluči vlasnik.
-2. Napisati plan faze 2 (engine i model izračuna, spec §6) sa `superpowers:writing-plans`. Plan se oslanja na stvarni kod, prije svega `src/data/schema.ts`, i preuzima stavke iz odjeljka „Za sljedeće faze“ niže.
-3. Faze 3–5 ići će jedna po jedna, svaka sa svojim planom nakon prethodne:
+1. Napisati plan faze 2 (engine i model izračuna, spec §6) sa `superpowers:writing-plans`. Plan se oslanja na stvarni kod, prije svega `src/data/schema.ts`, i preuzima stavke iz odjeljka „Za sljedeće faze“ niže.
+2. Faze 3–5 ići će jedna po jedna, svaka sa svojim planom nakon prethodne:
    - 3: planer
    - 4: optimizer i stranica Torments
    - 5: dorada i objava
