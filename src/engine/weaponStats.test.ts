@@ -54,6 +54,10 @@ describe("weaponStats", () => {
     expect(s.damageCurve).not.toBeNull();
     expect(s.noCrit).toBe(true);
   });
+  it("gives Whisper full damage only as far as its curve keeps 220, without the archetype's falloff", () => {
+    // The curve holds 220 up to its 5 m key; the archetype's 20 m range and 8 m falloff do not apply to it.
+    expect(ws("whisper")).toMatchObject({ rangeM: { hip: 5, aimed: 5 }, falloff: null });
+  });
   it("records the interpretations it applies", () => {
     const track = tracker();
     ws("hangfire", { mysterium: 0, track });

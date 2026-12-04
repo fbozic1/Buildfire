@@ -1,6 +1,6 @@
 import type { Clamp, GameCurve, GameValues, GameWeapon, Weapon, WeaponOverride } from "../data/schema";
 import { classUptime, type AssumptionTracker } from "./assumptions";
-import { evalCurve } from "./curves";
+import { evalCurve, fullDamageDistance } from "./curves";
 import { appliesTo, type ActiveEffect } from "./resolve";
 import type { PlayerStats } from "./stats";
 import type { Mysterium, Role } from "./types";
@@ -19,7 +19,9 @@ export type WeaponStats = {
   cdm: number;
   noCrit: boolean;
   pellets: number;
+  /** Full-damage range in metres; for a weapon with `damageCurve`, how far the curve keeps its value at 0 m. */
   rangeM: { hip: number; aimed: number };
+  /** Linear falloff past the aimed range; null on wiki numbers and for a weapon with `damageCurve`. */
   falloff: { rangeM: number; value: number; cutoffM: number } | null;
   shellReload: GameWeapon["shellReload"];
   refill: { delay: number; minPerSecond: number; maxPerSecond: number; rampSeconds: number; easePower: number } | null;
@@ -122,10 +124,6 @@ export function weaponStats(input: WeaponStatsInput): WeaponStats {
     * factor("reloadTime", timed);
   const reloadSeconds = clamp(reloadMs, game.clamps.reloadTimeMs) / 1000;
 
-  // Range.
-  const hip = clamp(pick(game.baseRangeM, idx.range, false) + stats.weaponRange * game.statModifiers.rangeM, game.clamps.baseRangeM);
-  const falloff = { rangeM: pick(game.falloffRangeM, idx.range, false), value: game.falloffValue, cutoffM: game.cutoffRangeM.min };
-
   // Damage.
   const num = (key: string): number | null => {
     const v = values[key]?.value;
@@ -151,6 +149,20 @@ export function weaponStats(input: WeaponStatsInput): WeaponStats {
     damage = evalCurve(whisper, 0);
   }
 
+  // Range: full damage to the hip-fire range (aimed: × OpticsMultiplier), then falloff. A weapon whose damage follows a
+  // distance curve (Whisper) deals full damage only as far as the curve keeps it, and the curve replaces the falloff.
+  let rangeM: WeaponStats["rangeM"];
+  let falloff: WeaponStats["falloff"];
+  if (damageCurve) {
+    const full = finite(fullDamageDistance(damageCurve));
+    rangeM = { hip: full, aimed: full };
+    falloff = null;
+  } else {
+    const hip = clamp(pick(game.baseRangeM, idx.range, false) + stats.weaponRange * game.statModifiers.rangeM, game.clamps.baseRangeM);
+    rangeM = { hip: finite(hip), aimed: finite(hip * game.opticsMultiplier) };
+    falloff = { rangeM: pick(game.falloffRangeM, idx.range, false), value: game.falloffValue, cutoffM: game.cutoffRangeM.min };
+  }
+
   const refillKey = (name: string) => num(`weapon.${game.slug}.${name}`);
   const refillValues = [refillKey("refillDelay"), refillKey("refillMinPerSecond"), refillKey("refillMaxPerSecond"),
     refillKey("refillRampSeconds"), refillKey("refillEasePower")];
@@ -174,7 +186,7 @@ export function weaponStats(input: WeaponStatsInput): WeaponStats {
     cdm: game.cdm,
     noCrit,
     pellets: tier.pellets,
-    rangeM: { hip: finite(hip), aimed: finite(hip * game.opticsMultiplier) },
+    rangeM,
     falloff,
     shellReload: game.shellReload,
     refill,

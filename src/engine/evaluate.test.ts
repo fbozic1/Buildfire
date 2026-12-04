@@ -140,7 +140,7 @@ describe("evaluateBuild", () => {
     expect(neutralWeaponStats(gameData, "all-seeing-eye")).toMatchObject({
       damage: 38, rateOfFire: 1, clipSize: 6, reloadSeconds: 4, rangeM: { hip: 17, aimed: 30.6 }, falloff: { rangeM: 6, value: 0.05, cutoffM: 100 },
     });
-    expect(neutralWeaponStats(gameData, "whisper")).toMatchObject({ damage: 220, noCrit: true });
+    expect(neutralWeaponStats(gameData, "whisper")).toMatchObject({ damage: 220, noCrit: true, rangeM: { hip: 5, aimed: 5 }, falloff: null });
     expect(neutralWeaponStats(gameData, "no-such-gun")).toBeNull();
   });
   it("gives every weapon its numbers at Mysterium 0 with attributes 0", () => {
@@ -177,6 +177,9 @@ describe("distance", () => {
   it("gives each weapon its full-damage range", () => {
     expect(solo("all-seeing-eye").rangeM).toEqual({ hip: 17, aimed: 30.6 });
     expect(solo("hailstorm").rangeM).toEqual({ hip: 15, aimed: 67.5 });
+    // Whisper deals its full 220 only up to 5 m (its distance curve), at any set distance.
+    expect(solo("whisper").rangeM).toEqual({ hip: 5, aimed: 5 });
+    expect(solo("whisper", { distance: 15 }).rangeM).toEqual({ hip: 5, aimed: 5 });
   });
   it("uses a set distance for every weapon and ignores an invalid one", () => {
     const r = evaluateBuild(buildWith({ weapons: { main: pick("echo"), backup: pick("hailstorm"), demonic: "whisper" } }),
@@ -209,5 +212,8 @@ describe("distance", () => {
     expect(usedIds(echo)).not.toContain("A-FALLOFF");
     expect(usedIds(echo, scenarioWith({ distance: 12 }))).toEqual(expect.arrayContaining(["A-ADS-RANGE", "A-FALLOFF"]));
     expect(usedIds(echo, scenarioWith({ torment: "iv" }))).toEqual(expect.arrayContaining(["A-ADS-RANGE", "A-FALLOFF"]));
+    // Whisper's curve is game data, so its distance damage reads neither.
+    const whisper = buildWith({ weapons: { main: null, backup: null, demonic: "whisper" } });
+    expect(usedIds(whisper, scenarioWith({ distance: 12 })).filter((id) => ["A-ADS-RANGE", "A-FALLOFF"].includes(id))).toEqual([]);
   });
 });

@@ -74,7 +74,10 @@ export type WeaponResult = {
   target: string;
   approximate: boolean;
   disabled: boolean;
-  /** Full-damage range in metres, hip fire and aimed, with the build's Weapon Range stat. */
+  /**
+   * Full-damage range in metres, hip fire and aimed, with the build's Weapon Range stat. For Whisper, whose damage
+   * follows a distance curve, it is how far the curve keeps its full damage, aimed or not.
+   */
   rangeM: { hip: number; aimed: number };
   /** The distance the weapon was measured at; null is within its full-damage range. */
   distance: number | null;

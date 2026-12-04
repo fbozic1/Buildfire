@@ -23,3 +23,17 @@ export function evalCurve(curve: { readonly keys: readonly GameCurveKey[] }, x: 
   }
   return last.value;
 }
+
+/**
+ * Where a damage-by-distance curve stops dealing its damage at 0 m: the largest key time up to which every key holds
+ * that value (the constant value before the first key counts), or 0 when no key holds it.
+ */
+export function fullDamageDistance(curve: { readonly keys: readonly GameCurveKey[] }): number {
+  const atZero = evalCurve(curve, 0);
+  let distance = 0;
+  for (const k of [...curve.keys].sort((a, b) => a.time - b.time)) {
+    if (k.value !== atZero) break;
+    distance = Math.max(distance, k.time);
+  }
+  return distance;
+}
