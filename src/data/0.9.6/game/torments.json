@@ -1,0 +1,31 @@
+{
+  "rangedDamageMultiplier": 1.5,
+  "healthUpCoefficient": 1,
+  "healthDownCoefficient": -0.5,
+  "statusPowerAdd": 300,
+  "decayPowerAdd": 200,
+  "rangeRuleM": 18,
+  "exclusivePairs": [
+    [
+      "critOnly",
+      "noCrits"
+    ],
+    [
+      "healthDown",
+      "healthUp"
+    ],
+    [
+      "rangeRuleClose",
+      "rangeRuleFar"
+    ]
+  ],
+  "sources": {
+    "rangedDamage": "Gameplay/Torments/Abilities/TormentAbility_10.json Default__TormentAbility_10_C Properties.DamageMultiplier",
+    "healthUp": "Gameplay/Torments/Effects/TormentEffect_11.json Default__TormentEffect_11_C Properties.Modifiers[0].ModifierMagnitude.AttributeBasedMagnitude.Coefficient.Value",
+    "healthDown": "Gameplay/Torments/Effects/TormentEffect_12.json Default__TormentEffect_12_C Properties.Modifiers[0].ModifierMagnitude.AttributeBasedMagnitude.Coefficient.Value",
+    "statusPower": "Gameplay/Torments/Abilities/TormentAbility_Base_01_04.json Default__TormentAbility_Base_01_04_C Properties.StatusDamagePowerAdditiveModifier",
+    "decayPower": "Gameplay/Torments/Abilities/TormentAbility_04.json Default__TormentAbility_04_C Properties.StatusDamagePowerAdditiveModifier",
+    "rangeRule": "Gameplay/Torments/Abilities/TormentAbility_23.json Default__TormentAbility_23_C Properties.MaxRange",
+    "exclusions": "Gameplay/Torments/BP_DimensionTormentManager.json Default__BP_DimensionTormentManager_C Properties.RandomPortraitExclusionMap"
+  }
+}

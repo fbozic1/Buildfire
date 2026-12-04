@@ -1,0 +1,324 @@
+{
+  "arcanum.accelerant.damage": {
+    "value": [
+      0.15,
+      0.2,
+      0.25
+    ],
+    "source": "Gameplay/Events/Boosters/BoostersAbilityData.json#Booster.Spell.FIRESPELL_01.DamageBonus@1,2,3"
+  },
+  "arcanum.anti-element.damage": {
+    "value": [
+      1.1,
+      1.15,
+      1.2
+    ],
+    "source": "Gameplay/Events/Boosters/BoostersAbilityData.json#Booster.Weapon.WPN_31.WeaponDamage@1,2,3"
+  },
+  "arcanum.blindfire.damage": {
+    "value": [
+      1.1,
+      1.15,
+      1.2
+    ],
+    "source": "Gameplay/Events/Boosters/BoostersAbilityData.json#Booster.Weapon.WPN_30.NonCriticalWeaponDamage@1,2,3"
+  },
+  "arcanum.chaos-flame.damage": {
+    "value": [
+      0.1,
+      0.15,
+      0.2
+    ],
+    "source": "Gameplay/Events/Boosters/BoostersAbilityData.json#Booster.Spell.FIRESPELL_02.ChancePerBullet@1,2,3"
+  },
+  "arcanum.cleansing-fire.damage": {
+    "value": [
+      1.5,
+      1.75,
+      2
+    ],
+    "source": "Gameplay/Events/Boosters/BoostersAbilityData.json#Booster.Weapon.WPN_33.WeaponDamage@1,2,3"
+  },
+  "arcanum.deadeye.damage": {
+    "value": [
+      0.1,
+      0.15,
+      0.2
+    ],
+    "source": "Gameplay/Events/Boosters/BoostersAbilityData.json#Booster.Weapon.WPN_29.CriticalWeaponDamage@1,2,3"
+  },
+  "arcanum.elemental-fire-rate.rateOfFire": {
+    "value": [
+      0.3,
+      0.4,
+      0.5
+    ],
+    "source": "Gameplay/Events/Boosters/BoostersAbilityData.json#Booster.Weapon.WPN_08.RPM@1,2,3"
+  },
+  "arcanum.elemental-firepower.damage": {
+    "value": [
+      0.15,
+      0.2,
+      0.25
+    ],
+    "source": "Gameplay/Events/Boosters/BoostersAbilityData.json#Booster.Weapon.WPN_07.WeaponDamage@1,2,3"
+  },
+  "arcanum.empty-of-magic.damage": {
+    "value": [
+      0.2,
+      0.25,
+      0.3
+    ],
+    "source": "Gameplay/Events/Boosters/BoostersAbilityData.json#Booster.Weapon.WPN_04.WeaponDamage@1,2,3"
+  },
+  "arcanum.fast-reload.reloadTime": {
+    "value": [
+      -0.3,
+      -0.45,
+      -0.6
+    ],
+    "source": "Gameplay/Events/Boosters/BoostersAbilityData.json#Booster.Weapon.WPN_19.Reload@1,2,3"
+  },
+  "arcanum.fertilizer.damage": {
+    "value": [
+      0.1,
+      0.2,
+      0.3
+    ],
+    "source": "Gameplay/Events/Boosters/BoostersAbilityData.json#Booster.Spell.EARTHSPELL_08.WeaponDamage@1,2,3"
+  },
+  "arcanum.final-bullet.finalBullet": {
+    "value": [
+      1,
+      1.5,
+      2
+    ],
+    "source": "Gameplay/Events/Boosters/BoostersAbilityData.json#Booster.Weapon.WPN_34.FinalBulletDamage@1,2,3"
+  },
+  "arcanum.fire-rate-boost.rateOfFire": {
+    "value": [
+      0.2,
+      0.25,
+      0.3
+    ],
+    "source": "Gameplay/Events/Boosters/BoostersAbilityData.json#Booster.Weapon.WPN_26.RPM@1,2,3"
+  },
+  "arcanum.firepower-boost.damage": {
+    "value": [
+      0.1,
+      0.13,
+      0.15
+    ],
+    "source": "Gameplay/Events/Boosters/BoostersAbilityData.json#Booster.Weapon.WPN_32.WeaponDamage@1,2,3"
+  },
+  "arcanum.full-health-firepower.damage": {
+    "value": [
+      0.15,
+      0.2,
+      0.25
+    ],
+    "source": "Gameplay/Events/Boosters/BoostersAbilityData.json#Booster.Weapon.WPN_35.WeaponDamage@1,2,3"
+  },
+  "arcanum.full-of-magic.damage": {
+    "value": [
+      0.1,
+      0.13,
+      0.15
+    ],
+    "source": "Gameplay/Events/Boosters/BoostersAbilityData.json#Booster.Weapon.WPN_03.WeaponDamagePerChargedSpell@1,2,3"
+  },
+  "arcanum.health-sacrifice.damage": {
+    "value": [
+      0.2,
+      0.25,
+      0.3
+    ],
+    "source": "Gameplay/Events/Boosters/BoostersAbilityData.json#Booster.Weapon.WPN_02.WeaponDamage@1,2,3"
+  },
+  "arcanum.ignition.reloadTime": {
+    "value": [
+      -0.3,
+      -0.4,
+      -0.5
+    ],
+    "source": "Gameplay/Events/Boosters/BoostersAbilityData.json#Booster.Spell.FIRESPELL_10.Reload@1,2,3"
+  },
+  "arcanum.large-magazine.magSize": {
+    "value": [
+      0.4,
+      0.6,
+      0.75
+    ],
+    "source": "Gameplay/Events/Boosters/BoostersAbilityData.json#Booster.Weapon.WPN_23.MagazineSize@1,2,3"
+  },
+  "arcanum.lasting-element.statusDuration": {
+    "value": [
+      0.2,
+      0.25,
+      0.3
+    ],
+    "source": "Gameplay/Events/Boosters/BoostersAbilityData.json#Booster.Spell.SPELL_02.BonusDuration@1,2,3"
+  },
+  "arcanum.necrosis.decayTick": {
+    "value": [
+      0.2,
+      0.3,
+      0.4
+    ],
+    "source": "Gameplay/Events/Boosters/BoostersAbilityData.json#Booster.Spell.EARTHSPELL_01.TickDamage@1,2,3"
+  },
+  "arcanum.pagophobia.damage": {
+    "value": [
+      0.2,
+      0.3,
+      0.4
+    ],
+    "source": "Gameplay/Events/Boosters/BoostersAbilityData.json#Booster.Spell.WATERSPELL_01.WeaponDamageToFrozenEnemies@1,2,3"
+  },
+  "arcanum.power-drain.damage": {
+    "value": [
+      0.3,
+      0.4,
+      0.5
+    ],
+    "source": "Gameplay/Events/Boosters/BoostersAbilityData.json#Booster.Varia.STAMINA_04.DamageBoost@1,2,3"
+  },
+  "arcanum.pyrolysis.damage": {
+    "value": [
+      0.15,
+      0.25,
+      0.25
+    ],
+    "source": "Gameplay/Events/Boosters/BoostersAbilityData.json#Booster.Spell.FIRESPELL_07.DamageBonus@1,2,3"
+  },
+  "arcanum.range-sacrifice.damage": {
+    "value": [
+      0.2,
+      0.25,
+      0.3
+    ],
+    "source": "Gameplay/Events/Boosters/BoostersAbilityData.json#Booster.Weapon.WPN_01.WeaponDamage@1,2,3"
+  },
+  "arcanum.reload-slide.damage": {
+    "value": [
+      0.2,
+      0.3,
+      0.3
+    ],
+    "source": "Gameplay/Events/Boosters/BoostersAbilityData.json#Booster.Weapon.WPN_11.WeaponDamage@1,2,3"
+  },
+  "arcanum.revenge.damage": {
+    "value": [
+      0.25,
+      0.35,
+      0.4
+    ],
+    "source": "Gameplay/Events/Boosters/BoostersAbilityData.json#Booster.Weapon.WPN_10.WeaponDamage@1,2,3"
+  },
+  "bead.acute-ailment-bead.ailmentPower": {
+    "value": 1,
+    "source": "Gameplay/Rosary/BeadAbilityData.json#Bead.Spell.04.AilmentPowerModifier@1"
+  },
+  "bead.acute-ailment-bead.statusDuration": {
+    "value": -0.7,
+    "source": "Gameplay/Rosary/BeadAbilityData.json#Bead.Spell.04.AilmentDurationModifier@1"
+  },
+  "bead.ailment-power-bead-i.ailmentPower": {
+    "value": 0.25,
+    "source": "Gameplay/Rosary/BeadAbilityData.json#Bead.Spell.02.AilmentPower@1"
+  },
+  "bead.ammo-preservation-bead.ammoSaveChance": {
+    "value": 0.25,
+    "source": "Gameplay/Rosary/Abilities/BeadAbility_Weapon_04.json#Default__BeadAbility_Weapon_04_C.Properties.ChanceToTrigger"
+  },
+  "bead.ammo-reserves-bead-i.totalAmmo": {
+    "value": 0.2,
+    "source": "Gameplay/Rosary/BeadAbilityData.json#Bead.Stat.11.AmmoReservers@1"
+  },
+  "bead.bead-of-barachiel.weaponPower": {
+    "value": 0.25,
+    "source": "Gameplay/Rosary/Effects/BeadEffect_FallenPreyer_Munitions_DamageBoost.json#Default__BeadEffect_FallenPreyer_Munitions_DamageBoost_C.Properties.Modifiers[0].ModifierMagnitude.ScalableFloatMagnitude.Value"
+  },
+  "bead.bead-of-barachiel.weaponStatusPower": {
+    "value": 0.25,
+    "source": "Gameplay/Rosary/Effects/BeadEffect_FallenPreyer_Munitions_DamageBoost.json#Default__BeadEffect_FallenPreyer_Munitions_DamageBoost_C.Properties.Modifiers[1].ModifierMagnitude.ScalableFloatMagnitude.Value"
+  },
+  "bead.blessed-aim-bead-i.blessedAim": {
+    "value": 0.15,
+    "source": "Gameplay/Rosary/BeadAbilityData.json#Bead.Stat.14.BlessedAim@1"
+  },
+  "bead.blessed-aim-bead-ii.blessedAim": {
+    "value": 0.2,
+    "source": "Gameplay/Rosary/BeadAbilityData.json#Bead.Stat.14.BlessedAim@2"
+  },
+  "bead.blessed-hits-bead.blessedHits": {
+    "value": 0.5,
+    "source": "Gameplay/Rosary/Effects/BeadEffect_Weapon_05.json#Default__BeadEffect_Weapon_05_C.Properties.Modifiers[0].ModifierMagnitude.ScalableFloatMagnitude.Value"
+  },
+  "bead.elemental-duration-bead-i.statusDuration": {
+    "value": 0.25,
+    "source": "Gameplay/Rosary/BeadAbilityData.json#Bead.Stat.09.ElementalDuration@1"
+  },
+  "item.dynamo-ring.shockChain": {
+    "value": 0.18,
+    "source": "Gameplay/Inventory/ItemAttackSets.json#ItemAttackSets.Rows[\"Ring.AIR_02.LightningStrike\"].AttackSpecs[0].DamageTypeSpecs[0].DamageValueData.StatusDamages[1].Power × shock share / 100"
+  },
+  "spell.stormball.shockChain": {
+    "value": [
+      0.225,
+      0.3,
+      0.375,
+      0.375
+    ],
+    "source": "Gameplay/Player/Abilities/LightSpellAbilityData.json#Spell.Light.AIR_02.Power@1,2,3,4 × shock share / 100"
+  },
+  "weapon.koschei.refillDelay": {
+    "value": 0.5,
+    "source": "Gameplay/Weapons/Perks/InherentWeaponPerks/AutoRifle/Bone/Perk_AR_Bone.json#Default__Perk_AR_Bone_C.Properties.AutoReloadDelayAfterShot"
+  },
+  "weapon.koschei.refillEasePower": {
+    "value": 1.5,
+    "source": "Gameplay/Weapons/Perks/InherentWeaponPerks/AutoRifle/Bone/Perk_AR_Bone.json#Default__Perk_AR_Bone_C.Properties.AutoReloadEaseInPower"
+  },
+  "weapon.koschei.refillMaxPerSecond": {
+    "value": 15,
+    "source": "Gameplay/Weapons/Perks/PerkAbilityData.json#Perk.AR.Bone.AmmoRefilledPerSecond@0"
+  },
+  "weapon.koschei.refillMinPerSecond": {
+    "value": 2,
+    "source": "Gameplay/Weapons/Perks/InherentWeaponPerks/AutoRifle/Bone/Perk_AR_Bone.json#Default__Perk_AR_Bone_C.Properties.AutoReloadMinAmmoRefilledPerSecond"
+  },
+  "weapon.koschei.refillRampSeconds": {
+    "value": 2.5,
+    "source": "Gameplay/Weapons/Perks/InherentWeaponPerks/AutoRifle/Bone/Perk_AR_Bone.json#Default__Perk_AR_Bone_C.Properties.AutoReloadRampUpTime"
+  },
+  "weapon.tempest.rampMaxMultiplier": {
+    "value": 2,
+    "source": "Gameplay/Weapons/Perks/InherentWeaponPerks/RayGun/Perk_RG.json#Default__Perk_RG_C.Properties.DamageRampupMaxMultiplier"
+  },
+  "weapon.tempest.rampSeconds": {
+    "value": 3,
+    "source": "Gameplay/Weapons/Perks/InherentWeaponPerks/RayGun/Perk_RG.json#Default__Perk_RG_C.Properties.DamageRampupDuration"
+  },
+  "weapon.whisper.damageByDistance": {
+    "value": {
+      "keys": [
+        {
+          "time": 5,
+          "value": 220,
+          "interp": "cubic",
+          "arriveTangent": -13.837817,
+          "leaveTangent": -13.837817
+        },
+        {
+          "time": 11,
+          "value": 49.99997,
+          "interp": "cubic",
+          "arriveTangent": -15.668839,
+          "leaveTangent": -15.668839
+        }
+      ]
+    },
+    "source": "Gameplay/Weapons/WeaponsBP/StungGunDamage.json × 0.01 on time"
+  }
+}

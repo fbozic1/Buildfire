@@ -1,6 +1,6 @@
 import type {
-  Arcanum, Bead, Enemy, EffectEntry, GameData, Incense, MagicalItem, MeleeWeapon, Omen, Prophecy, Spell,
-  Torment, Weapon, WeaponOverride,
+  Arcanum, Bead, Enemy, EffectEntry, GameData, GameEnemy, GameWeapon, Incense, MagicalItem, MeleeWeapon, Omen,
+  Prophecy, Spell, Torment, Weapon, WeaponOverride,
 } from "../data/schema";
 import type { TormentId } from "./types";
 
@@ -19,6 +19,9 @@ export type DataIndex = {
   effects: Map<string, EffectEntry>;
   overrides: Map<string, WeaponOverride>;
   torments: Map<TormentId, Torment>;
+  /** Numbers read from the game files, by slug. */
+  gameWeapons: Map<string, GameWeapon>;
+  gameEnemies: Map<string, GameEnemy>;
 };
 
 const bySlug = <T extends { slug: string }>(items: readonly T[]) => new Map(items.map((i) => [i.slug, i]));
@@ -42,6 +45,8 @@ export function indexData(data: GameData): DataIndex {
     effects: new Map(data.effects.map((e) => [`${e.kind}:${e.slug}`, e])),
     overrides: bySlug(data.weaponOverrides),
     torments: new Map(data.torments.map((t) => [t.id, t])),
+    gameWeapons: bySlug(data.game.weapons),
+    gameEnemies: bySlug(data.game.enemies),
   };
   cache.set(data, index);
   return index;

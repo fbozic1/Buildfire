@@ -22,7 +22,8 @@ The script prints a diff report against the existing snapshot of that version, o
 ### New game version
 
 1. Run `npm run data:fetch -- --game-version <x.y.z>` and review the printed diff.
-2. Copy `src/data/<old>/curated/` to `src/data/<x.y.z>/curated/` and update it for the new version.
-3. Change the import paths in `src/data/index.ts` to the new version folder.
-4. Update `CURRENT_GAME_VERSION` in `src/data/version.ts`. A test fails while it differs from the loaded data.
-5. Run `npm test` and `npm run build`. A failing "match the wiki lines they cite" test names a math hook whose wiki values changed; re-check it in `src/data/<version>/curated/effects.json`.
+2. Export the game files with FModel (`docs/game-data-guide.md`) and run `npm run data:game -- --game-version <x.y.z>`; review the printed changes. A missing field stops the command; fix `scripts/data/game/manifest-<x.y.z>.ts`, starting from a copy of the previous version's manifest.
+3. Copy `src/data/<old>/curated/` to `src/data/<x.y.z>/curated/` and update it for the new version.
+4. Change the import paths in `src/data/index.ts` to the new version folder.
+5. Update `CURRENT_GAME_VERSION` in `src/data/version.ts`. A test fails while it differs from the loaded data.
+6. Run `npm test` and `npm run build`. A failing "match the wiki lines they cite" test names a math hook whose wiki values changed; re-check it in `src/data/<version>/curated/effects.json`.

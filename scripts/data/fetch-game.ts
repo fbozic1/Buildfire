@@ -8,6 +8,7 @@ import { extractValues } from "./game/extract-values";
 import { extractWeapons } from "./game/extract-weapons";
 import { GameDataError } from "./game/fmodel";
 import type { GameManifest } from "./game/manifest";
+import { MANIFEST_0_9_6 } from "./game/manifest-0.9.6";
 import { diffGameFiles, toJson } from "./game/output";
 
 const USAGE = "Usage: npm run data:game -- --game-version <x.y.z> [--export <path>]";
@@ -21,8 +22,8 @@ const KEY_KIND_FILE: Record<string, (typeof WIKI_FILES)[number]> = {
   weapon: "weapons",
 };
 
-// One manifest per game version. Task 5 adds "0.9.6".
-export const MANIFESTS: Record<string, GameManifest> = {};
+// One manifest per game version.
+export const MANIFESTS: Record<string, GameManifest> = { "0.9.6": MANIFEST_0_9_6 };
 
 export function parseArgs(argv: string[]): { gameVersion: string; exportRoot: string | null } {
   const value = (flag: string) => {

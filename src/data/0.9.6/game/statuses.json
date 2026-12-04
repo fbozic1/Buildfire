@@ -1,0 +1,42 @@
+{
+  "durations": {
+    "normal": {
+      "burn": null,
+      "shock": 6,
+      "freeze": 8,
+      "decay": 5
+    },
+    "major": {
+      "burn": 7,
+      "shock": 4,
+      "freeze": 3,
+      "decay": 10
+    },
+    "boss": {
+      "burn": null,
+      "shock": 4,
+      "freeze": 2,
+      "decay": 15
+    }
+  },
+  "shock": {
+    "share": 0.3,
+    "rangeM": 14
+  },
+  "decay": {
+    "damagePerSecond": 10
+  },
+  "freeze": {
+    "damageTakenMultiplier": 1.5
+  },
+  "stun": {
+    "damageTakenMultiplier": 2
+  },
+  "sources": {
+    "durations": "Gameplay/Elementals/BPDimensionElementalComponent.json Default__BPDimensionElementalComponent_C BaseStatusDurations, BaseMajorStatusDurations, BaseBossStatusDurations",
+    "shock": "Gameplay/Elementals/BPDimensionElementalComponent.json Default__BPDimensionElementalComponent_C BaseAirElectrocuteDamageModifier, BaseAirElectrocuteRange",
+    "decay": "Gameplay/Elementals/BPDimensionElementalComponent.json Default__BPDimensionElementalComponent_C BaseEarthDamagePerSecond",
+    "freeze": "Gameplay/Player/Abilities/DamageModifiers/FrozenDamageBoostModifier.json Default__FrozenDamageBoostModifier_C Properties.MultiplicationModifier",
+    "stun": "Gameplay/Player/Abilities/DamageModifiers/StunDamageBoostModifier.json Default__StunDamageBoostModifier_C Properties.MultiplicationModifier"
+  }
+}

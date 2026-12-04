@@ -1,0 +1,3208 @@
+[
+  {
+    "slug": "anointer",
+    "source": "Gameplay/AI/Data/EnemyData.json#FlamethrowerMiniboss",
+    "blueprint": "Characters/Humans/Flamethrower_miniboss/BP_FlamethrowerMiniboss.json",
+    "type": "Miniboss",
+    "health": 2600,
+    "resistances": {
+      "global": 0,
+      "physical": 0.35,
+      "fire": 0.75,
+      "earth": 0,
+      "water": 0,
+      "air": 0.35
+    },
+    "statusResistances": {
+      "global": 0,
+      "physical": 0.8,
+      "fire": 0,
+      "earth": -1,
+      "water": 0.5,
+      "air": 0
+    },
+    "sections": [
+      {
+        "name": "head",
+        "critical": {
+          "base": 1,
+          "crit": 1.2,
+          "isDefault": true,
+          "enabled": true
+        },
+        "hitPoints": 0,
+        "blocksDamage": false
+      },
+      {
+        "name": "Body",
+        "critical": {
+          "base": 0.3,
+          "crit": 1,
+          "isDefault": false,
+          "enabled": false
+        },
+        "hitPoints": 0,
+        "blocksDamage": false
+      },
+      {
+        "name": "Torso",
+        "critical": null,
+        "hitPoints": 0,
+        "blocksDamage": false
+      }
+    ]
+  },
+  {
+    "slug": "arcabusier",
+    "source": "Gameplay/AI/Data/EnemyData.json#Arquebusier",
+    "blueprint": "Characters/Humans/musketeer/BP_MusketeerIsland.json",
+    "type": "Minor",
+    "health": 140,
+    "resistances": {
+      "global": 0,
+      "physical": 0,
+      "fire": 0,
+      "earth": 0,
+      "water": 0,
+      "air": 0
+    },
+    "statusResistances": {
+      "global": 0,
+      "physical": 0.66,
+      "fire": 0,
+      "earth": 0,
+      "water": 0,
+      "air": 0
+    },
+    "sections": [
+      {
+        "name": "Head",
+        "critical": {
+          "base": 1,
+          "crit": 1.2,
+          "isDefault": true,
+          "enabled": true
+        },
+        "hitPoints": 0,
+        "blocksDamage": false
+      },
+      {
+        "name": "Torso",
+        "critical": null,
+        "hitPoints": 0,
+        "blocksDamage": false
+      },
+      {
+        "name": "Body",
+        "critical": null,
+        "hitPoints": 0,
+        "blocksDamage": false
+      }
+    ]
+  },
+  {
+    "slug": "assassin",
+    "source": "Gameplay/AI/Data/EnemyData.json#Soldier",
+    "blueprint": "Characters/Humans/Bandit/BP_Bandit.json",
+    "type": "Minor",
+    "health": 160,
+    "resistances": {
+      "global": 0,
+      "physical": 0,
+      "fire": 0,
+      "earth": 0,
+      "water": 0,
+      "air": 0
+    },
+    "statusResistances": {
+      "global": 0,
+      "physical": 0,
+      "fire": 0,
+      "earth": 0,
+      "water": 0,
+      "air": 0
+    },
+    "sections": [
+      {
+        "name": "Head",
+        "critical": {
+          "base": 1,
+          "crit": 1.2,
+          "isDefault": true,
+          "enabled": true
+        },
+        "hitPoints": 0,
+        "blocksDamage": false
+      },
+      {
+        "name": "Torso",
+        "critical": null,
+        "hitPoints": 0,
+        "blocksDamage": false
+      },
+      {
+        "name": "Body",
+        "critical": null,
+        "hitPoints": 0,
+        "blocksDamage": false
+      }
+    ]
+  },
+  {
+    "slug": "astral-musketeer",
+    "source": "Gameplay/AI/Data/EnemyData.json#CosmicMusketeer",
+    "blueprint": "Characters/Humans/musketeer/BP_CosmicMusketeer.json",
+    "type": "Minor",
+    "health": 170,
+    "resistances": {
+      "global": 0,
+      "physical": 0,
+      "fire": 0,
+      "earth": 0,
+      "water": 0,
+      "air": 0
+    },
+    "statusResistances": {
+      "global": 0,
+      "physical": 0,
+      "fire": 0,
+      "earth": 0,
+      "water": 0,
+      "air": 0
+    },
+    "sections": [
+      {
+        "name": "Head",
+        "critical": {
+          "base": 1,
+          "crit": 1.2,
+          "isDefault": true,
+          "enabled": true
+        },
+        "hitPoints": 0,
+        "blocksDamage": false
+      },
+      {
+        "name": "Torso",
+        "critical": null,
+        "hitPoints": 0,
+        "blocksDamage": false
+      },
+      {
+        "name": "Body",
+        "critical": null,
+        "hitPoints": 0,
+        "blocksDamage": false
+      }
+    ]
+  },
+  {
+    "slug": "astral-revenant",
+    "source": "Gameplay/AI/Data/EnemyData.json#CosmicZombie",
+    "blueprint": "Characters/Humans/Zombies/BP_CosmicZombie.json",
+    "type": "Minor",
+    "health": 280,
+    "resistances": {
+      "global": 0,
+      "physical": 0,
+      "fire": 0,
+      "earth": 0,
+      "water": 0,
+      "air": 0
+    },
+    "statusResistances": {
+      "global": 0,
+      "physical": 0,
+      "fire": 0,
+      "earth": 0,
+      "water": 0,
+      "air": 0
+    },
+    "sections": [
+      {
+        "name": "Head",
+        "critical": {
+          "base": 1,
+          "crit": 1.2,
+          "isDefault": true,
+          "enabled": true
+        },
+        "hitPoints": 0,
+        "blocksDamage": false
+      },
+      {
+        "name": "Torso",
+        "critical": null,
+        "hitPoints": 0,
+        "blocksDamage": false
+      },
+      {
+        "name": "Body",
+        "critical": null,
+        "hitPoints": 0,
+        "blocksDamage": false
+      }
+    ]
+  },
+  {
+    "slug": "attercop",
+    "source": "Gameplay/AI/Data/EnemyData.json#SpiderBig",
+    "blueprint": "Characters/SpiderBig/BP_SpiderBig.json",
+    "type": "Minor",
+    "health": 330,
+    "resistances": {
+      "global": 0,
+      "physical": 0.15,
+      "fire": 0,
+      "earth": 0,
+      "water": 0,
+      "air": 0.15
+    },
+    "statusResistances": {
+      "global": 0,
+      "physical": 0.33,
+      "fire": 0.5,
+      "earth": 0,
+      "water": 0,
+      "air": 0
+    },
+    "sections": [
+      {
+        "name": "Head",
+        "critical": {
+          "base": 1,
+          "crit": 1.2,
+          "isDefault": true,
+          "enabled": true
+        },
+        "hitPoints": 0,
+        "blocksDamage": false
+      },
+      {
+        "name": "Torso",
+        "critical": null,
+        "hitPoints": 0,
+        "blocksDamage": false
+      },
+      {
+        "name": "Body",
+        "critical": null,
+        "hitPoints": 0,
+        "blocksDamage": false
+      }
+    ]
+  },
+  {
+    "slug": "axeman",
+    "source": "Gameplay/AI/Data/EnemyData.json#Axeman",
+    "blueprint": "Characters/Humans/Swordsman/BP_Axeman.json",
+    "type": "Minor",
+    "health": 255,
+    "resistances": {
+      "global": 0,
+      "physical": 0.15,
+      "fire": 0,
+      "earth": 0,
+      "water": 0,
+      "air": 0
+    },
+    "statusResistances": {
+      "global": 0,
+      "physical": 0.6,
+      "fire": 0,
+      "earth": 0,
+      "water": 0.5,
+      "air": 0
+    },
+    "sections": [
+      {
+        "name": "Head",
+        "critical": {
+          "base": 1,
+          "crit": 1.2,
+          "isDefault": true,
+          "enabled": true
+        },
+        "hitPoints": 0,
+        "blocksDamage": false
+      },
+      {
+        "name": "Torso",
+        "critical": null,
+        "hitPoints": 0,
+        "blocksDamage": false
+      },
+      {
+        "name": "Body",
+        "critical": null,
+        "hitPoints": 0,
+        "blocksDamage": false
+      }
+    ]
+  },
+  {
+    "slug": "bladesman",
+    "source": "Gameplay/AI/Data/EnemyData.json#Bladesman",
+    "blueprint": "Characters/Humans/Dual_Swordsman/BP_Bladesman.json",
+    "type": "Minor",
+    "health": 220,
+    "resistances": {
+      "global": 0,
+      "physical": 0.2,
+      "fire": 0,
+      "earth": 0,
+      "water": 0,
+      "air": 0.4
+    },
+    "statusResistances": {
+      "global": 0,
+      "physical": 0.5,
+      "fire": 0,
+      "earth": 0,
+      "water": 0,
+      "air": 0
+    },
+    "sections": [
+      {
+        "name": "Torso",
+        "critical": null,
+        "hitPoints": 0,
+        "blocksDamage": false
+      },
+      {
+        "name": "Head",
+        "critical": {
+          "base": 1,
+          "crit": 1.2,
+          "isDefault": true,
+          "enabled": true
+        },
+        "hitPoints": 0,
+        "blocksDamage": false
+      },
+      {
+        "name": "Body",
+        "critical": null,
+        "hitPoints": 0,
+        "blocksDamage": false
+      }
+    ]
+  },
+  {
+    "slug": "bloater",
+    "source": "Gameplay/AI/Data/EnemyData.json#Bloater",
+    "blueprint": "Characters/Humans/Bloater/BP_Bloater.json",
+    "type": "Minor",
+    "health": 350,
+    "resistances": {
+      "global": 0.05,
+      "physical": 0,
+      "fire": 0,
+      "earth": 0,
+      "water": 0,
+      "air": 0.3
+    },
+    "statusResistances": {
+      "global": 0,
+      "physical": 0.65,
+      "fire": 0,
+      "earth": 0,
+      "water": 0,
+      "air": 0
+    },
+    "sections": [
+      {
+        "name": "Stomach",
+        "critical": {
+          "base": 1,
+          "crit": 1.2,
+          "isDefault": true,
+          "enabled": true
+        },
+        "hitPoints": 1,
+        "blocksDamage": false
+      },
+      {
+        "name": "Torso",
+        "critical": null,
+        "hitPoints": 10,
+        "blocksDamage": false
+      },
+      {
+        "name": "Body",
+        "critical": null,
+        "hitPoints": 0,
+        "blocksDamage": false
+      }
+    ]
+  },
+  {
+    "slug": "blunderbusser",
+    "source": "Gameplay/AI/Data/EnemyData.json#Heavy",
+    "blueprint": "Characters/Humans/heavy/BP_HeavyShield.json",
+    "type": "Major",
+    "health": 560,
+    "resistances": {
+      "global": 0,
+      "physical": 0.35,
+      "fire": 0.35,
+      "earth": 0,
+      "water": 0,
+      "air": 0.35
+    },
+    "statusResistances": {
+      "global": 0,
+      "physical": 0,
+      "fire": 0,
+      "earth": 0,
+      "water": 0.5,
+      "air": 0
+    },
+    "sections": [
+      {
+        "name": "Shield",
+        "critical": null,
+        "hitPoints": 0,
+        "blocksDamage": true
+      },
+      {
+        "name": "Gun",
+        "critical": null,
+        "hitPoints": 0,
+        "blocksDamage": true
+      },
+      {
+        "name": "head",
+        "critical": {
+          "base": 1,
+          "crit": 1.2,
+          "isDefault": true,
+          "enabled": true
+        },
+        "hitPoints": 0,
+        "blocksDamage": false
+      },
+      {
+        "name": "body",
+        "critical": null,
+        "hitPoints": 0,
+        "blocksDamage": false
+      },
+      {
+        "name": "Torso",
+        "critical": null,
+        "hitPoints": 0,
+        "blocksDamage": false
+      }
+    ]
+  },
+  {
+    "slug": "bonsaire-the-illuminated",
+    "source": "Gameplay/AI/Data/EnemyData.json#Robinson",
+    "blueprint": "Characters/Humans/Madman/BP_Robinson.json",
+    "type": "Miniboss",
+    "health": 1600,
+    "resistances": {
+      "global": 0,
+      "physical": 0,
+      "fire": 0,
+      "earth": 0,
+      "water": 0,
+      "air": 0
+    },
+    "statusResistances": {
+      "global": 0,
+      "physical": 0.75,
+      "fire": 0,
+      "earth": 0,
+      "water": 0.7,
+      "air": 0
+    },
+    "sections": [
+      {
+        "name": "Head",
+        "critical": {
+          "base": 1,
+          "crit": 1.2,
+          "isDefault": false,
+          "enabled": false
+        },
+        "hitPoints": 0,
+        "blocksDamage": false
+      },
+      {
+        "name": "Torso",
+        "critical": null,
+        "hitPoints": 0,
+        "blocksDamage": false
+      },
+      {
+        "name": "Body",
+        "critical": null,
+        "hitPoints": 0,
+        "blocksDamage": false
+      },
+      {
+        "name": "Arm_L",
+        "critical": {
+          "base": 1,
+          "crit": 1.2,
+          "isDefault": false,
+          "enabled": false
+        },
+        "hitPoints": 0,
+        "blocksDamage": false
+      },
+      {
+        "name": "Arm_R",
+        "critical": {
+          "base": 1,
+          "crit": 1.2,
+          "isDefault": false,
+          "enabled": false
+        },
+        "hitPoints": 0,
+        "blocksDamage": false
+      },
+      {
+        "name": "Chest",
+        "critical": {
+          "base": 1,
+          "crit": 1.2,
+          "isDefault": false,
+          "enabled": false
+        },
+        "hitPoints": 0,
+        "blocksDamage": false
+      }
+    ]
+  },
+  {
+    "slug": "buckler-swordsman",
+    "source": "Gameplay/AI/Data/EnemyData.json#SwordsmanShield",
+    "blueprint": "Characters/Humans/Swordsman/BP_Swordsman_Shield.json",
+    "type": "Minor",
+    "health": 250,
+    "resistances": {
+      "global": 0,
+      "physical": 0.15,
+      "fire": 0,
+      "earth": 0,
+      "water": 0,
+      "air": 0
+    },
+    "statusResistances": {
+      "global": 0,
+      "physical": 0,
+      "fire": 0,
+      "earth": 0.5,
+      "water": 0,
+      "air": 0
+    },
+    "sections": [
+      {
+        "name": "Head",
+        "critical": {
+          "base": 1,
+          "crit": 1.2,
+          "isDefault": true,
+          "enabled": true
+        },
+        "hitPoints": 0,
+        "blocksDamage": false
+      },
+      {
+        "name": "Torso",
+        "critical": null,
+        "hitPoints": 0,
+        "blocksDamage": false
+      },
+      {
+        "name": "shield",
+        "critical": null,
+        "hitPoints": 150,
+        "blocksDamage": true
+      },
+      {
+        "name": "Body",
+        "critical": null,
+        "hitPoints": 0,
+        "blocksDamage": false
+      }
+    ]
+  },
+  {
+    "slug": "carrier",
+    "source": "Gameplay/AI/Data/EnemyData.json#Gasman",
+    "blueprint": "Characters/Humans/GasMan/BP_Gasman.json",
+    "type": "Minor",
+    "health": 45,
+    "resistances": {
+      "global": 0.1,
+      "physical": 0.3,
+      "fire": 0,
+      "earth": 0,
+      "water": 0,
+      "air": 0.2
+    },
+    "statusResistances": {
+      "global": 0,
+      "physical": 0,
+      "fire": 0,
+      "earth": 0,
+      "water": 0,
+      "air": 0
+    },
+    "sections": [
+      {
+        "name": "Baloon",
+        "critical": {
+          "base": 1,
+          "crit": 1.2,
+          "isDefault": true,
+          "enabled": true
+        },
+        "hitPoints": 0,
+        "blocksDamage": false
+      },
+      {
+        "name": "Torso",
+        "critical": null,
+        "hitPoints": 0,
+        "blocksDamage": false
+      },
+      {
+        "name": "Body",
+        "critical": null,
+        "hitPoints": 0,
+        "blocksDamage": false
+      }
+    ]
+  },
+  {
+    "slug": "cleric",
+    "source": "Gameplay/AI/Data/EnemyData.json#Cleric",
+    "blueprint": "Characters/Humans/Cleric/BP_Cleric.json",
+    "type": "Minor",
+    "health": 650,
+    "resistances": {
+      "global": 0,
+      "physical": 0.2,
+      "fire": 0,
+      "earth": 0,
+      "water": 0,
+      "air": 0.2
+    },
+    "statusResistances": {
+      "global": 0,
+      "physical": 0.6,
+      "fire": 0,
+      "earth": 0,
+      "water": 0,
+      "air": 0
+    },
+    "sections": [
+      {
+        "name": "Head",
+        "critical": {
+          "base": 1,
+          "crit": 1.2,
+          "isDefault": true,
+          "enabled": true
+        },
+        "hitPoints": 0,
+        "blocksDamage": false
+      },
+      {
+        "name": "Torso",
+        "critical": null,
+        "hitPoints": 0,
+        "blocksDamage": false
+      },
+      {
+        "name": "Body",
+        "critical": null,
+        "hitPoints": 0,
+        "blocksDamage": false
+      }
+    ]
+  },
+  {
+    "slug": "concelebrant",
+    "source": "Gameplay/AI/Data/EnemyData.json#Toad",
+    "blueprint": "Characters/Toad/BP_Toad.json",
+    "type": "Boss",
+    "health": 4500,
+    "resistances": {
+      "global": 0,
+      "physical": 0.55,
+      "fire": 0,
+      "earth": 0,
+      "water": 0,
+      "air": 0.55
+    },
+    "statusResistances": {
+      "global": 0,
+      "physical": 0.75,
+      "fire": 0,
+      "earth": 0,
+      "water": 0.7,
+      "air": 0
+    },
+    "sections": [
+      {
+        "name": "Torso",
+        "critical": null,
+        "hitPoints": 0,
+        "blocksDamage": false
+      },
+      {
+        "name": "Body",
+        "critical": null,
+        "hitPoints": 0,
+        "blocksDamage": false
+      },
+      {
+        "name": "Skull_LF",
+        "critical": {
+          "base": 1.5,
+          "crit": 1.5,
+          "isDefault": false,
+          "enabled": true
+        },
+        "hitPoints": 260,
+        "blocksDamage": false
+      },
+      {
+        "name": "Skull_LB",
+        "critical": {
+          "base": 1.5,
+          "crit": 1.5,
+          "isDefault": false,
+          "enabled": true
+        },
+        "hitPoints": 260,
+        "blocksDamage": false
+      },
+      {
+        "name": "Skull_RF",
+        "critical": {
+          "base": 1.5,
+          "crit": 1.5,
+          "isDefault": false,
+          "enabled": true
+        },
+        "hitPoints": 260,
+        "blocksDamage": false
+      },
+      {
+        "name": "Skull_RB",
+        "critical": {
+          "base": 1.5,
+          "crit": 1.5,
+          "isDefault": false,
+          "enabled": true
+        },
+        "hitPoints": 260,
+        "blocksDamage": false
+      },
+      {
+        "name": "Head",
+        "critical": {
+          "base": 1.5,
+          "crit": 1.5,
+          "isDefault": false,
+          "enabled": true
+        },
+        "hitPoints": 0,
+        "blocksDamage": false
+      }
+    ]
+  },
+  {
+    "slug": "crossbowman",
+    "source": "Gameplay/AI/Data/EnemyData.json#Crossbowman",
+    "blueprint": "Characters/Humans/crossbowman/BP_Crossbowman.json",
+    "type": "Minor",
+    "health": 110,
+    "resistances": {
+      "global": 0,
+      "physical": 0.2,
+      "fire": 0,
+      "earth": 0,
+      "water": 0,
+      "air": 0.2
+    },
+    "statusResistances": {
+      "global": 0,
+      "physical": 0,
+      "fire": 0,
+      "earth": 0,
+      "water": 0,
+      "air": 0
+    },
+    "sections": [
+      {
+        "name": "Torso",
+        "critical": null,
+        "hitPoints": 0,
+        "blocksDamage": false
+      },
+      {
+        "name": "Head",
+        "critical": {
+          "base": 1,
+          "crit": 1.2,
+          "isDefault": true,
+          "enabled": true
+        },
+        "hitPoints": 0,
+        "blocksDamage": false
+      },
+      {
+        "name": "Body",
+        "critical": null,
+        "hitPoints": 0,
+        "blocksDamage": false
+      }
+    ]
+  },
+  {
+    "slug": "cultist",
+    "source": "Gameplay/AI/Data/EnemyData.json#HuskPrime",
+    "blueprint": "Characters/Humans/Husk/BP_Cultist.json",
+    "type": "Minor",
+    "health": 180,
+    "resistances": {
+      "global": 0,
+      "physical": 0,
+      "fire": 0,
+      "earth": 0,
+      "water": 0,
+      "air": 0
+    },
+    "statusResistances": {
+      "global": 0,
+      "physical": 0,
+      "fire": 0,
+      "earth": 0,
+      "water": 0,
+      "air": 0
+    },
+    "sections": [
+      {
+        "name": "Head",
+        "critical": {
+          "base": 1,
+          "crit": 1.2,
+          "isDefault": true,
+          "enabled": true
+        },
+        "hitPoints": 0,
+        "blocksDamage": false
+      },
+      {
+        "name": "Torso",
+        "critical": null,
+        "hitPoints": 0,
+        "blocksDamage": false
+      },
+      {
+        "name": "Body",
+        "critical": null,
+        "hitPoints": 0,
+        "blocksDamage": false
+      }
+    ]
+  },
+  {
+    "slug": "cultist-archer",
+    "source": "Gameplay/AI/Data/EnemyData.json#HuskArcherPrime",
+    "blueprint": "Characters/Humans/Husk/BP_Cultist_Archer.json",
+    "type": "Minor",
+    "health": 180,
+    "resistances": {
+      "global": 0,
+      "physical": 0,
+      "fire": 0,
+      "earth": 0,
+      "water": 0,
+      "air": 0
+    },
+    "statusResistances": {
+      "global": 0,
+      "physical": 0,
+      "fire": 0,
+      "earth": 0,
+      "water": 0,
+      "air": 0
+    },
+    "sections": [
+      {
+        "name": "Head",
+        "critical": {
+          "base": 1,
+          "crit": 1.2,
+          "isDefault": true,
+          "enabled": true
+        },
+        "hitPoints": 0,
+        "blocksDamage": false
+      },
+      {
+        "name": "Torso",
+        "critical": null,
+        "hitPoints": 0,
+        "blocksDamage": false
+      },
+      {
+        "name": "Body",
+        "critical": null,
+        "hitPoints": 0,
+        "blocksDamage": false
+      }
+    ]
+  },
+  {
+    "slug": "devotee",
+    "source": "Gameplay/AI/Data/EnemyData.json#SisterVillage",
+    "blueprint": "Characters/Bishop/BishopVillage/BP_SisterVillage.json",
+    "type": "Major",
+    "health": 550,
+    "resistances": {
+      "global": 0,
+      "physical": 0.35,
+      "fire": 0.35,
+      "earth": 0,
+      "water": 0,
+      "air": 0.35
+    },
+    "statusResistances": {
+      "global": 0,
+      "physical": 0.8,
+      "fire": 0,
+      "earth": 0,
+      "water": 0.5,
+      "air": 0
+    },
+    "sections": [
+      {
+        "name": "Head",
+        "critical": {
+          "base": 1,
+          "crit": 1.5,
+          "isDefault": true,
+          "enabled": true
+        },
+        "hitPoints": 0,
+        "blocksDamage": false
+      },
+      {
+        "name": "Tail",
+        "critical": {
+          "base": 1,
+          "crit": 2,
+          "isDefault": false,
+          "enabled": true
+        },
+        "hitPoints": 0,
+        "blocksDamage": false
+      },
+      {
+        "name": "Body",
+        "critical": null,
+        "hitPoints": 0,
+        "blocksDamage": false
+      }
+    ]
+  },
+  {
+    "slug": "dimacher",
+    "source": "Gameplay/AI/Data/EnemyData.json#Knight",
+    "blueprint": "Characters/Humans/Knight/BP_Knight.json",
+    "type": "Boss",
+    "health": 6000,
+    "resistances": {
+      "global": 0,
+      "physical": 0.6,
+      "fire": 0,
+      "earth": 0,
+      "water": 0,
+      "air": 0.6
+    },
+    "statusResistances": {
+      "global": 0,
+      "physical": 0.75,
+      "fire": 0,
+      "earth": -2,
+      "water": 0.7,
+      "air": 0
+    },
+    "sections": [
+      {
+        "name": "Head",
+        "critical": {
+          "base": 1,
+          "crit": 1.2,
+          "isDefault": true,
+          "enabled": true
+        },
+        "hitPoints": 0,
+        "blocksDamage": false
+      },
+      {
+        "name": "Torso",
+        "critical": null,
+        "hitPoints": 0,
+        "blocksDamage": false
+      },
+      {
+        "name": "Body",
+        "critical": null,
+        "hitPoints": 0,
+        "blocksDamage": false
+      }
+    ]
+  },
+  {
+    "slug": "drowned-captain",
+    "source": "Gameplay/AI/Data/EnemyData.json#Sniper",
+    "blueprint": "Characters/Humans/musketeer/BP_Musketeer_Child_Miniboss.json",
+    "type": "Miniboss",
+    "health": 1700,
+    "resistances": {
+      "global": 0,
+      "physical": 0,
+      "fire": 0,
+      "earth": 0,
+      "water": 0,
+      "air": 0
+    },
+    "statusResistances": {
+      "global": 0,
+      "physical": 0.66,
+      "fire": 0,
+      "earth": 0,
+      "water": 0.7,
+      "air": 0
+    },
+    "sections": [
+      {
+        "name": "Head",
+        "critical": {
+          "base": 1,
+          "crit": 1.2,
+          "isDefault": true,
+          "enabled": true
+        },
+        "hitPoints": 0,
+        "blocksDamage": false
+      },
+      {
+        "name": "Torso",
+        "critical": null,
+        "hitPoints": 0,
+        "blocksDamage": false
+      },
+      {
+        "name": "Body",
+        "critical": null,
+        "hitPoints": 0,
+        "blocksDamage": false
+      }
+    ]
+  },
+  {
+    "slug": "executioner",
+    "source": "Gameplay/AI/Data/EnemyData.json#Executioner",
+    "blueprint": "Characters/Humans/Executioner/BP_Executioner.json",
+    "type": "Major",
+    "health": 300,
+    "resistances": {
+      "global": 0,
+      "physical": 0.25,
+      "fire": 0.35,
+      "earth": 0,
+      "water": 0,
+      "air": 0.25
+    },
+    "statusResistances": {
+      "global": 0,
+      "physical": 0.5,
+      "fire": 0.5,
+      "earth": -1,
+      "water": 0.75,
+      "air": 0
+    },
+    "sections": [
+      {
+        "name": "Torso",
+        "critical": null,
+        "hitPoints": 0,
+        "blocksDamage": false
+      },
+      {
+        "name": "Head",
+        "critical": {
+          "base": 1,
+          "crit": 1,
+          "isDefault": true,
+          "enabled": true
+        },
+        "hitPoints": 0,
+        "blocksDamage": false
+      },
+      {
+        "name": "Body",
+        "critical": null,
+        "hitPoints": 0,
+        "blocksDamage": false
+      }
+    ]
+  },
+  {
+    "slug": "fallen-liberator",
+    "source": "Gameplay/AI/Data/EnemyData.json#GrenadierMiniBoss",
+    "blueprint": "Characters/Humans/grenadier/BP_Grenadier_Miniboss.json",
+    "type": "Miniboss",
+    "health": 3500,
+    "resistances": {
+      "global": 0,
+      "physical": 0,
+      "fire": 0,
+      "earth": 0,
+      "water": 0,
+      "air": 0
+    },
+    "statusResistances": {
+      "global": 0,
+      "physical": 0.66,
+      "fire": 0,
+      "earth": 0,
+      "water": 0.7,
+      "air": 0
+    },
+    "sections": [
+      {
+        "name": "Torso",
+        "critical": null,
+        "hitPoints": 0,
+        "blocksDamage": false
+      },
+      {
+        "name": "Head",
+        "critical": {
+          "base": 1,
+          "crit": 1.2,
+          "isDefault": true,
+          "enabled": true
+        },
+        "hitPoints": 0,
+        "blocksDamage": false
+      },
+      {
+        "name": "Body",
+        "critical": null,
+        "hitPoints": 0,
+        "blocksDamage": false
+      }
+    ]
+  },
+  {
+    "slug": "galley-slave",
+    "source": "Gameplay/AI/Data/EnemyData.json#Ogre",
+    "blueprint": "Characters/Ogre/BP_Ogre.json",
+    "type": "Boss",
+    "health": 3000,
+    "resistances": {
+      "global": 0,
+      "physical": 0.5,
+      "fire": 0,
+      "earth": 0,
+      "water": 0,
+      "air": 0.6
+    },
+    "statusResistances": {
+      "global": 0,
+      "physical": 0.7,
+      "fire": 0,
+      "earth": 0,
+      "water": 0.7,
+      "air": 0
+    },
+    "sections": [
+      {
+        "name": "Head",
+        "critical": {
+          "base": 1,
+          "crit": 1.2,
+          "isDefault": true,
+          "enabled": true
+        },
+        "hitPoints": 0,
+        "blocksDamage": false
+      },
+      {
+        "name": "Main",
+        "critical": null,
+        "hitPoints": 0,
+        "blocksDamage": false
+      },
+      {
+        "name": "Torso",
+        "critical": null,
+        "hitPoints": 0,
+        "blocksDamage": false
+      }
+    ]
+  },
+  {
+    "slug": "gravedigger",
+    "source": "Gameplay/AI/Data/EnemyData.json#Gravedigger",
+    "blueprint": "Characters/Humans/Gravedigger/BP_Gravedigger.json",
+    "type": "Major",
+    "health": 550,
+    "resistances": {
+      "global": 0,
+      "physical": 0.35,
+      "fire": 0.35,
+      "earth": 0,
+      "water": 0,
+      "air": 0.35
+    },
+    "statusResistances": {
+      "global": 0,
+      "physical": 0.7,
+      "fire": 0.5,
+      "earth": -1,
+      "water": 0.75,
+      "air": 0
+    },
+    "sections": [
+      {
+        "name": "Torso",
+        "critical": null,
+        "hitPoints": 0,
+        "blocksDamage": false
+      },
+      {
+        "name": "Head",
+        "critical": {
+          "base": 1,
+          "crit": 1.2,
+          "isDefault": true,
+          "enabled": true
+        },
+        "hitPoints": 0,
+        "blocksDamage": false
+      },
+      {
+        "name": "Body",
+        "critical": null,
+        "hitPoints": 0,
+        "blocksDamage": false
+      }
+    ]
+  },
+  {
+    "slug": "grenadier",
+    "source": "Gameplay/AI/Data/EnemyData.json#Grenadier",
+    "blueprint": "Characters/Humans/grenadier/BP_Grenadier.json",
+    "type": "Major",
+    "health": 440,
+    "resistances": {
+      "global": 0,
+      "physical": 0.35,
+      "fire": 0.35,
+      "earth": 0,
+      "water": 0,
+      "air": 0.35
+    },
+    "statusResistances": {
+      "global": 0,
+      "physical": 0.7,
+      "fire": 0.5,
+      "earth": 0,
+      "water": 0.75,
+      "air": 0
+    },
+    "sections": [
+      {
+        "name": "Torso",
+        "critical": null,
+        "hitPoints": 0,
+        "blocksDamage": false
+      },
+      {
+        "name": "Head",
+        "critical": {
+          "base": 1,
+          "crit": 1.2,
+          "isDefault": true,
+          "enabled": true
+        },
+        "hitPoints": 0,
+        "blocksDamage": false
+      },
+      {
+        "name": "Body",
+        "critical": null,
+        "hitPoints": 0,
+        "blocksDamage": false
+      }
+    ]
+  },
+  {
+    "slug": "halberdier",
+    "source": "Gameplay/AI/Data/EnemyData.json#Halberdier",
+    "blueprint": "Characters/Humans/Halberdman/BP_Halberdman.json",
+    "type": "Minor",
+    "health": 200,
+    "resistances": {
+      "global": 0,
+      "physical": 0.15,
+      "fire": 0,
+      "earth": 0,
+      "water": 0,
+      "air": 0.15
+    },
+    "statusResistances": {
+      "global": 0,
+      "physical": 0.33,
+      "fire": 0.5,
+      "earth": 0,
+      "water": 0,
+      "air": 0
+    },
+    "sections": [
+      {
+        "name": "Torso",
+        "critical": null,
+        "hitPoints": 0,
+        "blocksDamage": false
+      },
+      {
+        "name": "Head",
+        "critical": {
+          "base": 1,
+          "crit": 1.2,
+          "isDefault": true,
+          "enabled": true
+        },
+        "hitPoints": 0,
+        "blocksDamage": false
+      },
+      {
+        "name": "Body",
+        "critical": null,
+        "hitPoints": 0,
+        "blocksDamage": false
+      }
+    ]
+  },
+  {
+    "slug": "handgunner",
+    "source": "Gameplay/AI/Data/EnemyData.json#HeavyGun",
+    "blueprint": "Characters/Humans/heavy/BP_HeavyGun.json",
+    "type": "Major",
+    "health": 500,
+    "resistances": {
+      "global": 0,
+      "physical": 0.35,
+      "fire": 0.35,
+      "earth": 0,
+      "water": 0,
+      "air": 0.35
+    },
+    "statusResistances": {
+      "global": 0,
+      "physical": 0.8,
+      "fire": 0,
+      "earth": 0,
+      "water": 0.5,
+      "air": 0
+    },
+    "sections": [
+      {
+        "name": "head",
+        "critical": {
+          "base": 1,
+          "crit": 1.2,
+          "isDefault": true,
+          "enabled": true
+        },
+        "hitPoints": 0,
+        "blocksDamage": false
+      },
+      {
+        "name": "Body",
+        "critical": {
+          "base": 0.3,
+          "crit": 1,
+          "isDefault": false,
+          "enabled": false
+        },
+        "hitPoints": 0,
+        "blocksDamage": false
+      },
+      {
+        "name": "Torso",
+        "critical": null,
+        "hitPoints": 0,
+        "blocksDamage": false
+      }
+    ]
+  },
+  {
+    "slug": "high-executioner",
+    "source": "Gameplay/AI/Data/EnemyData.json#ExecutionerMiniboss",
+    "blueprint": "Characters/Humans/Executioner/BP_Executioner_Miniboss.json",
+    "type": "Miniboss",
+    "health": 2300,
+    "resistances": {
+      "global": 0,
+      "physical": 0.35,
+      "fire": 0.35,
+      "earth": 0,
+      "water": 0,
+      "air": 0.35
+    },
+    "statusResistances": {
+      "global": 0,
+      "physical": 0.5,
+      "fire": 0,
+      "earth": -1,
+      "water": 0.5,
+      "air": 0
+    },
+    "sections": [
+      {
+        "name": "Torso",
+        "critical": null,
+        "hitPoints": 0,
+        "blocksDamage": false
+      },
+      {
+        "name": "Head",
+        "critical": {
+          "base": 1,
+          "crit": 1,
+          "isDefault": true,
+          "enabled": true
+        },
+        "hitPoints": 0,
+        "blocksDamage": false
+      },
+      {
+        "name": "Body",
+        "critical": null,
+        "hitPoints": 0,
+        "blocksDamage": false
+      }
+    ]
+  },
+  {
+    "slug": "hollow-wretch",
+    "source": "Gameplay/AI/Data/EnemyData.json#WitchfireWretch",
+    "blueprint": "Characters/Humans/Swordsman/BP_Grunt_Island.json",
+    "type": "Minor",
+    "health": 80,
+    "resistances": {
+      "global": 0,
+      "physical": 0,
+      "fire": 0,
+      "earth": 0,
+      "water": 0,
+      "air": 0
+    },
+    "statusResistances": {
+      "global": 0,
+      "physical": 0,
+      "fire": 0,
+      "earth": 0,
+      "water": 0.5,
+      "air": 0
+    },
+    "sections": [
+      {
+        "name": "Head",
+        "critical": {
+          "base": 1,
+          "crit": 1.2,
+          "isDefault": true,
+          "enabled": true
+        },
+        "hitPoints": 0,
+        "blocksDamage": false
+      },
+      {
+        "name": "Torso",
+        "critical": null,
+        "hitPoints": 0,
+        "blocksDamage": false
+      },
+      {
+        "name": "Body",
+        "critical": null,
+        "hitPoints": 0,
+        "blocksDamage": false
+      }
+    ]
+  },
+  {
+    "slug": "holy-sister",
+    "source": "Gameplay/AI/Data/EnemyData.json#Sister",
+    "blueprint": "Characters/Bishop/BishopVillage/BP_Sister.json",
+    "type": "Major",
+    "health": 800,
+    "resistances": {
+      "global": 0,
+      "physical": 0.35,
+      "fire": 0.35,
+      "earth": 0,
+      "water": 0,
+      "air": 0.35
+    },
+    "statusResistances": {
+      "global": 0,
+      "physical": 0.8,
+      "fire": 0,
+      "earth": 0,
+      "water": 0.5,
+      "air": 0
+    },
+    "sections": [
+      {
+        "name": "Head",
+        "critical": {
+          "base": 1,
+          "crit": 1.5,
+          "isDefault": true,
+          "enabled": true
+        },
+        "hitPoints": 0,
+        "blocksDamage": false
+      },
+      {
+        "name": "Tail",
+        "critical": {
+          "base": 1,
+          "crit": 2,
+          "isDefault": false,
+          "enabled": true
+        },
+        "hitPoints": 0,
+        "blocksDamage": false
+      },
+      {
+        "name": "Body",
+        "critical": null,
+        "hitPoints": 0,
+        "blocksDamage": false
+      }
+    ]
+  },
+  {
+    "slug": "husk",
+    "source": "Gameplay/AI/Data/EnemyData.json#Husk",
+    "blueprint": "Characters/Humans/Husk/BP_Husk.json",
+    "type": "Minor",
+    "health": 100,
+    "resistances": {
+      "global": 0,
+      "physical": 0,
+      "fire": 0,
+      "earth": 0,
+      "water": 0,
+      "air": 0
+    },
+    "statusResistances": {
+      "global": 0,
+      "physical": 0,
+      "fire": 0,
+      "earth": 0,
+      "water": 0,
+      "air": 0
+    },
+    "sections": [
+      {
+        "name": "Head",
+        "critical": {
+          "base": 1,
+          "crit": 1.2,
+          "isDefault": true,
+          "enabled": true
+        },
+        "hitPoints": 0,
+        "blocksDamage": false
+      },
+      {
+        "name": "Torso",
+        "critical": null,
+        "hitPoints": 0,
+        "blocksDamage": false
+      },
+      {
+        "name": "Body",
+        "critical": null,
+        "hitPoints": 0,
+        "blocksDamage": false
+      }
+    ]
+  },
+  {
+    "slug": "husk-archer",
+    "source": "Gameplay/AI/Data/EnemyData.json#HuskArcher",
+    "blueprint": "Characters/Humans/Husk/BP_Husk_Archer.json",
+    "type": "Minor",
+    "health": 100,
+    "resistances": {
+      "global": 0,
+      "physical": 0,
+      "fire": 0,
+      "earth": 0,
+      "water": 0,
+      "air": 0
+    },
+    "statusResistances": {
+      "global": 0,
+      "physical": 0,
+      "fire": 0,
+      "earth": 0,
+      "water": 0,
+      "air": 0
+    },
+    "sections": [
+      {
+        "name": "Head",
+        "critical": {
+          "base": 1,
+          "crit": 1.2,
+          "isDefault": true,
+          "enabled": true
+        },
+        "hitPoints": 0,
+        "blocksDamage": false
+      },
+      {
+        "name": "Torso",
+        "critical": null,
+        "hitPoints": 0,
+        "blocksDamage": false
+      },
+      {
+        "name": "Body",
+        "critical": null,
+        "hitPoints": 0,
+        "blocksDamage": false
+      }
+    ]
+  },
+  {
+    "slug": "lament",
+    "source": "Gameplay/AI/Data/EnemyData.json#Fetus",
+    "blueprint": "Characters/Fetus/BP_Fetus.json",
+    "type": "Minor",
+    "health": 200,
+    "resistances": {
+      "global": 0,
+      "physical": 0.3,
+      "fire": 0,
+      "earth": 0,
+      "water": 0.3,
+      "air": 0.3
+    },
+    "statusResistances": {
+      "global": 0,
+      "physical": 0.3,
+      "fire": 0,
+      "earth": 0,
+      "water": 0,
+      "air": 0
+    },
+    "sections": [
+      {
+        "name": "Head",
+        "critical": {
+          "base": 1,
+          "crit": 1.2,
+          "isDefault": true,
+          "enabled": true
+        },
+        "hitPoints": 0,
+        "blocksDamage": false
+      },
+      {
+        "name": "Torso",
+        "critical": null,
+        "hitPoints": 0,
+        "blocksDamage": false
+      },
+      {
+        "name": "Body",
+        "critical": null,
+        "hitPoints": 0,
+        "blocksDamage": false
+      }
+    ]
+  },
+  {
+    "slug": "maceman",
+    "source": "Gameplay/AI/Data/EnemyData.json#Maceman",
+    "blueprint": "Characters/Humans/Swordsman/BP_Maceman.json",
+    "type": "Minor",
+    "health": 275,
+    "resistances": {
+      "global": 0,
+      "physical": 0.3,
+      "fire": 0,
+      "earth": 0,
+      "water": 0,
+      "air": 0.5
+    },
+    "statusResistances": {
+      "global": 0,
+      "physical": 0.33,
+      "fire": 0,
+      "earth": 0,
+      "water": 0,
+      "air": 0.5
+    },
+    "sections": [
+      {
+        "name": "Head",
+        "critical": {
+          "base": 1,
+          "crit": 1.2,
+          "isDefault": true,
+          "enabled": true
+        },
+        "hitPoints": 0,
+        "blocksDamage": false
+      },
+      {
+        "name": "Torso",
+        "critical": null,
+        "hitPoints": 0,
+        "blocksDamage": false
+      },
+      {
+        "name": "Body",
+        "critical": null,
+        "hitPoints": 0,
+        "blocksDamage": false
+      }
+    ]
+  },
+  {
+    "slug": "madman",
+    "source": "Gameplay/AI/Data/EnemyData.json#Madman",
+    "blueprint": "Characters/Humans/Madman/BP_Madman.json",
+    "type": "Minor",
+    "health": 80,
+    "resistances": {
+      "global": 0,
+      "physical": 0,
+      "fire": 0,
+      "earth": 0,
+      "water": 0,
+      "air": 0
+    },
+    "statusResistances": {
+      "global": 0,
+      "physical": 0,
+      "fire": 0,
+      "earth": 0,
+      "water": 0,
+      "air": 0
+    },
+    "sections": [
+      {
+        "name": "Head",
+        "critical": {
+          "base": 1,
+          "crit": 1.2,
+          "isDefault": false,
+          "enabled": false
+        },
+        "hitPoints": 0,
+        "blocksDamage": false
+      },
+      {
+        "name": "Torso",
+        "critical": null,
+        "hitPoints": 0,
+        "blocksDamage": false
+      },
+      {
+        "name": "Body",
+        "critical": null,
+        "hitPoints": 0,
+        "blocksDamage": false
+      },
+      {
+        "name": "Arm_L",
+        "critical": {
+          "base": 1,
+          "crit": 1.2,
+          "isDefault": false,
+          "enabled": false
+        },
+        "hitPoints": 0,
+        "blocksDamage": false
+      },
+      {
+        "name": "Arm_R",
+        "critical": {
+          "base": 1,
+          "crit": 1.2,
+          "isDefault": false,
+          "enabled": false
+        },
+        "hitPoints": 0,
+        "blocksDamage": false
+      },
+      {
+        "name": "Chest",
+        "critical": {
+          "base": 1,
+          "crit": 1.2,
+          "isDefault": false,
+          "enabled": false
+        },
+        "hitPoints": 0,
+        "blocksDamage": false
+      }
+    ]
+  },
+  {
+    "slug": "marrowfly",
+    "source": "Gameplay/AI/Data/EnemyData.json#Insectoid",
+    "blueprint": "Characters/Insectoid/BP_Insectoid.json",
+    "type": "Minor",
+    "health": 80,
+    "resistances": {
+      "global": 0.05,
+      "physical": 0.2,
+      "fire": 0.4,
+      "earth": 0.2,
+      "water": 0.2,
+      "air": 0.2
+    },
+    "statusResistances": {
+      "global": 0,
+      "physical": 0,
+      "fire": 0,
+      "earth": 0,
+      "water": 0,
+      "air": 0
+    },
+    "sections": [
+      {
+        "name": "Head",
+        "critical": {
+          "base": 1,
+          "crit": 1.2,
+          "isDefault": true,
+          "enabled": true
+        },
+        "hitPoints": 0,
+        "blocksDamage": false
+      },
+      {
+        "name": "Torso",
+        "critical": null,
+        "hitPoints": 0,
+        "blocksDamage": false
+      },
+      {
+        "name": "Body",
+        "critical": null,
+        "hitPoints": 0,
+        "blocksDamage": false
+      },
+      {
+        "name": "WingL",
+        "critical": {
+          "base": 1,
+          "crit": 1.2,
+          "isDefault": false,
+          "enabled": true
+        },
+        "hitPoints": 0,
+        "blocksDamage": false
+      },
+      {
+        "name": "WingLB",
+        "critical": {
+          "base": 1,
+          "crit": 1.2,
+          "isDefault": false,
+          "enabled": true
+        },
+        "hitPoints": 0,
+        "blocksDamage": false
+      },
+      {
+        "name": "WingR",
+        "critical": {
+          "base": 1,
+          "crit": 1.2,
+          "isDefault": false,
+          "enabled": true
+        },
+        "hitPoints": 0,
+        "blocksDamage": false
+      },
+      {
+        "name": "WingRB",
+        "critical": {
+          "base": 1,
+          "crit": 1.2,
+          "isDefault": false,
+          "enabled": true
+        },
+        "hitPoints": 0,
+        "blocksDamage": false
+      }
+    ]
+  },
+  {
+    "slug": "master-sentinel",
+    "source": "Gameplay/AI/Data/EnemyData.json#BigSentinel",
+    "blueprint": "Characters/Sentinel/BP_BigSentinel.json",
+    "type": "Major",
+    "health": 800,
+    "resistances": {
+      "global": 0,
+      "physical": 0,
+      "fire": 0,
+      "earth": 0,
+      "water": 0,
+      "air": 0.5
+    },
+    "statusResistances": {
+      "global": 0,
+      "physical": 0.5,
+      "fire": 0,
+      "earth": 0,
+      "water": 0,
+      "air": 0
+    },
+    "sections": [
+      {
+        "name": "Shell",
+        "critical": null,
+        "hitPoints": 0,
+        "blocksDamage": true
+      },
+      {
+        "name": "Skull",
+        "critical": {
+          "base": 1,
+          "crit": 1,
+          "isDefault": true,
+          "enabled": true
+        },
+        "hitPoints": 0,
+        "blocksDamage": false
+      }
+    ]
+  },
+  {
+    "slug": "mercenary",
+    "source": "Gameplay/AI/Data/EnemyData.json#OldBandit",
+    "blueprint": "Characters/Humans/Bandit/BanditVillage/BP_BanditVillage.json",
+    "type": "Minor",
+    "health": 140,
+    "resistances": {
+      "global": 0,
+      "physical": 0,
+      "fire": 0,
+      "earth": 0,
+      "water": 0,
+      "air": 0
+    },
+    "statusResistances": {
+      "global": 0,
+      "physical": 0,
+      "fire": 0,
+      "earth": 0,
+      "water": 0,
+      "air": 0
+    },
+    "sections": [
+      {
+        "name": "Head",
+        "critical": {
+          "base": 1,
+          "crit": 1.2,
+          "isDefault": true,
+          "enabled": true
+        },
+        "hitPoints": 0,
+        "blocksDamage": false
+      },
+      {
+        "name": "Torso",
+        "critical": null,
+        "hitPoints": 0,
+        "blocksDamage": false
+      },
+      {
+        "name": "Body",
+        "critical": null,
+        "hitPoints": 0,
+        "blocksDamage": false
+      }
+    ]
+  },
+  {
+    "slug": "monk",
+    "source": "Gameplay/AI/Data/EnemyData.json#Monk",
+    "blueprint": "Characters/Humans/Monk/BP_Monk.json",
+    "type": "Minor",
+    "health": 180,
+    "resistances": {
+      "global": 0,
+      "physical": 0,
+      "fire": 0,
+      "earth": 0,
+      "water": 0,
+      "air": 0
+    },
+    "statusResistances": {
+      "global": 0,
+      "physical": 0,
+      "fire": 0,
+      "earth": 0,
+      "water": 0,
+      "air": 0
+    },
+    "sections": [
+      {
+        "name": "Head",
+        "critical": {
+          "base": 1,
+          "crit": 1.2,
+          "isDefault": true,
+          "enabled": true
+        },
+        "hitPoints": 0,
+        "blocksDamage": false
+      },
+      {
+        "name": "Torso",
+        "critical": null,
+        "hitPoints": 0,
+        "blocksDamage": false
+      },
+      {
+        "name": "Body",
+        "critical": null,
+        "hitPoints": 0,
+        "blocksDamage": false
+      }
+    ]
+  },
+  {
+    "slug": "musketeer",
+    "source": "Gameplay/AI/Data/EnemyData.json#Musketeer",
+    "blueprint": "Characters/Humans/musketeer/BP_Musketeer.json",
+    "type": "Minor",
+    "health": 170,
+    "resistances": {
+      "global": 0,
+      "physical": 0,
+      "fire": 0,
+      "earth": 0,
+      "water": 0,
+      "air": 0
+    },
+    "statusResistances": {
+      "global": 0,
+      "physical": 0,
+      "fire": 0,
+      "earth": 0,
+      "water": 0,
+      "air": 0
+    },
+    "sections": [
+      {
+        "name": "Head",
+        "critical": {
+          "base": 1,
+          "crit": 1.2,
+          "isDefault": true,
+          "enabled": true
+        },
+        "hitPoints": 0,
+        "blocksDamage": false
+      },
+      {
+        "name": "Torso",
+        "critical": null,
+        "hitPoints": 0,
+        "blocksDamage": false
+      },
+      {
+        "name": "Body",
+        "critical": null,
+        "hitPoints": 0,
+        "blocksDamage": false
+      }
+    ]
+  },
+  {
+    "slug": "phantom",
+    "source": "Gameplay/AI/Data/EnemyData.json#Phantom",
+    "blueprint": "Characters/Humans/Swordsman/BP_Ghost.json",
+    "type": "Minor",
+    "health": 100,
+    "resistances": {
+      "global": 0,
+      "physical": 0,
+      "fire": 0,
+      "earth": 0,
+      "water": 0,
+      "air": 0
+    },
+    "statusResistances": {
+      "global": 0,
+      "physical": 0,
+      "fire": 0,
+      "earth": 0,
+      "water": 0,
+      "air": 0
+    },
+    "sections": [
+      {
+        "name": "Head",
+        "critical": {
+          "base": 1,
+          "crit": 1.2,
+          "isDefault": true,
+          "enabled": true
+        },
+        "hitPoints": 0,
+        "blocksDamage": false
+      },
+      {
+        "name": "Torso",
+        "critical": null,
+        "hitPoints": 0,
+        "blocksDamage": false
+      },
+      {
+        "name": "Body",
+        "critical": null,
+        "hitPoints": 0,
+        "blocksDamage": false
+      }
+    ]
+  },
+  {
+    "slug": "prophet-of-the-whispering-god",
+    "source": "Gameplay/AI/Data/EnemyData.json#Clergyman",
+    "blueprint": "Characters/Humans/Cleric/BP_Clergyman.json",
+    "type": "Whispered",
+    "health": 6000,
+    "resistances": {
+      "global": 0,
+      "physical": 0,
+      "fire": 0,
+      "earth": 0,
+      "water": 0,
+      "air": 0
+    },
+    "statusResistances": {
+      "global": 0,
+      "physical": 0.85,
+      "fire": 0,
+      "earth": 0,
+      "water": 0.7,
+      "air": 0
+    },
+    "sections": [
+      {
+        "name": "Head",
+        "critical": {
+          "base": 1,
+          "crit": 1.2,
+          "isDefault": true,
+          "enabled": true
+        },
+        "hitPoints": 0,
+        "blocksDamage": false
+      },
+      {
+        "name": "Torso",
+        "critical": null,
+        "hitPoints": 0,
+        "blocksDamage": false
+      },
+      {
+        "name": "Body",
+        "critical": null,
+        "hitPoints": 0,
+        "blocksDamage": false
+      }
+    ]
+  },
+  {
+    "slug": "revenant",
+    "source": "Gameplay/AI/Data/EnemyData.json#Zombie",
+    "blueprint": "Characters/Humans/Zombies/BP_Zombie.json",
+    "type": "Minor",
+    "health": 80,
+    "resistances": {
+      "global": 0,
+      "physical": 0,
+      "fire": 0,
+      "earth": 0,
+      "water": 0,
+      "air": 0
+    },
+    "statusResistances": {
+      "global": 0,
+      "physical": -0.4,
+      "fire": 0,
+      "earth": 0,
+      "water": 0,
+      "air": 0
+    },
+    "sections": [
+      {
+        "name": "Head",
+        "critical": {
+          "base": 1,
+          "crit": 1.2,
+          "isDefault": true,
+          "enabled": true
+        },
+        "hitPoints": 0,
+        "blocksDamage": false
+      },
+      {
+        "name": "Torso",
+        "critical": null,
+        "hitPoints": 0,
+        "blocksDamage": false
+      },
+      {
+        "name": "Body",
+        "critical": null,
+        "hitPoints": 0,
+        "blocksDamage": false
+      }
+    ]
+  },
+  {
+    "slug": "screecher",
+    "source": "Gameplay/AI/Data/EnemyData.json#Larva",
+    "blueprint": "Characters/Bishop/BishopLarva/BP_Larva.json",
+    "type": "Minor",
+    "health": 150,
+    "resistances": {
+      "global": 0,
+      "physical": 0,
+      "fire": 0,
+      "earth": 0,
+      "water": 0,
+      "air": 0
+    },
+    "statusResistances": {
+      "global": 0,
+      "physical": 0,
+      "fire": 0,
+      "earth": 0,
+      "water": 0,
+      "air": 0
+    },
+    "sections": [
+      {
+        "name": "Head",
+        "critical": {
+          "base": 1,
+          "crit": 1.2,
+          "isDefault": true,
+          "enabled": true
+        },
+        "hitPoints": 0,
+        "blocksDamage": false
+      },
+      {
+        "name": "MainBody",
+        "critical": null,
+        "hitPoints": 0,
+        "blocksDamage": false
+      }
+    ]
+  },
+  {
+    "slug": "sentinel",
+    "source": "Gameplay/AI/Data/EnemyData.json#SentinelSkull",
+    "blueprint": "Characters/Sentinel/BP_Sentinel.json",
+    "type": "Minor",
+    "health": 350,
+    "resistances": {
+      "global": 0,
+      "physical": 0,
+      "fire": 0,
+      "earth": 0,
+      "water": 0,
+      "air": 0
+    },
+    "statusResistances": {
+      "global": 0,
+      "physical": 0.5,
+      "fire": 0,
+      "earth": 0,
+      "water": 0,
+      "air": 0
+    },
+    "sections": [
+      {
+        "name": "Shell",
+        "critical": null,
+        "hitPoints": 0,
+        "blocksDamage": true
+      },
+      {
+        "name": "Skull",
+        "critical": {
+          "base": 1,
+          "crit": 1,
+          "isDefault": true,
+          "enabled": true
+        },
+        "hitPoints": 0,
+        "blocksDamage": false
+      }
+    ]
+  },
+  {
+    "slug": "sepulcher",
+    "source": "Gameplay/AI/Data/EnemyData.json#GravediggerMiniboss",
+    "blueprint": "Characters/Humans/Gravedigger/BP_Gravedigger_Miniboss.json",
+    "type": "Miniboss",
+    "health": 2500,
+    "resistances": {
+      "global": 0,
+      "physical": 0.35,
+      "fire": 0.2,
+      "earth": 0.35,
+      "water": 0,
+      "air": 0.35
+    },
+    "statusResistances": {
+      "global": 0,
+      "physical": 0.8,
+      "fire": 0,
+      "earth": -1,
+      "water": 0.5,
+      "air": 0
+    },
+    "sections": [
+      {
+        "name": "Torso",
+        "critical": null,
+        "hitPoints": 0,
+        "blocksDamage": false
+      },
+      {
+        "name": "Head",
+        "critical": {
+          "base": 1,
+          "crit": 1.2,
+          "isDefault": true,
+          "enabled": true
+        },
+        "hitPoints": 0,
+        "blocksDamage": false
+      },
+      {
+        "name": "Body",
+        "critical": null,
+        "hitPoints": 0,
+        "blocksDamage": false
+      }
+    ]
+  },
+  {
+    "slug": "shieldbearer",
+    "source": "Gameplay/AI/Data/EnemyData.json#SwordsmanElite",
+    "blueprint": "Characters/Humans/Swordsman/BP_Swordsman_HeavyShield.json",
+    "type": "Miniboss",
+    "health": 3500,
+    "resistances": {
+      "global": 0,
+      "physical": 0.35,
+      "fire": 0,
+      "earth": 0,
+      "water": 0,
+      "air": 0.35
+    },
+    "statusResistances": {
+      "global": 0,
+      "physical": 0.8,
+      "fire": 0,
+      "earth": 0,
+      "water": 0.7,
+      "air": 0
+    },
+    "sections": [
+      {
+        "name": "Head",
+        "critical": {
+          "base": 1,
+          "crit": 1.2,
+          "isDefault": true,
+          "enabled": true
+        },
+        "hitPoints": 0,
+        "blocksDamage": false
+      },
+      {
+        "name": "Torso",
+        "critical": null,
+        "hitPoints": 0,
+        "blocksDamage": false
+      },
+      {
+        "name": "Shield",
+        "critical": null,
+        "hitPoints": 0,
+        "blocksDamage": true
+      },
+      {
+        "name": "Body",
+        "critical": null,
+        "hitPoints": 0,
+        "blocksDamage": false
+      }
+    ]
+  },
+  {
+    "slug": "spinner",
+    "source": "Gameplay/AI/Data/EnemyData.json#SpiderSmall",
+    "blueprint": "Characters/SpiderSmall/BP_SpiderSmall.json",
+    "type": "Minor",
+    "health": 44,
+    "resistances": {
+      "global": 0,
+      "physical": 0,
+      "fire": 0,
+      "earth": 0,
+      "water": 0,
+      "air": 0
+    },
+    "statusResistances": {
+      "global": 0,
+      "physical": 0,
+      "fire": 0.5,
+      "earth": 0,
+      "water": 0,
+      "air": 0
+    },
+    "sections": [
+      {
+        "name": "Head",
+        "critical": {
+          "base": 1,
+          "crit": 1.2,
+          "isDefault": true,
+          "enabled": true
+        },
+        "hitPoints": 0,
+        "blocksDamage": false
+      },
+      {
+        "name": "Torso",
+        "critical": null,
+        "hitPoints": 0,
+        "blocksDamage": false
+      },
+      {
+        "name": "Body",
+        "critical": null,
+        "hitPoints": 0,
+        "blocksDamage": false
+      }
+    ]
+  },
+  {
+    "slug": "spore-father",
+    "source": "Gameplay/AI/Data/EnemyData.json#ShroomBig",
+    "blueprint": "Characters/Humans/Shroom/BP_ShroomBig.json",
+    "type": "Miniboss",
+    "health": 2500,
+    "resistances": {
+      "global": 0,
+      "physical": 0.49,
+      "fire": 0.48,
+      "earth": 0.5,
+      "water": 0.4,
+      "air": 0.49
+    },
+    "statusResistances": {
+      "global": 0,
+      "physical": 0.85,
+      "fire": 0,
+      "earth": 0,
+      "water": 0.75,
+      "air": 0
+    },
+    "sections": [
+      {
+        "name": "Body",
+        "critical": {
+          "base": 0.3,
+          "crit": 1,
+          "isDefault": false,
+          "enabled": false
+        },
+        "hitPoints": 0,
+        "blocksDamage": false
+      },
+      {
+        "name": "Torso",
+        "critical": null,
+        "hitPoints": 0,
+        "blocksDamage": false
+      },
+      {
+        "name": "handCrit",
+        "critical": {
+          "base": 1.2,
+          "crit": 1.2,
+          "isDefault": false,
+          "enabled": false
+        },
+        "hitPoints": 0,
+        "blocksDamage": false
+      },
+      {
+        "name": "legsCrit",
+        "critical": {
+          "base": 1.2,
+          "crit": 1.2,
+          "isDefault": false,
+          "enabled": false
+        },
+        "hitPoints": 0,
+        "blocksDamage": false
+      }
+    ]
+  },
+  {
+    "slug": "spore-head",
+    "source": "Gameplay/AI/Data/EnemyData.json#Shroom",
+    "blueprint": "Characters/Humans/Shroom/BP_Shroom.json",
+    "type": "Major",
+    "health": 400,
+    "resistances": {
+      "global": 0.3,
+      "physical": 0.2,
+      "fire": 0,
+      "earth": 0,
+      "water": 0,
+      "air": 0.2
+    },
+    "statusResistances": {
+      "global": 0,
+      "physical": 0.8,
+      "fire": 0,
+      "earth": 0,
+      "water": 0,
+      "air": 0
+    },
+    "sections": [
+      {
+        "name": "Body",
+        "critical": {
+          "base": 0.3,
+          "crit": 1,
+          "isDefault": false,
+          "enabled": false
+        },
+        "hitPoints": 0,
+        "blocksDamage": false
+      },
+      {
+        "name": "Torso",
+        "critical": null,
+        "hitPoints": 0,
+        "blocksDamage": false
+      },
+      {
+        "name": "Cap",
+        "critical": null,
+        "hitPoints": 0,
+        "blocksDamage": true
+      },
+      {
+        "name": "HeadSpore1",
+        "critical": {
+          "base": 1,
+          "crit": 2.4,
+          "isDefault": false,
+          "enabled": true
+        },
+        "hitPoints": 30,
+        "blocksDamage": false
+      },
+      {
+        "name": "HeadSpore2",
+        "critical": {
+          "base": 1,
+          "crit": 2.4,
+          "isDefault": false,
+          "enabled": true
+        },
+        "hitPoints": 30,
+        "blocksDamage": false
+      },
+      {
+        "name": "HeadSpore3",
+        "critical": {
+          "base": 1,
+          "crit": 1.5,
+          "isDefault": false,
+          "enabled": true
+        },
+        "hitPoints": 50,
+        "blocksDamage": false
+      }
+    ]
+  },
+  {
+    "slug": "spriggan",
+    "source": "Gameplay/AI/Data/EnemyData.json#MiniLarva",
+    "blueprint": "Characters/Bishop/BishopLarva/BP_MiniLarva.json",
+    "type": "Minor",
+    "health": 100,
+    "resistances": {
+      "global": 0,
+      "physical": 0,
+      "fire": 0,
+      "earth": 0,
+      "water": 0,
+      "air": 0
+    },
+    "statusResistances": {
+      "global": 0,
+      "physical": 0,
+      "fire": 0,
+      "earth": 0,
+      "water": 0,
+      "air": 0
+    },
+    "sections": [
+      {
+        "name": "Head",
+        "critical": {
+          "base": 1,
+          "crit": 1.2,
+          "isDefault": true,
+          "enabled": true
+        },
+        "hitPoints": 0,
+        "blocksDamage": false
+      },
+      {
+        "name": "MainBody",
+        "critical": null,
+        "hitPoints": 0,
+        "blocksDamage": false
+      }
+    ],
+    "note": "Mapped by interpretation: HP 100, Minor, Gnosis 0 preset (enemies-report §1.1)."
+  },
+  {
+    "slug": "stag-head",
+    "source": "Gameplay/AI/Data/EnemyData.json#Leshy",
+    "blueprint": "Characters/Humans/Leshen/BP_Leshy.json",
+    "type": "Major",
+    "health": 600,
+    "resistances": {
+      "global": 0,
+      "physical": 0.4,
+      "fire": 0,
+      "earth": 0,
+      "water": 0,
+      "air": 0.1
+    },
+    "statusResistances": {
+      "global": 0,
+      "physical": 0.65,
+      "fire": 0,
+      "earth": 0,
+      "water": 0,
+      "air": 0
+    },
+    "sections": [
+      {
+        "name": "head",
+        "critical": {
+          "base": 1,
+          "crit": 1.2,
+          "isDefault": true,
+          "enabled": true
+        },
+        "hitPoints": 0,
+        "blocksDamage": false
+      },
+      {
+        "name": "body",
+        "critical": null,
+        "hitPoints": 0,
+        "blocksDamage": false
+      },
+      {
+        "name": "torso",
+        "critical": null,
+        "hitPoints": 0,
+        "blocksDamage": false
+      }
+    ]
+  },
+  {
+    "slug": "stone-golem",
+    "source": "Gameplay/AI/Data/EnemyData.json#Golem",
+    "blueprint": "Characters/Humans/Knight/BP_Knight_OldBear.json",
+    "type": "Major",
+    "health": 2000,
+    "resistances": {
+      "global": 0,
+      "physical": 0.6,
+      "fire": 1,
+      "earth": 1,
+      "water": 1,
+      "air": 0.6
+    },
+    "statusResistances": {
+      "global": 0,
+      "physical": 0.5,
+      "fire": 1,
+      "earth": 1,
+      "water": 1,
+      "air": 0
+    },
+    "sections": [
+      {
+        "name": "Crit",
+        "critical": {
+          "base": 1,
+          "crit": 4,
+          "isDefault": true,
+          "enabled": true
+        },
+        "hitPoints": 0,
+        "blocksDamage": false
+      },
+      {
+        "name": "Torso",
+        "critical": null,
+        "hitPoints": 0,
+        "blocksDamage": false
+      },
+      {
+        "name": "Body",
+        "critical": null,
+        "hitPoints": 0,
+        "blocksDamage": false
+      }
+    ]
+  },
+  {
+    "slug": "swordsman",
+    "source": "Gameplay/AI/Data/EnemyData.json#Swordsman",
+    "blueprint": "Characters/Humans/Swordsman/BP_Swordsman.json",
+    "type": "Minor",
+    "health": 200,
+    "resistances": {
+      "global": 0,
+      "physical": 0.15,
+      "fire": 0,
+      "earth": 0,
+      "water": 0,
+      "air": 0
+    },
+    "statusResistances": {
+      "global": 0,
+      "physical": 0.33,
+      "fire": 0.5,
+      "earth": 0,
+      "water": 0,
+      "air": 0
+    },
+    "sections": [
+      {
+        "name": "Head",
+        "critical": {
+          "base": 1,
+          "crit": 1.2,
+          "isDefault": true,
+          "enabled": true
+        },
+        "hitPoints": 0,
+        "blocksDamage": false
+      },
+      {
+        "name": "Torso",
+        "critical": null,
+        "hitPoints": 0,
+        "blocksDamage": false
+      },
+      {
+        "name": "Body",
+        "critical": null,
+        "hitPoints": 0,
+        "blocksDamage": false
+      }
+    ]
+  },
+  {
+    "slug": "thrall",
+    "source": "Gameplay/AI/Data/EnemyData.json#Goon",
+    "blueprint": "Characters/Humans/Bandit/BanditIsland/BP_Bandit_Island.json",
+    "type": "Minor",
+    "health": 120,
+    "resistances": {
+      "global": 0,
+      "physical": 0,
+      "fire": 0,
+      "earth": 0,
+      "water": 0,
+      "air": 0
+    },
+    "statusResistances": {
+      "global": 0,
+      "physical": 0,
+      "fire": 0,
+      "earth": 0,
+      "water": 0,
+      "air": 0
+    },
+    "sections": [
+      {
+        "name": "Head",
+        "critical": {
+          "base": 1,
+          "crit": 1.2,
+          "isDefault": true,
+          "enabled": true
+        },
+        "hitPoints": 0,
+        "blocksDamage": false
+      },
+      {
+        "name": "Torso",
+        "critical": null,
+        "hitPoints": 0,
+        "blocksDamage": false
+      },
+      {
+        "name": "Body",
+        "critical": null,
+        "hitPoints": 0,
+        "blocksDamage": false
+      }
+    ]
+  },
+  {
+    "slug": "townswoman",
+    "source": "Gameplay/AI/Data/EnemyData.json#Townswoman",
+    "blueprint": "Characters/Humans/Townswoman/BP_Townswoman.json",
+    "type": "Minor",
+    "health": 300,
+    "resistances": {
+      "global": 0,
+      "physical": 0,
+      "fire": 0,
+      "earth": 0,
+      "water": 0,
+      "air": 0
+    },
+    "statusResistances": {
+      "global": 0,
+      "physical": 0.3,
+      "fire": 0.5,
+      "earth": 0,
+      "water": 0,
+      "air": 0
+    },
+    "sections": [
+      {
+        "name": "Torso",
+        "critical": null,
+        "hitPoints": 0,
+        "blocksDamage": false
+      },
+      {
+        "name": "Head",
+        "critical": {
+          "base": 1,
+          "crit": 1.2,
+          "isDefault": true,
+          "enabled": true
+        },
+        "hitPoints": 0,
+        "blocksDamage": false
+      },
+      {
+        "name": "Body",
+        "critical": null,
+        "hitPoints": 0,
+        "blocksDamage": false
+      }
+    ]
+  },
+  {
+    "slug": "warden",
+    "source": "Gameplay/AI/Data/EnemyData.json#Warden",
+    "blueprint": "Characters/Humans/Warden/BP_Warden.json",
+    "type": "Major",
+    "health": 700,
+    "resistances": {
+      "global": 0,
+      "physical": 0,
+      "fire": 0,
+      "earth": 0,
+      "water": 0,
+      "air": 0
+    },
+    "statusResistances": {
+      "global": 0,
+      "physical": 0,
+      "fire": 0,
+      "earth": 0,
+      "water": 0.75,
+      "air": 0
+    },
+    "sections": [
+      {
+        "name": "torso",
+        "critical": null,
+        "hitPoints": 0,
+        "blocksDamage": false
+      },
+      {
+        "name": "head",
+        "critical": {
+          "base": 1,
+          "crit": 1,
+          "isDefault": true,
+          "enabled": true
+        },
+        "hitPoints": 0,
+        "blocksDamage": false
+      },
+      {
+        "name": "body",
+        "critical": null,
+        "hitPoints": 0,
+        "blocksDamage": false
+      }
+    ]
+  },
+  {
+    "slug": "warrior-priest",
+    "source": "Gameplay/AI/Data/EnemyData.json#Necromancer",
+    "blueprint": "Characters/Humans/Necromancer/BP_Necromancer.json",
+    "type": "Major",
+    "health": 1000,
+    "resistances": {
+      "global": 0,
+      "physical": 0,
+      "fire": 0,
+      "earth": 0,
+      "water": 0,
+      "air": 0
+    },
+    "statusResistances": {
+      "global": 0,
+      "physical": 0.7,
+      "fire": 0.75,
+      "earth": 0.75,
+      "water": 0.75,
+      "air": 0.75
+    },
+    "sections": [
+      {
+        "name": "head",
+        "critical": {
+          "base": 1,
+          "crit": 1.2,
+          "isDefault": true,
+          "enabled": true
+        },
+        "hitPoints": 0,
+        "blocksDamage": false
+      },
+      {
+        "name": "body",
+        "critical": null,
+        "hitPoints": 0,
+        "blocksDamage": false
+      },
+      {
+        "name": "torso",
+        "critical": null,
+        "hitPoints": 0,
+        "blocksDamage": false
+      }
+    ]
+  },
+  {
+    "slug": "watch-commander",
+    "source": "Gameplay/AI/Data/EnemyData.json#CrossbowmanMiniboss",
+    "blueprint": "Characters/Humans/crossbowman/BP_Crossbowman_Miniboss.json",
+    "type": "Miniboss",
+    "health": 1500,
+    "resistances": {
+      "global": 0,
+      "physical": 0.35,
+      "fire": 0.35,
+      "earth": 0,
+      "water": 0,
+      "air": 0.35
+    },
+    "statusResistances": {
+      "global": 0,
+      "physical": 0.8,
+      "fire": 0,
+      "earth": -1,
+      "water": 0.5,
+      "air": 0
+    },
+    "sections": [
+      {
+        "name": "Torso",
+        "critical": null,
+        "hitPoints": 0,
+        "blocksDamage": false
+      },
+      {
+        "name": "Head",
+        "critical": {
+          "base": 1,
+          "crit": 1.2,
+          "isDefault": true,
+          "enabled": true
+        },
+        "hitPoints": 0,
+        "blocksDamage": false
+      },
+      {
+        "name": "Body",
+        "critical": null,
+        "hitPoints": 0,
+        "blocksDamage": false
+      }
+    ]
+  },
+  {
+    "slug": "widow",
+    "source": "Gameplay/AI/Data/EnemyData.json#Spiderwoman",
+    "blueprint": "Characters/Spiderwoman/BP_Spiderwoman.json",
+    "type": "Boss",
+    "health": 4500,
+    "resistances": {
+      "global": 0,
+      "physical": 0.55,
+      "fire": 0,
+      "earth": 0,
+      "water": 0,
+      "air": 0.55
+    },
+    "statusResistances": {
+      "global": 0,
+      "physical": 0.75,
+      "fire": 0,
+      "earth": 0,
+      "water": 0.7,
+      "air": 0
+    },
+    "sections": [
+      {
+        "name": "Head",
+        "critical": {
+          "base": 1,
+          "crit": 1.2,
+          "isDefault": true,
+          "enabled": true
+        },
+        "hitPoints": 0,
+        "blocksDamage": false
+      },
+      {
+        "name": "Torso",
+        "critical": null,
+        "hitPoints": 0,
+        "blocksDamage": false
+      },
+      {
+        "name": "Body",
+        "critical": null,
+        "hitPoints": 0,
+        "blocksDamage": false
+      },
+      {
+        "name": "Abdomen",
+        "critical": null,
+        "hitPoints": 100,
+        "blocksDamage": false
+      }
+    ]
+  },
+  {
+    "slug": "wretch",
+    "source": "Gameplay/AI/Data/EnemyData.json#Grunt",
+    "blueprint": "Characters/Humans/Swordsman/BP_Grunt.json",
+    "type": "Minor",
+    "health": 450,
+    "resistances": {
+      "global": 0,
+      "physical": 0,
+      "fire": 0,
+      "earth": 0,
+      "water": 0,
+      "air": 0
+    },
+    "statusResistances": {
+      "global": 0,
+      "physical": 0,
+      "fire": 0,
+      "earth": 0,
+      "water": 0.5,
+      "air": 0
+    },
+    "sections": [
+      {
+        "name": "Head",
+        "critical": {
+          "base": 1,
+          "crit": 1.2,
+          "isDefault": true,
+          "enabled": true
+        },
+        "hitPoints": 0,
+        "blocksDamage": false
+      },
+      {
+        "name": "Torso",
+        "critical": null,
+        "hitPoints": 0,
+        "blocksDamage": false
+      },
+      {
+        "name": "Body",
+        "critical": null,
+        "hitPoints": 0,
+        "blocksDamage": false
+      }
+    ]
+  }
+]

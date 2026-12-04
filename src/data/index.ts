@@ -16,8 +16,19 @@ import assumptions from "./0.9.6/curated/assumptions.json";
 import elements from "./0.9.6/curated/elements.json";
 import weaponOverrides from "./0.9.6/curated/weapon-overrides.json";
 import effects from "./0.9.6/curated/effects.json";
+import gameMeta from "./0.9.6/game/meta.json";
+import gameWeapons from "./0.9.6/game/weapons.json";
+import gameEnemies from "./0.9.6/game/enemies.json";
+import gameStats from "./0.9.6/game/stats.json";
+import gameStatuses from "./0.9.6/game/statuses.json";
+import gameTorments from "./0.9.6/game/torments.json";
+import gameValues from "./0.9.6/game/values.json";
 
 export const gameData: GameData = GameDataSchema.parse({
   meta, weapons, beads, arcana, spells, magicalItems, melee, enemies, incense, prophecies, omens, gnosis, torments,
   assumptions, elements, weaponOverrides, effects,
+  game: {
+    meta: gameMeta, weapons: gameWeapons, enemies: gameEnemies, stats: gameStats, statuses: gameStatuses,
+    torments: gameTorments, values: gameValues,
+  },
 });

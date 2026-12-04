@@ -573,5 +573,6 @@ export const GameDataSchema = z.object({
   elements: ElementsSchema,
   weaponOverrides: z.array(WeaponOverrideSchema),
   effects: z.array(EffectEntrySchema),
+  game: GameFilesSchema,
 });
 export type GameData = z.infer<typeof GameDataSchema>;

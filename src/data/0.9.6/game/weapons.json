@@ -1,0 +1,3358 @@
+[
+  {
+    "slug": "all-seeing-eye",
+    "source": "Weapons/Data/Archetypes.json#BoltActionRifle.Light",
+    "firingMode": "single",
+    "damage": {
+      "min": 38,
+      "max": 38
+    },
+    "timeBetweenShotsMs": {
+      "min": 1000,
+      "max": 1000
+    },
+    "reloadTimeMs": {
+      "min": 4000,
+      "max": 4000
+    },
+    "baseRangeM": {
+      "min": 17,
+      "max": 17
+    },
+    "falloffRangeM": {
+      "min": 6,
+      "max": 6
+    },
+    "cutoffRangeM": {
+      "min": 100,
+      "max": 100
+    },
+    "falloffValue": 0.05,
+    "clamps": {
+      "damage": {
+        "min": 1,
+        "max": null
+      },
+      "timeBetweenShotsMs": {
+        "min": 500,
+        "max": 1500
+      },
+      "reloadTimeMs": {
+        "min": 1000,
+        "max": 4500
+      },
+      "baseRangeM": {
+        "min": 0.01,
+        "max": 100
+      }
+    },
+    "burst": null,
+    "autoReloadDelayS": 0.25,
+    "maxAmmo": 102,
+    "csm": 1.7,
+    "cdm": 1,
+    "opticsMultiplier": 1.8,
+    "statModifiers": {
+      "reloadTimeMs": -2000,
+      "maxAmmo": 30,
+      "rangeM": 12
+    },
+    "tiers": [
+      {
+        "rarity": "Common",
+        "clipSize": 6,
+        "pellets": 1,
+        "damageType": "Physical",
+        "indices": {
+          "damage": 100,
+          "rateOfFire": 0,
+          "reload": 12.5,
+          "range": 0
+        },
+        "source": "Gameplay/Weapons/Data/BoltActionRiflesAttribData.json#BoltActionRifle.Light.Common"
+      },
+      {
+        "rarity": "Rare",
+        "clipSize": 6,
+        "pellets": 1,
+        "damageType": "Physical",
+        "indices": {
+          "damage": 100,
+          "rateOfFire": 25,
+          "reload": 12.5,
+          "range": 0
+        },
+        "source": "Gameplay/Weapons/Data/BoltActionRiflesAttribData.json#BoltActionRifle.Light.Rare"
+      },
+      {
+        "rarity": "Epic",
+        "clipSize": 6,
+        "pellets": 1,
+        "damageType": "Physical",
+        "indices": {
+          "damage": 100,
+          "rateOfFire": 50,
+          "reload": 25,
+          "range": 0
+        },
+        "source": "Gameplay/Weapons/Data/BoltActionRiflesAttribData.json#BoltActionRifle.Light.Epic"
+      },
+      {
+        "rarity": "Legendary",
+        "clipSize": 6,
+        "pellets": 1,
+        "damageType": "Physical",
+        "indices": {
+          "damage": 100,
+          "rateOfFire": 100,
+          "reload": 50,
+          "range": 0
+        },
+        "source": "Gameplay/Weapons/Data/BoltActionRiflesAttribData.json#BoltActionRifle.Light.Legendary"
+      }
+    ],
+    "shellReload": null
+  },
+  {
+    "slug": "angelus",
+    "source": "Weapons/Data/Archetypes.json#AutoRifle.Heavy",
+    "firingMode": "auto",
+    "damage": {
+      "min": 13,
+      "max": 13
+    },
+    "timeBetweenShotsMs": {
+      "min": 120,
+      "max": 120
+    },
+    "reloadTimeMs": {
+      "min": 4000,
+      "max": 4000
+    },
+    "baseRangeM": {
+      "min": 14.5,
+      "max": 14.5
+    },
+    "falloffRangeM": {
+      "min": 8,
+      "max": 8
+    },
+    "cutoffRangeM": {
+      "min": 100,
+      "max": 100
+    },
+    "falloffValue": 0.1,
+    "clamps": {
+      "damage": {
+        "min": 1,
+        "max": null
+      },
+      "timeBetweenShotsMs": {
+        "min": 20,
+        "max": 280
+      },
+      "reloadTimeMs": {
+        "min": 1500,
+        "max": null
+      },
+      "baseRangeM": {
+        "min": 0.01,
+        "max": 100
+      }
+    },
+    "burst": null,
+    "autoReloadDelayS": 0,
+    "maxAmmo": 490,
+    "csm": 0.9,
+    "cdm": 1,
+    "opticsMultiplier": 1.2,
+    "statModifiers": {
+      "reloadTimeMs": -2000,
+      "maxAmmo": 150,
+      "rangeM": 5.5
+    },
+    "tiers": [
+      {
+        "rarity": "Common",
+        "clipSize": 70,
+        "pellets": 1,
+        "damageType": "Physical",
+        "indices": {
+          "damage": 0,
+          "rateOfFire": 0,
+          "reload": 0,
+          "range": 0
+        },
+        "source": "Gameplay/Weapons/Data/AutoRiflesAttribData.json#AutoRifle.Heavy.Common"
+      },
+      {
+        "rarity": "Rare",
+        "clipSize": 70,
+        "pellets": 1,
+        "damageType": "Physical",
+        "indices": {
+          "damage": 0,
+          "rateOfFire": 0,
+          "reload": 0,
+          "range": 0
+        },
+        "source": "Gameplay/Weapons/Data/AutoRiflesAttribData.json#AutoRifle.Heavy.Rare"
+      },
+      {
+        "rarity": "Epic",
+        "clipSize": 70,
+        "pellets": 1,
+        "damageType": "Physical",
+        "indices": {
+          "damage": 0,
+          "rateOfFire": 0,
+          "reload": 0,
+          "range": 0
+        },
+        "source": "Gameplay/Weapons/Data/AutoRiflesAttribData.json#AutoRifle.Heavy.Epic"
+      },
+      {
+        "rarity": "Legendary",
+        "clipSize": 70,
+        "pellets": 1,
+        "damageType": "Physical",
+        "indices": {
+          "damage": 0,
+          "rateOfFire": 0,
+          "reload": 0,
+          "range": 0
+        },
+        "source": "Gameplay/Weapons/Data/AutoRiflesAttribData.json#AutoRifle.Heavy.Legendary"
+      }
+    ],
+    "shellReload": null
+  },
+  {
+    "slug": "basilisk",
+    "source": "Weapons/Data/Archetypes.json#SniperRifle.Light",
+    "firingMode": "single",
+    "damage": {
+      "min": 60,
+      "max": 60
+    },
+    "timeBetweenShotsMs": {
+      "min": 900,
+      "max": 900
+    },
+    "reloadTimeMs": {
+      "min": 4000,
+      "max": 4000
+    },
+    "baseRangeM": {
+      "min": 15,
+      "max": 15
+    },
+    "falloffRangeM": {
+      "min": 10,
+      "max": 10
+    },
+    "cutoffRangeM": {
+      "min": 100,
+      "max": 100
+    },
+    "falloffValue": 0.05,
+    "clamps": {
+      "damage": {
+        "min": 1,
+        "max": null
+      },
+      "timeBetweenShotsMs": {
+        "min": 400,
+        "max": 1200
+      },
+      "reloadTimeMs": {
+        "min": 1500,
+        "max": null
+      },
+      "baseRangeM": {
+        "min": 0.01,
+        "max": 100
+      }
+    },
+    "burst": null,
+    "autoReloadDelayS": 0,
+    "maxAmmo": 50,
+    "csm": 2,
+    "cdm": 1,
+    "opticsMultiplier": 3,
+    "statModifiers": {
+      "reloadTimeMs": -2000,
+      "maxAmmo": 25,
+      "rangeM": 10
+    },
+    "tiers": [
+      {
+        "rarity": "Common",
+        "clipSize": 10,
+        "pellets": 1,
+        "damageType": "Physical",
+        "indices": {
+          "damage": 0,
+          "rateOfFire": 0,
+          "reload": 0,
+          "range": 0
+        },
+        "source": "Gameplay/Weapons/Data/SniperRiflesAttribData.json#SniperRifle.Light.Common"
+      },
+      {
+        "rarity": "Rare",
+        "clipSize": 10,
+        "pellets": 1,
+        "damageType": "Physical",
+        "indices": {
+          "damage": 0,
+          "rateOfFire": 0,
+          "reload": 20,
+          "range": 0
+        },
+        "source": "Gameplay/Weapons/Data/SniperRiflesAttribData.json#SniperRifle.Light.Rare"
+      },
+      {
+        "rarity": "Epic",
+        "clipSize": 10,
+        "pellets": 1,
+        "damageType": "Physical",
+        "indices": {
+          "damage": 0,
+          "rateOfFire": 0,
+          "reload": 40,
+          "range": 0
+        },
+        "source": "Gameplay/Weapons/Data/SniperRiflesAttribData.json#SniperRifle.Light.Epic"
+      },
+      {
+        "rarity": "Legendary",
+        "clipSize": 10,
+        "pellets": 1,
+        "damageType": "Physical",
+        "indices": {
+          "damage": 0,
+          "rateOfFire": 0,
+          "reload": 65,
+          "range": 0
+        },
+        "source": "Gameplay/Weapons/Data/SniperRiflesAttribData.json#SniperRifle.Light.Legendary"
+      }
+    ],
+    "shellReload": null
+  },
+  {
+    "slug": "corpse-eater",
+    "source": "Weapons/Data/Archetypes.json#HandCannon.Used",
+    "firingMode": "auto",
+    "damage": {
+      "min": 25,
+      "max": 25
+    },
+    "timeBetweenShotsMs": {
+      "min": 280,
+      "max": 280
+    },
+    "reloadTimeMs": {
+      "min": 2200,
+      "max": 2200
+    },
+    "baseRangeM": {
+      "min": 12,
+      "max": 12
+    },
+    "falloffRangeM": {
+      "min": 8,
+      "max": 8
+    },
+    "cutoffRangeM": {
+      "min": 100,
+      "max": 100
+    },
+    "falloffValue": 0.1,
+    "clamps": {
+      "damage": {
+        "min": 1,
+        "max": null
+      },
+      "timeBetweenShotsMs": {
+        "min": 160,
+        "max": 1000
+      },
+      "reloadTimeMs": {
+        "min": 1000,
+        "max": 3000
+      },
+      "baseRangeM": {
+        "min": 0.01,
+        "max": 100
+      }
+    },
+    "burst": null,
+    "autoReloadDelayS": 0,
+    "maxAmmo": 180,
+    "csm": 0.7,
+    "cdm": 1,
+    "opticsMultiplier": 1.4,
+    "statModifiers": {
+      "reloadTimeMs": -1000,
+      "maxAmmo": 60,
+      "rangeM": 6
+    },
+    "tiers": [
+      {
+        "rarity": "Common",
+        "clipSize": 12,
+        "pellets": 1,
+        "damageType": "Physical",
+        "indices": {
+          "damage": 0,
+          "rateOfFire": 0,
+          "reload": 0,
+          "range": 0
+        },
+        "source": "Gameplay/Weapons/Data/HandCannonsAttribData.json#HandCannon.Used.Common"
+      },
+      {
+        "rarity": "Rare",
+        "clipSize": 12,
+        "pellets": 1,
+        "damageType": "Physical",
+        "indices": {
+          "damage": 0,
+          "rateOfFire": 0,
+          "reload": 0,
+          "range": 0
+        },
+        "source": "Gameplay/Weapons/Data/HandCannonsAttribData.json#HandCannon.Used.Rare"
+      },
+      {
+        "rarity": "Epic",
+        "clipSize": 12,
+        "pellets": 1,
+        "damageType": "Physical",
+        "indices": {
+          "damage": 0,
+          "rateOfFire": 0,
+          "reload": 0,
+          "range": 0
+        },
+        "source": "Gameplay/Weapons/Data/HandCannonsAttribData.json#HandCannon.Used.Epic"
+      },
+      {
+        "rarity": "Legendary",
+        "clipSize": 12,
+        "pellets": 1,
+        "damageType": "Physical",
+        "indices": {
+          "damage": 0,
+          "rateOfFire": 0,
+          "reload": 0,
+          "range": 0
+        },
+        "source": "Gameplay/Weapons/Data/HandCannonsAttribData.json#HandCannon.Used.Legendary"
+      }
+    ],
+    "shellReload": null
+  },
+  {
+    "slug": "cricket",
+    "source": "Weapons/Data/Archetypes.json#MachinePistol.Light",
+    "firingMode": "auto",
+    "damage": {
+      "min": 17,
+      "max": 17
+    },
+    "timeBetweenShotsMs": {
+      "min": 60,
+      "max": 100
+    },
+    "reloadTimeMs": {
+      "min": 3000,
+      "max": 3000
+    },
+    "baseRangeM": {
+      "min": 8,
+      "max": 8
+    },
+    "falloffRangeM": {
+      "min": 8,
+      "max": 8
+    },
+    "cutoffRangeM": {
+      "min": 100,
+      "max": 100
+    },
+    "falloffValue": 0.1,
+    "clamps": {
+      "damage": {
+        "min": 1,
+        "max": null
+      },
+      "timeBetweenShotsMs": {
+        "min": 40,
+        "max": 100
+      },
+      "reloadTimeMs": {
+        "min": 1300,
+        "max": 4000
+      },
+      "baseRangeM": {
+        "min": 0.01,
+        "max": 100
+      }
+    },
+    "burst": null,
+    "autoReloadDelayS": 0,
+    "maxAmmo": 360,
+    "csm": 0.5,
+    "cdm": 1,
+    "opticsMultiplier": 1.1,
+    "statModifiers": {
+      "reloadTimeMs": -1500,
+      "maxAmmo": 120,
+      "rangeM": 3
+    },
+    "tiers": [
+      {
+        "rarity": "Common",
+        "clipSize": 30,
+        "pellets": 1,
+        "damageType": "Physical",
+        "indices": {
+          "damage": 75,
+          "rateOfFire": 0,
+          "reload": 15,
+          "range": 0
+        },
+        "source": "Gameplay/Weapons/Data/MachinePistolsAttribData.json#MachinePistol.Light.Common"
+      },
+      {
+        "rarity": "Rare",
+        "clipSize": 30,
+        "pellets": 1,
+        "damageType": "Physical",
+        "indices": {
+          "damage": 75,
+          "rateOfFire": 0,
+          "reload": 40,
+          "range": 0
+        },
+        "source": "Gameplay/Weapons/Data/MachinePistolsAttribData.json#MachinePistol.Light.Rare"
+      },
+      {
+        "rarity": "Epic",
+        "clipSize": 30,
+        "pellets": 1,
+        "damageType": "Physical",
+        "indices": {
+          "damage": 75,
+          "rateOfFire": 0,
+          "reload": 60,
+          "range": 0
+        },
+        "source": "Gameplay/Weapons/Data/MachinePistolsAttribData.json#MachinePistol.Light.Epic"
+      },
+      {
+        "rarity": "Legendary",
+        "clipSize": 30,
+        "pellets": 1,
+        "damageType": "Physical",
+        "indices": {
+          "damage": 75,
+          "rateOfFire": 0,
+          "reload": 75,
+          "range": 0
+        },
+        "source": "Gameplay/Weapons/Data/MachinePistolsAttribData.json#MachinePistol.Light.Legendary"
+      }
+    ],
+    "shellReload": null
+  },
+  {
+    "slug": "duelist",
+    "source": "Weapons/Data/Archetypes.json#HandCannon.Light",
+    "firingMode": "auto",
+    "damage": {
+      "min": 25,
+      "max": 25
+    },
+    "timeBetweenShotsMs": {
+      "min": 240,
+      "max": 240
+    },
+    "reloadTimeMs": {
+      "min": 2500,
+      "max": 2500
+    },
+    "baseRangeM": {
+      "min": 12,
+      "max": 12
+    },
+    "falloffRangeM": {
+      "min": 8,
+      "max": 8
+    },
+    "cutoffRangeM": {
+      "min": 100,
+      "max": 100
+    },
+    "falloffValue": 0.1,
+    "clamps": {
+      "damage": {
+        "min": 1,
+        "max": null
+      },
+      "timeBetweenShotsMs": {
+        "min": 160,
+        "max": 1000
+      },
+      "reloadTimeMs": {
+        "min": 1000,
+        "max": 3000
+      },
+      "baseRangeM": {
+        "min": 0.01,
+        "max": 100
+      }
+    },
+    "burst": null,
+    "autoReloadDelayS": 0,
+    "maxAmmo": 180,
+    "csm": 0.7,
+    "cdm": 1,
+    "opticsMultiplier": 1.4,
+    "statModifiers": {
+      "reloadTimeMs": -1000,
+      "maxAmmo": 60,
+      "rangeM": 6
+    },
+    "tiers": [
+      {
+        "rarity": "Common",
+        "clipSize": 12,
+        "pellets": 1,
+        "damageType": "Physical",
+        "indices": {
+          "damage": 0,
+          "rateOfFire": 0,
+          "reload": 0,
+          "range": 0
+        },
+        "source": "Gameplay/Weapons/Data/HandCannonsAttribData.json#HandCannon.Light.Common"
+      },
+      {
+        "rarity": "Rare",
+        "clipSize": 12,
+        "pellets": 1,
+        "damageType": "Physical",
+        "indices": {
+          "damage": 0,
+          "rateOfFire": 0,
+          "reload": 0,
+          "range": 0
+        },
+        "source": "Gameplay/Weapons/Data/HandCannonsAttribData.json#HandCannon.Light.Rare"
+      },
+      {
+        "rarity": "Epic",
+        "clipSize": 12,
+        "pellets": 1,
+        "damageType": "Physical",
+        "indices": {
+          "damage": 0,
+          "rateOfFire": 0,
+          "reload": 0,
+          "range": 0
+        },
+        "source": "Gameplay/Weapons/Data/HandCannonsAttribData.json#HandCannon.Light.Epic"
+      },
+      {
+        "rarity": "Legendary",
+        "clipSize": 12,
+        "pellets": 1,
+        "damageType": "Physical",
+        "indices": {
+          "damage": 0,
+          "rateOfFire": 0,
+          "reload": 0,
+          "range": 0
+        },
+        "source": "Gameplay/Weapons/Data/HandCannonsAttribData.json#HandCannon.Light.Legendary"
+      }
+    ],
+    "shellReload": null
+  },
+  {
+    "slug": "echo",
+    "source": "Weapons/Data/Archetypes.json#Shotgun.Medium",
+    "firingMode": "single",
+    "damage": {
+      "min": 95,
+      "max": 95
+    },
+    "timeBetweenShotsMs": {
+      "min": 560,
+      "max": 560
+    },
+    "reloadTimeMs": {
+      "min": 600,
+      "max": 600
+    },
+    "baseRangeM": {
+      "min": 9,
+      "max": 9
+    },
+    "falloffRangeM": {
+      "min": 8,
+      "max": 8
+    },
+    "cutoffRangeM": {
+      "min": 100,
+      "max": 100
+    },
+    "falloffValue": 0.1,
+    "clamps": {
+      "damage": {
+        "min": 1,
+        "max": null
+      },
+      "timeBetweenShotsMs": {
+        "min": 200,
+        "max": 1200
+      },
+      "reloadTimeMs": {
+        "min": 200,
+        "max": 800
+      },
+      "baseRangeM": {
+        "min": 0.01,
+        "max": 100
+      }
+    },
+    "burst": null,
+    "autoReloadDelayS": 0,
+    "maxAmmo": 46,
+    "csm": 0.5,
+    "cdm": 1,
+    "opticsMultiplier": 1.1,
+    "statModifiers": {
+      "reloadTimeMs": -250,
+      "maxAmmo": 18,
+      "rangeM": 4
+    },
+    "tiers": [
+      {
+        "rarity": "Common",
+        "clipSize": 6,
+        "pellets": 6,
+        "damageType": "Physical",
+        "indices": {
+          "damage": 100,
+          "rateOfFire": 0,
+          "reload": 0,
+          "range": 0
+        },
+        "source": "Gameplay/Weapons/Data/ShotgunsAttribData.json#Shotgun.Medium.Common"
+      },
+      {
+        "rarity": "Rare",
+        "clipSize": 6,
+        "pellets": 6,
+        "damageType": "Physical",
+        "indices": {
+          "damage": 100,
+          "rateOfFire": 0,
+          "reload": 0,
+          "range": 0
+        },
+        "source": "Gameplay/Weapons/Data/ShotgunsAttribData.json#Shotgun.Medium.Rare"
+      },
+      {
+        "rarity": "Epic",
+        "clipSize": 6,
+        "pellets": 6,
+        "damageType": "Physical",
+        "indices": {
+          "damage": 100,
+          "rateOfFire": 0,
+          "reload": 0,
+          "range": 0
+        },
+        "source": "Gameplay/Weapons/Data/ShotgunsAttribData.json#Shotgun.Medium.Epic"
+      },
+      {
+        "rarity": "Legendary",
+        "clipSize": 6,
+        "pellets": 6,
+        "damageType": "Physical",
+        "indices": {
+          "damage": 100,
+          "rateOfFire": 0,
+          "reload": 0,
+          "range": 0
+        },
+        "source": "Gameplay/Weapons/Data/ShotgunsAttribData.json#Shotgun.Medium.Legendary"
+      }
+    ],
+    "shellReload": {
+      "oneShell": {
+        "lengthS": 0.7,
+        "sequenceEndS": 0.69898856,
+        "source": "Characters/Weapons/Shotgun_Medium/Animations/Montages/M_SH_Med_ReloadOneShell.json"
+      },
+      "chain": [
+        {
+          "montage": {
+            "lengthS": 3.1666667,
+            "sequenceEndS": 3.1318927,
+            "source": "Characters/Weapons/Shotgun_Medium/Animations/Montages/M_SH_Med_ReloadStartEmptyClip.json"
+          },
+          "count": "one"
+        },
+        {
+          "montage": {
+            "lengthS": 0.7,
+            "sequenceEndS": 0.69898856,
+            "source": "Characters/Weapons/Shotgun_Medium/Animations/Montages/M_SH_Med_ReloadOneShell.json"
+          },
+          "count": "clipMinusTwo"
+        },
+        {
+          "montage": {
+            "lengthS": 2.75,
+            "sequenceEndS": null,
+            "source": "Characters/Weapons/Shotgun_Medium/Animations/Montages/M_SH_Med_ReloadEmptyClipOneShell.json"
+          },
+          "count": "one"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "falling-star",
+    "source": "Weapons/Data/Archetypes.json#GrenadeLauncher.Medium",
+    "firingMode": "single",
+    "damage": {
+      "min": 250,
+      "max": 300
+    },
+    "timeBetweenShotsMs": {
+      "min": 200,
+      "max": 1000
+    },
+    "reloadTimeMs": {
+      "min": 2700,
+      "max": 2700
+    },
+    "baseRangeM": {
+      "min": 20,
+      "max": 30
+    },
+    "falloffRangeM": {
+      "min": 2.5,
+      "max": 5
+    },
+    "cutoffRangeM": {
+      "min": 100,
+      "max": 100
+    },
+    "falloffValue": 0.1,
+    "clamps": {
+      "damage": {
+        "min": 1,
+        "max": null
+      },
+      "timeBetweenShotsMs": {
+        "min": 300,
+        "max": 4000
+      },
+      "reloadTimeMs": {
+        "min": 1200,
+        "max": 4000
+      },
+      "baseRangeM": {
+        "min": 0.01,
+        "max": 100
+      }
+    },
+    "burst": null,
+    "autoReloadDelayS": 0.05,
+    "maxAmmo": 20,
+    "csm": 0,
+    "cdm": 1,
+    "opticsMultiplier": 1,
+    "statModifiers": {
+      "reloadTimeMs": -1300,
+      "maxAmmo": 0,
+      "rangeM": 0
+    },
+    "tiers": [
+      {
+        "rarity": "Common",
+        "clipSize": 6,
+        "pellets": 1,
+        "damageType": "Physical",
+        "indices": {
+          "damage": 0,
+          "rateOfFire": 0,
+          "reload": 0,
+          "range": 0
+        },
+        "source": "Gameplay/Weapons/Data/GrenadeLaunchersAttribData.json#GrenadeLauncher.Medium.Common"
+      }
+    ],
+    "shellReload": null
+  },
+  {
+    "slug": "fatum",
+    "source": "Weapons/Data/Archetypes.json#MachinePistol.Heavy",
+    "firingMode": "auto",
+    "damage": {
+      "min": 10,
+      "max": 10
+    },
+    "timeBetweenShotsMs": {
+      "min": 66,
+      "max": 66
+    },
+    "reloadTimeMs": {
+      "min": 2500,
+      "max": 2500
+    },
+    "baseRangeM": {
+      "min": 9,
+      "max": 9
+    },
+    "falloffRangeM": {
+      "min": 8,
+      "max": 8
+    },
+    "cutoffRangeM": {
+      "min": 100,
+      "max": 100
+    },
+    "falloffValue": 0.1,
+    "clamps": {
+      "damage": {
+        "min": 1,
+        "max": null
+      },
+      "timeBetweenShotsMs": {
+        "min": 40,
+        "max": 100
+      },
+      "reloadTimeMs": {
+        "min": 1500,
+        "max": 4000
+      },
+      "baseRangeM": {
+        "min": 0.01,
+        "max": 100
+      }
+    },
+    "burst": null,
+    "autoReloadDelayS": 0,
+    "maxAmmo": 520,
+    "csm": 1.05,
+    "cdm": 1,
+    "opticsMultiplier": 1.1,
+    "statModifiers": {
+      "reloadTimeMs": -1200,
+      "maxAmmo": 220,
+      "rangeM": 3
+    },
+    "tiers": [
+      {
+        "rarity": "Common",
+        "clipSize": 60,
+        "pellets": 1,
+        "damageType": "Physical",
+        "indices": {
+          "damage": 0,
+          "rateOfFire": 0,
+          "reload": 0,
+          "range": 0
+        },
+        "source": "Gameplay/Weapons/Data/MachinePistolsAttribData.json#MachinePistol.Heavy.Common"
+      },
+      {
+        "rarity": "Rare",
+        "clipSize": 60,
+        "pellets": 1,
+        "damageType": "Physical",
+        "indices": {
+          "damage": 0,
+          "rateOfFire": 0,
+          "reload": 0,
+          "range": 0
+        },
+        "source": "Gameplay/Weapons/Data/MachinePistolsAttribData.json#MachinePistol.Heavy.Rare"
+      },
+      {
+        "rarity": "Epic",
+        "clipSize": 60,
+        "pellets": 1,
+        "damageType": "Physical",
+        "indices": {
+          "damage": 0,
+          "rateOfFire": 0,
+          "reload": 0,
+          "range": 0
+        },
+        "source": "Gameplay/Weapons/Data/MachinePistolsAttribData.json#MachinePistol.Heavy.Epic"
+      },
+      {
+        "rarity": "Legendary",
+        "clipSize": 60,
+        "pellets": 1,
+        "damageType": "Physical",
+        "indices": {
+          "damage": 0,
+          "rateOfFire": 0,
+          "reload": 0,
+          "range": 0
+        },
+        "source": "Gameplay/Weapons/Data/MachinePistolsAttribData.json#MachinePistol.Heavy.Legendary"
+      }
+    ],
+    "shellReload": null
+  },
+  {
+    "slug": "frostbite",
+    "source": "Weapons/Data/Archetypes.json#BoltActionRifle.Medium",
+    "firingMode": "single",
+    "damage": {
+      "min": 77,
+      "max": 90
+    },
+    "timeBetweenShotsMs": {
+      "min": 1200,
+      "max": 1200
+    },
+    "reloadTimeMs": {
+      "min": 3500,
+      "max": 3500
+    },
+    "baseRangeM": {
+      "min": 18,
+      "max": 18
+    },
+    "falloffRangeM": {
+      "min": 6,
+      "max": 6
+    },
+    "cutoffRangeM": {
+      "min": 100,
+      "max": 100
+    },
+    "falloffValue": 0.05,
+    "clamps": {
+      "damage": {
+        "min": 1,
+        "max": null
+      },
+      "timeBetweenShotsMs": {
+        "min": 20,
+        "max": 1600
+      },
+      "reloadTimeMs": {
+        "min": 1500,
+        "max": 4500
+      },
+      "baseRangeM": {
+        "min": 0.01,
+        "max": 100
+      }
+    },
+    "burst": null,
+    "autoReloadDelayS": 0.25,
+    "maxAmmo": 90,
+    "csm": 1.2,
+    "cdm": 1,
+    "opticsMultiplier": 1.8,
+    "statModifiers": {
+      "reloadTimeMs": -1700,
+      "maxAmmo": 30,
+      "rangeM": 13
+    },
+    "tiers": [
+      {
+        "rarity": "Common",
+        "clipSize": 6,
+        "pellets": 1,
+        "damageType": "Physical",
+        "indices": {
+          "damage": 0,
+          "rateOfFire": 0,
+          "reload": 0,
+          "range": 0
+        },
+        "source": "Gameplay/Weapons/Data/BoltActionRiflesAttribData.json#BoltActionRifle.Medium.Common"
+      },
+      {
+        "rarity": "Rare",
+        "clipSize": 6,
+        "pellets": 1,
+        "damageType": "Physical",
+        "indices": {
+          "damage": 0,
+          "rateOfFire": 25,
+          "reload": 25,
+          "range": 0
+        },
+        "source": "Gameplay/Weapons/Data/BoltActionRiflesAttribData.json#BoltActionRifle.Medium.Rare"
+      },
+      {
+        "rarity": "Epic",
+        "clipSize": 6,
+        "pellets": 1,
+        "damageType": "Physical",
+        "indices": {
+          "damage": 0,
+          "rateOfFire": 50,
+          "reload": 50,
+          "range": 0
+        },
+        "source": "Gameplay/Weapons/Data/BoltActionRiflesAttribData.json#BoltActionRifle.Medium.Epic"
+      },
+      {
+        "rarity": "Legendary",
+        "clipSize": 6,
+        "pellets": 1,
+        "damageType": "Physical",
+        "indices": {
+          "damage": 0,
+          "rateOfFire": 100,
+          "reload": 100,
+          "range": 0
+        },
+        "source": "Gameplay/Weapons/Data/BoltActionRiflesAttribData.json#BoltActionRifle.Medium.Legendary"
+      }
+    ],
+    "shellReload": null
+  },
+  {
+    "slug": "hailstorm",
+    "source": "Weapons/Data/Archetypes.json#SniperRifle.Medium",
+    "firingMode": "single",
+    "damage": {
+      "min": 160,
+      "max": 160
+    },
+    "timeBetweenShotsMs": {
+      "min": 1000,
+      "max": 1300
+    },
+    "reloadTimeMs": {
+      "min": 4800,
+      "max": 4800
+    },
+    "baseRangeM": {
+      "min": 15,
+      "max": 15
+    },
+    "falloffRangeM": {
+      "min": 10,
+      "max": 10
+    },
+    "cutoffRangeM": {
+      "min": 100,
+      "max": 100
+    },
+    "falloffValue": 0.05,
+    "clamps": {
+      "damage": {
+        "min": 1,
+        "max": null
+      },
+      "timeBetweenShotsMs": {
+        "min": 1000,
+        "max": 1300
+      },
+      "reloadTimeMs": {
+        "min": 1200,
+        "max": 5000
+      },
+      "baseRangeM": {
+        "min": 0.01,
+        "max": 100
+      }
+    },
+    "burst": null,
+    "autoReloadDelayS": 0,
+    "maxAmmo": 25,
+    "csm": 2,
+    "cdm": 1,
+    "opticsMultiplier": 4.5,
+    "statModifiers": {
+      "reloadTimeMs": -2300,
+      "maxAmmo": 10,
+      "rangeM": 10
+    },
+    "tiers": [
+      {
+        "rarity": "Common",
+        "clipSize": 5,
+        "pellets": 1,
+        "damageType": "Physical",
+        "indices": {
+          "damage": 0,
+          "rateOfFire": 0,
+          "reload": 0,
+          "range": 0
+        },
+        "source": "Gameplay/Weapons/Data/SniperRiflesAttribData.json#SniperRifle.Medium.Common"
+      },
+      {
+        "rarity": "Rare",
+        "clipSize": 5,
+        "pellets": 1,
+        "damageType": "Physical",
+        "indices": {
+          "damage": 0,
+          "rateOfFire": 0,
+          "reload": 20,
+          "range": 0
+        },
+        "source": "Gameplay/Weapons/Data/SniperRiflesAttribData.json#SniperRifle.Medium.Rare"
+      },
+      {
+        "rarity": "Epic",
+        "clipSize": 5,
+        "pellets": 1,
+        "damageType": "Physical",
+        "indices": {
+          "damage": 0,
+          "rateOfFire": 0,
+          "reload": 40,
+          "range": 0
+        },
+        "source": "Gameplay/Weapons/Data/SniperRiflesAttribData.json#SniperRifle.Medium.Epic"
+      },
+      {
+        "rarity": "Legendary",
+        "clipSize": 5,
+        "pellets": 1,
+        "damageType": "Physical",
+        "indices": {
+          "damage": 0,
+          "rateOfFire": 0,
+          "reload": 60,
+          "range": 0
+        },
+        "source": "Gameplay/Weapons/Data/SniperRiflesAttribData.json#SniperRifle.Medium.Legendary"
+      }
+    ],
+    "shellReload": null
+  },
+  {
+    "slug": "hangfire",
+    "source": "Weapons/Data/Archetypes.json#HandCannon.Heavy",
+    "firingMode": "single",
+    "damage": {
+      "min": 38,
+      "max": 38
+    },
+    "timeBetweenShotsMs": {
+      "min": 450,
+      "max": 550
+    },
+    "reloadTimeMs": {
+      "min": 3000,
+      "max": 3000
+    },
+    "baseRangeM": {
+      "min": 12,
+      "max": 12
+    },
+    "falloffRangeM": {
+      "min": 8,
+      "max": 8
+    },
+    "cutoffRangeM": {
+      "min": 100,
+      "max": 100
+    },
+    "falloffValue": 0.1,
+    "clamps": {
+      "damage": {
+        "min": 1,
+        "max": null
+      },
+      "timeBetweenShotsMs": {
+        "min": 300,
+        "max": 550
+      },
+      "reloadTimeMs": {
+        "min": 800,
+        "max": 3200
+      },
+      "baseRangeM": {
+        "min": 0.01,
+        "max": 100
+      }
+    },
+    "burst": null,
+    "autoReloadDelayS": 0.25,
+    "maxAmmo": 90,
+    "csm": 0.5,
+    "cdm": 1,
+    "opticsMultiplier": 1.3,
+    "statModifiers": {
+      "reloadTimeMs": -1400,
+      "maxAmmo": 30,
+      "rangeM": 6
+    },
+    "tiers": [
+      {
+        "rarity": "Common",
+        "clipSize": 6,
+        "pellets": 1,
+        "damageType": "Physical",
+        "indices": {
+          "damage": 0,
+          "rateOfFire": 0,
+          "reload": 0,
+          "range": 0
+        },
+        "source": "Gameplay/Weapons/Data/HandCannonsAttribData.json#HandCannon.Heavy.Common"
+      },
+      {
+        "rarity": "Rare",
+        "clipSize": 6,
+        "pellets": 1,
+        "damageType": "Physical",
+        "indices": {
+          "damage": 0,
+          "rateOfFire": 100,
+          "reload": 0,
+          "range": 0
+        },
+        "source": "Gameplay/Weapons/Data/HandCannonsAttribData.json#HandCannon.Heavy.Rare"
+      },
+      {
+        "rarity": "Epic",
+        "clipSize": 6,
+        "pellets": 1,
+        "damageType": "Physical",
+        "indices": {
+          "damage": 0,
+          "rateOfFire": 50,
+          "reload": 0,
+          "range": 0
+        },
+        "source": "Gameplay/Weapons/Data/HandCannonsAttribData.json#HandCannon.Heavy.Epic"
+      },
+      {
+        "rarity": "Legendary",
+        "clipSize": 6,
+        "pellets": 1,
+        "damageType": "Physical",
+        "indices": {
+          "damage": 0,
+          "rateOfFire": 100,
+          "reload": 0,
+          "range": 0
+        },
+        "source": "Gameplay/Weapons/Data/HandCannonsAttribData.json#HandCannon.Heavy.Legendary"
+      }
+    ],
+    "shellReload": null
+  },
+  {
+    "slug": "heart-eater",
+    "source": "Weapons/Data/Archetypes.json#HandCannon.Shiny",
+    "firingMode": "single",
+    "damage": {
+      "min": 53,
+      "max": 53
+    },
+    "timeBetweenShotsMs": {
+      "min": 550,
+      "max": 550
+    },
+    "reloadTimeMs": {
+      "min": 2500,
+      "max": 2500
+    },
+    "baseRangeM": {
+      "min": 14,
+      "max": 14
+    },
+    "falloffRangeM": {
+      "min": 8,
+      "max": 8
+    },
+    "cutoffRangeM": {
+      "min": 100,
+      "max": 100
+    },
+    "falloffValue": 0.1,
+    "clamps": {
+      "damage": {
+        "min": 1,
+        "max": null
+      },
+      "timeBetweenShotsMs": {
+        "min": 160,
+        "max": 1000
+      },
+      "reloadTimeMs": {
+        "min": 1000,
+        "max": 3000
+      },
+      "baseRangeM": {
+        "min": 0.01,
+        "max": 100
+      }
+    },
+    "burst": null,
+    "autoReloadDelayS": 0,
+    "maxAmmo": 90,
+    "csm": 0.7,
+    "cdm": 1,
+    "opticsMultiplier": 1.4,
+    "statModifiers": {
+      "reloadTimeMs": -1250,
+      "maxAmmo": 30,
+      "rangeM": 6
+    },
+    "tiers": [
+      {
+        "rarity": "Common",
+        "clipSize": 6,
+        "pellets": 1,
+        "damageType": "Physical",
+        "indices": {
+          "damage": 0,
+          "rateOfFire": 0,
+          "reload": 0,
+          "range": 0
+        },
+        "source": "Gameplay/Weapons/Data/HandCannonsAttribData.json#HandCannon.Shiny.Common"
+      },
+      {
+        "rarity": "Rare",
+        "clipSize": 6,
+        "pellets": 1,
+        "damageType": "Physical",
+        "indices": {
+          "damage": 0,
+          "rateOfFire": 0,
+          "reload": 0,
+          "range": 0
+        },
+        "source": "Gameplay/Weapons/Data/HandCannonsAttribData.json#HandCannon.Shiny.Rare"
+      },
+      {
+        "rarity": "Epic",
+        "clipSize": 6,
+        "pellets": 1,
+        "damageType": "Physical",
+        "indices": {
+          "damage": 0,
+          "rateOfFire": 0,
+          "reload": 0,
+          "range": 0
+        },
+        "source": "Gameplay/Weapons/Data/HandCannonsAttribData.json#HandCannon.Shiny.Epic"
+      },
+      {
+        "rarity": "Legendary",
+        "clipSize": 6,
+        "pellets": 1,
+        "damageType": "Physical",
+        "indices": {
+          "damage": 0,
+          "rateOfFire": 0,
+          "reload": 0,
+          "range": 0
+        },
+        "source": "Gameplay/Weapons/Data/HandCannonsAttribData.json#HandCannon.Shiny.Legendary"
+      }
+    ],
+    "shellReload": null
+  },
+  {
+    "slug": "hunger",
+    "source": "Weapons/Data/Archetypes.json#HandCannon.Medium",
+    "firingMode": "single",
+    "damage": {
+      "min": 38,
+      "max": 50
+    },
+    "timeBetweenShotsMs": {
+      "min": 180,
+      "max": 360
+    },
+    "reloadTimeMs": {
+      "min": 2300,
+      "max": 2300
+    },
+    "baseRangeM": {
+      "min": 12,
+      "max": 12
+    },
+    "falloffRangeM": {
+      "min": 8,
+      "max": 8
+    },
+    "cutoffRangeM": {
+      "min": 100,
+      "max": 100
+    },
+    "falloffValue": 0.1,
+    "clamps": {
+      "damage": {
+        "min": 1,
+        "max": null
+      },
+      "timeBetweenShotsMs": {
+        "min": 150,
+        "max": 400
+      },
+      "reloadTimeMs": {
+        "min": 1200,
+        "max": 3500
+      },
+      "baseRangeM": {
+        "min": 0.01,
+        "max": 100
+      }
+    },
+    "burst": null,
+    "autoReloadDelayS": 0.25,
+    "maxAmmo": 90,
+    "csm": 0.7,
+    "cdm": 1,
+    "opticsMultiplier": 1.4,
+    "statModifiers": {
+      "reloadTimeMs": -1000,
+      "maxAmmo": 30,
+      "rangeM": 6
+    },
+    "tiers": [
+      {
+        "rarity": "Common",
+        "clipSize": 6,
+        "pellets": 1,
+        "damageType": "Physical",
+        "indices": {
+          "damage": 0,
+          "rateOfFire": 0,
+          "reload": 0,
+          "range": 0
+        },
+        "source": "Gameplay/Weapons/Data/HandCannonsAttribData.json#HandCannon.Medium.Common"
+      },
+      {
+        "rarity": "Rare",
+        "clipSize": 6,
+        "pellets": 1,
+        "damageType": "Physical",
+        "indices": {
+          "damage": 0,
+          "rateOfFire": 0,
+          "reload": 25,
+          "range": 0
+        },
+        "source": "Gameplay/Weapons/Data/HandCannonsAttribData.json#HandCannon.Medium.Rare"
+      },
+      {
+        "rarity": "Epic",
+        "clipSize": 6,
+        "pellets": 1,
+        "damageType": "Physical",
+        "indices": {
+          "damage": 0,
+          "rateOfFire": 0,
+          "reload": 50,
+          "range": 0
+        },
+        "source": "Gameplay/Weapons/Data/HandCannonsAttribData.json#HandCannon.Medium.Epic"
+      },
+      {
+        "rarity": "Legendary",
+        "clipSize": 6,
+        "pellets": 1,
+        "damageType": "Physical",
+        "indices": {
+          "damage": 0,
+          "rateOfFire": 0,
+          "reload": 80,
+          "range": 0
+        },
+        "source": "Gameplay/Weapons/Data/HandCannonsAttribData.json#HandCannon.Medium.Legendary"
+      }
+    ],
+    "shellReload": null
+  },
+  {
+    "slug": "hypnosis",
+    "source": "Weapons/Data/Archetypes.json#BoltActionRifle.Heavy",
+    "firingMode": "single",
+    "damage": {
+      "min": 40,
+      "max": 120
+    },
+    "timeBetweenShotsMs": {
+      "min": 900,
+      "max": 1100
+    },
+    "reloadTimeMs": {
+      "min": 4000,
+      "max": 4000
+    },
+    "baseRangeM": {
+      "min": 18.5,
+      "max": 18.5
+    },
+    "falloffRangeM": {
+      "min": 6,
+      "max": 6
+    },
+    "cutoffRangeM": {
+      "min": 100,
+      "max": 100
+    },
+    "falloffValue": 0.05,
+    "clamps": {
+      "damage": {
+        "min": 1,
+        "max": null
+      },
+      "timeBetweenShotsMs": {
+        "min": 500,
+        "max": 1200
+      },
+      "reloadTimeMs": {
+        "min": 2500,
+        "max": 4500
+      },
+      "baseRangeM": {
+        "min": 0.01,
+        "max": 100
+      }
+    },
+    "burst": null,
+    "autoReloadDelayS": 0.25,
+    "maxAmmo": 88,
+    "csm": 1.4,
+    "cdm": 1,
+    "opticsMultiplier": 1.8,
+    "statModifiers": {
+      "reloadTimeMs": -2000,
+      "maxAmmo": 26,
+      "rangeM": 13.5
+    },
+    "tiers": [
+      {
+        "rarity": "Common",
+        "clipSize": 10,
+        "pellets": 1,
+        "damageType": "Physical",
+        "indices": {
+          "damage": 0,
+          "rateOfFire": 0,
+          "reload": 0,
+          "range": 0
+        },
+        "source": "Gameplay/Weapons/Data/BoltActionRiflesAttribData.json#BoltActionRifle.Heavy.Common"
+      },
+      {
+        "rarity": "Rare",
+        "clipSize": 10,
+        "pellets": 1,
+        "damageType": "Physical",
+        "indices": {
+          "damage": 0,
+          "rateOfFire": 0,
+          "reload": 0,
+          "range": 0
+        },
+        "source": "Gameplay/Weapons/Data/BoltActionRiflesAttribData.json#BoltActionRifle.Heavy.Rare"
+      },
+      {
+        "rarity": "Epic",
+        "clipSize": 10,
+        "pellets": 1,
+        "damageType": "Physical",
+        "indices": {
+          "damage": 0,
+          "rateOfFire": 0,
+          "reload": 0,
+          "range": 0
+        },
+        "source": "Gameplay/Weapons/Data/BoltActionRiflesAttribData.json#BoltActionRifle.Heavy.Epic"
+      },
+      {
+        "rarity": "Legendary",
+        "clipSize": 10,
+        "pellets": 1,
+        "damageType": "Physical",
+        "indices": {
+          "damage": 0,
+          "rateOfFire": 0,
+          "reload": 0,
+          "range": 0
+        },
+        "source": "Gameplay/Weapons/Data/BoltActionRiflesAttribData.json#BoltActionRifle.Heavy.Legendary"
+      }
+    ],
+    "shellReload": null
+  },
+  {
+    "slug": "judgment",
+    "source": "Weapons/Data/Archetypes.json#Shotgun.Heavy",
+    "firingMode": "single",
+    "damage": {
+      "min": 140,
+      "max": 140
+    },
+    "timeBetweenShotsMs": {
+      "min": 50,
+      "max": 800
+    },
+    "reloadTimeMs": {
+      "min": 600,
+      "max": 600
+    },
+    "baseRangeM": {
+      "min": 7,
+      "max": 7
+    },
+    "falloffRangeM": {
+      "min": 7,
+      "max": 7
+    },
+    "cutoffRangeM": {
+      "min": 100,
+      "max": 100
+    },
+    "falloffValue": 0.1,
+    "clamps": {
+      "damage": {
+        "min": 1,
+        "max": null
+      },
+      "timeBetweenShotsMs": {
+        "min": 20,
+        "max": 1200
+      },
+      "reloadTimeMs": {
+        "min": 200,
+        "max": 1000
+      },
+      "baseRangeM": {
+        "min": 0.01,
+        "max": 100
+      }
+    },
+    "burst": null,
+    "autoReloadDelayS": 0,
+    "maxAmmo": 30,
+    "csm": 0.5,
+    "cdm": 1,
+    "opticsMultiplier": 1.1,
+    "statModifiers": {
+      "reloadTimeMs": -250,
+      "maxAmmo": 18,
+      "rangeM": 3
+    },
+    "tiers": [
+      {
+        "rarity": "Common",
+        "clipSize": 6,
+        "pellets": 12,
+        "damageType": "Physical",
+        "indices": {
+          "damage": 0,
+          "rateOfFire": 0,
+          "reload": 0,
+          "range": 0
+        },
+        "source": "Gameplay/Weapons/Data/ShotgunsAttribData.json#Shotgun.Heavy.Common"
+      },
+      {
+        "rarity": "Rare",
+        "clipSize": 6,
+        "pellets": 12,
+        "damageType": "Physical",
+        "indices": {
+          "damage": 0,
+          "rateOfFire": 0,
+          "reload": 0,
+          "range": 0
+        },
+        "source": "Gameplay/Weapons/Data/ShotgunsAttribData.json#Shotgun.Heavy.Rare"
+      },
+      {
+        "rarity": "Epic",
+        "clipSize": 6,
+        "pellets": 12,
+        "damageType": "Physical",
+        "indices": {
+          "damage": 0,
+          "rateOfFire": 0,
+          "reload": 0,
+          "range": 0
+        },
+        "source": "Gameplay/Weapons/Data/ShotgunsAttribData.json#Shotgun.Heavy.Epic"
+      },
+      {
+        "rarity": "Legendary",
+        "clipSize": 6,
+        "pellets": 12,
+        "damageType": "Physical",
+        "indices": {
+          "damage": 0,
+          "rateOfFire": 0,
+          "reload": 0,
+          "range": 0
+        },
+        "source": "Gameplay/Weapons/Data/ShotgunsAttribData.json#Shotgun.Heavy.Legendary"
+      }
+    ],
+    "shellReload": {
+      "oneShell": {
+        "lengthS": 0.6,
+        "sequenceEndS": 0.59000003,
+        "source": "Characters/Weapons/Shotgun_Heavy/Animations/Montages/M_Sh_Heavy_ReloadOneShell.json"
+      },
+      "chain": [
+        {
+          "montage": {
+            "lengthS": 2.5,
+            "sequenceEndS": 2.4570744,
+            "source": "Characters/Weapons/Shotgun_Heavy/Animations/Montages/M_Sh_Heavy_ReloadStartEmptyClip.json"
+          },
+          "count": "one"
+        },
+        {
+          "montage": {
+            "lengthS": 0.6,
+            "sequenceEndS": 0.59000003,
+            "source": "Characters/Weapons/Shotgun_Heavy/Animations/Montages/M_Sh_Heavy_ReloadOneShell.json"
+          },
+          "count": "clipMinusTwo"
+        },
+        {
+          "montage": {
+            "lengthS": 2.5,
+            "sequenceEndS": null,
+            "source": "Characters/Weapons/Shotgun_Heavy/Animations/Montages/M_Sh_Heavy_ReloadEmptyClipOneShell.json"
+          },
+          "count": "one"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "koschei",
+    "source": "Weapons/Data/Archetypes.json#AutoRifle.Bone",
+    "firingMode": "burst",
+    "damage": {
+      "min": 20,
+      "max": 20
+    },
+    "timeBetweenShotsMs": {
+      "min": 60,
+      "max": 60
+    },
+    "reloadTimeMs": {
+      "min": 1000,
+      "max": 1000
+    },
+    "baseRangeM": {
+      "min": 14,
+      "max": 14
+    },
+    "falloffRangeM": {
+      "min": 8,
+      "max": 8
+    },
+    "cutoffRangeM": {
+      "min": 100,
+      "max": 100
+    },
+    "falloffValue": 0.1,
+    "clamps": {
+      "damage": {
+        "min": 1,
+        "max": null
+      },
+      "timeBetweenShotsMs": {
+        "min": 60,
+        "max": 60
+      },
+      "reloadTimeMs": {
+        "min": 200,
+        "max": null
+      },
+      "baseRangeM": {
+        "min": 0.01,
+        "max": 100
+      }
+    },
+    "burst": {
+      "size": 3,
+      "delayS": 0.3
+    },
+    "autoReloadDelayS": 0,
+    "maxAmmo": 432,
+    "csm": 1,
+    "cdm": 1,
+    "opticsMultiplier": 1.3,
+    "statModifiers": {
+      "reloadTimeMs": -100,
+      "maxAmmo": 180,
+      "rangeM": 5.5
+    },
+    "tiers": [
+      {
+        "rarity": "Common",
+        "clipSize": 36,
+        "pellets": 1,
+        "damageType": "Physical",
+        "indices": {
+          "damage": 0,
+          "rateOfFire": 0,
+          "reload": 0,
+          "range": 0
+        },
+        "source": "Gameplay/Weapons/Data/AutoRiflesAttribData.json#AutoRifle.Bone.Common"
+      },
+      {
+        "rarity": "Rare",
+        "clipSize": 36,
+        "pellets": 1,
+        "damageType": "Physical",
+        "indices": {
+          "damage": 0,
+          "rateOfFire": 0,
+          "reload": 0,
+          "range": 0
+        },
+        "source": "Gameplay/Weapons/Data/AutoRiflesAttribData.json#AutoRifle.Bone.Rare"
+      },
+      {
+        "rarity": "Epic",
+        "clipSize": 36,
+        "pellets": 1,
+        "damageType": "Physical",
+        "indices": {
+          "damage": 0,
+          "rateOfFire": 0,
+          "reload": 0,
+          "range": 0
+        },
+        "source": "Gameplay/Weapons/Data/AutoRiflesAttribData.json#AutoRifle.Bone.Epic"
+      },
+      {
+        "rarity": "Legendary",
+        "clipSize": 36,
+        "pellets": 1,
+        "damageType": "Physical",
+        "indices": {
+          "damage": 0,
+          "rateOfFire": 0,
+          "reload": 0,
+          "range": 0
+        },
+        "source": "Gameplay/Weapons/Data/AutoRiflesAttribData.json#AutoRifle.Bone.Legendary"
+      }
+    ],
+    "shellReload": null
+  },
+  {
+    "slug": "martyr",
+    "source": "Weapons/Data/Archetypes.json#StakeGun.Light",
+    "firingMode": "auto",
+    "damage": {
+      "min": 20,
+      "max": 20
+    },
+    "timeBetweenShotsMs": {
+      "min": 100,
+      "max": 200
+    },
+    "reloadTimeMs": {
+      "min": 2400,
+      "max": 2400
+    },
+    "baseRangeM": {
+      "min": 20,
+      "max": 25
+    },
+    "falloffRangeM": {
+      "min": 2.5,
+      "max": 5
+    },
+    "cutoffRangeM": {
+      "min": 100,
+      "max": 100
+    },
+    "falloffValue": 0.1,
+    "clamps": {
+      "damage": {
+        "min": 1,
+        "max": null
+      },
+      "timeBetweenShotsMs": {
+        "min": 100,
+        "max": 600
+      },
+      "reloadTimeMs": {
+        "min": 1200,
+        "max": 4000
+      },
+      "baseRangeM": {
+        "min": 0.01,
+        "max": 100
+      }
+    },
+    "burst": null,
+    "autoReloadDelayS": 0,
+    "maxAmmo": 240,
+    "csm": 1,
+    "cdm": 1,
+    "opticsMultiplier": 1.5,
+    "statModifiers": {
+      "reloadTimeMs": -900,
+      "maxAmmo": 120,
+      "rangeM": 0
+    },
+    "tiers": [
+      {
+        "rarity": "Common",
+        "clipSize": 16,
+        "pellets": 1,
+        "damageType": "Physical",
+        "indices": {
+          "damage": 100,
+          "rateOfFire": 0,
+          "reload": 0,
+          "range": 0
+        },
+        "source": "Gameplay/Weapons/Data/StakeGunsAttribData.json#StakeGun.Light.Common"
+      },
+      {
+        "rarity": "Rare",
+        "clipSize": 16,
+        "pellets": 1,
+        "damageType": "Physical",
+        "indices": {
+          "damage": 100,
+          "rateOfFire": 0,
+          "reload": 0,
+          "range": 0
+        },
+        "source": "Gameplay/Weapons/Data/StakeGunsAttribData.json#StakeGun.Light.Rare"
+      },
+      {
+        "rarity": "Epic",
+        "clipSize": 16,
+        "pellets": 1,
+        "damageType": "Physical",
+        "indices": {
+          "damage": 100,
+          "rateOfFire": 0,
+          "reload": 0,
+          "range": 0
+        },
+        "source": "Gameplay/Weapons/Data/StakeGunsAttribData.json#StakeGun.Light.Epic"
+      },
+      {
+        "rarity": "Legendary",
+        "clipSize": 16,
+        "pellets": 1,
+        "damageType": "Physical",
+        "indices": {
+          "damage": 100,
+          "rateOfFire": 0,
+          "reload": 0,
+          "range": 0
+        },
+        "source": "Gameplay/Weapons/Data/StakeGunsAttribData.json#StakeGun.Light.Legendary"
+      }
+    ],
+    "shellReload": null
+  },
+  {
+    "slug": "midas",
+    "source": "Weapons/Data/Archetypes.json#AutoRifle.Light",
+    "firingMode": "auto",
+    "damage": {
+      "min": 11,
+      "max": 11
+    },
+    "timeBetweenShotsMs": {
+      "min": 60,
+      "max": 90
+    },
+    "reloadTimeMs": {
+      "min": 4000,
+      "max": 4000
+    },
+    "baseRangeM": {
+      "min": 13,
+      "max": 13
+    },
+    "falloffRangeM": {
+      "min": 8,
+      "max": 8
+    },
+    "cutoffRangeM": {
+      "min": 100,
+      "max": 100
+    },
+    "falloffValue": 0.1,
+    "clamps": {
+      "damage": {
+        "min": 1,
+        "max": null
+      },
+      "timeBetweenShotsMs": {
+        "min": 40,
+        "max": 150
+      },
+      "reloadTimeMs": {
+        "min": 1500,
+        "max": 4000
+      },
+      "baseRangeM": {
+        "min": 0.01,
+        "max": 100
+      }
+    },
+    "burst": null,
+    "autoReloadDelayS": 0,
+    "maxAmmo": 600,
+    "csm": 1,
+    "cdm": 1,
+    "opticsMultiplier": 1.4,
+    "statModifiers": {
+      "reloadTimeMs": -2000,
+      "maxAmmo": 200,
+      "rangeM": 5.5
+    },
+    "tiers": [
+      {
+        "rarity": "Common",
+        "clipSize": 60,
+        "pellets": 1,
+        "damageType": "Physical",
+        "indices": {
+          "damage": 80,
+          "rateOfFire": 0,
+          "reload": 10,
+          "range": 0
+        },
+        "source": "Gameplay/Weapons/Data/AutoRiflesAttribData.json#AutoRifle.Light.Common"
+      },
+      {
+        "rarity": "Rare",
+        "clipSize": 60,
+        "pellets": 1,
+        "damageType": "Physical",
+        "indices": {
+          "damage": 80,
+          "rateOfFire": 0,
+          "reload": 30,
+          "range": 0
+        },
+        "source": "Gameplay/Weapons/Data/AutoRiflesAttribData.json#AutoRifle.Light.Rare"
+      },
+      {
+        "rarity": "Epic",
+        "clipSize": 60,
+        "pellets": 1,
+        "damageType": "Physical",
+        "indices": {
+          "damage": 80,
+          "rateOfFire": 0,
+          "reload": 50,
+          "range": 0
+        },
+        "source": "Gameplay/Weapons/Data/AutoRiflesAttribData.json#AutoRifle.Light.Epic"
+      },
+      {
+        "rarity": "Legendary",
+        "clipSize": 60,
+        "pellets": 1,
+        "damageType": "Physical",
+        "indices": {
+          "damage": 80,
+          "rateOfFire": 0,
+          "reload": 70,
+          "range": 0
+        },
+        "source": "Gameplay/Weapons/Data/AutoRiflesAttribData.json#AutoRifle.Light.Legendary"
+      }
+    ],
+    "shellReload": null
+  },
+  {
+    "slug": "nemesis",
+    "source": "Weapons/Data/Archetypes.json#LeverActionRifle.Light",
+    "firingMode": "single",
+    "damage": {
+      "min": 70,
+      "max": 70
+    },
+    "timeBetweenShotsMs": {
+      "min": 800,
+      "max": 800
+    },
+    "reloadTimeMs": {
+      "min": 600,
+      "max": 600
+    },
+    "baseRangeM": {
+      "min": 18,
+      "max": 18
+    },
+    "falloffRangeM": {
+      "min": 6,
+      "max": 6
+    },
+    "cutoffRangeM": {
+      "min": 100,
+      "max": 100
+    },
+    "falloffValue": 0.05,
+    "clamps": {
+      "damage": {
+        "min": 1,
+        "max": null
+      },
+      "timeBetweenShotsMs": {
+        "min": 200,
+        "max": 1200
+      },
+      "reloadTimeMs": {
+        "min": 400,
+        "max": 1200
+      },
+      "baseRangeM": {
+        "min": 0.01,
+        "max": 100
+      }
+    },
+    "burst": null,
+    "autoReloadDelayS": 0,
+    "maxAmmo": 88,
+    "csm": 1.7,
+    "cdm": 1,
+    "opticsMultiplier": 1.8,
+    "statModifiers": {
+      "reloadTimeMs": -230,
+      "maxAmmo": 30,
+      "rangeM": 10
+    },
+    "tiers": [
+      {
+        "rarity": "Common",
+        "clipSize": 8,
+        "pellets": 1,
+        "damageType": "Physical",
+        "indices": {
+          "damage": 100,
+          "rateOfFire": 0,
+          "reload": 0,
+          "range": 0
+        },
+        "source": "Gameplay/Weapons/Data/LeverActionRiflesAttribData.json#LeverActionRifle.Light.Common"
+      },
+      {
+        "rarity": "Rare",
+        "clipSize": 8,
+        "pellets": 1,
+        "damageType": "Physical",
+        "indices": {
+          "damage": 100,
+          "rateOfFire": 25,
+          "reload": 0,
+          "range": 0
+        },
+        "source": "Gameplay/Weapons/Data/LeverActionRiflesAttribData.json#LeverActionRifle.Light.Rare"
+      },
+      {
+        "rarity": "Epic",
+        "clipSize": 8,
+        "pellets": 1,
+        "damageType": "Physical",
+        "indices": {
+          "damage": 100,
+          "rateOfFire": 50,
+          "reload": 0,
+          "range": 0
+        },
+        "source": "Gameplay/Weapons/Data/LeverActionRiflesAttribData.json#LeverActionRifle.Light.Epic"
+      },
+      {
+        "rarity": "Legendary",
+        "clipSize": 8,
+        "pellets": 1,
+        "damageType": "Physical",
+        "indices": {
+          "damage": 100,
+          "rateOfFire": 100,
+          "reload": 0,
+          "range": 0
+        },
+        "source": "Gameplay/Weapons/Data/LeverActionRiflesAttribData.json#LeverActionRifle.Light.Legendary"
+      }
+    ],
+    "shellReload": {
+      "oneShell": {
+        "lengthS": 0.8333333,
+        "sequenceEndS": 0.8262088,
+        "source": "Characters/Weapons/LeverActionRifle_Light/Animations/M_LAR_Light_ReloadShell.json"
+      },
+      "chain": [
+        {
+          "montage": {
+            "lengthS": 0.5,
+            "sequenceEndS": 0.49143323,
+            "source": "Characters/Weapons/LeverActionRifle_Light/Animations/M_LAR_Light_ReloadStart.json"
+          },
+          "count": "one"
+        },
+        {
+          "montage": {
+            "lengthS": 0.8333333,
+            "sequenceEndS": 0.8262088,
+            "source": "Characters/Weapons/LeverActionRifle_Light/Animations/M_LAR_Light_ReloadShell.json"
+          },
+          "count": "clipMinusOne"
+        },
+        {
+          "montage": {
+            "lengthS": 1.8333333,
+            "sequenceEndS": null,
+            "source": "Characters/Weapons/LeverActionRifle_Light/Animations/M_LAR_Light_ReloadLastShell_Lever.json"
+          },
+          "count": "one"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "oracle",
+    "source": "Weapons/Data/Archetypes.json#SniperRifle.Heavy",
+    "firingMode": "single",
+    "damage": {
+      "min": 160,
+      "max": 160
+    },
+    "timeBetweenShotsMs": {
+      "min": 1000,
+      "max": 1300
+    },
+    "reloadTimeMs": {
+      "min": 2000,
+      "max": 2800
+    },
+    "baseRangeM": {
+      "min": 15,
+      "max": 15
+    },
+    "falloffRangeM": {
+      "min": 10,
+      "max": 20
+    },
+    "cutoffRangeM": {
+      "min": 100,
+      "max": 100
+    },
+    "falloffValue": 0.05,
+    "clamps": {
+      "damage": {
+        "min": 1,
+        "max": null
+      },
+      "timeBetweenShotsMs": {
+        "min": 1000,
+        "max": 1300
+      },
+      "reloadTimeMs": {
+        "min": 2000,
+        "max": 5000
+      },
+      "baseRangeM": {
+        "min": 0.01,
+        "max": 100
+      }
+    },
+    "burst": null,
+    "autoReloadDelayS": 0,
+    "maxAmmo": 25,
+    "csm": 2,
+    "cdm": 1,
+    "opticsMultiplier": 4,
+    "statModifiers": {
+      "reloadTimeMs": -1000,
+      "maxAmmo": 10,
+      "rangeM": 10
+    },
+    "tiers": [
+      {
+        "rarity": "Common",
+        "clipSize": 5,
+        "pellets": 1,
+        "damageType": "Physical",
+        "indices": {
+          "damage": 0,
+          "rateOfFire": 0,
+          "reload": 0,
+          "range": 0
+        },
+        "source": "Gameplay/Weapons/Data/SniperRiflesAttribData.json#SniperRifle.Heavy.Common"
+      },
+      {
+        "rarity": "Rare",
+        "clipSize": 5,
+        "pellets": 1,
+        "damageType": "Physical",
+        "indices": {
+          "damage": 0,
+          "rateOfFire": 0,
+          "reload": 60,
+          "range": 0
+        },
+        "source": "Gameplay/Weapons/Data/SniperRiflesAttribData.json#SniperRifle.Heavy.Rare"
+      },
+      {
+        "rarity": "Epic",
+        "clipSize": 5,
+        "pellets": 1,
+        "damageType": "Physical",
+        "indices": {
+          "damage": 0,
+          "rateOfFire": 0,
+          "reload": 60,
+          "range": 0
+        },
+        "source": "Gameplay/Weapons/Data/SniperRiflesAttribData.json#SniperRifle.Heavy.Epic"
+      },
+      {
+        "rarity": "Legendary",
+        "clipSize": 5,
+        "pellets": 1,
+        "damageType": "Physical",
+        "indices": {
+          "damage": 0,
+          "rateOfFire": 0,
+          "reload": 0,
+          "range": 0
+        },
+        "source": "Gameplay/Weapons/Data/SniperRiflesAttribData.json#SniperRifle.Heavy.Legendary"
+      }
+    ],
+    "shellReload": null
+  },
+  {
+    "slug": "psychopomp",
+    "source": "Weapons/Data/Archetypes.json#Shotgun.Light",
+    "firingMode": "auto",
+    "damage": {
+      "min": 90,
+      "max": 90
+    },
+    "timeBetweenShotsMs": {
+      "min": 230,
+      "max": 230
+    },
+    "reloadTimeMs": {
+      "min": 600,
+      "max": 600
+    },
+    "baseRangeM": {
+      "min": 9,
+      "max": 9
+    },
+    "falloffRangeM": {
+      "min": 8,
+      "max": 8
+    },
+    "cutoffRangeM": {
+      "min": 100,
+      "max": 100
+    },
+    "falloffValue": 0.1,
+    "clamps": {
+      "damage": {
+        "min": 1,
+        "max": null
+      },
+      "timeBetweenShotsMs": {
+        "min": 20,
+        "max": 800
+      },
+      "reloadTimeMs": {
+        "min": 200,
+        "max": 700
+      },
+      "baseRangeM": {
+        "min": 0.01,
+        "max": 100
+      }
+    },
+    "burst": null,
+    "autoReloadDelayS": 0,
+    "maxAmmo": 50,
+    "csm": 0.5,
+    "cdm": 1,
+    "opticsMultiplier": 1,
+    "statModifiers": {
+      "reloadTimeMs": -300,
+      "maxAmmo": 30,
+      "rangeM": 4.5
+    },
+    "tiers": [
+      {
+        "rarity": "Common",
+        "clipSize": 10,
+        "pellets": 8,
+        "damageType": "Physical",
+        "indices": {
+          "damage": 0,
+          "rateOfFire": 0,
+          "reload": 0,
+          "range": 0
+        },
+        "source": "Gameplay/Weapons/Data/ShotgunsAttribData.json#Shotgun.Light.Common"
+      },
+      {
+        "rarity": "Rare",
+        "clipSize": 10,
+        "pellets": 8,
+        "damageType": "Physical",
+        "indices": {
+          "damage": 0,
+          "rateOfFire": 0,
+          "reload": 0,
+          "range": 0
+        },
+        "source": "Gameplay/Weapons/Data/ShotgunsAttribData.json#Shotgun.Light.Rare"
+      },
+      {
+        "rarity": "Epic",
+        "clipSize": 10,
+        "pellets": 8,
+        "damageType": "Physical",
+        "indices": {
+          "damage": 0,
+          "rateOfFire": 0,
+          "reload": 0,
+          "range": 0
+        },
+        "source": "Gameplay/Weapons/Data/ShotgunsAttribData.json#Shotgun.Light.Epic"
+      },
+      {
+        "rarity": "Legendary",
+        "clipSize": 10,
+        "pellets": 8,
+        "damageType": "Physical",
+        "indices": {
+          "damage": 0,
+          "rateOfFire": 0,
+          "reload": 0,
+          "range": 0
+        },
+        "source": "Gameplay/Weapons/Data/ShotgunsAttribData.json#Shotgun.Light.Legendary"
+      }
+    ],
+    "shellReload": {
+      "oneShell": {
+        "lengthS": 0.7,
+        "sequenceEndS": 0.6702187,
+        "source": "Characters/Weapons/Shotgun_Light/Animations/Montages/M_Sh_Light_ReloadOneShell.json"
+      },
+      "chain": [
+        {
+          "montage": {
+            "lengthS": 3.1666667,
+            "sequenceEndS": 3.1308591,
+            "source": "Characters/Weapons/Shotgun_Light/Animations/Montages/M_Sh_Light_ReloadStartEmptyClip.json"
+          },
+          "count": "one"
+        },
+        {
+          "montage": {
+            "lengthS": 0.7,
+            "sequenceEndS": 0.6702187,
+            "source": "Characters/Weapons/Shotgun_Light/Animations/Montages/M_Sh_Light_ReloadOneShell.json"
+          },
+          "count": "clipMinusTwo"
+        },
+        {
+          "montage": {
+            "lengthS": 2.75,
+            "sequenceEndS": null,
+            "source": "Characters/Weapons/Shotgun_Light/Animations/Montages/M_SH_Light_ReloadEmptyClipOneShell.json"
+          },
+          "count": "one"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "ricochet",
+    "source": "Weapons/Data/Archetypes.json#AutoRifle.Medium",
+    "firingMode": "auto",
+    "damage": {
+      "min": 16,
+      "max": 24
+    },
+    "timeBetweenShotsMs": {
+      "min": 150,
+      "max": 150
+    },
+    "reloadTimeMs": {
+      "min": 3400,
+      "max": 3400
+    },
+    "baseRangeM": {
+      "min": 14,
+      "max": 14
+    },
+    "falloffRangeM": {
+      "min": 8,
+      "max": 8
+    },
+    "cutoffRangeM": {
+      "min": 100,
+      "max": 100
+    },
+    "falloffValue": 0.1,
+    "clamps": {
+      "damage": {
+        "min": 1,
+        "max": null
+      },
+      "timeBetweenShotsMs": {
+        "min": 60,
+        "max": 300
+      },
+      "reloadTimeMs": {
+        "min": 1000,
+        "max": 4000
+      },
+      "baseRangeM": {
+        "min": 0.01,
+        "max": 100
+      }
+    },
+    "burst": null,
+    "autoReloadDelayS": 0,
+    "maxAmmo": 300,
+    "csm": 1,
+    "cdm": 1,
+    "opticsMultiplier": 1.3,
+    "statModifiers": {
+      "reloadTimeMs": -1400,
+      "maxAmmo": 100,
+      "rangeM": 5.5
+    },
+    "tiers": [
+      {
+        "rarity": "Common",
+        "clipSize": 30,
+        "pellets": 1,
+        "damageType": "Physical",
+        "indices": {
+          "damage": 0,
+          "rateOfFire": 0,
+          "reload": 0,
+          "range": 0
+        },
+        "source": "Gameplay/Weapons/Data/AutoRiflesAttribData.json#AutoRifle.Medium.Common"
+      },
+      {
+        "rarity": "Rare",
+        "clipSize": 30,
+        "pellets": 1,
+        "damageType": "Physical",
+        "indices": {
+          "damage": 0,
+          "rateOfFire": 0,
+          "reload": 0,
+          "range": 0
+        },
+        "source": "Gameplay/Weapons/Data/AutoRiflesAttribData.json#AutoRifle.Medium.Rare"
+      },
+      {
+        "rarity": "Epic",
+        "clipSize": 30,
+        "pellets": 1,
+        "damageType": "Physical",
+        "indices": {
+          "damage": 0,
+          "rateOfFire": 0,
+          "reload": 0,
+          "range": 0
+        },
+        "source": "Gameplay/Weapons/Data/AutoRiflesAttribData.json#AutoRifle.Medium.Epic"
+      },
+      {
+        "rarity": "Legendary",
+        "clipSize": 30,
+        "pellets": 1,
+        "damageType": "Physical",
+        "indices": {
+          "damage": 0,
+          "rateOfFire": 0,
+          "reload": 0,
+          "range": 0
+        },
+        "source": "Gameplay/Weapons/Data/AutoRiflesAttribData.json#AutoRifle.Medium.Legendary"
+      }
+    ],
+    "shellReload": null
+  },
+  {
+    "slug": "rotweaver",
+    "source": "Weapons/Data/Archetypes.json#MachinePistol.Medium",
+    "firingMode": "auto",
+    "damage": {
+      "min": 8,
+      "max": 8
+    },
+    "timeBetweenShotsMs": {
+      "min": 66,
+      "max": 66
+    },
+    "reloadTimeMs": {
+      "min": 3300,
+      "max": 3300
+    },
+    "baseRangeM": {
+      "min": 9,
+      "max": 9
+    },
+    "falloffRangeM": {
+      "min": 8,
+      "max": 8
+    },
+    "cutoffRangeM": {
+      "min": 100,
+      "max": 100
+    },
+    "falloffValue": 0.1,
+    "clamps": {
+      "damage": {
+        "min": 1,
+        "max": null
+      },
+      "timeBetweenShotsMs": {
+        "min": 0,
+        "max": 160
+      },
+      "reloadTimeMs": {
+        "min": 1000,
+        "max": 4000
+      },
+      "baseRangeM": {
+        "min": 0.01,
+        "max": 100
+      }
+    },
+    "burst": null,
+    "autoReloadDelayS": 0,
+    "maxAmmo": 540,
+    "csm": 0.5,
+    "cdm": 1,
+    "opticsMultiplier": 1.1,
+    "statModifiers": {
+      "reloadTimeMs": -1600,
+      "maxAmmo": 180,
+      "rangeM": 3
+    },
+    "tiers": [
+      {
+        "rarity": "Common",
+        "clipSize": 60,
+        "pellets": 1,
+        "damageType": "Physical",
+        "indices": {
+          "damage": 0,
+          "rateOfFire": 10,
+          "reload": 0,
+          "range": 0
+        },
+        "source": "Gameplay/Weapons/Data/MachinePistolsAttribData.json#MachinePistol.Medium.Common"
+      },
+      {
+        "rarity": "Rare",
+        "clipSize": 60,
+        "pellets": 1,
+        "damageType": "Physical",
+        "indices": {
+          "damage": 0,
+          "rateOfFire": 10,
+          "reload": 0,
+          "range": 0
+        },
+        "source": "Gameplay/Weapons/Data/MachinePistolsAttribData.json#MachinePistol.Medium.Rare"
+      },
+      {
+        "rarity": "Epic",
+        "clipSize": 60,
+        "pellets": 1,
+        "damageType": "Physical",
+        "indices": {
+          "damage": 0,
+          "rateOfFire": 10,
+          "reload": 0,
+          "range": 0
+        },
+        "source": "Gameplay/Weapons/Data/MachinePistolsAttribData.json#MachinePistol.Medium.Epic"
+      },
+      {
+        "rarity": "Legendary",
+        "clipSize": 60,
+        "pellets": 1,
+        "damageType": "Physical",
+        "indices": {
+          "damage": 0,
+          "rateOfFire": 10,
+          "reload": 0,
+          "range": 0
+        },
+        "source": "Gameplay/Weapons/Data/MachinePistolsAttribData.json#MachinePistol.Medium.Legendary"
+      }
+    ],
+    "shellReload": null
+  },
+  {
+    "slug": "soul-eater",
+    "source": "Weapons/Data/Archetypes.json#HandCannon.Junk",
+    "firingMode": "single",
+    "damage": {
+      "min": 145,
+      "max": 145
+    },
+    "timeBetweenShotsMs": {
+      "min": 360,
+      "max": 360
+    },
+    "reloadTimeMs": {
+      "min": 2000,
+      "max": 2000
+    },
+    "baseRangeM": {
+      "min": 14,
+      "max": 14
+    },
+    "falloffRangeM": {
+      "min": 8,
+      "max": 8
+    },
+    "cutoffRangeM": {
+      "min": 100,
+      "max": 100
+    },
+    "falloffValue": 0.1,
+    "clamps": {
+      "damage": {
+        "min": 1,
+        "max": null
+      },
+      "timeBetweenShotsMs": {
+        "min": 160,
+        "max": 1000
+      },
+      "reloadTimeMs": {
+        "min": 1000,
+        "max": 3000
+      },
+      "baseRangeM": {
+        "min": 0.01,
+        "max": 100
+      }
+    },
+    "burst": null,
+    "autoReloadDelayS": 0,
+    "maxAmmo": 36,
+    "csm": 0.7,
+    "cdm": 1,
+    "opticsMultiplier": 1.4,
+    "statModifiers": {
+      "reloadTimeMs": 0,
+      "maxAmmo": 0,
+      "rangeM": 0
+    },
+    "tiers": [
+      {
+        "rarity": "Common",
+        "clipSize": 12,
+        "pellets": 1,
+        "damageType": "Physical",
+        "indices": {
+          "damage": 0,
+          "rateOfFire": 0,
+          "reload": 0,
+          "range": 0
+        },
+        "source": "Gameplay/Weapons/Data/HandCannonsAttribData.json#HandCannon.Junk.Common"
+      }
+    ],
+    "shellReload": null
+  },
+  {
+    "slug": "striga",
+    "source": "Weapons/Data/Archetypes.json#StakeGun.Medium",
+    "firingMode": "single",
+    "damage": {
+      "min": 80,
+      "max": 80
+    },
+    "timeBetweenShotsMs": {
+      "min": 1500,
+      "max": 1500
+    },
+    "reloadTimeMs": {
+      "min": 3600,
+      "max": 3600
+    },
+    "baseRangeM": {
+      "min": 20,
+      "max": 30
+    },
+    "falloffRangeM": {
+      "min": 10,
+      "max": 10
+    },
+    "cutoffRangeM": {
+      "min": 100,
+      "max": 100
+    },
+    "falloffValue": 0.1,
+    "clamps": {
+      "damage": {
+        "min": 50,
+        "max": 300
+      },
+      "timeBetweenShotsMs": {
+        "min": 700,
+        "max": 2000
+      },
+      "reloadTimeMs": {
+        "min": 800,
+        "max": 3000
+      },
+      "baseRangeM": {
+        "min": 0.01,
+        "max": 100
+      }
+    },
+    "burst": null,
+    "autoReloadDelayS": 0.05,
+    "maxAmmo": 50,
+    "csm": 2,
+    "cdm": 1,
+    "opticsMultiplier": 1.2,
+    "statModifiers": {
+      "reloadTimeMs": -1800,
+      "maxAmmo": 25,
+      "rangeM": 0
+    },
+    "tiers": [
+      {
+        "rarity": "Common",
+        "clipSize": 7,
+        "pellets": 1,
+        "damageType": "Physical",
+        "indices": {
+          "damage": 100,
+          "rateOfFire": 0,
+          "reload": 0,
+          "range": 0
+        },
+        "source": "Gameplay/Weapons/Data/StakeGunsAttribData.json#StakeGun.Medium.Common"
+      },
+      {
+        "rarity": "Rare",
+        "clipSize": 7,
+        "pellets": 1,
+        "damageType": "Physical",
+        "indices": {
+          "damage": 100,
+          "rateOfFire": 0,
+          "reload": 0,
+          "range": 0
+        },
+        "source": "Gameplay/Weapons/Data/StakeGunsAttribData.json#StakeGun.Medium.Rare"
+      },
+      {
+        "rarity": "Epic",
+        "clipSize": 7,
+        "pellets": 1,
+        "damageType": "Physical",
+        "indices": {
+          "damage": 100,
+          "rateOfFire": 0,
+          "reload": 0,
+          "range": 0
+        },
+        "source": "Gameplay/Weapons/Data/StakeGunsAttribData.json#StakeGun.Medium.Epic"
+      },
+      {
+        "rarity": "Legendary",
+        "clipSize": 7,
+        "pellets": 1,
+        "damageType": "Physical",
+        "indices": {
+          "damage": 100,
+          "rateOfFire": 0,
+          "reload": 0,
+          "range": 0
+        },
+        "source": "Gameplay/Weapons/Data/StakeGunsAttribData.json#StakeGun.Medium.Legendary"
+      }
+    ],
+    "shellReload": null
+  },
+  {
+    "slug": "tempest",
+    "source": "Weapons/Data/Archetypes.json#RayGun.Medium",
+    "firingMode": "auto",
+    "damage": {
+      "min": 13,
+      "max": 13
+    },
+    "timeBetweenShotsMs": {
+      "min": 100,
+      "max": 100
+    },
+    "reloadTimeMs": {
+      "min": 2500,
+      "max": 2500
+    },
+    "baseRangeM": {
+      "min": 20,
+      "max": 20
+    },
+    "falloffRangeM": {
+      "min": 10,
+      "max": 10
+    },
+    "cutoffRangeM": {
+      "min": 100,
+      "max": 100
+    },
+    "falloffValue": 0.1,
+    "clamps": {
+      "damage": {
+        "min": 1,
+        "max": null
+      },
+      "timeBetweenShotsMs": {
+        "min": 50,
+        "max": 1000
+      },
+      "reloadTimeMs": {
+        "min": 1500,
+        "max": 4000
+      },
+      "baseRangeM": {
+        "min": 0.01,
+        "max": 100
+      }
+    },
+    "burst": null,
+    "autoReloadDelayS": 0.05,
+    "maxAmmo": 160,
+    "csm": 1.5,
+    "cdm": 1,
+    "opticsMultiplier": 2,
+    "statModifiers": {
+      "reloadTimeMs": 0,
+      "maxAmmo": 0,
+      "rangeM": 0
+    },
+    "tiers": [
+      {
+        "rarity": "Common",
+        "clipSize": 40,
+        "pellets": 1,
+        "damageType": "Air",
+        "indices": {
+          "damage": 0,
+          "rateOfFire": 0,
+          "reload": 0,
+          "range": 0
+        },
+        "source": "Gameplay/Weapons/Data/RayGunsAttribData.json#RayGun.Medium.Common"
+      }
+    ],
+    "shellReload": null
+  },
+  {
+    "slug": "tribunal",
+    "source": "Weapons/Data/Archetypes.json#Shotgun.Triple",
+    "firingMode": "single",
+    "damage": {
+      "min": 160,
+      "max": 160
+    },
+    "timeBetweenShotsMs": {
+      "min": 1000,
+      "max": 1000
+    },
+    "reloadTimeMs": {
+      "min": 2500,
+      "max": 2500
+    },
+    "baseRangeM": {
+      "min": 7,
+      "max": 7
+    },
+    "falloffRangeM": {
+      "min": 7,
+      "max": 7
+    },
+    "cutoffRangeM": {
+      "min": 100,
+      "max": 100
+    },
+    "falloffValue": 0.1,
+    "clamps": {
+      "damage": {
+        "min": 1,
+        "max": null
+      },
+      "timeBetweenShotsMs": {
+        "min": 20,
+        "max": 600
+      },
+      "reloadTimeMs": {
+        "min": 1500,
+        "max": 4000
+      },
+      "baseRangeM": {
+        "min": 0.01,
+        "max": 100
+      }
+    },
+    "burst": null,
+    "autoReloadDelayS": 0,
+    "maxAmmo": 45,
+    "csm": 0.5,
+    "cdm": 1,
+    "opticsMultiplier": 1.1,
+    "statModifiers": {
+      "reloadTimeMs": -800,
+      "maxAmmo": 18,
+      "rangeM": 3
+    },
+    "tiers": [
+      {
+        "rarity": "Common",
+        "clipSize": 3,
+        "pellets": 12,
+        "damageType": "Physical",
+        "indices": {
+          "damage": 0,
+          "rateOfFire": 0,
+          "reload": 0,
+          "range": 0
+        },
+        "source": "Gameplay/Weapons/Data/ShotgunsAttribData.json#Shotgun.Triple.Common"
+      },
+      {
+        "rarity": "Rare",
+        "clipSize": 3,
+        "pellets": 12,
+        "damageType": "Physical",
+        "indices": {
+          "damage": 0,
+          "rateOfFire": 0,
+          "reload": 0,
+          "range": 0
+        },
+        "source": "Gameplay/Weapons/Data/ShotgunsAttribData.json#Shotgun.Triple.Rare"
+      },
+      {
+        "rarity": "Epic",
+        "clipSize": 3,
+        "pellets": 12,
+        "damageType": "Physical",
+        "indices": {
+          "damage": 0,
+          "rateOfFire": 0,
+          "reload": 0,
+          "range": 0
+        },
+        "source": "Gameplay/Weapons/Data/ShotgunsAttribData.json#Shotgun.Triple.Epic"
+      },
+      {
+        "rarity": "Legendary",
+        "clipSize": 3,
+        "pellets": 12,
+        "damageType": "Physical",
+        "indices": {
+          "damage": 0,
+          "rateOfFire": 0,
+          "reload": 0,
+          "range": 0
+        },
+        "source": "Gameplay/Weapons/Data/ShotgunsAttribData.json#Shotgun.Triple.Legendary"
+      }
+    ],
+    "shellReload": null
+  },
+  {
+    "slug": "vulture",
+    "source": "Weapons/Data/Archetypes.json#Crossbow.Medium",
+    "firingMode": "single",
+    "damage": {
+      "min": 200,
+      "max": 200
+    },
+    "timeBetweenShotsMs": {
+      "min": 1000,
+      "max": 1000
+    },
+    "reloadTimeMs": {
+      "min": 1500,
+      "max": 1500
+    },
+    "baseRangeM": {
+      "min": 20,
+      "max": 30
+    },
+    "falloffRangeM": {
+      "min": 10,
+      "max": 10
+    },
+    "cutoffRangeM": {
+      "min": 100,
+      "max": 100
+    },
+    "falloffValue": 0.1,
+    "clamps": {
+      "damage": {
+        "min": 50,
+        "max": 300
+      },
+      "timeBetweenShotsMs": {
+        "min": 700,
+        "max": 2000
+      },
+      "reloadTimeMs": {
+        "min": 600,
+        "max": 3000
+      },
+      "baseRangeM": {
+        "min": 0.01,
+        "max": 100
+      }
+    },
+    "burst": null,
+    "autoReloadDelayS": 0.05,
+    "maxAmmo": 15,
+    "csm": 2.5,
+    "cdm": 1,
+    "opticsMultiplier": 1.2,
+    "statModifiers": {
+      "reloadTimeMs": -800,
+      "maxAmmo": 0,
+      "rangeM": 0
+    },
+    "tiers": [
+      {
+        "rarity": "Common",
+        "clipSize": 5,
+        "pellets": 1,
+        "damageType": "Physical",
+        "indices": {
+          "damage": 100,
+          "rateOfFire": 0,
+          "reload": 0,
+          "range": 0
+        },
+        "source": "Gameplay/Weapons/Data/CrossbowsAttribData.json#Crossbow.Medium.Common"
+      }
+    ],
+    "shellReload": null
+  },
+  {
+    "slug": "whisper",
+    "source": "Weapons/Data/Archetypes.json#StunGun.Medium",
+    "firingMode": "single",
+    "damage": {
+      "min": 0,
+      "max": 0
+    },
+    "timeBetweenShotsMs": {
+      "min": 800,
+      "max": 800
+    },
+    "reloadTimeMs": {
+      "min": 2700,
+      "max": 2700
+    },
+    "baseRangeM": {
+      "min": 20,
+      "max": 20
+    },
+    "falloffRangeM": {
+      "min": 8,
+      "max": 8
+    },
+    "cutoffRangeM": {
+      "min": 100,
+      "max": 100
+    },
+    "falloffValue": 0.1,
+    "clamps": {
+      "damage": {
+        "min": 0,
+        "max": null
+      },
+      "timeBetweenShotsMs": {
+        "min": 250,
+        "max": 1500
+      },
+      "reloadTimeMs": {
+        "min": 700,
+        "max": 3300
+      },
+      "baseRangeM": {
+        "min": 0.01,
+        "max": 100
+      }
+    },
+    "burst": null,
+    "autoReloadDelayS": 0.05,
+    "maxAmmo": 20,
+    "csm": 4,
+    "cdm": 1,
+    "opticsMultiplier": 1,
+    "statModifiers": {
+      "reloadTimeMs": -1400,
+      "maxAmmo": 0,
+      "rangeM": 0
+    },
+    "tiers": [
+      {
+        "rarity": "Common",
+        "clipSize": 3,
+        "pellets": 1,
+        "damageType": "Physical",
+        "indices": {
+          "damage": 0,
+          "rateOfFire": 0,
+          "reload": 0,
+          "range": 0
+        },
+        "source": "Gameplay/Weapons/Data/StunGunsAttribData.json#StunGun.Medium.Common"
+      }
+    ],
+    "shellReload": null
+  }
+]

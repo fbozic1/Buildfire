@@ -1,0 +1,246 @@
+{
+  "blessedAim": {
+    "weights": {
+      "Flesh": 0,
+      "Blood": 0,
+      "Mind": 0,
+      "Witchery": 0,
+      "Arsenal": 0.1,
+      "Faith": 0.9
+    },
+    "curve": {
+      "keys": [
+        {
+          "time": 0,
+          "value": 1.1374318e-8,
+          "interp": "linear",
+          "arriveTangent": 0,
+          "leaveTangent": 0
+        },
+        {
+          "time": 10,
+          "value": 0,
+          "interp": "cubic",
+          "arriveTangent": 0.035904564,
+          "leaveTangent": 0.035904564
+        },
+        {
+          "time": 100,
+          "value": 1,
+          "interp": "cubic",
+          "arriveTangent": 0.00054038165,
+          "leaveTangent": 0.00054038165
+        }
+      ]
+    },
+    "normalized": true,
+    "min": 0,
+    "max": 1,
+    "source": "Gameplay/Player/Data/PlayerStatData.json Rows[\"Stat.Main.BlessedAim\"]"
+  },
+  "weaponHandling": {
+    "weights": {
+      "Flesh": 0,
+      "Blood": 0.2,
+      "Mind": 0,
+      "Witchery": 0,
+      "Arsenal": 0.8,
+      "Faith": 0
+    },
+    "curve": {
+      "keys": [
+        {
+          "time": 0,
+          "value": 1.1374318e-8,
+          "interp": "linear",
+          "arriveTangent": 0.026392516,
+          "leaveTangent": 0
+        },
+        {
+          "time": 30,
+          "value": 0.6,
+          "interp": "linear",
+          "arriveTangent": 0,
+          "leaveTangent": 0
+        },
+        {
+          "time": 50,
+          "value": 0.8,
+          "interp": "linear",
+          "arriveTangent": 0,
+          "leaveTangent": 0
+        },
+        {
+          "time": 100,
+          "value": 1,
+          "interp": "cubic",
+          "arriveTangent": 0.000883244,
+          "leaveTangent": 0.000883244
+        }
+      ]
+    },
+    "normalized": true,
+    "min": 0,
+    "max": 1,
+    "source": "Gameplay/Player/Data/PlayerStatData.json Rows[\"Stat.Main.WeaponHandling\"]"
+  },
+  "ammoReserves": {
+    "weights": {
+      "Flesh": 0,
+      "Blood": 0,
+      "Mind": 0.2,
+      "Witchery": 0,
+      "Arsenal": 0.8,
+      "Faith": 0
+    },
+    "curve": {
+      "keys": [
+        {
+          "time": 0,
+          "value": 1.1374318e-8,
+          "interp": "linear",
+          "arriveTangent": 0.0033119302,
+          "leaveTangent": 0
+        },
+        {
+          "time": 10,
+          "value": 0,
+          "interp": "linear",
+          "arriveTangent": 0,
+          "leaveTangent": 0
+        },
+        {
+          "time": 20,
+          "value": 0.3,
+          "interp": "linear",
+          "arriveTangent": 0,
+          "leaveTangent": 0
+        },
+        {
+          "time": 30,
+          "value": 0.5,
+          "interp": "linear",
+          "arriveTangent": 0,
+          "leaveTangent": 0
+        },
+        {
+          "time": 60,
+          "value": 0.8,
+          "interp": "linear",
+          "arriveTangent": 0,
+          "leaveTangent": 0
+        },
+        {
+          "time": 100,
+          "value": 1,
+          "interp": "cubic",
+          "arriveTangent": 0.000883244,
+          "leaveTangent": 0.000883244
+        }
+      ]
+    },
+    "normalized": true,
+    "min": 0,
+    "max": 1,
+    "source": "Gameplay/Player/Data/PlayerStatData.json Rows[\"Stat.Main.AmmoReserves\"]"
+  },
+  "weaponRange": {
+    "weights": {
+      "Flesh": 0,
+      "Blood": 0,
+      "Mind": 0,
+      "Witchery": 0,
+      "Arsenal": 1,
+      "Faith": 0
+    },
+    "curve": {
+      "keys": [
+        {
+          "time": 0,
+          "value": 1.1374318e-8,
+          "interp": "cubic",
+          "arriveTangent": 0.026392516,
+          "leaveTangent": 0.026392516
+        },
+        {
+          "time": 100,
+          "value": 1,
+          "interp": "cubic",
+          "arriveTangent": 0.000883244,
+          "leaveTangent": 0.000883244
+        }
+      ]
+    },
+    "normalized": true,
+    "min": 0,
+    "max": 1,
+    "source": "Gameplay/Player/Data/PlayerStatData.json Rows[\"Stat.Main.WeaponRange\"]"
+  },
+  "elementalDuration": {
+    "weights": {
+      "Flesh": 0,
+      "Blood": 0,
+      "Mind": 0,
+      "Witchery": 1,
+      "Arsenal": 0,
+      "Faith": 0
+    },
+    "curve": {
+      "keys": [
+        {
+          "time": 0,
+          "value": 1.1374318e-8,
+          "interp": "cubic",
+          "arriveTangent": 0.026392516,
+          "leaveTangent": 0.026392516
+        },
+        {
+          "time": 100,
+          "value": 1,
+          "interp": "cubic",
+          "arriveTangent": 0.000883244,
+          "leaveTangent": 0.000883244
+        }
+      ]
+    },
+    "normalized": true,
+    "min": 1,
+    "max": 1.5,
+    "source": "Gameplay/Player/Data/PlayerStatData.json Rows[\"Stat.Main.ElementalDuration\"]"
+  },
+  "blessedAimChance": {
+    "curve": {
+      "keys": [
+        {
+          "time": 0,
+          "value": 1.1374318e-8,
+          "interp": "cubic",
+          "arriveTangent": 0.15438473,
+          "leaveTangent": 0.15438473
+        },
+        {
+          "time": 0.5,
+          "value": 0.15,
+          "interp": "cubic",
+          "arriveTangent": 0.37894446,
+          "leaveTangent": 0.37894446
+        },
+        {
+          "time": 1,
+          "value": 0.35,
+          "interp": "cubic",
+          "arriveTangent": 0.44924736,
+          "leaveTangent": 0.44924736
+        },
+        {
+          "time": 2,
+          "value": 0.5,
+          "interp": "linear",
+          "arriveTangent": 0,
+          "leaveTangent": 0
+        }
+      ]
+    },
+    "source": "Gameplay/Player/BPDimensionPlayerCharacter.json RandomComponent Properties.BlessedAimChanceCurve"
+  }
+}
