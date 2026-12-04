@@ -20,14 +20,14 @@ describe("resolveBuild", () => {
     expect(values(r, "firepower-boost")).toEqual([0.13]);
   });
   it("applies Mysterium gates and scopes weapon Mysteria to their role", () => {
-    const { r } = run({ heavySpell: { slug: "burning-stake", mysterium: 2 },
+    const { r } = run({ heavySpell: { slug: "burning-stake", mysterium: 1 },
       weapons: { main: { slug: "koschei", mysterium: 3 }, backup: null, demonic: null } });
     expect(r.effects.filter((e) => e.source.slug === "burning-stake").map((e) => e.effect)).toMatchObject([{ status: "burn", magnitude: 0.3125 }]);
     expect(r.effects.filter((e) => e.source.slug === "koschei")).toMatchObject([{ scope: "main", effect: { status: "decay", tick: 7 } }]);
     expect(effectsFor(r, "backup").some((e) => e.source.slug === "koschei")).toBe(false);
   });
   it("clamps an out-of-range Mysterium into 0–3 with a warning", () => {
-    // Burning Stake's Burn is 25 % at M0–1, 31.25 % at M2 and 37.5 % at M3.
+    // Burning Stake's Burn is 25 % at M0, 31.25 % at M1 and 37.5 % at M2–3.
     const stake = (mysterium: number) => {
       const { r, warnings } = run({ heavySpell: { slug: "burning-stake", mysterium: mysterium as Mysterium } });
       return { burn: r.effects.map((e) => (e.effect.type === "status" ? e.effect.magnitude : null)), warnings };
@@ -36,8 +36,9 @@ describe("resolveBuild", () => {
     expect(stake(5)).toEqual({ burn: [0.375], warnings: clamped });
     expect(stake(-1)).toEqual({ burn: [0.25], warnings: clamped });
     expect(stake(Number.NaN)).toEqual({ burn: [0.25], warnings: clamped });
-    expect(stake(1.5)).toEqual({ burn: [0.25], warnings: clamped });
-    expect(stake(2)).toEqual({ burn: [0.3125], warnings: [] });
+    expect(stake(1.5)).toEqual({ burn: [0.3125], warnings: clamped });
+    expect(stake(1)).toEqual({ burn: [0.3125], warnings: [] });
+    expect(stake(2)).toEqual({ burn: [0.375], warnings: [] });
   });
   it("clamps weapon and item Mysteria too and warns in pick order", () => {
     const { r, warnings } = run({

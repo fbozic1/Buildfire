@@ -293,6 +293,7 @@ const mysteriumShape = {
   minMysterium: z.number().int().min(0).max(3).default(0),
   maxMysterium: z.number().int().min(0).max(3).default(3),
   line: z.string().min(1).optional(),
+  gameFields: z.record(z.string(), z.string()).optional(),
 };
 const appliesTo = AppliesToSchema.default("all");
 const uptimeClass = UptimeClassSchema.default("always");

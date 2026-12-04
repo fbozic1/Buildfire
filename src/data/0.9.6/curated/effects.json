@@ -7,7 +7,9 @@
     "effects": [
       {
         "type": "ailmentPower",
-        "value": 0.25,
+        "value": {
+          "game": "bead.ailment-power-bead-i.ailmentPower"
+        },
         "line": "Ailment Power"
       }
     ]
@@ -16,15 +18,19 @@
     "kind": "bead",
     "slug": "acute-ailment-bead",
     "math": "in-math",
-    "note": "Burn, Decay and Shock chains ×2; statuses last 70 % shorter.",
+    "note": "Burn, Decay and Shock chains +100 % (×2); statuses last 70 % shorter.",
     "effects": [
       {
         "type": "ailmentPower",
-        "value": 1
+        "value": {
+          "game": "bead.acute-ailment-bead.ailmentPower"
+        }
       },
       {
         "type": "statusDuration",
-        "value": -0.7
+        "value": {
+          "game": "bead.acute-ailment-bead.statusDuration"
+        }
       }
     ]
   },
@@ -36,7 +42,9 @@
     "effects": [
       {
         "type": "statusDuration",
-        "value": 0.25,
+        "value": {
+          "game": "bead.elemental-duration-bead-i.statusDuration"
+        },
         "line": "Elemental Duration"
       }
     ]
@@ -49,7 +57,9 @@
     "effects": [
       {
         "type": "blessedAim",
-        "value": 0.15,
+        "value": {
+          "game": "bead.blessed-aim-bead-i.blessedAim"
+        },
         "line": "Blessed Aim"
       }
     ]
@@ -62,7 +72,9 @@
     "effects": [
       {
         "type": "blessedAim",
-        "value": 0.2,
+        "value": {
+          "game": "bead.blessed-aim-bead-ii.blessedAim"
+        },
         "line": "Blessed Aim"
       }
     ]
@@ -75,7 +87,9 @@
     "effects": [
       {
         "type": "blessedHits",
-        "value": 0.5
+        "value": {
+          "game": "bead.blessed-hits-bead.blessedHits"
+        }
       }
     ]
   },
@@ -125,7 +139,9 @@
       {
         "type": "damage",
         "category": "weapon",
-        "value": 0.25,
+        "value": {
+          "game": "bead.bead-of-barachiel.weaponPower"
+        },
         "uptime": "low"
       }
     ]
@@ -138,7 +154,9 @@
     "effects": [
       {
         "type": "totalAmmo",
-        "value": 0.2,
+        "value": {
+          "game": "bead.ammo-reserves-bead-i.totalAmmo"
+        },
         "line": "Ammo Reserves"
       }
     ]
@@ -151,7 +169,9 @@
     "effects": [
       {
         "type": "ammoSaveChance",
-        "value": 0.25
+        "value": {
+          "game": "bead.ammo-preservation-bead.ammoSaveChance"
+        }
       }
     ]
   },
@@ -219,12 +239,14 @@
     "kind": "magicalItem",
     "slug": "dynamo-ring",
     "math": "partial",
-    "note": "Dashing shocks the last enemy you hit (chains 17.5 %, uptime low).",
+    "note": "Dashing shocks the last enemy you hit (chains 18 %, uptime low).",
     "effects": [
       {
         "type": "status",
         "status": "shock",
-        "chain": 0.175,
+        "chain": {
+          "game": "item.dynamo-ring.shockChain"
+        },
         "uptime": "low"
       }
     ]
@@ -269,22 +291,22 @@
         "status": "burn",
         "magnitude": 0.25,
         "uptime": "medium",
-        "maxMysterium": 1
+        "maxMysterium": 0
       },
       {
         "type": "status",
         "status": "burn",
         "magnitude": 0.3125,
         "uptime": "medium",
-        "minMysterium": 2,
-        "maxMysterium": 2
+        "minMysterium": 1,
+        "maxMysterium": 1
       },
       {
         "type": "status",
         "status": "burn",
         "magnitude": 0.375,
         "uptime": "medium",
-        "minMysterium": 3
+        "minMysterium": 2
       }
     ]
   },
@@ -482,13 +504,38 @@
     "kind": "spell",
     "slug": "stormball",
     "math": "partial",
-    "note": "Applies Shock (chains 37.5 %, uptime low); its damage is not counted.",
+    "note": "Applies Shock (chains 22.5 / 30 / 37.5 % by Mysterium, uptime low); its damage is not counted.",
     "effects": [
       {
         "type": "status",
         "status": "shock",
-        "chain": 0.375,
-        "uptime": "low"
+        "chain": {
+          "game": "spell.stormball.shockChain",
+          "at": 0
+        },
+        "uptime": "low",
+        "maxMysterium": 0
+      },
+      {
+        "type": "status",
+        "status": "shock",
+        "chain": {
+          "game": "spell.stormball.shockChain",
+          "at": 1
+        },
+        "uptime": "low",
+        "minMysterium": 1,
+        "maxMysterium": 1
+      },
+      {
+        "type": "status",
+        "status": "shock",
+        "chain": {
+          "game": "spell.stormball.shockChain",
+          "at": 2
+        },
+        "uptime": "low",
+        "minMysterium": 2
       }
     ]
   },
@@ -898,15 +945,14 @@
     "kind": "arcanum",
     "slug": "accelerant",
     "math": "in-math",
-    "note": "+15 / 25 % damage to burning enemies.",
+    "note": "+15 / 20 / 25 % damage to burning enemies.",
     "effects": [
       {
         "type": "damage",
         "category": "burning",
-        "value": [
-          0.15,
-          0.25
-        ],
+        "value": {
+          "game": "arcanum.accelerant.damage"
+        },
         "line": "Damage to burning enemies"
       }
     ]
@@ -915,14 +961,15 @@
     "kind": "arcanum",
     "slug": "anti-element",
     "math": "in-math",
-    "note": "+10 % damage to enemies under any status.",
+    "note": "+10 / 15 / 20 % damage to enemies under any status.",
     "effects": [
       {
         "type": "damage",
         "category": "elemental",
-        "value": [
-          0.1
-        ],
+        "value": {
+          "game": "arcanum.anti-element.damage",
+          "excess": true
+        },
         "line": "Weapon damage"
       }
     ]
@@ -931,15 +978,15 @@
     "kind": "arcanum",
     "slug": "blindfire",
     "math": "in-math",
-    "note": "+10 / 20 % non-critical damage.",
+    "note": "+10 / 15 / 20 % non-critical damage.",
     "effects": [
       {
         "type": "damage",
         "category": "nonCrit",
-        "value": [
-          0.1,
-          0.2
-        ],
+        "value": {
+          "game": "arcanum.blindfire.damage",
+          "excess": true
+        },
         "line": "Non-critical weapon damage"
       }
     ]
@@ -948,15 +995,14 @@
     "kind": "arcanum",
     "slug": "chaos-flame",
     "math": "in-math",
-    "note": "10 / 20 % chance of double damage to burning enemies, counted as +10 / 20 %.",
+    "note": "10 / 15 / 20 % chance of double damage to burning enemies, counted as +10 / 15 / 20 %.",
     "effects": [
       {
         "type": "damage",
         "category": "burning",
-        "value": [
-          0.1,
-          0.2
-        ],
+        "value": {
+          "game": "arcanum.chaos-flame.damage"
+        },
         "line": "Chance per bullet"
       }
     ]
@@ -970,11 +1016,10 @@
       {
         "type": "damage",
         "category": "eliteAscended",
-        "value": [
-          0.5,
-          0.75,
-          1
-        ],
+        "value": {
+          "game": "arcanum.cleansing-fire.damage",
+          "excess": true
+        },
         "line": "Weapon damage"
       }
     ]
@@ -995,15 +1040,14 @@
     "kind": "arcanum",
     "slug": "deadeye",
     "math": "in-math",
-    "note": "+10 / 15 % critical damage.",
+    "note": "+10 / 15 / 20 % critical damage.",
     "effects": [
       {
         "type": "damage",
         "category": "crit",
-        "value": [
-          0.1,
-          0.15
-        ],
+        "value": {
+          "game": "arcanum.deadeye.damage"
+        },
         "line": "Critical weapon damage"
       }
     ]
@@ -1017,11 +1061,9 @@
       {
         "type": "damage",
         "category": "weapon",
-        "value": [
-          0.15,
-          0.2,
-          0.25
-        ],
+        "value": {
+          "game": "arcanum.elemental-firepower.damage"
+        },
         "uptime": "medium",
         "line": "Weapon damage"
       }
@@ -1031,13 +1073,13 @@
     "kind": "arcanum",
     "slug": "elemental-fire-rate",
     "math": "partial",
-    "note": "+30 % fire rate for non-automatic weapons after such kills (uptime low).",
+    "note": "+30 / 40 / 50 % fire rate for non-automatic weapons after such kills (uptime low).",
     "effects": [
       {
         "type": "rateOfFire",
-        "value": [
-          0.3
-        ],
+        "value": {
+          "game": "arcanum.elemental-fire-rate.rateOfFire"
+        },
         "uptime": "low",
         "appliesTo": "nonAutomatic"
       }
@@ -1047,14 +1089,14 @@
     "kind": "arcanum",
     "slug": "empty-of-magic",
     "math": "partial",
-    "note": "+20 % damage while all spells are drained (uptime low).",
+    "note": "+20 / 25 / 30 % damage while all spells are drained (uptime low).",
     "effects": [
       {
         "type": "damage",
         "category": "weapon",
-        "value": [
-          0.2
-        ],
+        "value": {
+          "game": "arcanum.empty-of-magic.damage"
+        },
         "uptime": "low",
         "line": "Weapon damage"
       }
@@ -1064,14 +1106,13 @@
     "kind": "arcanum",
     "slug": "fast-reload",
     "math": "in-math",
-    "note": "Reloads 30 / 60 % faster.",
+    "note": "Reloads 30 / 45 / 60 % faster.",
     "effects": [
       {
         "type": "reloadTime",
-        "value": [
-          -0.3,
-          -0.6
-        ],
+        "value": {
+          "game": "arcanum.fast-reload.reloadTime"
+        },
         "line": "Reload"
       }
     ]
@@ -1080,15 +1121,14 @@
     "kind": "arcanum",
     "slug": "fertilizer",
     "math": "partial",
-    "note": "+10 / 20 % damage in the pool left by decayed enemies (uptime low).",
+    "note": "+10 / 20 / 30 % damage in the pool left by decayed enemies (uptime low).",
     "effects": [
       {
         "type": "damage",
         "category": "weapon",
-        "value": [
-          0.1,
-          0.2
-        ],
+        "value": {
+          "game": "arcanum.fertilizer.damage"
+        },
         "uptime": "low",
         "line": "Weapon damage"
       }
@@ -1102,11 +1142,9 @@
     "effects": [
       {
         "type": "finalBullet",
-        "value": [
-          1,
-          1.5,
-          2
-        ],
+        "value": {
+          "game": "arcanum.final-bullet.finalBullet"
+        },
         "line": "Final bullet damage"
       }
     ]
@@ -1115,13 +1153,13 @@
     "kind": "arcanum",
     "slug": "fire-rate-boost",
     "math": "in-math",
-    "note": "+20 % fire rate for non-automatic weapons.",
+    "note": "+20 / 25 / 30 % fire rate for non-automatic weapons.",
     "effects": [
       {
         "type": "rateOfFire",
-        "value": [
-          0.2
-        ],
+        "value": {
+          "game": "arcanum.fire-rate-boost.rateOfFire"
+        },
         "appliesTo": "nonAutomatic",
         "line": "RPM"
       }
@@ -1136,11 +1174,9 @@
       {
         "type": "damage",
         "category": "weapon",
-        "value": [
-          0.1,
-          0.13,
-          0.15
-        ],
+        "value": {
+          "game": "arcanum.firepower-boost.damage"
+        },
         "line": "Weapon damage"
       }
     ]
@@ -1149,16 +1185,14 @@
     "kind": "arcanum",
     "slug": "full-health-firepower",
     "math": "partial",
-    "note": "+10 / 13 / 15 % damage at full health (uptime medium).",
+    "note": "+15 / 20 / 25 % damage at full health (uptime medium).",
     "effects": [
       {
         "type": "damage",
         "category": "weapon",
-        "value": [
-          0.1,
-          0.13,
-          0.15
-        ],
+        "value": {
+          "game": "arcanum.full-health-firepower.damage"
+        },
         "uptime": "medium",
         "line": "Weapon damage"
       }
@@ -1173,11 +1207,9 @@
       {
         "type": "damage",
         "category": "weapon",
-        "value": [
-          0.1,
-          0.13,
-          0.15
-        ],
+        "value": {
+          "game": "arcanum.full-of-magic.damage"
+        },
         "uptime": "medium",
         "line": "Weapon damage per charged spell"
       }
@@ -1187,15 +1219,14 @@
     "kind": "arcanum",
     "slug": "health-sacrifice",
     "math": "in-math",
-    "note": "+20 / 25 % weapon damage; the health cost is not counted.",
+    "note": "+20 / 25 / 30 % weapon damage; the health cost is not counted.",
     "effects": [
       {
         "type": "damage",
         "category": "weapon",
-        "value": [
-          0.2,
-          0.25
-        ],
+        "value": {
+          "game": "arcanum.health-sacrifice.damage"
+        },
         "line": "Weapon damage"
       }
     ]
@@ -1204,14 +1235,13 @@
     "kind": "arcanum",
     "slug": "ignition",
     "math": "partial",
-    "note": "Reloads 30 / 50 % faster after casting a Fire spell (uptime low).",
+    "note": "Reloads 30 / 40 / 50 % faster after casting a Fire spell (uptime low).",
     "effects": [
       {
         "type": "reloadTime",
-        "value": [
-          -0.3,
-          -0.5
-        ],
+        "value": {
+          "game": "arcanum.ignition.reloadTime"
+        },
         "uptime": "low",
         "line": "Reload"
       }
@@ -1221,14 +1251,13 @@
     "kind": "arcanum",
     "slug": "large-magazine",
     "math": "in-math",
-    "note": "+40 / 75 % magazine size.",
+    "note": "+40 / 60 / 75 % magazine size.",
     "effects": [
       {
         "type": "magSize",
-        "value": [
-          0.4,
-          0.75
-        ],
+        "value": {
+          "game": "arcanum.large-magazine.magSize"
+        },
         "line": "Magazine size"
       }
     ]
@@ -1237,14 +1266,13 @@
     "kind": "arcanum",
     "slug": "lasting-element",
     "math": "in-math",
-    "note": "Statuses last 20 / 25 % longer.",
+    "note": "Statuses last 20 / 25 / 30 % longer.",
     "effects": [
       {
         "type": "statusDuration",
-        "value": [
-          0.2,
-          0.25
-        ],
+        "value": {
+          "game": "arcanum.lasting-element.statusDuration"
+        },
         "line": "Elemental status effect duration"
       }
     ]
@@ -1253,14 +1281,13 @@
     "kind": "arcanum",
     "slug": "necrosis",
     "math": "in-math",
-    "note": "+20 / 30 % Decay tick damage.",
+    "note": "+20 / 30 / 40 % Decay tick damage.",
     "effects": [
       {
         "type": "decayTick",
-        "value": [
-          0.2,
-          0.3
-        ],
+        "value": {
+          "game": "arcanum.necrosis.decayTick"
+        },
         "line": "Tick damage"
       }
     ]
@@ -1269,14 +1296,14 @@
     "kind": "arcanum",
     "slug": "pagophobia",
     "math": "in-math",
-    "note": "+20 % damage to frozen enemies.",
+    "note": "+20 / 30 / 40 % damage to frozen enemies.",
     "effects": [
       {
         "type": "damage",
         "category": "frozen",
-        "value": [
-          0.2
-        ],
+        "value": {
+          "game": "arcanum.pagophobia.damage"
+        },
         "line": "Weapon damage to frozen enemies"
       }
     ]
@@ -1290,11 +1317,9 @@
       {
         "type": "damage",
         "category": "weapon",
-        "value": [
-          0.3,
-          0.4,
-          0.5
-        ],
+        "value": {
+          "game": "arcanum.power-drain.damage"
+        },
         "uptime": "rare"
       }
     ]
@@ -1303,15 +1328,14 @@
     "kind": "arcanum",
     "slug": "pyrolysis",
     "math": "partial",
-    "note": "+15 / 25 % damage to burning enemies; the healing when Burn ends is not counted.",
+    "note": "+15 / 25 / 25 % damage to burning enemies; the healing when Burn ends is not counted.",
     "effects": [
       {
         "type": "damage",
         "category": "burning",
-        "value": [
-          0.15,
-          0.25
-        ],
+        "value": {
+          "game": "arcanum.pyrolysis.damage"
+        },
         "line": "Damage to burning enemies"
       }
     ]
@@ -1320,14 +1344,14 @@
     "kind": "arcanum",
     "slug": "range-sacrifice",
     "math": "in-math",
-    "note": "+20 % weapon damage; the range cost is not counted.",
+    "note": "+20 / 25 / 30 % weapon damage; the range cost is not counted.",
     "effects": [
       {
         "type": "damage",
         "category": "weapon",
-        "value": [
-          0.2
-        ],
+        "value": {
+          "game": "arcanum.range-sacrifice.damage"
+        },
         "line": "Weapon damage"
       }
     ]
@@ -1336,14 +1360,14 @@
     "kind": "arcanum",
     "slug": "reload-slide",
     "math": "partial",
-    "note": "+20 % damage during a slide (uptime rare).",
+    "note": "+20 / 30 / 30 % damage during a slide (uptime rare).",
     "effects": [
       {
         "type": "damage",
         "category": "weapon",
-        "value": [
-          0.2
-        ],
+        "value": {
+          "game": "arcanum.reload-slide.damage"
+        },
         "uptime": "rare",
         "line": "Weapon damage"
       }
@@ -1353,14 +1377,14 @@
     "kind": "arcanum",
     "slug": "revenge",
     "math": "partial",
-    "note": "+25 % damage for 3 s after taking damage (uptime low).",
+    "note": "+25 / 35 / 40 % damage for 3 s after taking damage (uptime low).",
     "effects": [
       {
         "type": "damage",
         "category": "weapon",
-        "value": [
-          0.25
-        ],
+        "value": {
+          "game": "arcanum.revenge.damage"
+        },
         "uptime": "low",
         "line": "Weapon damage"
       }

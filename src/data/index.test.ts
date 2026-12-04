@@ -112,7 +112,7 @@ describe("effect hooks", () => {
   it("match the wiki lines they cite", () => {
     for (const e of gameData.effects)
       for (const fx of e.effects) {
-        if (!fx.line || !("value" in fx)) continue;
+        if (!fx.line || !("value" in fx) || fx.gameFields?.value) continue;
         const line = lineOf(e, fx.line);
         expect(line, `${e.slug}: ${fx.line}`).toBeDefined();
         const wiki = line!.values.map((x) => x / 100);
@@ -127,18 +127,38 @@ describe("effect hooks", () => {
     expect(get("bead", "bead-of-cain")?.effects[0]).toMatchObject({ category: "powerful", value: { attribute: "Faith", base: 0.1, perPoint: 0.0015, max: 0.25 } });
     expect(get("bead", "blessed-fire-bead")?.effects[0]).toMatchObject({ status: "burn", affectedByBeads: false, uptime: { on: "blessed", seconds: 3 } });
     expect(get("spell", "burning-stake")?.effects.map((x) => "magnitude" in x && x.magnitude)).toEqual([0.25, 0.3125, 0.375]);
+    expect(get("spell", "burning-stake")?.effects.map((x) => [x.minMysterium, x.maxMysterium])).toEqual([[0, 0], [1, 1], [2, 3]]);
+    expect(get("spell", "stormball")?.effects.map((x) => "chain" in x && [x.chain, x.minMysterium, x.maxMysterium])).toEqual([[0.225, 0, 0], [0.3, 1, 1], [0.375, 2, 3]]);
+    expect(get("magicalItem", "dynamo-ring")?.effects[0]).toMatchObject({ chain: 0.18, gameFields: { chain: "item.dynamo-ring.shockChain" } });
     expect(get("weapon", "koschei")?.effects).toMatchObject([{ tick: 5, minMysterium: 1, maxMysterium: 2 }, { tick: 7, minMysterium: 3 }]);
     expect(get("bead", "demonic-ammo-bead")).toMatchObject({ math: "not-in-math", effects: [] });
   });
   it("holds the planned arcana hooks", () => {
     const get = (slug: string) => gameData.effects.find((e) => e.kind === "arcanum" && e.slug === slug);
-    expect(get("firepower-boost")?.effects[0]).toMatchObject({ type: "damage", category: "weapon", value: [0.1, 0.13, 0.15] });
+    expect(get("firepower-boost")?.effects[0]).toMatchObject({ type: "damage", category: "weapon", value: [0.1, 0.13, 0.15], gameFields: { value: "arcanum.firepower-boost.damage" } });
     expect(get("critical-burn")?.effects).toEqual([expect.objectContaining({ type: "critOnStatus", status: "burn" })]);
-    expect(get("fire-rate-boost")?.effects[0]).toMatchObject({ type: "rateOfFire", value: [0.2], appliesTo: "nonAutomatic" });
+    expect(get("fire-rate-boost")?.effects[0]).toMatchObject({ type: "rateOfFire", value: [0.2, 0.25, 0.3], appliesTo: "nonAutomatic" });
+    expect(get("anti-element")?.effects[0]).toMatchObject({ value: [0.1, 0.15, 0.2] });
+    expect(get("cleansing-fire")?.effects[0]).toMatchObject({ value: [0.5, 0.75, 1] });
     expect(get("dulled-demonic")?.effects[0]).toMatchObject({ type: "damage", value: -0.5, appliesTo: "demonic" });
     expect(get("silent-secondary")?.effects[0]).toMatchObject({ type: "disableSlot", slot: "backup" });
     expect(get("putrefaction")).toMatchObject({ math: "not-in-math", effects: [] });
     expect(gameData.effects.filter((e) => e.kind === "arcanum")).toHaveLength(57);
+  });
+});
+
+describe("game-sourced hooks", () => {
+  it("show the game values in their notes", () => {
+    const fmt = (v: number) => String(+Math.abs(v * 100).toFixed(2));
+    for (const e of gameData.effects)
+      for (const fx of e.effects) {
+        if (!fx.gameFields) continue;
+        for (const path of Object.keys(fx.gameFields)) {
+          const raw = (fx as Record<string, unknown>)[path];
+          for (const v of Array.isArray(raw) ? raw : [raw])
+            if (typeof v === "number" && v !== 0) expect(e.note, `${e.slug}: ${path}`).toContain(fmt(v));
+        }
+      }
   });
 });
 
