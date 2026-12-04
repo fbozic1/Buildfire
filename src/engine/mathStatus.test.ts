@@ -1,0 +1,21 @@
+import { describe, expect, it } from "vitest";
+import { gameData } from "../data";
+import { isApproximate, itemMathNote, itemMathStatus } from "./mathStatus";
+
+describe("math labels", () => {
+  it("labels items", () => {
+    expect(itemMathStatus(gameData, "weapon", "koschei")).toBe("in-math");
+    expect(itemMathStatus(gameData, "bead", "ailment-power-bead-i")).toBe("in-math");
+    expect(itemMathStatus(gameData, "bead", "bead-of-barachiel")).toBe("partial");
+    expect(itemMathStatus(gameData, "bead", "sprint-bead")).toBe("not-in-math");
+    expect(itemMathStatus(gameData, "arcanum", "putrefaction")).toBe("not-in-math");
+    expect(itemMathNote(gameData, "arcanum", "putrefaction")).toMatch(/max health/);
+    expect(itemMathNote(gameData, "bead", "sprint-bead")).toBeNull();
+    expect(itemMathStatus(gameData, "melee", "katar")).toBe("not-in-math");
+  });
+  it("marks approximate weapons", () => {
+    const approx = (slug: string) => isApproximate(gameData, gameData.weapons.find((w) => w.slug === slug)!);
+    expect(["koschei", "martyr", "falling-star", "tempest", "judgment", "all-seeing-eye"].map(approx))
+      .toEqual([true, true, true, false, false, false]);
+  });
+});

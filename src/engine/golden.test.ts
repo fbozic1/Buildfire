@@ -4,7 +4,9 @@ import type { EffectInput } from "../data/schema";
 import type { ActiveEffect } from "./resolve";
 import { ailmentPower, chainShare, computeStatuses, decayTickDamage } from "./status";
 import { bossTarget } from "./target";
-import { activeEffect, tracker } from "./test-helpers";
+import { DEFAULT_SCENARIO } from "./defaults";
+import { evaluateBuild } from "./evaluate";
+import { activeEffect, buildWith, tracker } from "./test-helpers";
 
 // Golden values from https://witchfire.wiki.gg/wiki/Elements (spec ยง9).
 const beadFx = (slug: string) =>
@@ -33,4 +35,22 @@ describe("wiki golden values", () => {
     expect(chainShare(fatum, 1, undefined, gameData.elements)).toBe(0.75);
     expect(chainShare(fatum, 2, undefined, gameData.elements) - 0.75).toBe(0.375);
   });
+});
+
+// Hand-computed with the neutral build: Crowd, w = 0.4, Blessed Aim 0, Mysterium 0 (spec ง9).
+const solo = (slug: string, slot: "main" | "demonic" = "main") => {
+  const weapons = slot === "main" ? { main: { slug, mysterium: 0 as const }, backup: null, demonic: null } : { main: null, backup: null, demonic: slug };
+  return evaluateBuild(buildWith({ weapons }), DEFAULT_SCENARIO, gameData)[slot]!;
+};
+describe("hand-computed DPS", () => {
+  it("All-Seeing Eye (bolt action)", () => {
+    const r = solo("all-seeing-eye");
+    expect(r.hit.expected).toBeCloseTo(38 * (0.6 + 0.4 * 1.34), 9);
+    expect(r.burstDps).toBeCloseTo(38 * 1.136 * 1, 9);
+    expect(r.sustainedDps).toBeCloseTo((6 * 38 * 1.136) / (6 / 1 + 4), 9);
+  });
+  it("Angelus (auto rifle)", () => expect(solo("angelus").sustainedDps).toBeCloseTo((70 * 13 * 1.072) / (70 / 8.3 + 4), 9));
+  it("Echo (shotgun, shell reload)", () => expect(solo("echo").sustainedDps).toBeCloseTo((6 * 95 * 1.04) / (6 / 1.7 + 0.6 * 6), 9));
+  it("Vulture per full load", () => expect(solo("vulture", "demonic").ammoEconomy).toBeCloseTo((5 + 10) * 200 * 1.2, 9));
+  it("Tempest uses its override damage", () => expect(solo("tempest", "demonic").ammoEconomy).toBeCloseTo((40 + 120) * 19.175 * 1.12, 9));
 });

@@ -1,0 +1,68 @@
+import { describe, expect, it } from "vitest";
+import { gameData } from "../data";
+import { DEFAULT_ATTRIBUTES, DEFAULT_SCENARIO } from "./defaults";
+import { evaluateBuild, neutralSustainedDps } from "./evaluate";
+import { buildWith, scenarioWith } from "./test-helpers";
+
+const pick = (slug: string) => ({ slug, mysterium: 0 as const });
+describe("evaluateBuild", () => {
+  const cainBuild = buildWith({ gnosis: 1, beads: ["bead-of-cain"], attributes: { ...DEFAULT_ATTRIBUTES, Faith: 100 },
+    weapons: { main: pick("angelus"), backup: pick("midas"), demonic: "vulture" } });
+  it("measures Main on the chosen target and Backup on the other one", () => {
+    const crowd = evaluateBuild(cainBuild, DEFAULT_SCENARIO, gameData);
+    expect([crowd.main!.target, crowd.backup!.target, crowd.demonic!.target]).toEqual(["crowd", "boss", "crowd"]);
+    expect([crowd.main!.hit.bonusFactor, crowd.backup!.hit.bonusFactor]).toEqual([1, 1.25]);
+    const boss = evaluateBuild(cainBuild, scenarioWith({ target: "boss" }), gameData);
+    expect([boss.main!.hit.bonusFactor, boss.backup!.hit.bonusFactor]).toEqual([1.25, 1]);
+    const widow = evaluateBuild(cainBuild, scenarioWith({ target: "enemy", enemy: "widow" }), gameData);
+    expect([widow.main!.target, widow.backup!.target]).toEqual(["widow", "widow"]);
+    expect(widow.main!.hit.resistanceFactor).toBeCloseTo(0.45, 12);
+  });
+  it("gives time to kill for the reference enemies", () =>
+    expect(evaluateBuild(cainBuild, DEFAULT_SCENARIO, gameData).main!.ttk.map((t) => t.enemy)).toEqual(["swordsman", "grenadier", "galley-slave"]));
+  it("survives a messy build", () => {
+    const r = evaluateBuild(buildWith({
+      weapons: { main: pick("vulture"), backup: pick("echo"), demonic: "no-such-demonic" },
+      beads: ["no-such-bead", "health-bead-i", "health-bead-ii"], arcana: [{ slug: "accelerant", tier: -2 }],
+    }), scenarioWith({ target: "enemy", enemy: "no-such-enemy", variant: "ascended" }), gameData);
+    expect(r.warnings).toEqual([
+      { code: "wrongSlot", slug: "vulture" }, { code: "unknownItem", slug: "no-such-demonic" }, { code: "unknownItem", slug: "no-such-bead" },
+      { code: "beadRequirementsUnmet", slug: "health-bead-ii" }, { code: "tierClamped", slug: "accelerant" },
+      { code: "unknownItem", slug: "no-such-enemy" },
+    ]);
+    expect([r.main, r.demonic]).toEqual([null, null]);
+    expect(r.backup!.target).toBe("boss");
+    expect(Number.isFinite(r.backup!.sustainedDps)).toBe(true);
+  });
+  it("returns zero damage and no time to kill when no hit can count", () => {
+    const r = evaluateBuild(buildWith({ weapons: { main: pick("angelus"), backup: null, demonic: null } }),
+      scenarioWith({ torment: "iv", overrides: { "A-WEAKSPOT": 0 } }), gameData).main!;
+    expect([r.burstDps, r.sustainedDps, r.ammoEconomy]).toEqual([0, 0, 0]);
+    expect(r.ttk.every((t) => t.shots === null && t.seconds === null)).toBe(true);
+  });
+  it("zeroes a silenced Backup weapon", () => {
+    const r = evaluateBuild(buildWith({ weapons: { main: pick("angelus"), backup: pick("midas"), demonic: null },
+      arcana: [{ slug: "silent-secondary", tier: 0 }] }), DEFAULT_SCENARIO, gameData);
+    expect(r.backup).toMatchObject({ disabled: true, sustainedDps: 0, burstDps: 0 });
+  });
+  it("is deterministic", () => {
+    const a = evaluateBuild(cainBuild, scenarioWith({ torment: "vii" }), gameData);
+    expect(evaluateBuild(cainBuild, scenarioWith({ torment: "vii" }), gameData)).toEqual(a);
+  });
+  it("lists the assumptions it used", () => {
+    const ids = evaluateBuild(cainBuild, DEFAULT_SCENARIO, gameData).assumptionsUsed.map((u) => u.id);
+    expect(ids).toEqual([...new Set(ids)].sort());
+    expect(ids).toEqual(expect.arrayContaining(["A-CROWD", "A-ROSARY-SLOTS", "A-TTK", "A-WEAKSPOT"]));
+    expect(ids).not.toContain("A-UPTO");
+    expect(evaluateBuild(cainBuild, scenarioWith({ ignoreAttributes: true }), gameData).assumptionsUsed.map((u) => u.id)).toContain("A-UPTO");
+  });
+  it("flags ammo for Torment VII", () => {
+    expect(evaluateBuild(cainBuild, scenarioWith({ torment: "vii" }), gameData).ammoRelevant).toBe(true);
+    expect(evaluateBuild(cainBuild, DEFAULT_SCENARIO, gameData).ammoRelevant).toBe(false);
+  });
+  it("gives the neutral DPS for the Library", () => {
+    expect(neutralSustainedDps(gameData, "all-seeing-eye")).toBeCloseTo((6 * 38 * 1.136) / 10, 9);
+    expect(neutralSustainedDps(gameData, "vulture")).toBeGreaterThan(0);
+    expect(neutralSustainedDps(gameData, "no-such-gun")).toBeNull();
+  });
+});
