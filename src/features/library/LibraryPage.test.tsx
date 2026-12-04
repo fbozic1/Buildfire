@@ -72,8 +72,8 @@ describe("LibraryPage", () => {
   it("shows the math label on item cards", () => {
     renderAt("/library/beads");
     const card = (name: string) => screen.getByRole("article", { name });
-    expect(within(card("Ailment Power Bead I")).getByText(/Burn, Decay and Shock chains ×1\.25\./)).toHaveTextContent("In math: Burn, Decay and Shock chains ×1.25.");
-    expect(card("Bead of Barachiel")).toHaveTextContent("Partly in math: +25 % weapon damage after ammo pickups");
+    expect(within(card("Ailment Power Bead I")).getByText(/Burn, Decay and Shock chains ×1\.25\./)).toHaveTextContent("In math (game files): Burn, Decay and Shock chains ×1.25.");
+    expect(card("Bead of Barachiel")).toHaveTextContent("Partly in math (game files): +25 % weapon damage after ammo pickups");
     expect(card("Sprint Bead")).toHaveTextContent("Not in math");
   });
   it("leaves the math label off enemy cards and hides an empty damage value", () => {
@@ -93,6 +93,32 @@ describe("LibraryPage", () => {
     await user.click(screen.getByRole("button", { name: /DPS/ }));
     const values = bodyRows().map((r) => Number(within(r).getAllByRole("cell").at(-1)!.textContent!.replace(/[^\d.]/g, "")));
     expect(values).toEqual([...values].sort((a, b) => b - a));
+  });
+  it("shows game-file numbers and marks a value that differs from the wiki", () => {
+    renderAt("/library/weapons");
+    const cells = (name: string) => within(bodyRows().find((r) => within(r).queryByRole("link", { name }))!).getAllByRole("cell");
+    const rate = cells("Hangfire")[6]!;
+    expect(rate).toHaveTextContent("1.82");
+    const mark = rate.querySelector("sup")!;
+    expect(mark).toHaveTextContent("*");
+    expect(mark).toHaveAttribute("title", "Wiki: 2.2");
+    expect(rate).toHaveTextContent("differs from the wiki, which lists 2.2");
+    expect(cells("All-Seeing Eye")[2]).toHaveTextContent("full damage to 17 m");
+    expect(screen.getByText(/Values from the game's files at Mysterium 0/)).toBeInTheDocument();
+  });
+  it("shows weak spots and Powerful on enemy cards", () => {
+    renderAt("/library/enemies");
+    const card = (name: string) => screen.getByRole("article", { name });
+    expect(card("Husk")).toHaveTextContent("Weak spot: Head ×1.2");
+    expect(card("Executioner")).toHaveTextContent("Weak spot: Head, no bonus");
+    expect(card("Anointer")).toHaveTextContent("Powerful");
+    expect(card("Husk")).not.toHaveTextContent("Powerful");
+    expect(card("Holy Sister")).toHaveTextContent("Weak spots: Head ×1.5 · Tail ×2");
+    expect(card("Anointer")).toHaveTextContent("Weak spot: Head ×");
+  });
+  it("says (game files) when a hook takes values from the game", () => {
+    renderAt("/library/arcana");
+    expect(screen.getByRole("article", { name: "Firepower Boost" })).toHaveTextContent("In math (game files)");
   });
   it("counts the shown items", async () => {
     renderAt("/library/weapons");

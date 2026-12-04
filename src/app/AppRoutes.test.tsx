@@ -17,7 +17,7 @@ describe("AppRoutes", () => {
     for (const name of ["Planner", "Torments", "Library"]) {
       expect(within(nav).getByRole("link", { name })).toBeInTheDocument();
     }
-    expect(screen.getByText("game v0.9.6 · wiki data")).toBeInTheDocument();
+    expect(screen.getByText("game v0.9.6 · wiki + game files")).toBeInTheDocument();
   });
   it.each([["/", "Planner"], ["/planner", "Planner"], ["/torments", "Torments"], ["/math", "How it's calculated"]])(
     "renders placeholder at %s", (path, title) => {
@@ -38,5 +38,6 @@ describe("AppRoutes", () => {
     expect(screen.getByText("Fan-made, not affiliated with The Astronauts.")).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Witchfire Wiki" })).toHaveAttribute("href", "https://witchfire.wiki.gg");
     expect(screen.getByRole("link", { name: "CC BY-SA 4.0" })).toHaveAttribute("href", "https://creativecommons.org/licenses/by-sa/4.0/");
+    expect(screen.getByText(/and numbers from the game's files\./)).toBeInTheDocument();
   });
 });

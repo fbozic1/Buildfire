@@ -7,7 +7,7 @@ export function Footer() {
       <p>Fan-made, not affiliated with The Astronauts.</p>
       <p>
         Game data: <a href="https://witchfire.wiki.gg">Witchfire Wiki</a> (
-        <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>)
+        <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>) and numbers from the game's files.
       </p>
       <p>
         <Link to="/math">How it's calculated</Link>

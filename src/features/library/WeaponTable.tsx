@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import { Link } from "react-router";
 import { gameData } from "../../data";
 import type { Weapon } from "../../data/schema";
-import { isApproximate, neutralSustainedDps } from "../../engine";
+import { STANDARD_WEAK_SPOT, isApproximate, neutralSustainedDps, neutralWeaponStats, sectionMultiplier } from "../../engine";
 import { ElementList } from "./ItemCard";
 import { sortWeapons, type WeaponSortKey } from "./search";
 import styles from "./LibraryPage.module.css";
@@ -25,13 +25,44 @@ const COLUMNS: readonly Column[] = [
   { label: "DPS", sortKey: "dps", numeric: true },
 ];
 
+/** Up to 2 decimals, no trailing zeros. */
+const trim2 = (n: number) => String(Number(n.toFixed(2)));
+const round1 = (n: number) => Math.round(n * 10) / 10;
+
+/** The number, with a mark when the game's value differs from the wiki's. */
+function Value({ text, differs, wiki }: { text: string; differs: boolean; wiki: number }) {
+  return (
+    <>
+      {text}
+      {differs && (
+        <>
+          <sup className={styles.sourceMark} title={`Wiki: ${wiki}`} aria-hidden="true">*</sup>
+          <span className={styles.visuallyHidden}>, differs from the wiki, which lists {wiki}</span>
+        </>
+      )}
+    </>
+  );
+}
+
 export function WeaponTable({ weapons }: { weapons: readonly Weapon[] }) {
   const [sort, setSort] = useState<{ key: WeaponSortKey; dir: "asc" | "desc" }>({ key: "name", dir: "asc" });
   const dps = useMemo(
     () => new Map(weapons.flatMap((w) => { const v = neutralSustainedDps(gameData, w.slug); return v === null ? [] : [[w.slug, v] as const]; })),
     [weapons],
   );
-  const rows = sortWeapons(weapons, sort.key, sort.dir, dps);
+  const game = useMemo(
+    () =>
+      new Map(
+        weapons.flatMap((w) => {
+          const st = neutralWeaponStats(gameData, w.slug);
+          if (!st) return [];
+          const crit = st.noCrit ? 100 : Math.round(100 * sectionMultiplier(STANDARD_WEAK_SPOT, st.csm));
+          return [[w.slug, { damage: st.damage, critDamagePct: crit, rateOfFire: st.rateOfFire, reloadSpeed: st.reloadSeconds, magSize: st.clipSize, ammoReserves: st.reserves }] as const];
+        }),
+      ),
+    [weapons],
+  );
+  const rows = sortWeapons(weapons, sort.key, sort.dir, dps, game);
   const toggle = (key: WeaponSortKey) =>
     setSort((s) => (s.key === key ? { key, dir: s.dir === "asc" ? "desc" : "asc" } : { key, dir: "asc" }));
 
@@ -75,14 +106,40 @@ export function WeaponTable({ weapons }: { weapons: readonly Weapon[] }) {
                   {w.weaponType}
                   {w.fireMode && <span className={styles.subLine}>{w.fireMode}</span>}
                 </td>
-                <td>{w.range}</td>
+                <td>
+                  {w.range}
+                  {game.has(w.slug) && (
+                    <span className={styles.subLine}>
+                      full damage to <span className="num">{trim2(round1(neutralWeaponStats(gameData, w.slug)!.rangeM.hip * 10) / 10)}</span> m
+                    </span>
+                  )}
+                </td>
                 <td><ElementList elements={w.elements} /></td>
-                <td className={`num ${styles.numCell}`}>{w.damage}</td>
-                <td className={`num ${styles.numCell}`}>{w.critDamagePct}</td>
-                <td className={`num ${styles.numCell}`}>{w.rateOfFire}</td>
-                <td className={`num ${styles.numCell}`}>{w.reloadSpeed}</td>
-                <td className={`num ${styles.numCell}`}>{w.magSize}</td>
-                <td className={`num ${styles.numCell}`}>{w.ammoReserves}</td>
+                {(() => {
+                  const g = game.get(w.slug);
+                  const cell = (text: string, differs: boolean, wiki: number) => (
+                    <td className={`num ${styles.numCell}`}><Value text={text} differs={differs} wiki={wiki} /></td>
+                  );
+                  if (!g) {
+                    return (
+                      <>
+                        {cell(String(w.damage), false, w.damage)}{cell(String(w.critDamagePct), false, w.critDamagePct)}
+                        {cell(String(w.rateOfFire), false, w.rateOfFire)}{cell(String(w.reloadSpeed), false, w.reloadSpeed)}
+                        {cell(String(w.magSize), false, w.magSize)}{cell(String(w.ammoReserves), false, w.ammoReserves)}
+                      </>
+                    );
+                  }
+                  return (
+                    <>
+                      {cell(String(g.damage), g.damage !== w.damage, w.damage)}
+                      {cell(String(g.critDamagePct), g.critDamagePct !== w.critDamagePct, w.critDamagePct)}
+                      {cell(trim2(g.rateOfFire), round1(g.rateOfFire) !== w.rateOfFire, w.rateOfFire)}
+                      {cell(g.reloadSpeed.toFixed(2), round1(g.reloadSpeed) !== w.reloadSpeed, w.reloadSpeed)}
+                      {cell(String(g.magSize), g.magSize !== w.magSize, w.magSize)}
+                      {cell(String(g.ammoReserves), g.ammoReserves !== w.ammoReserves, w.ammoReserves)}
+                    </>
+                  );
+                })()}
                 <td className={`num ${styles.numCell}`}>
                   {dps.has(w.slug) ? (
                     <>
@@ -102,10 +159,10 @@ export function WeaponTable({ weapons }: { weapons: readonly Weapon[] }) {
           </tbody>
         </table>
       </div>
-      <p className={styles.note}>Values as listed on the Witchfire Wiki.</p>
+      <p className={styles.note}>Values from the game's files at Mysterium 0; * marks a value that differs from the wiki.</p>
       <p className={styles.note}>
-        DPS: sustained damage per second with no beads, spells, items or Mysteria, 40 % weak spot hits, against a Crowd. ≈ marks an
-        approximate fire mode. <Link to="/math">How it's calculated</Link>
+        DPS: sustained damage per second at Mysterium 0 with no beads, spells or items, attributes at 0 and 40 % weak spot hits,
+        against a Crowd within each weapon's full-damage range. ≈ marks an approximate fire mode. <Link to="/math">How it's calculated</Link>
       </p>
     </>
   );

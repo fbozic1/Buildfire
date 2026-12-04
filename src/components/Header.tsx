@@ -23,7 +23,7 @@ export function Header() {
           </NavLink>
         ))}
       </nav>
-      <span className={styles.version}>game v{CURRENT_GAME_VERSION} · wiki data</span>
+      <span className={styles.version}>game v{CURRENT_GAME_VERSION} · wiki + game files</span>
     </header>
   );
 }

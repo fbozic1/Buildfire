@@ -1,6 +1,6 @@
 import { gameData } from "../../data";
-import { itemMathNote, itemMathStatus, type ItemKind } from "../../engine";
-import type { Arcanum, Bead, Element, Enemy, Incense, MagicalItem, MeleeWeapon, Prophecy, Resistances, Spell } from "../../data/schema";
+import { isPowerful, itemMathNote, itemMathSource, itemMathStatus, sectionMultiplier, type ItemKind } from "../../engine";
+import type { GameSection, Arcanum, Bead, Element, Enemy, Incense, MagicalItem, MeleeWeapon, Prophecy, Resistances, Spell } from "../../data/schema";
 import styles from "./LibraryPage.module.css";
 
 /** Omen effects by omen name, shown on the prophecy cards. */
@@ -20,6 +20,26 @@ export function ElementList({ elements }: { elements: readonly Element[] }) {
       ))}
     </>
   );
+}
+
+const capitalize = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+const trimNum = (n: number) => String(Number(n.toFixed(2)));
+
+/** The weak-spot line and the notes derived from an enemy's sections. */
+function weakSpotLines(sections: readonly GameSection[]): string[] {
+  const crits = sections.flatMap((s) => (s.critical ? [{ name: capitalize(s.name), c: s.critical }] : []));
+  const lines: string[] = [];
+  const bonus = crits.filter((x) => x.c.crit > 1);
+  if (bonus.length > 0) {
+    const text = bonus.map((x) => `${x.name} ×${trimNum(sectionMultiplier(x.c, 1))}`).join(" · ");
+    lines.push(`${bonus.length > 1 ? "Weak spots" : "Weak spot"}: ${text}`);
+  } else if (crits.length > 0) {
+    lines.push(`Weak spot: ${crits.map((x) => x.name).join(", ")}, no bonus`);
+  }
+  if (crits.some((x) => !x.c.enabled)) lines.push("The weak spot changes during the fight.");
+  if (sections.some((s) => s.critical && s.hitPoints > 0)) lines.push("Breakable weak spots stop counting once broken.");
+  if (sections.some((s) => s.blocksDamage)) lines.push("A shield or shell blocks hits.");
+  return lines;
 }
 
 export type CardProps =
@@ -138,6 +158,7 @@ function MathLine({ kind, slug }: { kind: ItemKind; slug: string }) {
   return (
     <p className={styles.mathLine}>
       <span className={styles.mathLabel}>{MATH_LABELS[itemMathStatus(gameData, kind, slug)]}</span>
+      {itemMathSource(gameData, kind, slug) === "game" && " (game files)"}
       {note && `: ${note}`}
     </p>
   );
@@ -150,6 +171,7 @@ export function ItemCard(props: CardProps) {
   const elements = elementsOf(props);
   const mathKind = MATH_KIND[category];
   const lines = [...textLines(item.description), ...details(props)];
+  const game = category === "enemies" ? gameData.game.enemies.find((e) => e.slug === item.slug) : undefined;
   return (
     <article className={styles.card} aria-labelledby={titleId}>
       <h2 id={titleId} className={styles.cardTitle}>{item.name}</h2>
@@ -162,6 +184,8 @@ export function ItemCard(props: CardProps) {
       {lines.map((line, i) => (
         <p key={i} className={styles.cardLine}>{line}</p>
       ))}
+      {game && isPowerful(game.type) && <p className={`label ${styles.powerful}`}>Powerful</p>}
+      {game && weakSpotLines(game.sections).map((line) => <p key={line} className={styles.cardLine}>{line}</p>)}
       {mathKind && <MathLine kind={mathKind} slug={item.slug} />}
       <a className={styles.wikiLink} href={item.wikiUrl} target="_blank" rel="noreferrer noopener">Wiki ↗</a>
     </article>

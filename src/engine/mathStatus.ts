@@ -17,6 +17,13 @@ export function itemMathNote(data: GameData, kind: ItemKind, slug: string): stri
   return indexData(data).effects.get(`${kind}:${slug}`)?.note ?? null;
 }
 
+/** "game" when any effect of the hook takes a value from the game's files. */
+export function itemMathSource(data: GameData, kind: ItemKind, slug: string): "game" | "wiki" | null {
+  const entry = indexData(data).effects.get(`${kind}:${slug}`);
+  if (!entry) return null;
+  return entry.effects.some((fx) => fx.gameFields !== undefined) ? "game" : "wiki";
+}
+
 export function isApproximate(data: GameData, weapon: Weapon): boolean {
   const override = indexData(data).overrides.get(weapon.slug);
   if (override) return override.approximate;

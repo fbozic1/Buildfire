@@ -37,7 +37,7 @@ export function weakSpotOf(sections: readonly GameSection[]): WeakSpot {
 }
 
 // A-POWERFUL: Miniboss, Boss and Whispered enemies are powerful; variants do not change that.
-const isPowerful = (type: EnemyType) => type === "Miniboss" || type === "Boss" || type === "Whispered";
+export const isPowerful = (type: EnemyType) => type === "Miniboss" || type === "Boss" || type === "Whispered";
 
 const durationRowOf = (type: EnemyType): Target["durationRow"] =>
   type === "Minor" ? "normal" : type === "Major" ? "major" : "boss";

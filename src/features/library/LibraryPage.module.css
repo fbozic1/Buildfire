@@ -241,3 +241,14 @@
 .dotAir {
   background: var(--el-air);
 }
+
+.sourceMark {
+  color: var(--gold);
+  margin-left: 1px;
+  line-height: 0;
+}
+
+.powerful {
+  margin: 0;
+  color: var(--gold);
+}

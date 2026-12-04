@@ -40,6 +40,8 @@ export function sortWeapons(
   key: WeaponSortKey,
   dir: "asc" | "desc",
   dps: ReadonlyMap<string, number> = new Map(),
+  /** Game-file numbers by slug; they replace the wiki numbers when sorting. */
+  game: ReadonlyMap<string, Partial<Record<Exclude<WeaponSortKey, "name" | "dps">, number>>> = new Map(),
 ): Weapon[] {
   const sign = dir === "asc" ? 1 : -1;
   return [...weapons].sort((a, b) => {
@@ -48,7 +50,7 @@ export function sortWeapons(
         ? nameCollator.compare(a.name, b.name)
         : key === "dps"
           ? (dps.get(a.slug) ?? 0) - (dps.get(b.slug) ?? 0)
-          : a[key] - b[key];
+          : (game.get(a.slug)?.[key] ?? a[key]) - (game.get(b.slug)?.[key] ?? b[key]);
     return byKey !== 0 ? sign * byKey : nameCollator.compare(a.name, b.name);
   });
 }
