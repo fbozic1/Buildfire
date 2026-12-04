@@ -3,6 +3,7 @@ import { EffectSchema, type EffectInput, type Weapon } from "../data/schema";
 import { AssumptionTracker } from "./assumptions";
 import { emptyBuild, DEFAULT_SCENARIO } from "./defaults";
 import type { ActiveEffect } from "./resolve";
+import type { StatusState } from "./status";
 import type { Build, Role, Scenario } from "./types";
 
 export function testWeapon(over: Partial<Weapon> = {}): Weapon {
@@ -25,3 +26,8 @@ export function activeEffect(effect: EffectInput, scope: "shared" | Role = "shar
 }
 
 export const tracker = (overrides: Readonly<Record<string, number>> = {}) => new AssumptionTracker(gameData.assumptions, overrides);
+
+const noLine = { uptime: 0, expected: 0, strongest: 0 };
+export const noStatuses = (): StatusState => ({
+  burn: { ...noLine }, freeze: { ...noLine }, shock: { ...noLine }, decay: { ...noLine }, stunUptime: 0, anyUptime: 0,
+});

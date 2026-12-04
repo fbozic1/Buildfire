@@ -1,0 +1,154 @@
+import type { Elements, StatusKey, TormentModifierKey } from "../data/schema";
+import { classUptime, type AssumptionTracker } from "./assumptions";
+import type { ActiveEffect } from "./resolve";
+import type { Target } from "./target";
+
+export type StatusLine = { uptime: number; expected: number; strongest: number };
+export type StatusState = {
+  burn: StatusLine; freeze: StatusLine; shock: StatusLine; decay: StatusLine;
+  stunUptime: number; anyUptime: number;
+};
+export type StatusInput = {
+  effects: readonly ActiveEffect[];
+  target: Target;
+  critChance: number;
+  blessedChance: number;
+  rateOfFire: number;
+  tormentKeys: ReadonlySet<TormentModifierKey>;
+  elements: Elements;
+  track: AssumptionTracker;
+};
+
+// A-UPTIME: coverage model. A status lasting d times its base window covers 1 - (1 - u)^d of the time.
+export function coverage(u: number, d: number): number {
+  if (u <= 0 || d <= 0) return 0;
+  if (u >= 1) return 1;
+  return 1 - (1 - u) ** d;
+}
+
+// A-UPTIME: a trigger with chance p per shot, lasting `seconds`, is up unless every shot in the window misses.
+export function procUptime(p: number, seconds: number, rateOfFire: number): number {
+  return 1 - (1 - p) ** (seconds * rateOfFire);
+}
+
+// A-STATUS-IND: sources of one status are independent and the strongest active one applies
+// (https://witchfire.wiki.gg/wiki/Elements: a stronger Burn overwrites a weaker one).
+export function expectedStrongest(
+  sources: readonly { value: number; uptime: number }[],
+): { expected: number; uptime: number; strongest: number } {
+  const sorted = [...sources].sort((a, b) => b.value - a.value);
+  let expected = 0;
+  let none = 1;
+  for (const s of sorted) {
+    expected += s.uptime * none * s.value;
+    none *= 1 - s.uptime;
+  }
+  return { expected, uptime: sorted.length === 0 ? 0 : 1 - none, strongest: sorted[0]?.value ?? 0 };
+}
+
+const sumOf = (effects: readonly ActiveEffect[], type: ActiveEffect["effect"]["type"]) =>
+  effects.reduce((acc, e) => (e.effect.type === type ? acc + e.value : acc), 0);
+
+// https://witchfire.wiki.gg/wiki/Elements: Ailment Power beads add to a shared multiplier.
+export const ailmentPower = (effects: readonly ActiveEffect[]): number => 1 + sumOf(effects, "ailmentPower");
+
+// Status duration is additive (Acute Ailment Bead -70 %, patch 0.8.1) and shortened by the target's resistance.
+export const durationFactor = (effects: readonly ActiveEffect[], resistance: number | undefined): number =>
+  Math.max(0, 1 + sumOf(effects, "statusDuration")) * Math.max(0, 1 - (resistance ?? 0) / 100);
+
+const STATUSES: readonly StatusKey[] = ["burn", "freeze", "shock", "decay"];
+const POWER_KEY: Record<StatusKey, TormentModifierKey> = {
+  burn: "burnPowerUp", freeze: "freezePowerUp", shock: "shockPowerUp", decay: "decayPowerUp",
+};
+const UPTIME_ID: Record<StatusKey, string> = {
+  burn: "A-UPTIME-BURN", freeze: "A-UPTIME-FREEZE", shock: "A-UPTIME-SHOCK", decay: "A-UPTIME-DECAY",
+};
+
+export function computeStatuses(input: StatusInput): StatusState {
+  const { effects, target, elements, track } = input;
+  const ap = ailmentPower(effects);
+  const tickBonus = 1 + sumOf(effects, "decayTick");
+
+  const compute = (s: StatusKey): StatusLine => {
+    const own = effects.filter((e) => e.effect.type === "status" && e.effect.status === s);
+    const d = durationFactor(effects, target.resistances[s]);
+    const override = track.optional(UPTIME_ID[s]);
+    // A-T-POWER: Torments that greatly increase a status' power.
+    const power = input.tormentKeys.has(POWER_KEY[s]) && (own.length > 0 || override !== null) ? track.value("A-T-POWER") : 1;
+    const beads = (affected: boolean) => (affected ? ap : 1);
+
+    const sources = own.flatMap((e) => {
+      const f = e.effect;
+      if (f.type !== "status") return [];
+      let u0: number;
+      if (typeof f.uptime === "string") u0 = classUptime(f.uptime, track);
+      else {
+        track.use("A-UPTIME");
+        u0 = procUptime(f.uptime.on === "crit" ? input.critChance : input.blessedChance, f.uptime.seconds, input.rateOfFire);
+      }
+      let value: number;
+      if (s === "burn") value = (f.magnitude ?? elements.burn.magnitude) * beads(f.affectedByBeads) * power;
+      else if (s === "freeze") value = (f.magnitude ?? elements.freeze.damageTaken) * power;
+      else if (s === "shock") value = (f.chain ?? 0) * beads(f.affectedByBeads) * power;
+      else value = (f.tick ?? 0) * beads(f.affectedByBeads) * power * tickBonus;
+      return [{ value, uptime: coverage(u0, d) }];
+    });
+    const line = expectedStrongest(sources);
+    if (override === null) return line;
+
+    // A-UPTIME: a player override replaces the uptime; the strongest source (or the element default) sets the size.
+    let base = line.strongest;
+    if (sources.length === 0) {
+      if (s === "burn") base = elements.burn.magnitude * ap * power;
+      else if (s === "freeze") base = elements.freeze.damageTaken * power;
+      else base = 0;
+    }
+    return { uptime: override, expected: override * base, strongest: base };
+  };
+
+  const burn = compute("burn");
+  const freeze = compute("freeze");
+  const shock = compute("shock");
+  const decay = compute("decay");
+  const stunUptime = input.tormentKeys.has("noStun") ? 0 : track.value("A-UPTIME-STUN");
+  const lines = [burn, freeze, shock, decay];
+  const anyUptime = 1 - lines.reduce((acc, l) => acc * (1 - l.uptime), 1);
+  if (lines.filter((l) => l.uptime > 0).length + (stunUptime > 0 ? 1 : 0) >= 2) track.use("A-STATUS-IND");
+  return { burn, freeze, shock, decay, stunUptime, anyUptime };
+}
+
+// https://witchfire.wiki.gg/wiki/Elements: Burn and Freeze raise the damage taken; Shock makes Burn hit harder (x2.3).
+export function hitStatusFactor(s: StatusState, elements: Elements): number {
+  return (
+    (1 + s.burn.expected * (1 + (elements.combos.shockBurnWeapon - 1) * s.shock.uptime)) *
+    (1 + s.freeze.expected) *
+    (1 + s.stunUptime * elements.stun.damageTaken)
+  );
+}
+
+// https://witchfire.wiki.gg/wiki/Elements#Shock: chains bounce to other targets, each bounce weaker; Air resistance reduces them.
+export function chainShare(
+  s: StatusState, extraTargets: number, airResistance: number | undefined, elements: Elements,
+): number {
+  let sum = 0;
+  for (let k = 0; k < extraTargets; k++) sum += elements.shock.bounceFactor ** k;
+  return s.shock.expected * sum * Math.max(0, 1 - (airResistance ?? 0) / 100);
+}
+
+// https://witchfire.wiki.gg/wiki/Elements#Decay_and_Burn: Burn raises Decay damage; Earth resistance reduces it.
+export function decayTickDamage(s: StatusState, elements: Elements, earthResistance: number | undefined): number {
+  const { decayBurn } = elements.combos;
+  return (
+    s.decay.expected *
+    (1 + (decayBurn - 1) * s.burn.uptime + decayBurn * s.burn.expected) *
+    (1 + s.freeze.expected) *
+    (1 + s.stunUptime * elements.stun.damageTaken) *
+    Math.max(0, 1 - (earthResistance ?? 0) / 100)
+  );
+}
+
+// A-DECAY-TICK: Decay ticks several times per second.
+export function decayDps(s: StatusState, elements: Elements, earthResistance: number | undefined, track: AssumptionTracker): number {
+  if (!(s.decay.expected > 0)) return 0;
+  return decayTickDamage(s, elements, earthResistance) * track.value("A-DECAY-TICK");
+}
