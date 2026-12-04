@@ -1,0 +1,1155 @@
+[
+  {
+    "slug": "acute-ailment-bead",
+    "name": "Acute Ailment Bead",
+    "description": "Ailments have shorter duration but are more powerful",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Acute_Ailment_Bead",
+    "beadType": "Spell Bead",
+    "effects": [],
+    "requirements": [
+      {
+        "attribute": "Witchery",
+        "value": 30
+      }
+    ],
+    "scalesWith": null
+  },
+  {
+    "slug": "adrenaline-bead",
+    "name": "Adrenaline Bead",
+    "description": "Taking damage with empty Stamina fully restores it",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Adrenaline_Bead",
+    "beadType": "Ability Bead",
+    "effects": [],
+    "requirements": [
+      {
+        "attribute": "Flesh",
+        "value": 25
+      },
+      {
+        "attribute": "Blood",
+        "value": 20
+      }
+    ],
+    "scalesWith": null
+  },
+  {
+    "slug": "ailment-immunity-bead",
+    "name": "Ailment Immunity Bead",
+    "description": "Ailment Immunity",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Ailment_Immunity_Bead",
+    "beadType": "Stat Bead",
+    "effects": [],
+    "requirements": [
+      {
+        "attribute": "Flesh",
+        "value": 30
+      },
+      {
+        "attribute": "Witchery",
+        "value": 30
+      }
+    ],
+    "scalesWith": null
+  },
+  {
+    "slug": "ailment-power-bead-i",
+    "name": "Ailment Power Bead I",
+    "description": "Ailment Power: +25%",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Ailment_Power_Bead_I",
+    "beadType": "Spell Bead",
+    "effects": [
+      {
+        "label": "Ailment Power",
+        "upTo": false,
+        "values": [
+          25
+        ],
+        "unit": "%"
+      }
+    ],
+    "requirements": [
+      {
+        "attribute": "Witchery",
+        "value": 15
+      }
+    ],
+    "scalesWith": null
+  },
+  {
+    "slug": "ammo-preservation-bead",
+    "name": "Ammo Preservation Bead",
+    "description": "Firing occasionally doesn't consume ammo",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Ammo_Preservation_Bead",
+    "beadType": "Weapon Bead",
+    "effects": [],
+    "requirements": [
+      {
+        "attribute": "Arsenal",
+        "value": 15
+      },
+      {
+        "attribute": "Faith",
+        "value": 30
+      }
+    ],
+    "scalesWith": null
+  },
+  {
+    "slug": "ammo-reserves-bead-i",
+    "name": "Ammo Reserves Bead I",
+    "description": "Ammo Reserves: +20%",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Ammo_Reserves_Bead_I",
+    "beadType": "Stat Bead",
+    "effects": [
+      {
+        "label": "Ammo Reserves",
+        "upTo": false,
+        "values": [
+          20
+        ],
+        "unit": "%"
+      }
+    ],
+    "requirements": [
+      {
+        "attribute": "Arsenal",
+        "value": 20
+      }
+    ],
+    "scalesWith": null
+  },
+  {
+    "slug": "bead-of-barachiel",
+    "name": "Bead of Barachiel",
+    "description": "25% damage boost on ammo pickup: up to 9s\nAmmo from small ammo pickups: up to +30%\nThe bead's power grows with Arsenal",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Bead_of_Barachiel",
+    "beadType": "Fallen Preyer Bead",
+    "effects": [
+      {
+        "label": "25% damage boost on ammo pickup",
+        "upTo": true,
+        "values": [
+          9
+        ],
+        "unit": "s"
+      },
+      {
+        "label": "Ammo from small ammo pickups",
+        "upTo": true,
+        "values": [
+          30
+        ],
+        "unit": "%"
+      }
+    ],
+    "requirements": [],
+    "scalesWith": "Arsenal"
+  },
+  {
+    "slug": "bead-of-cain",
+    "name": "Bead of Cain",
+    "description": "Damage to powerful enemies: up to +25%\nDamage from powerful enemies: up to -30%\nThe bead's power grows with Faith",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Bead_of_Cain",
+    "beadType": "Fallen Preyer Bead",
+    "effects": [
+      {
+        "label": "Damage to powerful enemies",
+        "upTo": true,
+        "values": [
+          25
+        ],
+        "unit": "%"
+      },
+      {
+        "label": "Damage from powerful enemies",
+        "upTo": true,
+        "values": [
+          -30
+        ],
+        "unit": "%"
+      }
+    ],
+    "requirements": [],
+    "scalesWith": "Faith"
+  },
+  {
+    "slug": "bead-of-elias",
+    "name": "Bead of Elias",
+    "description": "Reduced damage from Madness: up to -70%\nMadness recovery delay: up to -75%\nThe bead's power grows with Mind",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Bead_of_Elias",
+    "beadType": "Fallen Preyer Bead",
+    "effects": [
+      {
+        "label": "Reduced damage from Madness",
+        "upTo": true,
+        "values": [
+          -70
+        ],
+        "unit": "%"
+      },
+      {
+        "label": "Madness recovery delay",
+        "upTo": true,
+        "values": [
+          -75
+        ],
+        "unit": "%"
+      }
+    ],
+    "requirements": [],
+    "scalesWith": "Mind"
+  },
+  {
+    "slug": "bead-of-goliath",
+    "name": "Bead of Goliath",
+    "description": "Nearby enemies scale resistance (up to 5)\nBonus resistance per enemy: up to +7%\nThe bead's power grows with Flesh",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Bead_of_Goliath",
+    "beadType": "Fallen Preyer Bead",
+    "effects": [
+      {
+        "label": "Bonus resistance per enemy",
+        "upTo": true,
+        "values": [
+          7
+        ],
+        "unit": "%"
+      }
+    ],
+    "requirements": [],
+    "scalesWith": "Flesh"
+  },
+  {
+    "slug": "bead-of-mammon",
+    "name": "Bead of Mammon",
+    "description": "Increased item drop chances: up to +50%\nIncreased witchfire gains: up to +25%\nThe bead's power grows with Witchery",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Bead_of_Mammon",
+    "beadType": "Fallen Preyer Bead",
+    "effects": [
+      {
+        "label": "Increased item drop chances",
+        "upTo": true,
+        "values": [
+          50
+        ],
+        "unit": "%"
+      },
+      {
+        "label": "Increased witchfire gains",
+        "upTo": true,
+        "values": [
+          25
+        ],
+        "unit": "%"
+      }
+    ],
+    "requirements": [],
+    "scalesWith": "Witchery"
+  },
+  {
+    "slug": "bead-of-orion",
+    "name": "Bead of Orion",
+    "description": "Increased entry portal duration: up to +100%\nReduced return portal delay: up to -60%\nThe bead's power grows with Faith",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Bead_of_Orion",
+    "beadType": "Fallen Preyer Bead",
+    "effects": [
+      {
+        "label": "Increased entry portal duration",
+        "upTo": true,
+        "values": [
+          100
+        ],
+        "unit": "%"
+      },
+      {
+        "label": "Reduced return portal delay",
+        "upTo": true,
+        "values": [
+          -60
+        ],
+        "unit": "%"
+      }
+    ],
+    "requirements": [],
+    "scalesWith": "Faith"
+  },
+  {
+    "slug": "bead-of-sefer",
+    "name": "Bead of Sefer",
+    "description": "Trap activation delay: up to +0.6s\nThe bead's power grows with Blood",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Bead_of_Sefer",
+    "beadType": "Fallen Preyer Bead",
+    "effects": [
+      {
+        "label": "Trap activation delay",
+        "upTo": true,
+        "values": [
+          0.6
+        ],
+        "unit": "s"
+      }
+    ],
+    "requirements": [],
+    "scalesWith": "Blood"
+  },
+  {
+    "slug": "blessed-aim-bead-i",
+    "name": "Blessed Aim Bead I",
+    "description": "Blessed Aim: +15%",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Blessed_Aim_Bead_I",
+    "beadType": "Stat Bead",
+    "effects": [
+      {
+        "label": "Blessed Aim",
+        "upTo": false,
+        "values": [
+          15
+        ],
+        "unit": "%"
+      }
+    ],
+    "requirements": [
+      {
+        "attribute": "Faith",
+        "value": 15
+      }
+    ],
+    "scalesWith": null
+  },
+  {
+    "slug": "blessed-aim-bead-ii",
+    "name": "Blessed Aim Bead II",
+    "description": "Blessed Aim: +20%",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Blessed_Aim_Bead_II",
+    "beadType": "Stat Bead",
+    "effects": [
+      {
+        "label": "Blessed Aim",
+        "upTo": false,
+        "values": [
+          20
+        ],
+        "unit": "%"
+      }
+    ],
+    "requirements": [
+      {
+        "attribute": "Faith",
+        "value": 30
+      }
+    ],
+    "scalesWith": null
+  },
+  {
+    "slug": "blessed-fire-bead",
+    "name": "Blessed Fire Bead",
+    "description": "Blessed Aim hits set enemies on fire",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Blessed_Fire_Bead",
+    "beadType": "Weapon Bead",
+    "effects": [],
+    "requirements": [
+      {
+        "attribute": "Arsenal",
+        "value": 20
+      },
+      {
+        "attribute": "Faith",
+        "value": 30
+      }
+    ],
+    "scalesWith": null
+  },
+  {
+    "slug": "blessed-hits-bead",
+    "name": "Blessed Hits Bead",
+    "description": "Blessed Aim hits deal 50% more damage",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Blessed_Hits_Bead",
+    "beadType": "Weapon Bead",
+    "effects": [],
+    "requirements": [
+      {
+        "attribute": "Arsenal",
+        "value": 20
+      },
+      {
+        "attribute": "Faith",
+        "value": 40
+      }
+    ],
+    "scalesWith": null
+  },
+  {
+    "slug": "brawler-bead",
+    "name": "Brawler Bead",
+    "description": "Drastically increases uncharged punch damage",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Brawler_Bead",
+    "beadType": "Ability Bead",
+    "effects": [],
+    "requirements": [
+      {
+        "attribute": "Flesh",
+        "value": 20
+      }
+    ],
+    "scalesWith": null
+  },
+  {
+    "slug": "crystal-spell-bead",
+    "name": "Crystal Spell Bead",
+    "description": "Witchfire crystals recharge spells by size",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Crystal_Spell_Bead",
+    "beadType": "Spell Bead",
+    "effects": [],
+    "requirements": [
+      {
+        "attribute": "Witchery",
+        "value": 25
+      }
+    ],
+    "scalesWith": null
+  },
+  {
+    "slug": "dash-range-bead",
+    "name": "Dash Range Bead",
+    "description": "Dash distance: +50%",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Dash_Range_Bead",
+    "beadType": "Ability Bead",
+    "effects": [
+      {
+        "label": "Dash distance",
+        "upTo": false,
+        "values": [
+          50
+        ],
+        "unit": "%"
+      }
+    ],
+    "requirements": [
+      {
+        "attribute": "Flesh",
+        "value": 15
+      },
+      {
+        "attribute": "Blood",
+        "value": 30
+      }
+    ],
+    "scalesWith": null
+  },
+  {
+    "slug": "dash-stamina-bead",
+    "name": "Dash Stamina Bead",
+    "description": "Consecutive dashes drain less Stamina",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Dash_Stamina_Bead",
+    "beadType": "Ability Bead",
+    "effects": [],
+    "requirements": [
+      {
+        "attribute": "Flesh",
+        "value": 20
+      },
+      {
+        "attribute": "Blood",
+        "value": 30
+      }
+    ],
+    "scalesWith": null
+  },
+  {
+    "slug": "demonic-ammo-bead",
+    "name": "Demonic Ammo Bead",
+    "description": "Expedition begins with two mags of Demonic Ammo",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Demonic_Ammo_Bead",
+    "beadType": "Weapon Bead",
+    "effects": [],
+    "requirements": [
+      {
+        "attribute": "Arsenal",
+        "value": 30
+      },
+      {
+        "attribute": "Faith",
+        "value": 15
+      }
+    ],
+    "scalesWith": null
+  },
+  {
+    "slug": "divine-intervention-bead-i",
+    "name": "Divine Intervention Bead I",
+    "description": "Divine Intervention: +20%",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Divine_Intervention_Bead_I",
+    "beadType": "Stat Bead",
+    "effects": [
+      {
+        "label": "Divine Intervention",
+        "upTo": false,
+        "values": [
+          20
+        ],
+        "unit": "%"
+      }
+    ],
+    "requirements": [
+      {
+        "attribute": "Faith",
+        "value": 15
+      }
+    ],
+    "scalesWith": null
+  },
+  {
+    "slug": "elemental-duration-bead-i",
+    "name": "Elemental Duration Bead I",
+    "description": "Elemental Duration: +25%",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Elemental_Duration_Bead_I",
+    "beadType": "Stat Bead",
+    "effects": [
+      {
+        "label": "Elemental Duration",
+        "upTo": false,
+        "values": [
+          25
+        ],
+        "unit": "%"
+      }
+    ],
+    "requirements": [
+      {
+        "attribute": "Witchery",
+        "value": 25
+      }
+    ],
+    "scalesWith": null
+  },
+  {
+    "slug": "elixir-bead-i",
+    "name": "Elixir Bead I",
+    "description": "Elixir slots: +1",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Elixir_Bead_I",
+    "beadType": "Exploration Bead",
+    "effects": [
+      {
+        "label": "Elixir slots",
+        "upTo": false,
+        "values": [
+          1
+        ],
+        "unit": ""
+      }
+    ],
+    "requirements": [
+      {
+        "attribute": "Mind",
+        "value": 20
+      }
+    ],
+    "scalesWith": null
+  },
+  {
+    "slug": "elixir-bead-ii",
+    "name": "Elixir Bead II",
+    "description": "Elixir slots: +2",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Elixir_Bead_II",
+    "beadType": "Exploration Bead",
+    "effects": [
+      {
+        "label": "Elixir slots",
+        "upTo": false,
+        "values": [
+          2
+        ],
+        "unit": ""
+      }
+    ],
+    "requirements": [
+      {
+        "attribute": "Mind",
+        "value": 40
+      }
+    ],
+    "scalesWith": null
+  },
+  {
+    "slug": "forager-bead",
+    "name": "Forager Bead",
+    "description": "Mushrooms grant spell regeneration and increased healing",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Forager_Bead",
+    "beadType": "Exploration Bead",
+    "effects": [],
+    "requirements": [
+      {
+        "attribute": "Mind",
+        "value": 18
+      },
+      {
+        "attribute": "Witchery",
+        "value": 18
+      }
+    ],
+    "scalesWith": null
+  },
+  {
+    "slug": "free-arcana-bead",
+    "name": "Free Arcana Bead",
+    "description": "Unveiling Arcana has no cost",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Free_Arcana_Bead",
+    "beadType": "Arcanum Bead",
+    "effects": [],
+    "requirements": [
+      {
+        "attribute": "Mind",
+        "value": 40
+      },
+      {
+        "attribute": "Witchery",
+        "value": 20
+      }
+    ],
+    "scalesWith": null
+  },
+  {
+    "slug": "healing-bead-i",
+    "name": "Healing Bead I",
+    "description": "Healing: +25%",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Healing_Bead_I",
+    "beadType": "Stat Bead",
+    "effects": [
+      {
+        "label": "Healing",
+        "upTo": false,
+        "values": [
+          25
+        ],
+        "unit": "%"
+      }
+    ],
+    "requirements": [
+      {
+        "attribute": "Mind",
+        "value": 15
+      }
+    ],
+    "scalesWith": null
+  },
+  {
+    "slug": "health-bead-i",
+    "name": "Health Bead I",
+    "description": "Health: +10%",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Health_Bead_I",
+    "beadType": "Stat Bead",
+    "effects": [
+      {
+        "label": "Health",
+        "upTo": false,
+        "values": [
+          10
+        ],
+        "unit": "%"
+      }
+    ],
+    "requirements": [],
+    "scalesWith": null
+  },
+  {
+    "slug": "health-bead-ii",
+    "name": "Health Bead II",
+    "description": "Health: +20%",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Health_Bead_II",
+    "beadType": "Stat Bead",
+    "effects": [
+      {
+        "label": "Health",
+        "upTo": false,
+        "values": [
+          20
+        ],
+        "unit": "%"
+      }
+    ],
+    "requirements": [
+      {
+        "attribute": "Flesh",
+        "value": 25
+      }
+    ],
+    "scalesWith": null
+  },
+  {
+    "slug": "immune-dash-bead",
+    "name": "Immune Dash Bead",
+    "description": "Dashing costs more Stamina but grants damage immunity",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Immune_Dash_Bead",
+    "beadType": "Ability Bead",
+    "effects": [],
+    "requirements": [
+      {
+        "attribute": "Blood",
+        "value": 30
+      },
+      {
+        "attribute": "Faith",
+        "value": 15
+      }
+    ],
+    "scalesWith": null
+  },
+  {
+    "slug": "incense-bead-i",
+    "name": "Incense Bead I",
+    "description": "Incense activation chance and power: +15%",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Incense_Bead_I",
+    "beadType": "Ability Bead",
+    "effects": [
+      {
+        "label": "Incense activation chance and power",
+        "upTo": false,
+        "values": [
+          15
+        ],
+        "unit": "%"
+      }
+    ],
+    "requirements": [
+      {
+        "attribute": "Flesh",
+        "value": 15
+      },
+      {
+        "attribute": "Mind",
+        "value": 25
+      }
+    ],
+    "scalesWith": null
+  },
+  {
+    "slug": "light-spell-charge-bead",
+    "name": "Light Spell Charge Bead",
+    "description": "Extra Light Spell charge",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Light_Spell_Charge_Bead",
+    "beadType": "Spell Bead",
+    "effects": [],
+    "requirements": [
+      {
+        "attribute": "Blood",
+        "value": 15
+      },
+      {
+        "attribute": "Witchery",
+        "value": 35
+      }
+    ],
+    "scalesWith": null
+  },
+  {
+    "slug": "long-range-bead",
+    "name": "Long Range Bead",
+    "description": "Sniper rifles are no longer unwieldy",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Long_Range_Bead",
+    "beadType": "Weapon Bead",
+    "effects": [],
+    "requirements": [
+      {
+        "attribute": "Blood",
+        "value": 20
+      },
+      {
+        "attribute": "Arsenal",
+        "value": 40
+      }
+    ],
+    "scalesWith": null
+  },
+  {
+    "slug": "long-slide-bead",
+    "name": "Long Slide Bead",
+    "description": "Increased slide distance",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Long_Slide_Bead",
+    "beadType": "Ability Bead",
+    "effects": [],
+    "requirements": [
+      {
+        "attribute": "Blood",
+        "value": 17
+      }
+    ],
+    "scalesWith": null
+  },
+  {
+    "slug": "madness-bead-i",
+    "name": "Madness Bead I",
+    "description": "Madness Resistance: +25%",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Madness_Bead_I",
+    "beadType": "Stat Bead",
+    "effects": [
+      {
+        "label": "Madness Resistance",
+        "upTo": false,
+        "values": [
+          25
+        ],
+        "unit": "%"
+      }
+    ],
+    "requirements": [
+      {
+        "attribute": "Mind",
+        "value": 15
+      }
+    ],
+    "scalesWith": null
+  },
+  {
+    "slug": "melee-charge-bead",
+    "name": "Melee Charge Bead",
+    "description": "Extra melee charge with reduced regeneration speed",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Melee_Charge_Bead",
+    "beadType": "Ability Bead",
+    "effects": [],
+    "requirements": [
+      {
+        "attribute": "Flesh",
+        "value": 25
+      }
+    ],
+    "scalesWith": null
+  },
+  {
+    "slug": "melee-recharge-bead-i",
+    "name": "Melee Recharge Bead I",
+    "description": "Melee Recharge: +25%",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Melee_Recharge_Bead_I",
+    "beadType": "Stat Bead",
+    "effects": [
+      {
+        "label": "Melee Recharge",
+        "upTo": false,
+        "values": [
+          25
+        ],
+        "unit": "%"
+      }
+    ],
+    "requirements": [
+      {
+        "attribute": "Flesh",
+        "value": 15
+      }
+    ],
+    "scalesWith": null
+  },
+  {
+    "slug": "metanoia-bead-i",
+    "name": "Metanoia Bead I",
+    "description": "Metanoia: +25%",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Metanoia_Bead_I",
+    "beadType": "Stat Bead",
+    "effects": [
+      {
+        "label": "Metanoia",
+        "upTo": false,
+        "values": [
+          25
+        ],
+        "unit": "%"
+      }
+    ],
+    "requirements": [
+      {
+        "attribute": "Witchery",
+        "value": 15
+      }
+    ],
+    "scalesWith": null
+  },
+  {
+    "slug": "plunder-bead",
+    "name": "Plunder Bead",
+    "description": "Opening chests regenerates health",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Plunder_Bead",
+    "beadType": "Exploration Bead",
+    "effects": [],
+    "requirements": [
+      {
+        "attribute": "Flesh",
+        "value": 13
+      },
+      {
+        "attribute": "Faith",
+        "value": 24
+      }
+    ],
+    "scalesWith": null
+  },
+  {
+    "slug": "providence-bead-i",
+    "name": "Providence Bead I",
+    "description": "Providence: +20%",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Providence_Bead_I",
+    "beadType": "Stat Bead",
+    "effects": [
+      {
+        "label": "Providence",
+        "upTo": false,
+        "values": [
+          20
+        ],
+        "unit": "%"
+      }
+    ],
+    "requirements": [
+      {
+        "attribute": "Faith",
+        "value": 20
+      }
+    ],
+    "scalesWith": null
+  },
+  {
+    "slug": "quickdraw-bead",
+    "name": "Quickdraw Bead",
+    "description": "Greatly increased weapon swap speed",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Quickdraw_Bead",
+    "beadType": "Weapon Bead",
+    "effects": [],
+    "requirements": [
+      {
+        "attribute": "Arsenal",
+        "value": 25
+      }
+    ],
+    "scalesWith": null
+  },
+  {
+    "slug": "resistance-bead",
+    "name": "Resistance Bead",
+    "description": "Damage resistance (+20%) at low Health (<50%)",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Resistance_Bead",
+    "beadType": "Ability Bead",
+    "effects": [],
+    "requirements": [
+      {
+        "attribute": "Flesh",
+        "value": 30
+      },
+      {
+        "attribute": "Blood",
+        "value": 20
+      }
+    ],
+    "scalesWith": null
+  },
+  {
+    "slug": "short-range-bead",
+    "name": "Short Range Bead",
+    "description": "Shotguns are no longer unwieldy",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Short_Range_Bead",
+    "beadType": "Weapon Bead",
+    "effects": [],
+    "requirements": [
+      {
+        "attribute": "Blood",
+        "value": 15
+      },
+      {
+        "attribute": "Arsenal",
+        "value": 30
+      }
+    ],
+    "scalesWith": null
+  },
+  {
+    "slug": "sigil-slide-bead",
+    "name": "Sigil Slide Bead",
+    "description": "Souls Sigils also appear after sliding",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Sigil_Slide_Bead",
+    "beadType": "Ability Bead",
+    "effects": [],
+    "requirements": [
+      {
+        "attribute": "Witchery",
+        "value": 18
+      }
+    ],
+    "scalesWith": null
+  },
+  {
+    "slug": "spell-recharge-bead-i",
+    "name": "Spell Recharge Bead I",
+    "description": "Spell Recharge: +20%",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Spell_Recharge_Bead_I",
+    "beadType": "Stat Bead",
+    "effects": [
+      {
+        "label": "Spell Recharge",
+        "upTo": false,
+        "values": [
+          20
+        ],
+        "unit": "%"
+      }
+    ],
+    "requirements": [
+      {
+        "attribute": "Witchery",
+        "value": 15
+      }
+    ],
+    "scalesWith": null
+  },
+  {
+    "slug": "sprint-bead",
+    "name": "Sprint Bead",
+    "description": "Sprinting doesn't drain Stamina",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Sprint_Bead",
+    "beadType": "Ability Bead",
+    "effects": [],
+    "requirements": [
+      {
+        "attribute": "Blood",
+        "value": 40
+      }
+    ],
+    "scalesWith": null
+  },
+  {
+    "slug": "stamina-bead-i",
+    "name": "Stamina Bead I",
+    "description": "Stamina: +20%",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Stamina_Bead_I",
+    "beadType": "Stat Bead",
+    "effects": [
+      {
+        "label": "Stamina",
+        "upTo": false,
+        "values": [
+          20
+        ],
+        "unit": "%"
+      }
+    ],
+    "requirements": [
+      {
+        "attribute": "Blood",
+        "value": 15
+      }
+    ],
+    "scalesWith": null
+  },
+  {
+    "slug": "stamina-sigil-bead",
+    "name": "Stamina Sigil Bead",
+    "description": "Destroying a Soul Sigil restores Stamina",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Stamina_Sigil_Bead",
+    "beadType": "Ability Bead",
+    "effects": [],
+    "requirements": [
+      {
+        "attribute": "Blood",
+        "value": 25
+      }
+    ],
+    "scalesWith": null
+  },
+  {
+    "slug": "traps-bead",
+    "name": "Traps Bead",
+    "description": "Traps are visible on the minimap",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Traps_Bead",
+    "beadType": "Exploration Bead",
+    "effects": [],
+    "requirements": [
+      {
+        "attribute": "Mind",
+        "value": 30
+      },
+      {
+        "attribute": "Witchery",
+        "value": 20
+      }
+    ],
+    "scalesWith": null
+  },
+  {
+    "slug": "triple-reward-bead",
+    "name": "Triple Reward Bead",
+    "description": "Providence may yield triple rewards",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Triple_Reward_Bead",
+    "beadType": "Exploration Bead",
+    "effects": [],
+    "requirements": [
+      {
+        "attribute": "Faith",
+        "value": 20
+      }
+    ],
+    "scalesWith": null
+  },
+  {
+    "slug": "unbroken-reload-bead",
+    "name": "Unbroken Reload Bead",
+    "description": "Dashing no longer interrupts reloading",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Unbroken_Reload_Bead",
+    "beadType": "Ability Bead",
+    "effects": [],
+    "requirements": [
+      {
+        "attribute": "Blood",
+        "value": 18
+      },
+      {
+        "attribute": "Arsenal",
+        "value": 26
+      }
+    ],
+    "scalesWith": null
+  },
+  {
+    "slug": "vigor-bead-i",
+    "name": "Vigor Bead I",
+    "description": "Vigor: +25%",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Vigor_Bead_I",
+    "beadType": "Stat Bead",
+    "effects": [
+      {
+        "label": "Vigor",
+        "upTo": false,
+        "values": [
+          25
+        ],
+        "unit": "%"
+      }
+    ],
+    "requirements": [
+      {
+        "attribute": "Blood",
+        "value": 20
+      }
+    ],
+    "scalesWith": null
+  },
+  {
+    "slug": "weapon-range-bead-i",
+    "name": "Weapon Range Bead I",
+    "description": "Weapon Range: +10%",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Weapon_Range_Bead_I",
+    "beadType": "Stat Bead",
+    "effects": [
+      {
+        "label": "Weapon Range",
+        "upTo": false,
+        "values": [
+          10
+        ],
+        "unit": "%"
+      }
+    ],
+    "requirements": [
+      {
+        "attribute": "Arsenal",
+        "value": 15
+      }
+    ],
+    "scalesWith": null
+  }
+]

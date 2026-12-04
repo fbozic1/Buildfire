@@ -1,0 +1,2334 @@
+[
+  {
+    "slug": "accelerant",
+    "name": "Accelerant",
+    "description": "Burning enemies receive even more damage.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Accelerant",
+    "prophecyTypes": [
+      "Fire Element"
+    ],
+    "effects": [
+      {
+        "label": "Damage to burning enemies",
+        "upTo": false,
+        "values": [
+          15,
+          25
+        ],
+        "unit": "%"
+      }
+    ],
+    "effectsText": "Damage to burning enemies: +15% / +25%"
+  },
+  {
+    "slug": "anti-element",
+    "name": "Anti-Element",
+    "description": "Bullets do more damage to enemies affected by an elemental magic.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Anti-Element",
+    "prophecyTypes": [],
+    "effects": [
+      {
+        "label": "Weapon damage",
+        "upTo": false,
+        "values": [
+          10
+        ],
+        "unit": "%"
+      }
+    ],
+    "effectsText": "Weapon damage: +10%"
+  },
+  {
+    "slug": "atrophy",
+    "name": "Atrophy",
+    "description": "Attacks from decaying enemies are weaker.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Atrophy",
+    "prophecyTypes": [
+      "Earth Element"
+    ],
+    "effects": [
+      {
+        "label": "Enemy damage",
+        "upTo": false,
+        "values": [
+          -39.99,
+          -60
+        ],
+        "unit": "%"
+      }
+    ],
+    "effectsText": "Enemy damage: -39.99% / -60%"
+  },
+  {
+    "slug": "battery",
+    "name": "Battery",
+    "description": "Non-critical shots knock back and do heavily reduced damage on shocked near-death enemies.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Battery",
+    "prophecyTypes": [
+      "Air Element"
+    ],
+    "effects": [],
+    "effectsText": ""
+  },
+  {
+    "slug": "blindfire",
+    "name": "Blindfire",
+    "description": "Increased non-critical weapon damage.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Blindfire",
+    "prophecyTypes": [
+      "Bull",
+      "Firearms"
+    ],
+    "effects": [
+      {
+        "label": "Non-critical weapon damage",
+        "upTo": false,
+        "values": [
+          10,
+          20
+        ],
+        "unit": "%"
+      }
+    ],
+    "effectsText": "Non-critical weapon damage: +10% / +20%"
+  },
+  {
+    "slug": "blood-transfer",
+    "name": "Blood Transfer",
+    "description": "Increased chance for slain enemies to drop a Healing Elixir.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Blood_Transfer",
+    "prophecyTypes": [
+      "Health",
+      "Variety"
+    ],
+    "effects": [
+      {
+        "label": "Drop chance",
+        "upTo": false,
+        "values": [
+          1,
+          2,
+          3
+        ],
+        "unit": "%"
+      }
+    ],
+    "effectsText": "Drop chance: +1% / +2% / +3%"
+  },
+  {
+    "slug": "bonus-elixir",
+    "name": "Bonus Elixir",
+    "description": "An extra Elixir slot.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Bonus_Elixir",
+    "prophecyTypes": [
+      "Health",
+      "Variety"
+    ],
+    "effects": [
+      {
+        "label": "Max elixirs carried",
+        "upTo": false,
+        "values": [
+          1,
+          2,
+          3
+        ],
+        "unit": ""
+      }
+    ],
+    "effectsText": "Max elixirs carried: +1 / +2 / +3"
+  },
+  {
+    "slug": "bonus-witchfire",
+    "name": "Bonus Witchfire",
+    "description": "Burning enemies drop more witchfire and crystallized witchfire.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Bonus_Witchfire",
+    "prophecyTypes": [
+      "Fire Element",
+      "Witchfire"
+    ],
+    "effects": [
+      {
+        "label": "Witchfire bonus",
+        "upTo": false,
+        "values": [
+          50,
+          100
+        ],
+        "unit": "%"
+      },
+      {
+        "label": "Crystallized Witchfire drop chance",
+        "upTo": false,
+        "values": [
+          100
+        ],
+        "unit": "%"
+      }
+    ],
+    "effectsText": "Witchfire bonus: +50% / +100%\nCrystallized Witchfire drop chance: +100%"
+  },
+  {
+    "slug": "brittle-knuckles",
+    "name": "Brittle Knuckles",
+    "description": "Lose the Melee ability.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Brittle_Knuckles",
+    "prophecyTypes": [
+      "Corrupted"
+    ],
+    "effects": [],
+    "effectsText": ""
+  },
+  {
+    "slug": "cascade",
+    "name": "Cascade",
+    "description": "All weapon damage is critical for a short moment after casting any spell.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Cascade",
+    "prophecyTypes": [
+      "Dead Eyes",
+      "Spells"
+    ],
+    "effects": [
+      {
+        "label": "Duration",
+        "upTo": false,
+        "values": [
+          5,
+          6
+        ],
+        "unit": "s"
+      }
+    ],
+    "effectsText": "Duration: 5s / 6s"
+  },
+  {
+    "slug": "chaos-flame",
+    "name": "Chaos Flame",
+    "description": "Bullets randomly cause double damage to burning enemies.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Chaos_Flame",
+    "prophecyTypes": [
+      "Fire Element"
+    ],
+    "effects": [
+      {
+        "label": "Chance per bullet",
+        "upTo": false,
+        "values": [
+          10,
+          20
+        ],
+        "unit": "%"
+      }
+    ],
+    "effectsText": "Chance per bullet: 10% / 20%"
+  },
+  {
+    "slug": "chaos-reload",
+    "name": "Chaos Reload",
+    "description": "After spending at least half a magazine, reload can apply a random element to the new magazine.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Chaos_Reload",
+    "prophecyTypes": [],
+    "effects": [
+      {
+        "label": "Chance",
+        "upTo": false,
+        "values": [
+          25
+        ],
+        "unit": "%"
+      }
+    ],
+    "effectsText": "Chance: +25%"
+  },
+  {
+    "slug": "circle-of-life",
+    "name": "Circle of Life",
+    "description": "Enemy deaths caused by a decay's damage tick partially recharge Decay spells.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Circle_of_Life",
+    "prophecyTypes": [
+      "Earth Element",
+      "Spells"
+    ],
+    "effects": [
+      {
+        "label": "Spell recharge boost",
+        "upTo": false,
+        "values": [
+          10,
+          15
+        ],
+        "unit": "%"
+      }
+    ],
+    "effectsText": "Spell recharge boost: +10% / +15%"
+  },
+  {
+    "slug": "cleansing-fire",
+    "name": "Cleansing Fire",
+    "description": "Increased weapon damage against Elite and Ascended enemies.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Cleansing_Fire",
+    "prophecyTypes": [
+      "Firearms",
+      "Destruction"
+    ],
+    "effects": [
+      {
+        "label": "Weapon damage",
+        "upTo": false,
+        "values": [
+          50,
+          75,
+          100
+        ],
+        "unit": "%"
+      }
+    ],
+    "effectsText": "Weapon damage: +50% / +75% / +100%"
+  },
+  {
+    "slug": "conductor",
+    "name": "Conductor",
+    "description": "Lightning bolts transfer all elemental status effects of the source.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Conductor",
+    "prophecyTypes": [
+      "Air Element"
+    ],
+    "effects": [],
+    "effectsText": ""
+  },
+  {
+    "slug": "critical-burn",
+    "name": "Critical Burn",
+    "description": "Any weapon damage on burning enemies counts as critical hits.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Critical_Burn",
+    "prophecyTypes": [
+      "Dead Eyes",
+      "Fire Element"
+    ],
+    "effects": [],
+    "effectsText": ""
+  },
+  {
+    "slug": "critical-chain",
+    "name": "Critical Chain",
+    "description": "Two critical hits in a row conjure an extra bullet in the magazine.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Critical_Chain",
+    "prophecyTypes": [
+      "Dead Eyes",
+      "Gunpowder",
+      "Nimble Fingers"
+    ],
+    "effects": [],
+    "effectsText": ""
+  },
+  {
+    "slug": "cryovolcano",
+    "name": "Cryovolcano",
+    "description": "Shattered frozen enemies explode for half the damage received while frozen.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Cryovolcano",
+    "prophecyTypes": [
+      "Water Element"
+    ],
+    "effects": [
+      {
+        "label": "Explosion range",
+        "upTo": false,
+        "values": [
+          10
+        ],
+        "unit": "m"
+      }
+    ],
+    "effectsText": "Explosion range: 10m"
+  },
+  {
+    "slug": "deadeye",
+    "name": "Deadeye",
+    "description": "Increased critical weapon damage.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Deadeye",
+    "prophecyTypes": [
+      "Dead Eyes"
+    ],
+    "effects": [
+      {
+        "label": "Critical weapon damage",
+        "upTo": false,
+        "values": [
+          10,
+          15
+        ],
+        "unit": "%"
+      }
+    ],
+    "effectsText": "Critical weapon damage: +10% / +15%"
+  },
+  {
+    "slug": "decay-echo",
+    "name": "Decay Echo",
+    "description": "Total decay damage is the same but ticks are stronger in the beginning and weaker near the end.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Decay_Echo",
+    "prophecyTypes": [
+      "Earth Element"
+    ],
+    "effects": [],
+    "effectsText": ""
+  },
+  {
+    "slug": "depleted-demonic",
+    "name": "Depleted Demonic",
+    "description": "Demonic ammo-reserves: -50%.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Depleted_Demonic",
+    "prophecyTypes": [
+      "Corrupted"
+    ],
+    "effects": [],
+    "effectsText": ""
+  },
+  {
+    "slug": "depleted-primary",
+    "name": "Depleted Primary",
+    "description": "Primary weapon ammo-reserves: -50%.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Depleted_Primary",
+    "prophecyTypes": [
+      "Corrupted"
+    ],
+    "effects": [],
+    "effectsText": ""
+  },
+  {
+    "slug": "depleted-secondary",
+    "name": "Depleted Secondary",
+    "description": "Secondary weapon ammo-reserves: -50%.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Depleted_Secondary",
+    "prophecyTypes": [
+      "Corrupted"
+    ],
+    "effects": [],
+    "effectsText": ""
+  },
+  {
+    "slug": "doomsday-clock",
+    "name": "Doomsday Clock",
+    "description": "Decay never wears off and after the regular damage phase, ticks continue for a small damage.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Doomsday_Clock",
+    "prophecyTypes": [
+      "Earth Element"
+    ],
+    "effects": [
+      {
+        "label": "Continued tick damage",
+        "upTo": false,
+        "values": [
+          1,
+          2
+        ],
+        "unit": "HP"
+      }
+    ],
+    "effectsText": "Continued tick damage: 1 HP / 2 HP"
+  },
+  {
+    "slug": "dulled-demonic",
+    "name": "Dulled Demonic",
+    "description": "Demonic weapon damage: -50%.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Dulled_Demonic",
+    "prophecyTypes": [
+      "Corrupted"
+    ],
+    "effects": [],
+    "effectsText": ""
+  },
+  {
+    "slug": "dulled-healing",
+    "name": "Dulled Healing",
+    "description": "Healing effectiveness: -75%.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Dulled_Healing",
+    "prophecyTypes": [
+      "Corrupted"
+    ],
+    "effects": [],
+    "effectsText": ""
+  },
+  {
+    "slug": "dulled-primary",
+    "name": "Dulled Primary",
+    "description": "Primary weapon damage: -25%.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Dulled_Primary",
+    "prophecyTypes": [
+      "Corrupted"
+    ],
+    "effects": [],
+    "effectsText": ""
+  },
+  {
+    "slug": "dulled-secondary",
+    "name": "Dulled Secondary",
+    "description": "Secondary weapon damage: -25%.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Dulled_Secondary",
+    "prophecyTypes": [
+      "Corrupted"
+    ],
+    "effects": [],
+    "effectsText": ""
+  },
+  {
+    "slug": "dulled-stamina",
+    "name": "Dulled Stamina",
+    "description": "Stamina regeneration speed: -75%.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Dulled_Stamina",
+    "prophecyTypes": [
+      "Corrupted"
+    ],
+    "effects": [],
+    "effectsText": ""
+  },
+  {
+    "slug": "dulled-witchcraft",
+    "name": "Dulled Witchcraft",
+    "description": "Spell damage and power: -75%.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Dulled_Witchcraft",
+    "prophecyTypes": [
+      "Corrupted"
+    ],
+    "effects": [],
+    "effectsText": ""
+  },
+  {
+    "slug": "elemental-fire-rate",
+    "name": "Elemental Fire Rate",
+    "description": "Killing an enemy affected by elemental magic temporarily boosts RPM of non-automatic weapons.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Elemental_Fire_Rate",
+    "prophecyTypes": [
+      "Serpent"
+    ],
+    "effects": [],
+    "effectsText": "Duration: 4s, RPM: +30%"
+  },
+  {
+    "slug": "elemental-firepower",
+    "name": "Elemental Firepower",
+    "description": "Killing an enemy affected by an elemental magic temporarily boosts weapon damage.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Elemental_Firepower",
+    "prophecyTypes": [
+      "Destruction",
+      "Firearms"
+    ],
+    "effects": [
+      {
+        "label": "Duration",
+        "upTo": false,
+        "values": [
+          4,
+          6,
+          8
+        ],
+        "unit": "s"
+      },
+      {
+        "label": "Weapon damage",
+        "upTo": false,
+        "values": [
+          15,
+          20,
+          25
+        ],
+        "unit": "%"
+      }
+    ],
+    "effectsText": "Duration: 4s / 6s / 8s\nWeapon damage: +15% / +20% / +25%"
+  },
+  {
+    "slug": "elemental-refresh",
+    "name": "Elemental Refresh",
+    "description": "Applying an element to an enemy extends all afflictions.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Elemental_Refresh",
+    "prophecyTypes": [
+      "Spells"
+    ],
+    "effects": [
+      {
+        "label": "Duration",
+        "upTo": false,
+        "values": [
+          2,
+          3
+        ],
+        "unit": "s"
+      }
+    ],
+    "effectsText": "Duration: +2s / +3s"
+  },
+  {
+    "slug": "empty-of-magic",
+    "name": "Empty of Magic",
+    "description": "Increased weapon damage when all spells are drained.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Empty_of_Magic",
+    "prophecyTypes": [
+      "Bull",
+      "Heaviness",
+      "Lightness"
+    ],
+    "effects": [
+      {
+        "label": "Weapon damage",
+        "upTo": false,
+        "values": [
+          20
+        ],
+        "unit": "%"
+      }
+    ],
+    "effectsText": "Weapon damage: +20%"
+  },
+  {
+    "slug": "extra-bolt",
+    "name": "Extra Bolt",
+    "description": "Additional lightning bolt per discharge.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Extra_Bolt",
+    "prophecyTypes": [
+      "Air Element"
+    ],
+    "effects": [],
+    "effectsText": ""
+  },
+  {
+    "slug": "extra-light-spell",
+    "name": "Extra Light Spell",
+    "description": "Light Spell has one extra charge.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Extra_Light_Spell",
+    "prophecyTypes": [
+      "Lightness"
+    ],
+    "effects": [],
+    "effectsText": ""
+  },
+  {
+    "slug": "fast-heavy-spell",
+    "name": "Fast Heavy Spell",
+    "description": "Increased Heavy Spell recharge when Light Spell is charged.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Fast_Heavy_Spell",
+    "prophecyTypes": [
+      "Heaviness",
+      "Spells"
+    ],
+    "effects": [
+      {
+        "label": "Recharge speed",
+        "upTo": false,
+        "values": [
+          20,
+          25
+        ],
+        "unit": "%"
+      }
+    ],
+    "effectsText": "Recharge speed: +20% / +25%"
+  },
+  {
+    "slug": "fast-light-spell",
+    "name": "Fast Light Spell",
+    "description": "Increased Light Spell recharge when Heavy Spell is charged.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Fast_Light_Spell",
+    "prophecyTypes": [
+      "Lightness",
+      "Spells"
+    ],
+    "effects": [
+      {
+        "label": "Recharge speed",
+        "upTo": false,
+        "values": [
+          20,
+          25
+        ],
+        "unit": "%"
+      }
+    ],
+    "effectsText": "Recharge speed: +20% / +25%"
+  },
+  {
+    "slug": "fast-reload",
+    "name": "Fast Reload",
+    "description": "Faster weapon reload.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Fast_Reload",
+    "prophecyTypes": [
+      "Nimble Fingers"
+    ],
+    "effects": [
+      {
+        "label": "Reload",
+        "upTo": false,
+        "values": [
+          -30,
+          -60
+        ],
+        "unit": "%"
+      }
+    ],
+    "effectsText": "Reload: -30% / -60%"
+  },
+  {
+    "slug": "fast-strafe",
+    "name": "Fast Strafe",
+    "description": "Increased strafe speed when aiming down sights.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Fast_Strafe",
+    "prophecyTypes": [
+      "Serpent"
+    ],
+    "effects": [
+      {
+        "label": "Strafe speed when aiming down sights",
+        "upTo": false,
+        "values": [
+          50,
+          100
+        ],
+        "unit": "%"
+      }
+    ],
+    "effectsText": "Strafe speed when aiming down sights: +50% / +100%"
+  },
+  {
+    "slug": "fertilizer",
+    "name": "Fertilizer",
+    "description": "Decaying enemies drop a pool of corrupted witchfire upon death. The pool empowers weapons and slowly heals new wounds.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Fertilizer",
+    "prophecyTypes": [
+      "Earth Element"
+    ],
+    "effects": [
+      {
+        "label": "Duration",
+        "upTo": false,
+        "values": [
+          10,
+          13
+        ],
+        "unit": "s"
+      },
+      {
+        "label": "Weapon damage",
+        "upTo": false,
+        "values": [
+          10,
+          20
+        ],
+        "unit": "%"
+      }
+    ],
+    "effectsText": "Duration: 10s / 13s\nWeapon damage: +10% / +20%"
+  },
+  {
+    "slug": "final-bullet",
+    "name": "Final Bullet",
+    "description": "Damage boost on the final bullet in the magazine.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Final_Bullet",
+    "prophecyTypes": [
+      "Destruction",
+      "Firearms",
+      "Gunpowder",
+      "Serpent"
+    ],
+    "effects": [
+      {
+        "label": "Final bullet damage",
+        "upTo": false,
+        "values": [
+          100,
+          150,
+          200
+        ],
+        "unit": "%"
+      }
+    ],
+    "effectsText": "Final bullet damage: +100% / +150% / +200%"
+  },
+  {
+    "slug": "fire-orb",
+    "name": "Fire Orb",
+    "description": "Enemies killed when burning collapse into fire orbs that explode when another enemy gets near.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Fire_Orb",
+    "prophecyTypes": [
+      "Fire Element"
+    ],
+    "effects": [
+      {
+        "label": "Trigger range",
+        "upTo": false,
+        "values": [
+          10,
+          14
+        ],
+        "unit": "m"
+      },
+      {
+        "label": "Explosion damage",
+        "upTo": false,
+        "values": [
+          30,
+          70
+        ],
+        "unit": ""
+      }
+    ],
+    "effectsText": "Trigger range: 10m / 14m\nExplosion damage: 30 / 70"
+  },
+  {
+    "slug": "fire-rate-boost",
+    "name": "Fire Rate Boost",
+    "description": "Increases the rate of fire of non-automatic weapons.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Fire_Rate_Boost",
+    "prophecyTypes": [
+      "Serpent"
+    ],
+    "effects": [
+      {
+        "label": "RPM",
+        "upTo": false,
+        "values": [
+          20
+        ],
+        "unit": "%"
+      }
+    ],
+    "effectsText": "RPM: +20%"
+  },
+  {
+    "slug": "firearm-mastery",
+    "name": "Firearm Mastery",
+    "description": "Increased weapon stability, handling and aim-down-sights speed.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Firearm_Mastery",
+    "prophecyTypes": [
+      "Nimble Fingers"
+    ],
+    "effects": [
+      {
+        "label": "Stability",
+        "upTo": false,
+        "values": [
+          25,
+          50,
+          100
+        ],
+        "unit": "%"
+      },
+      {
+        "label": "Handling",
+        "upTo": false,
+        "values": [
+          25,
+          50,
+          100
+        ],
+        "unit": "%"
+      },
+      {
+        "label": "ADS",
+        "upTo": false,
+        "values": [
+          -30,
+          -40,
+          -80
+        ],
+        "unit": "%"
+      }
+    ],
+    "effectsText": "Stability: +25% / +50% / +100%\nHandling: +25% / +50% / +100%\nADS: -30% / -40% / -80%"
+  },
+  {
+    "slug": "firepower-boost",
+    "name": "Firepower Boost",
+    "description": "Increased weapon damage.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Firepower_Boost",
+    "prophecyTypes": [
+      "Destruction"
+    ],
+    "effects": [
+      {
+        "label": "Weapon damage",
+        "upTo": false,
+        "values": [
+          10,
+          13,
+          15
+        ],
+        "unit": "%"
+      }
+    ],
+    "effectsText": "Weapon damage: +10% / +13% / +15%"
+  },
+  {
+    "slug": "flashover",
+    "name": "Flashover",
+    "description": "Critical kills on burning enemies explode them and ignite others.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Flashover",
+    "prophecyTypes": [
+      "Dead Eyes",
+      "Fire Element"
+    ],
+    "effects": [
+      {
+        "label": "Explosion range",
+        "upTo": false,
+        "values": [
+          11,
+          13,
+          15
+        ],
+        "unit": "m"
+      },
+      {
+        "label": "Explosion damage",
+        "upTo": false,
+        "values": [
+          40,
+          60,
+          80
+        ],
+        "unit": ""
+      }
+    ],
+    "effectsText": "Explosion range: 11m / 13m / 15m\nExplosion damage: 40 / 60 / 80"
+  },
+  {
+    "slug": "flinchless",
+    "name": "Flinchless",
+    "description": "Reduced Stamina loss on hit.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Flinchless",
+    "prophecyTypes": [
+      "Stamina",
+      "Variety"
+    ],
+    "effects": [
+      {
+        "label": "Stamina drain",
+        "upTo": false,
+        "values": [
+          -50,
+          -75,
+          -100
+        ],
+        "unit": "%"
+      }
+    ],
+    "effectsText": "Stamina drain: -50% / -75% / -100%"
+  },
+  {
+    "slug": "freezing-gust",
+    "name": "Freezing Gust",
+    "description": "When enemies unfreeze, they explode with a freezing shockwave.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Freezing_Gust",
+    "prophecyTypes": [
+      "Water Element"
+    ],
+    "effects": [
+      {
+        "label": "Shockwave range",
+        "upTo": false,
+        "values": [
+          7
+        ],
+        "unit": "m"
+      }
+    ],
+    "effectsText": "Shockwave range: 7m"
+  },
+  {
+    "slug": "full-health-firepower",
+    "name": "Full Health Firepower",
+    "description": "Increased weapon damage at full health.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Full_Health_Firepower",
+    "prophecyTypes": [
+      "Health",
+      "Serpent"
+    ],
+    "effects": [
+      {
+        "label": "Weapon damage",
+        "upTo": false,
+        "values": [
+          10,
+          13,
+          15
+        ],
+        "unit": "%"
+      }
+    ],
+    "effectsText": "Weapon damage: +10% / +13% / +15%"
+  },
+  {
+    "slug": "full-of-magic",
+    "name": "Full of Magic",
+    "description": "Increased weapon damage for each spell charged to its fullest.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Full_of_Magic",
+    "prophecyTypes": [
+      "Firearms",
+      "Destruction",
+      "Heaviness",
+      "Lightness"
+    ],
+    "effects": [
+      {
+        "label": "Weapon damage per charged spell",
+        "upTo": false,
+        "values": [
+          10,
+          13,
+          15
+        ],
+        "unit": "%"
+      }
+    ],
+    "effectsText": "Weapon damage per charged spell: +10% / +13% / +15%"
+  },
+  {
+    "slug": "grounded",
+    "name": "Grounded",
+    "description": "Lose the ability to jump in the air.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Grounded",
+    "prophecyTypes": [
+      "Corrupted"
+    ],
+    "effects": [],
+    "effectsText": ""
+  },
+  {
+    "slug": "health-boost",
+    "name": "Health Boost",
+    "description": "Increased Max Health.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Health_Boost",
+    "prophecyTypes": [
+      "Health",
+      "Variety"
+    ],
+    "effects": [
+      {
+        "label": "Maximum health",
+        "upTo": false,
+        "values": [
+          20,
+          25,
+          35
+        ],
+        "unit": "%"
+      }
+    ],
+    "effectsText": "Maximum health: +20% / +25% / +35%"
+  },
+  {
+    "slug": "health-halved",
+    "name": "Health Halved",
+    "description": "Max health: -50%.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Health_Halved",
+    "prophecyTypes": [
+      "Corrupted"
+    ],
+    "effects": [],
+    "effectsText": ""
+  },
+  {
+    "slug": "health-sacrifice",
+    "name": "Health Sacrifice",
+    "description": "Increased weapon damage at the cost of reduced maximum health.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Health_Sacrifice",
+    "prophecyTypes": [
+      "Bull",
+      "Health"
+    ],
+    "effects": [
+      {
+        "label": "Maximum health",
+        "upTo": false,
+        "values": [
+          -30,
+          -25
+        ],
+        "unit": "%"
+      },
+      {
+        "label": "Weapon damage",
+        "upTo": false,
+        "values": [
+          20,
+          25
+        ],
+        "unit": "%"
+      }
+    ],
+    "effectsText": "Maximum health: -30% / -25%\nWeapon damage: +20% / +25%"
+  },
+  {
+    "slug": "heat-exhaustion",
+    "name": "Heat Exhaustion",
+    "description": "Weapons instantly knock back burning minor enemies.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Heat_Exhaustion",
+    "prophecyTypes": [
+      "Fire Element"
+    ],
+    "effects": [],
+    "effectsText": ""
+  },
+  {
+    "slug": "heavy-spell-recharge",
+    "name": "Heavy Spell Recharge",
+    "description": "Faster Heavy Spell recharge.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Heavy_Spell_Recharge",
+    "prophecyTypes": [
+      "Heaviness"
+    ],
+    "effects": [
+      {
+        "label": "Recharge speed",
+        "upTo": false,
+        "values": [
+          15
+        ],
+        "unit": "%"
+      }
+    ],
+    "effectsText": "Recharge speed: +15%"
+  },
+  {
+    "slug": "ice-remnant",
+    "name": "Ice Remnant",
+    "description": "Frozen enemies drop ice remnants when shattered. The remnants partially recharge Ice spells when picked up.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Ice_Remnant",
+    "prophecyTypes": [
+      "Spells",
+      "Water Element"
+    ],
+    "effects": [
+      {
+        "label": "Spell recharge boost",
+        "upTo": false,
+        "values": [
+          15
+        ],
+        "unit": "%"
+      }
+    ],
+    "effectsText": "Spell recharge boost: 15%"
+  },
+  {
+    "slug": "ice-statue",
+    "name": "Ice Statue",
+    "description": "Minor enemies freeze indefinitely until damaged with bullets.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Ice_Statue",
+    "prophecyTypes": [
+      "Water Element"
+    ],
+    "effects": [
+      {
+        "label": "Damage to burning enemies",
+        "upTo": false,
+        "values": [
+          15,
+          25
+        ],
+        "unit": "%"
+      }
+    ],
+    "effectsText": "Damage to burning enemies: +15% / +25%"
+  },
+  {
+    "slug": "ignition",
+    "name": "Ignition",
+    "description": "Casting a Fire spell grants temporary boost to Stamina and weapons.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Ignition",
+    "prophecyTypes": [
+      "Fire Element"
+    ],
+    "effects": [
+      {
+        "label": "Duration",
+        "upTo": false,
+        "values": [
+          4,
+          6
+        ],
+        "unit": "s"
+      },
+      {
+        "label": "Stamina",
+        "upTo": false,
+        "values": [
+          50,
+          100
+        ],
+        "unit": "%"
+      },
+      {
+        "label": "Reload",
+        "upTo": false,
+        "values": [
+          -30,
+          -50
+        ],
+        "unit": "%"
+      },
+      {
+        "label": "Weapon switch",
+        "upTo": false,
+        "values": [
+          -30,
+          -50
+        ],
+        "unit": "%"
+      }
+    ],
+    "effectsText": "Duration: 4s / 6s\nStamina: +50% / +100%\nReload: -30% / -50%\nWeapon switch: -30% / -50%"
+  },
+  {
+    "slug": "immunity-reload",
+    "name": "Immunity Reload",
+    "description": "Immunity to enemy attacks after reloading an empty magazine.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Immunity_Reload",
+    "prophecyTypes": [
+      "Bull"
+    ],
+    "effects": [],
+    "effectsText": ""
+  },
+  {
+    "slug": "immunity-spellcast",
+    "name": "Immunity Spellcast",
+    "description": "Casting a spell grants a short moment of immunity to enemy attacks.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Immunity_Spellcast",
+    "prophecyTypes": [
+      "Bull",
+      "Heaviness",
+      "Lightness"
+    ],
+    "effects": [
+      {
+        "label": "Duration",
+        "upTo": false,
+        "values": [
+          2
+        ],
+        "unit": "s"
+      }
+    ],
+    "effectsText": "Duration: 2s"
+  },
+  {
+    "slug": "immunity-swap",
+    "name": "Immunity Swap",
+    "description": "Switching weapons grants immunity to enemy attacks for a short time.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Immunity_Swap",
+    "prophecyTypes": [
+      "Serpent"
+    ],
+    "effects": [
+      {
+        "label": "Immunity",
+        "upTo": false,
+        "values": [
+          1
+        ],
+        "unit": "s"
+      },
+      {
+        "label": "Effect cooldown",
+        "upTo": false,
+        "values": [
+          10
+        ],
+        "unit": "s"
+      }
+    ],
+    "effectsText": "Immunity: 1s\nEffect cooldown: 10s"
+  },
+  {
+    "slug": "infectious-cloud",
+    "name": "Infectious Cloud",
+    "description": "Decaying enemies who die to a critical hit explode with an infectious decay cloud.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Infectious_Cloud",
+    "prophecyTypes": [
+      "Dead Eyes",
+      "Earth Element"
+    ],
+    "effects": [
+      {
+        "label": "Explosion range",
+        "upTo": false,
+        "values": [
+          11,
+          13
+        ],
+        "unit": "m"
+      }
+    ],
+    "effectsText": "Explosion range: 11m / 13m"
+  },
+  {
+    "slug": "kill-reload",
+    "name": "Kill Reload",
+    "description": "Weapon kills partially reload the magazine.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Kill_Reload",
+    "prophecyTypes": [
+      "Nimble Fingers"
+    ],
+    "effects": [
+      {
+        "label": "Magazine reloaded",
+        "upTo": false,
+        "values": [
+          25,
+          35
+        ],
+        "unit": "%"
+      }
+    ],
+    "effectsText": "Magazine reloaded: 25% / 35%"
+  },
+  {
+    "slug": "large-magazine",
+    "name": "Large Magazine",
+    "description": "Increased magazine size.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Large_Magazine",
+    "prophecyTypes": [
+      "Gunpowder"
+    ],
+    "effects": [
+      {
+        "label": "Magazine size",
+        "upTo": false,
+        "values": [
+          40,
+          75
+        ],
+        "unit": "%"
+      }
+    ],
+    "effectsText": "Magazine size: +40% / +75%"
+  },
+  {
+    "slug": "last-elixir",
+    "name": "Last Elixir",
+    "description": "Last Elixir fully heals and temporarily increases health.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Last_Elixir",
+    "prophecyTypes": [
+      "Health",
+      "Variety"
+    ],
+    "effects": [
+      {
+        "label": "Temporary health increase",
+        "upTo": false,
+        "values": [
+          50,
+          100,
+          150
+        ],
+        "unit": "%"
+      }
+    ],
+    "effectsText": "Temporary health increase: +50% / +100% / +150%"
+  },
+  {
+    "slug": "lasting-element",
+    "name": "Lasting Element",
+    "description": "Elemental status effects on enemies last longer.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Lasting_Element",
+    "prophecyTypes": [
+      "Spells"
+    ],
+    "effects": [
+      {
+        "label": "Elemental status effect duration",
+        "upTo": false,
+        "values": [
+          20,
+          25
+        ],
+        "unit": "%"
+      }
+    ],
+    "effectsText": "Elemental status effect duration: +20% / +25%"
+  },
+  {
+    "slug": "lifeleech",
+    "name": "Lifeleech",
+    "description": "Lose 50% of current health.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Lifeleech",
+    "prophecyTypes": [
+      "Corrupted"
+    ],
+    "effects": [],
+    "effectsText": ""
+  },
+  {
+    "slug": "light-spell-recharge",
+    "name": "Light Spell Recharge",
+    "description": "Faster Light Spell recharge.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Light_Spell_Recharge",
+    "prophecyTypes": [
+      "Lightness"
+    ],
+    "effects": [
+      {
+        "label": "Recharge speed",
+        "upTo": false,
+        "values": [
+          15
+        ],
+        "unit": "%"
+      }
+    ],
+    "effectsText": "Recharge speed: 15%"
+  },
+  {
+    "slug": "live-wire",
+    "name": "Live Wire",
+    "description": "Strongly reduced wait before Stamina begins regenerating.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Live_Wire",
+    "prophecyTypes": [
+      "Stamina"
+    ],
+    "effects": [],
+    "effectsText": ""
+  },
+  {
+    "slug": "long-winter",
+    "name": "Long Winter",
+    "description": "Major enemies freeze for longer.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Long_Winter",
+    "prophecyTypes": [
+      "Water Element"
+    ],
+    "effects": [
+      {
+        "label": "Elite enemies freeze time",
+        "upTo": false,
+        "values": [
+          1
+        ],
+        "unit": "s"
+      }
+    ],
+    "effectsText": "Elite enemies freeze time: +1s"
+  },
+  {
+    "slug": "longer-bolts",
+    "name": "Longer Bolts",
+    "description": "Increases range of lightning bolts.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Longer_Bolts",
+    "prophecyTypes": [
+      "Air Element"
+    ],
+    "effects": [
+      {
+        "label": "Bolt Range",
+        "upTo": false,
+        "values": [
+          25
+        ],
+        "unit": "%"
+      }
+    ],
+    "effectsText": "Bolt Range: +25%"
+  },
+  {
+    "slug": "memento-mori",
+    "name": "Memento Mori",
+    "description": "Casting a Decay spell confuses all enemies, preventing them from attacking for a short while.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Memento_Mori",
+    "prophecyTypes": [
+      "Earth Element"
+    ],
+    "effects": [
+      {
+        "label": "Confusion duration",
+        "upTo": false,
+        "values": [
+          4,
+          5
+        ],
+        "unit": "s"
+      },
+      {
+        "label": "Confusion range",
+        "upTo": false,
+        "values": [
+          15,
+          17
+        ],
+        "unit": "m"
+      }
+    ],
+    "effectsText": "Confusion duration: 4s / 5s\nConfusion range: 15m / 17m"
+  },
+  {
+    "slug": "more-bolt-jumps",
+    "name": "More Bolt Jumps",
+    "description": "Increased number of bolt jumps.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/More_Bolt_Jumps",
+    "prophecyTypes": [
+      "Air Element"
+    ],
+    "effects": [
+      {
+        "label": "Bolt jumps",
+        "upTo": false,
+        "values": [
+          1
+        ],
+        "unit": ""
+      }
+    ],
+    "effectsText": "Bolt jumps: +1"
+  },
+  {
+    "slug": "more-stamina",
+    "name": "More Stamina",
+    "description": "More Stamina.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/More_Stamina",
+    "prophecyTypes": [
+      "Stamina",
+      "Variety"
+    ],
+    "effects": [
+      {
+        "label": "Stamina",
+        "upTo": false,
+        "values": [
+          20,
+          25,
+          30
+        ],
+        "unit": "%"
+      }
+    ],
+    "effectsText": "Stamina: +20% / +25% / +30%"
+  },
+  {
+    "slug": "necrosis",
+    "name": "Necrosis",
+    "description": "Increased decay damage.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Necrosis",
+    "prophecyTypes": [
+      "Earth Element"
+    ],
+    "effects": [
+      {
+        "label": "Tick damage",
+        "upTo": false,
+        "values": [
+          20,
+          30
+        ],
+        "unit": "%"
+      }
+    ],
+    "effectsText": "Tick damage: +20% / +30%"
+  },
+  {
+    "slug": "no-retreat",
+    "name": "No Retreat",
+    "description": "Nearly lose the ability to move back.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/No_Retreat",
+    "prophecyTypes": [
+      "Corrupted"
+    ],
+    "effects": [],
+    "effectsText": ""
+  },
+  {
+    "slug": "pagophobia",
+    "name": "Pagophobia",
+    "description": "Increased weapon damage against frozen targets.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Pagophobia",
+    "prophecyTypes": [
+      "Water Element"
+    ],
+    "effects": [
+      {
+        "label": "Weapon damage to frozen enemies",
+        "upTo": false,
+        "values": [
+          20
+        ],
+        "unit": "%"
+      }
+    ],
+    "effectsText": "Weapon damage to frozen enemies: +20%"
+  },
+  {
+    "slug": "painful-recharge",
+    "name": "Painful Recharge",
+    "description": "Spells instantly recharge when any health is lost.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Painful_Recharge",
+    "prophecyTypes": [
+      "Heaviness"
+    ],
+    "effects": [],
+    "effectsText": ""
+  },
+  {
+    "slug": "pendulum",
+    "name": "Pendulum",
+    "description": "Weapon damage is inversely related to health.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Pendulum",
+    "prophecyTypes": [
+      "Destruction",
+      "Firearms",
+      "Health"
+    ],
+    "effects": [
+      {
+        "label": "Damage per 10% missing health",
+        "upTo": false,
+        "values": [
+          3,
+          4,
+          5
+        ],
+        "unit": "%"
+      }
+    ],
+    "effectsText": "Damage per 10% missing health: +3% / +4% / +5%"
+  },
+  {
+    "slug": "perun",
+    "name": "Perun",
+    "description": "Critical hits produce more lightning bolts.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Perun",
+    "prophecyTypes": [
+      "Air Element",
+      "Dead Eyes"
+    ],
+    "effects": [
+      {
+        "label": "Bolts",
+        "upTo": false,
+        "values": [
+          1,
+          2
+        ],
+        "unit": ""
+      }
+    ],
+    "effectsText": "Bolts: +1 / +2"
+  },
+  {
+    "slug": "phantom-bullets",
+    "name": "Phantom Bullets",
+    "description": "Missed bullets have a chance to rematerialize back in the magazine.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Phantom_Bullets",
+    "prophecyTypes": [
+      "Gunpowder",
+      "Nimble Fingers"
+    ],
+    "effects": [
+      {
+        "label": "Chance",
+        "upTo": false,
+        "values": [
+          40,
+          60
+        ],
+        "unit": "%"
+      }
+    ],
+    "effectsText": "Chance: 40% / +60%"
+  },
+  {
+    "slug": "piercing-bullets",
+    "name": "Piercing Bullets",
+    "description": "Bullets cannot be blocked by material shields.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Piercing_Bullets",
+    "prophecyTypes": [
+      "Gunpowder"
+    ],
+    "effects": [],
+    "effectsText": ""
+  },
+  {
+    "slug": "potion-loss",
+    "name": "Potion Loss",
+    "description": "Lose one Healing Elixir.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Potion_Loss",
+    "prophecyTypes": [
+      "Corrupted"
+    ],
+    "effects": [],
+    "effectsText": ""
+  },
+  {
+    "slug": "power-drain",
+    "name": "Power Drain",
+    "description": "Damage boost for spells and weapons when Stamina is fully drained.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Power_Drain",
+    "prophecyTypes": [
+      "Stamina",
+      "Variety"
+    ],
+    "effects": [],
+    "effectsText": "Damage boost +30% / +40% / +50%"
+  },
+  {
+    "slug": "putrefaction",
+    "name": "Putrefaction",
+    "description": "Final decay tick deals a part of target's maximum health as damage.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Putrefaction",
+    "prophecyTypes": [
+      "Earth Element"
+    ],
+    "effects": [
+      {
+        "label": "Final tick damage based on max HP",
+        "upTo": false,
+        "values": [
+          20,
+          25
+        ],
+        "unit": "%"
+      }
+    ],
+    "effectsText": "Final tick damage based on max HP: 20% / 25%"
+  },
+  {
+    "slug": "pyrolysis",
+    "name": "Pyrolysis",
+    "description": "Bonus damage to burning foes, but when the burn ends, they heal part of the damage.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Pyrolysis",
+    "prophecyTypes": [
+      "Fire Element"
+    ],
+    "effects": [
+      {
+        "label": "Damage to burning enemies",
+        "upTo": false,
+        "values": [
+          15,
+          25
+        ],
+        "unit": "%"
+      },
+      {
+        "label": "Percent of damage healed",
+        "upTo": false,
+        "values": [
+          40,
+          30
+        ],
+        "unit": "%"
+      }
+    ],
+    "effectsText": "Damage to burning enemies: +15% / +25%\nPercent of damage healed: 40% / 30%"
+  },
+  {
+    "slug": "range-boost",
+    "name": "Range Boost",
+    "description": "Increased weapon range.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Range_Boost",
+    "prophecyTypes": [
+      "Serpent"
+    ],
+    "effects": [
+      {
+        "label": "Range",
+        "upTo": false,
+        "values": [
+          30
+        ],
+        "unit": "%"
+      }
+    ],
+    "effectsText": "Range: +30%"
+  },
+  {
+    "slug": "range-sacrifice",
+    "name": "Range Sacrifice",
+    "description": "Increased weapon damage at the cost of reduced range.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Range_Sacrifice",
+    "prophecyTypes": [
+      "Bull"
+    ],
+    "effects": [
+      {
+        "label": "Weapon range",
+        "upTo": false,
+        "values": [
+          -30
+        ],
+        "unit": "%"
+      },
+      {
+        "label": "Weapon damage",
+        "upTo": false,
+        "values": [
+          20
+        ],
+        "unit": "%"
+      }
+    ],
+    "effectsText": "Weapon range: -30%\nWeapon damage: +20%"
+  },
+  {
+    "slug": "recharged",
+    "name": "Recharged",
+    "description": "Enemy deaths caused by the bolts partially recharge Lightning spells.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Recharged",
+    "prophecyTypes": [
+      "Air Element",
+      "Spells"
+    ],
+    "effects": [
+      {
+        "label": "Spell recharge boost",
+        "upTo": false,
+        "values": [
+          20,
+          25
+        ],
+        "unit": "%"
+      }
+    ],
+    "effectsText": "Spell recharge boost: +20% / +25%"
+  },
+  {
+    "slug": "refreeze",
+    "name": "Refreeze",
+    "description": "After the initial freeze, major enemies have a chance to freeze again.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Refreeze",
+    "prophecyTypes": [
+      "Water Element"
+    ],
+    "effects": [
+      {
+        "label": "Chance",
+        "upTo": false,
+        "values": [
+          20
+        ],
+        "unit": "%"
+      }
+    ],
+    "effectsText": "Chance: +20%"
+  },
+  {
+    "slug": "rejuvenation",
+    "name": "Rejuvenation",
+    "description": "Faster Stamina regeneration.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Rejuvenation",
+    "prophecyTypes": [
+      "Stamina",
+      "Variety"
+    ],
+    "effects": [
+      {
+        "label": "Regeneration speed",
+        "upTo": false,
+        "values": [
+          20,
+          25,
+          30
+        ],
+        "unit": "%"
+      }
+    ],
+    "effectsText": "Regeneration speed: +20% / +25% / +30%"
+  },
+  {
+    "slug": "rekindled",
+    "name": "Rekindled",
+    "description": "Killing burning enemies partially recharges Fire spells.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Rekindled",
+    "prophecyTypes": [
+      "Fire Element",
+      "Spells"
+    ],
+    "effects": [
+      {
+        "label": "Spell recharge boost",
+        "upTo": false,
+        "values": [
+          10,
+          15,
+          20
+        ],
+        "unit": "%"
+      }
+    ],
+    "effectsText": "Spell recharge boost: 10% / 15% / 20%"
+  },
+  {
+    "slug": "reload-dash",
+    "name": "Reload Dash",
+    "description": "Dashing partially reloads equipped weapon.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Reload_Dash",
+    "prophecyTypes": [
+      "Firearms",
+      "Destruction"
+    ],
+    "effects": [],
+    "effectsText": ""
+  },
+  {
+    "slug": "reload-slide",
+    "name": "Reload Slide",
+    "description": "Sliding partially reloads equipped weapon and increases damage and range during the slide.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Reload_Slide",
+    "prophecyTypes": [
+      "Bull"
+    ],
+    "effects": [
+      {
+        "label": "Weapon range",
+        "upTo": false,
+        "values": [
+          20
+        ],
+        "unit": "%"
+      },
+      {
+        "label": "Weapon damage",
+        "upTo": false,
+        "values": [
+          20
+        ],
+        "unit": "%"
+      }
+    ],
+    "effectsText": "Weapon range: +20%\nWeapon damage: +20%"
+  },
+  {
+    "slug": "reload-swap",
+    "name": "Reload Swap",
+    "description": "Switching to a weapon instandly reloads it.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Reload_Swap",
+    "prophecyTypes": [
+      "Nimble Fingers"
+    ],
+    "effects": [
+      {
+        "label": "Effect cooldown",
+        "upTo": false,
+        "values": [
+          10,
+          6
+        ],
+        "unit": "s"
+      }
+    ],
+    "effectsText": "Effect cooldown: 10s / 6s"
+  },
+  {
+    "slug": "revenge",
+    "name": "Revenge",
+    "description": "Temporarily increased weapon damage after any damage is taken.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Revenge",
+    "prophecyTypes": [
+      "Bull"
+    ],
+    "effects": [
+      {
+        "label": "Duration",
+        "upTo": false,
+        "values": [
+          3
+        ],
+        "unit": "s"
+      },
+      {
+        "label": "Weapon damage",
+        "upTo": false,
+        "values": [
+          25
+        ],
+        "unit": "%"
+      }
+    ],
+    "effectsText": "Duration: 3s\nWeapon damage: +25%"
+  },
+  {
+    "slug": "rime-shield",
+    "name": "Rime Shield",
+    "description": "Casting an Ice spell temporarily affects the caster with slower movement but a more resiliant body.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Rime_Shield",
+    "prophecyTypes": [
+      "Water Element"
+    ],
+    "effects": [
+      {
+        "label": "Duration",
+        "upTo": false,
+        "values": [
+          3
+        ],
+        "unit": "s"
+      },
+      {
+        "label": "Movement speed",
+        "upTo": false,
+        "values": [
+          -30
+        ],
+        "unit": "%"
+      },
+      {
+        "label": "Damage resistance",
+        "upTo": false,
+        "values": [
+          30
+        ],
+        "unit": "%"
+      }
+    ],
+    "effectsText": "Duration: 3s\nMovement speed: -30%\nDamage resistance: 30%"
+  },
+  {
+    "slug": "safe-deposit",
+    "name": "Safe Deposit",
+    "description": "Death will consume only half of witchfire.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Safe_Deposit",
+    "prophecyTypes": [
+      "Witchfire"
+    ],
+    "effects": [],
+    "effectsText": ""
+  },
+  {
+    "slug": "safe-reload",
+    "name": "Safe Reload",
+    "description": "Temporary damage resistance after reloading a weapon.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Safe_Reload",
+    "prophecyTypes": [
+      "Serpent"
+    ],
+    "effects": [
+      {
+        "label": "Damage resistance",
+        "upTo": false,
+        "values": [
+          50
+        ],
+        "unit": "%"
+      },
+      {
+        "label": "Duration",
+        "upTo": false,
+        "values": [
+          2
+        ],
+        "unit": "s"
+      }
+    ],
+    "effectsText": "Damage resistance: +50%\nDuration: 2s"
+  },
+  {
+    "slug": "scholar",
+    "name": "Scholar",
+    "description": "Extra white raven feather each time one is found.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Scholar",
+    "prophecyTypes": [
+      "Variety"
+    ],
+    "effects": [],
+    "effectsText": ""
+  },
+  {
+    "slug": "shattered-soul",
+    "name": "Shattered Soul",
+    "description": "Unfreezed enemies are damaged for a part of their maximum health.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Shattered_Soul",
+    "prophecyTypes": [
+      "Water Element"
+    ],
+    "effects": [
+      {
+        "label": "Max health damage",
+        "upTo": false,
+        "values": [
+          20
+        ],
+        "unit": "%"
+      }
+    ],
+    "effectsText": "Max health damage: +20%"
+  },
+  {
+    "slug": "shock-wave",
+    "name": "Shock Wave",
+    "description": "Critical kills on shocked enemies produce a storm shockwave that knocks back and shocks all nearby enemies.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Shock_Wave",
+    "prophecyTypes": [
+      "Air Element",
+      "Dead Eyes"
+    ],
+    "effects": [
+      {
+        "label": "Shockwave range",
+        "upTo": false,
+        "values": [
+          11,
+          13
+        ],
+        "unit": "m"
+      }
+    ],
+    "effectsText": "Shockwave range: 11m / 13m"
+  },
+  {
+    "slug": "silent-demonic",
+    "name": "Silent Demonic",
+    "description": "Sacrifice the Demonic weapon's ability to fire.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Silent_Demonic",
+    "prophecyTypes": [
+      "Corrupted"
+    ],
+    "effects": [],
+    "effectsText": ""
+  },
+  {
+    "slug": "silent-fetish",
+    "name": "Silent Fetish",
+    "description": "Surrender the power of the equipped Fetish.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Silent_Fetish",
+    "prophecyTypes": [
+      "Corrupted"
+    ],
+    "effects": [],
+    "effectsText": ""
+  },
+  {
+    "slug": "silent-heavy-spell",
+    "name": "Silent Heavy Spell",
+    "description": "Lose the ability to cast the Heavy Spell.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Silent_Heavy_Spell",
+    "prophecyTypes": [
+      "Corrupted"
+    ],
+    "effects": [],
+    "effectsText": ""
+  },
+  {
+    "slug": "silent-light-spell",
+    "name": "Silent Light Spell",
+    "description": "Lose the ability to cast the Light Spell.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Silent_Light_Spell",
+    "prophecyTypes": [
+      "Corrupted"
+    ],
+    "effects": [],
+    "effectsText": ""
+  },
+  {
+    "slug": "silent-relic",
+    "name": "Silent Relic",
+    "description": "Surrender the power of the equipped Relic.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Silent_Relic",
+    "prophecyTypes": [
+      "Corrupted"
+    ],
+    "effects": [],
+    "effectsText": ""
+  },
+  {
+    "slug": "silent-ring",
+    "name": "Silent Ring",
+    "description": "Surrender the power of the equipped Ring.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Silent_Ring",
+    "prophecyTypes": [
+      "Corrupted"
+    ],
+    "effects": [],
+    "effectsText": ""
+  },
+  {
+    "slug": "silent-secondary",
+    "name": "Silent Secondary",
+    "description": "Sacrifice the Secondary weapon's ability to fire.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Silent_Secondary",
+    "prophecyTypes": [
+      "Corrupted"
+    ],
+    "effects": [],
+    "effectsText": ""
+  },
+  {
+    "slug": "snowball",
+    "name": "Snowball",
+    "description": "Frozen enemies release an ice cloud when killed. The cloud seeks and freezes the nearest enemy.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Snowball",
+    "prophecyTypes": [
+      "Water Element"
+    ],
+    "effects": [
+      {
+        "label": "Cloud's trigger range",
+        "upTo": false,
+        "values": [
+          12
+        ],
+        "unit": "m"
+      },
+      {
+        "label": "Cloud's wait time",
+        "upTo": false,
+        "values": [
+          4
+        ],
+        "unit": "s"
+      }
+    ],
+    "effectsText": "Cloud's trigger range: 12m\nCloud's wait time: 4s"
+  },
+  {
+    "slug": "stamina-halved",
+    "name": "Stamina Halved",
+    "description": "Max Stamina: -50%.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Stamina_Halved",
+    "prophecyTypes": [
+      "Corrupted"
+    ],
+    "effects": [],
+    "effectsText": ""
+  },
+  {
+    "slug": "stationary-scope",
+    "name": "Stationary Scope",
+    "description": "Lose the ability to move while aiming down sights.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Stationary_Scope",
+    "prophecyTypes": [
+      "Corrupted"
+    ],
+    "effects": [],
+    "effectsText": ""
+  },
+  {
+    "slug": "stormbringer",
+    "name": "Stormbringer",
+    "description": "Casting a Lightning spell grants temporary aura that discharges lightning bolts at nearby enemies.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Stormbringer",
+    "prophecyTypes": [
+      "Air Element"
+    ],
+    "effects": [
+      {
+        "label": "Duration",
+        "upTo": false,
+        "values": [
+          6
+        ],
+        "unit": "s"
+      },
+      {
+        "label": "Bolt damage",
+        "upTo": false,
+        "values": [
+          30
+        ],
+        "unit": "HP"
+      },
+      {
+        "label": "Tick rate",
+        "upTo": false,
+        "values": [
+          1
+        ],
+        "unit": "s"
+      }
+    ],
+    "effectsText": "Duration: 6s\nBolt damage: 30 HP\nTick rate: +1s"
+  },
+  {
+    "slug": "stun-bullets",
+    "name": "Stun Bullets",
+    "description": "Bullets knock back and stun enemies much faster.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Stun_Bullets",
+    "prophecyTypes": [
+      "Firearms"
+    ],
+    "effects": [
+      {
+        "label": "Stun power",
+        "upTo": false,
+        "values": [
+          30,
+          50
+        ],
+        "unit": "%"
+      }
+    ],
+    "effectsText": "Stun power: +30% / +50%"
+  },
+  {
+    "slug": "thunderbolt",
+    "name": "Thunderbolt",
+    "description": "Increased lightning bolt damage.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Thunderbolt",
+    "prophecyTypes": [
+      "Air Element"
+    ],
+    "effects": [
+      {
+        "label": "Bolt damage",
+        "upTo": false,
+        "values": [
+          20
+        ],
+        "unit": "%"
+      }
+    ],
+    "effectsText": "Bolt damage: +20%"
+  },
+  {
+    "slug": "touch-of-death",
+    "name": "Touch of Death",
+    "description": "The initial decay tick always stuns minor enemies.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Touch_of_Death",
+    "prophecyTypes": [
+      "Earth Element"
+    ],
+    "effects": [],
+    "effectsText": ""
+  },
+  {
+    "slug": "weakened-enemies",
+    "name": "Weakened Enemies",
+    "description": "Enemies have less health.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Weakened_Enemies",
+    "prophecyTypes": [
+      "Health"
+    ],
+    "effects": [
+      {
+        "label": "Enemy health",
+        "upTo": false,
+        "values": [
+          -10,
+          -15
+        ],
+        "unit": "%"
+      }
+    ],
+    "effectsText": "Enemy health: -10% / -15%"
+  },
+  {
+    "slug": "witchfire-clusters",
+    "name": "Witchfire Clusters",
+    "description": "Elites can drop gigantic witchfire crystals.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Witchfire_Clusters",
+    "prophecyTypes": [
+      "Variety",
+      "Witchfire"
+    ],
+    "effects": [],
+    "effectsText": ""
+  },
+  {
+    "slug": "witchfire-orbs",
+    "name": "Witchfire Orbs",
+    "description": "Instead of regular witchfire, dead enemies drop a quickly dissolving potent witchfire orb.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Witchfire_Orbs",
+    "prophecyTypes": [
+      "Variety",
+      "Witchfire"
+    ],
+    "effects": [],
+    "effectsText": ""
+  }
+]

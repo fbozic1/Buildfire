@@ -1,0 +1,68 @@
+[
+  {
+    "slug": "buckler",
+    "name": "Buckler",
+    "description": "Hold Melee to block all frontal damage.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Buckler",
+    "element": null,
+    "specialAttack": "Block just before impact to Parry and fire a retaliation projectile.",
+    "baseDamage": 20,
+    "chargedDamage": 30,
+    "specialDamage": "60"
+  },
+  {
+    "slug": "fist",
+    "name": "Fist",
+    "description": "A brutal, close-quarters straight punch.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Fist",
+    "element": null,
+    "specialAttack": "Attack again mid-swing to chain into a rising uppercut.",
+    "baseDamage": 20,
+    "chargedDamage": 70,
+    "specialDamage": "50"
+  },
+  {
+    "slug": "katar",
+    "name": "Katar",
+    "description": "A precise, medium-range piercing strike.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Katar",
+    "element": null,
+    "specialAttack": "Attack while sliding to perform a long-range predatory leap.",
+    "baseDamage": 20,
+    "chargedDamage": 100,
+    "specialDamage": "100"
+  },
+  {
+    "slug": "morning-star",
+    "name": "Morning Star",
+    "description": "A wide swing that knocks enemies back.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Morning_Star",
+    "element": null,
+    "specialAttack": "Crouch in mid-air to execute a ground slam shockwave.",
+    "baseDamage": 20,
+    "chargedDamage": 200,
+    "specialDamage": "60 - 200"
+  },
+  {
+    "slug": "sacring-bell",
+    "name": "Sacring Bell",
+    "description": "A heavy, short-range bludgeoning strike.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Sacring_Bell",
+    "element": null,
+    "specialAttack": "Hold charged melee to toll a stunning shockwave.",
+    "baseDamage": 20,
+    "chargedDamage": 100,
+    "specialDamage": "15"
+  },
+  {
+    "slug": "zweihander",
+    "name": "Zweihander",
+    "description": "A quick pommel strike.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Zweihander",
+    "element": "Fire",
+    "specialAttack": "Hold melee for a heavier blow. Hold longer to release a forward fire shockwave.",
+    "baseDamage": 20,
+    "chargedDamage": 50,
+    "specialDamage": "180, 120"
+  }
+]

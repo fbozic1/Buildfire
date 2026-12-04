@@ -157,3 +157,19 @@ export type Prophecy = z.infer<typeof ProphecySchema>;
 /** `description` holds the omen's effect. */
 export const OmenSchema = z.object({ ...ItemBaseShape });
 export type Omen = z.infer<typeof OmenSchema>;
+
+// Data snapshot metadata and collection keys.
+
+export const COLLECTION_KEYS = [
+  "weapons", "beads", "arcana", "spells", "magicalItems", "melee", "enemies", "incense", "prophecies", "omens",
+] as const;
+export type CollectionKey = (typeof COLLECTION_KEYS)[number];
+
+export const DataMetaSchema = z.object({
+  gameVersion: z.string().regex(/^\d+\.\d+\.\d+$/),
+  source: z.literal("wiki"),
+  wikiBase: z.url(),
+  fetchedAt: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+  counts: z.record(z.string(), z.number().int().nonnegative()),
+});
+export type DataMeta = z.infer<typeof DataMetaSchema>;

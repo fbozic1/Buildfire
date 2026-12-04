@@ -1,0 +1,282 @@
+[
+  {
+    "slug": "bloodthirst-incense",
+    "name": "Bloodthirst Incense",
+    "description": "Headshots may restore health. Weapons with smaller magazines have higher healing chances.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Bloodthirst_Incense",
+    "ingredients": [
+      {
+        "name": "Eryngium",
+        "amount": 3
+      },
+      {
+        "name": "Maiden's Hair",
+        "amount": 2
+      }
+    ]
+  },
+  {
+    "slug": "bulwark-incense",
+    "name": "Bulwark Incense",
+    "description": "Shields have a 25% chance to withstand hits.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Bulwark_Incense",
+    "ingredients": [
+      {
+        "name": "Moonflower",
+        "amount": 1
+      },
+      {
+        "name": "Angelica",
+        "amount": 3
+      }
+    ]
+  },
+  {
+    "slug": "conjurer-incense",
+    "name": "Conjurer Incense",
+    "description": "Spellcasting restores minor health.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Conjurer_Incense",
+    "ingredients": [
+      {
+        "name": "Moonflower",
+        "amount": 1
+      },
+      {
+        "name": "Charred Bone",
+        "amount": 3
+      }
+    ]
+  },
+  {
+    "slug": "patience-incense",
+    "name": "Patience Incense",
+    "description": "Elixirs heal slower but restore more health.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Patience_Incense",
+    "ingredients": [
+      {
+        "name": "Eryngium",
+        "amount": 3
+      },
+      {
+        "name": "Corpse Wax",
+        "amount": 4
+      }
+    ]
+  },
+  {
+    "slug": "potency-incense",
+    "name": "Potency Incense",
+    "description": "Healing effects restore an additional 5 HP.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Potency_Incense",
+    "ingredients": [
+      {
+        "name": "Blood Lily",
+        "amount": 1
+      },
+      {
+        "name": "Corpse Wax",
+        "amount": 4
+      }
+    ]
+  },
+  {
+    "slug": "resilience-incense",
+    "name": "Resilience Incense",
+    "description": "Elixirs heal slower but reduce damage by 60% while active.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Resilience_Incense",
+    "ingredients": [
+      {
+        "name": "Charred Bone",
+        "amount": 2
+      },
+      {
+        "name": "Blackened Salt",
+        "amount": 4
+      }
+    ]
+  },
+  {
+    "slug": "restoration-incense",
+    "name": "Restoration Incense",
+    "description": "Slowly regenerates health when below 30%.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Restoration_Incense",
+    "ingredients": [
+      {
+        "name": "Angelica",
+        "amount": null
+      }
+    ]
+  },
+  {
+    "slug": "superior-bloodthirst-incense",
+    "name": "Superior Bloodthirst Incense",
+    "description": "Headshots may restore health. Weapons with smaller magazines have higher healing chances.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Superior_Bloodthirst_Incense",
+    "ingredients": [
+      {
+        "name": "Eryngium",
+        "amount": 6
+      },
+      {
+        "name": "Maiden's Hair",
+        "amount": 4
+      }
+    ]
+  },
+  {
+    "slug": "superior-bulwark-incense",
+    "name": "Superior Bulwark Incense",
+    "description": "Shields have a 35% chance to withstand hits.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Superior_Bulwark_Incense",
+    "ingredients": [
+      {
+        "name": "Moonflower",
+        "amount": 2
+      },
+      {
+        "name": "Angelica",
+        "amount": 6
+      }
+    ]
+  },
+  {
+    "slug": "superior-conjurer-incense",
+    "name": "Superior Conjurer Incense",
+    "description": "Spellcasting restores minor health.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Superior_Conjurer_Incense",
+    "ingredients": [
+      {
+        "name": "Moonflower",
+        "amount": 2
+      },
+      {
+        "name": "Charred Bone",
+        "amount": 6
+      }
+    ]
+  },
+  {
+    "slug": "superior-patience-incense",
+    "name": "Superior Patience Incense",
+    "description": "Elixirs heal slower but restore more health.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Superior_Patience_Incense",
+    "ingredients": [
+      {
+        "name": "Eryngium",
+        "amount": 6
+      },
+      {
+        "name": "Corpse Wax",
+        "amount": 8
+      }
+    ]
+  },
+  {
+    "slug": "superior-potency-incense",
+    "name": "Superior Potency Incense",
+    "description": "Healing effects restore an additional 7 HP.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Superior_Potency_Incense",
+    "ingredients": [
+      {
+        "name": "Blood Lily",
+        "amount": 2
+      },
+      {
+        "name": "Corpse Wax",
+        "amount": 8
+      }
+    ]
+  },
+  {
+    "slug": "superior-resilience-incense",
+    "name": "Superior Resilience Incense",
+    "description": "Elixirs heal slower but reduce damage by 70% while active.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Superior_Resilience_Incense",
+    "ingredients": [
+      {
+        "name": "Charred Bone",
+        "amount": 4
+      },
+      {
+        "name": "Blackened Salt",
+        "amount": 8
+      }
+    ]
+  },
+  {
+    "slug": "superior-restoration-incense",
+    "name": "Superior Restoration Incense",
+    "description": "Slowly regenerates health when below 40%.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Superior_Restoration_Incense",
+    "ingredients": [
+      {
+        "name": "Angelica",
+        "amount": 4
+      }
+    ]
+  },
+  {
+    "slug": "superior-transmutation-incense",
+    "name": "Superior Transmutation Incense",
+    "description": "Elixirs heal slower but Manifestations restore more health.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Superior_Transmutation_Incense",
+    "ingredients": [
+      {
+        "name": "Blood Lily",
+        "amount": 4
+      },
+      {
+        "name": "Corpse Wax",
+        "amount": 8
+      }
+    ]
+  },
+  {
+    "slug": "superior-wellspring-incense",
+    "name": "Superior Wellspring Incense",
+    "description": "Absorbing Manifestations increases maximum health.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Superior_Wellspring_Incense",
+    "ingredients": [
+      {
+        "name": "Angelica",
+        "amount": 6
+      },
+      {
+        "name": "Maiden's Hair",
+        "amount": 4
+      }
+    ]
+  },
+  {
+    "slug": "transmutation-incense",
+    "name": "Transmutation Incense",
+    "description": "Elixirs heal slower but Manifestations restore more health.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Transmutation_Incense",
+    "ingredients": [
+      {
+        "name": "Blood Lily",
+        "amount": 2
+      },
+      {
+        "name": "Corpse Wax",
+        "amount": 4
+      }
+    ]
+  },
+  {
+    "slug": "wellspring-incense",
+    "name": "Wellspring Incense",
+    "description": "Absorbing Manifestations increases maximum health.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Wellspring_Incense",
+    "ingredients": [
+      {
+        "name": "Angelica",
+        "amount": 3
+      },
+      {
+        "name": "Maiden's Hair",
+        "amount": 2
+      }
+    ]
+  }
+]

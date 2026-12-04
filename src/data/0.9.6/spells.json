@@ -1,0 +1,223 @@
+[
+  {
+    "slug": "blight-cyst",
+    "name": "Blight Cyst",
+    "description": "A cyst that attaches to the environment or enemies. Explodes after a while, but can be shot for a more powerful explosion.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Blight_Cyst",
+    "kind": "Light",
+    "elements": [
+      "Earth"
+    ],
+    "charges": 1,
+    "recharge": 20
+  },
+  {
+    "slug": "burning-stake",
+    "name": "Burning Stake",
+    "description": "Summons a burning stake that ignites enemies. Damaging them charges the stake. Fully charged, the stake releases a fiery explosion.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Burning_Stake",
+    "kind": "Heavy",
+    "elements": [
+      "Fire"
+    ],
+    "charges": 1,
+    "recharge": 60
+  },
+  {
+    "slug": "cornucopia",
+    "name": "Cornucopia",
+    "description": "The last bullet regenerates right after firing. Manual reload can still be executed. Does not work with Demonic Weapons.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Cornucopia",
+    "kind": "Heavy",
+    "elements": [],
+    "charges": 1,
+    "recharge": 100
+  },
+  {
+    "slug": "cursed-bell",
+    "name": "Cursed Bell",
+    "description": "Summons a cursed bell. Firing at the bell tolls it, stunning all nearby Minor enemies.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Cursed_Bell",
+    "kind": "Heavy",
+    "elements": [],
+    "charges": 1,
+    "recharge": 65
+  },
+  {
+    "slug": "fireballs",
+    "name": "Fireballs",
+    "description": "Three fireballs homing in onto multiple enemies.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Fireballs",
+    "kind": "Light",
+    "elements": [
+      "Fire"
+    ],
+    "charges": 2,
+    "recharge": 25
+  },
+  {
+    "slug": "firebreath",
+    "name": "Firebreath",
+    "description": "A fire breather's trick turned deadly, damaging enemies and recharging Melee.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Firebreath",
+    "kind": "Light",
+    "elements": [
+      "Fire"
+    ],
+    "charges": 1,
+    "recharge": 20
+  },
+  {
+    "slug": "frost-cone",
+    "name": "Frost Cone",
+    "description": "An icy cloud that freezes any enemies in its path.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Frost_Cone",
+    "kind": "Light",
+    "elements": [
+      "Water"
+    ],
+    "charges": 1,
+    "recharge": 22
+  },
+  {
+    "slug": "ice-sphere",
+    "name": "Ice Sphere",
+    "description": "Conjures an icy sphere that protects the caster from damage and freezes any enemy that gets inside it.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Ice_Sphere",
+    "kind": "Heavy",
+    "elements": [
+      "Water"
+    ],
+    "charges": 1,
+    "recharge": 60
+  },
+  {
+    "slug": "ice-stiletto",
+    "name": "Ice Stiletto",
+    "description": "An icy stiletto that freezes the targeted enemy.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Ice_Stiletto",
+    "kind": "Light",
+    "elements": [
+      "Water"
+    ],
+    "charges": 2,
+    "recharge": 18
+  },
+  {
+    "slug": "iron-cross",
+    "name": "Iron Cross",
+    "description": "Summons an iron cross with lightning bolts that bind all nearby enemies to it.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Iron_Cross",
+    "kind": "Heavy",
+    "elements": [
+      "Air"
+    ],
+    "charges": 1,
+    "recharge": 100
+  },
+  {
+    "slug": "lightning-bolt",
+    "name": "Lightning Bolt",
+    "description": "A lightning bolt that knocks back and shocks enemies.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Lightning_Bolt",
+    "kind": "Light",
+    "elements": [
+      "Air"
+    ],
+    "charges": 1,
+    "recharge": 17
+  },
+  {
+    "slug": "miasma",
+    "name": "Miasma",
+    "description": "Summons a swinging incense burner that decays nearby enemies. Shooting the burner before it stops prolongs its duration.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Miasma",
+    "kind": "Heavy",
+    "elements": [
+      "Earth"
+    ],
+    "charges": 1,
+    "recharge": 65
+  },
+  {
+    "slug": "pyre-skull",
+    "name": "Pyre Skull",
+    "description": "A burning skull that bursts on impact and rises again as a turret of flame.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Pyre_Skull",
+    "kind": "Light",
+    "elements": [
+      "Fire"
+    ],
+    "charges": 1,
+    "recharge": 0
+  },
+  {
+    "slug": "rotten-fiend",
+    "name": "Rotten Fiend",
+    "description": "Resurrects a Grenadier who now attacks his former allies with incredible ferocity.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Rotten_Fiend",
+    "kind": "Heavy",
+    "elements": [
+      "Fire",
+      "Earth"
+    ],
+    "charges": 1,
+    "recharge": 55
+  },
+  {
+    "slug": "shockwave",
+    "name": "Shockwave",
+    "description": "A shockwave that stuns nearby Minor enemies and exhausted Major ones.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Shockwave",
+    "kind": "Light",
+    "elements": [],
+    "charges": 1,
+    "recharge": 15
+  },
+  {
+    "slug": "stigma-diabolicum",
+    "name": "Stigma Diabolicum",
+    "description": "A cyst that attaches to enemies, becoming an additional weak spot.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Stigma_Diabolicum",
+    "kind": "Light",
+    "elements": [
+      "Earth"
+    ],
+    "charges": 3,
+    "recharge": 15
+  },
+  {
+    "slug": "stormball",
+    "name": "Stormball",
+    "description": "A ball of lightning that shocks any enemy near its path.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Stormball",
+    "kind": "Light",
+    "elements": [
+      "Air"
+    ],
+    "charges": 1,
+    "recharge": 35
+  },
+  {
+    "slug": "twinshade",
+    "name": "Twinshade",
+    "description": "Strikes with a spectral sword or hammer, changing weapons based on enemy health.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Twinshade",
+    "kind": "Light",
+    "elements": [],
+    "charges": 2,
+    "recharge": 20
+  },
+  {
+    "slug": "winter-nail",
+    "name": "Winter Nail",
+    "description": "Calls down a  flight of icicles. They freeze nearby enemies on impact and lodge in the ground where they fall.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Winter_Nail",
+    "kind": "Heavy",
+    "elements": [
+      "Water"
+    ],
+    "charges": 1,
+    "recharge": 0
+  }
+]

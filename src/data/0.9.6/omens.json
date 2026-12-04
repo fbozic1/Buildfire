@@ -1,0 +1,68 @@
+[
+  {
+    "slug": "omen-of-destined-opulence",
+    "name": "Omen of Destined Opulence",
+    "description": "Makes the next row unveil all three Arcana, overriding its Prophecy if necessary and possible.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Prophecies"
+  },
+  {
+    "slug": "omen-of-opulence",
+    "name": "Omen of Opulence",
+    "description": "Unveils three Arcana instead of two.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Prophecies"
+  },
+  {
+    "slug": "omen-of-rebirth",
+    "name": "Omen of Rebirth",
+    "description": "Allows any Arcana in this row to be re-rolled with White Raven Feathers.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Prophecies"
+  },
+  {
+    "slug": "omen-of-rot",
+    "name": "Omen of Rot",
+    "description": "The awakened Arcana get a powerful boost that decreases with four absorbed Witchfire Manifestations and disappears with six.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Prophecies"
+  },
+  {
+    "slug": "omen-of-sacrifice",
+    "name": "Omen of Sacrifice",
+    "description": "Significantly increases the power of the awakened Arcanum but forgets two random awakened Arcana. Fails if no Arcana are available to be forgotten.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Prophecies"
+  },
+  {
+    "slug": "omen-of-synergy",
+    "name": "Omen of Synergy",
+    "description": "Increases the power of each Arcanum when all three slots are awakened.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Prophecies"
+  },
+  {
+    "slug": "omen-of-the-indifferent-cosmos",
+    "name": "Omen of the Indifferent Cosmos",
+    "description": "Grants an equal chance to reveal either only one or all three Arcana.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Prophecies"
+  },
+  {
+    "slug": "omen-of-the-moonflower",
+    "name": "Omen of the Moonflower",
+    "description": "Increases the power of the awakened Arcanum if it is in the fourth or later row of Arcana. The remaining Arcana slots become disabled.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Prophecies"
+  },
+  {
+    "slug": "omen-of-the-raven",
+    "name": "Omen of the Raven",
+    "description": "Increases the power of each awakened Arcanum with at least five White Raven Feathers in the Inventory.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Prophecies"
+  },
+  {
+    "slug": "profound-omen-of-the-moonflower",
+    "name": "Profound Omen of the Moonflower",
+    "description": "Significantly increases the power of the awakened Arcanum if it is in the sixth or seventh row of Arcana. The remaining Arcana slots become disabled.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Prophecies"
+  },
+  {
+    "slug": "profound-omen-of-the-raven",
+    "name": "Profound Omen of the Raven",
+    "description": "Significantly increases the power of each awakened Arcanum with at least ten White Raven Feathers in the Inventory.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Prophecies"
+  }
+]

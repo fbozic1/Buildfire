@@ -1,0 +1,210 @@
+[
+  {
+    "slug": "balewort",
+    "name": "Balewort",
+    "description": "Kills release healing witchfire orbs. The closer to death, the more often they appear and the more they restore.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Balewort",
+    "kind": "Fetish",
+    "element": null
+  },
+  {
+    "slug": "belladonna",
+    "name": "Belladonna",
+    "description": "A regenerating aura that fully shields against minor damage but allows any stronger attack to penetrate.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Belladonna",
+    "kind": "Fetish",
+    "element": null
+  },
+  {
+    "slug": "biting-tongue",
+    "name": "Biting Tongue",
+    "description": "Barrier breaks release a freezing shockwave.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Biting_Tongue",
+    "kind": "Relic",
+    "element": "Water"
+  },
+  {
+    "slug": "bittersweet-nightshade",
+    "name": "Bittersweet Nightshade",
+    "description": "Any damage taken makes the fetish release a powerful shockwave.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Bittersweet_Nightshade",
+    "kind": "Fetish",
+    "element": null
+  },
+  {
+    "slug": "blood-of-a-banshee",
+    "name": "Blood of a Banshee",
+    "description": "Blood spilled by fire and lead. Overkill causes the victim to explode, igniting nearby enemies.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Blood_of_a_Banshee",
+    "kind": "Relic",
+    "element": "Fire"
+  },
+  {
+    "slug": "book-of-serpents",
+    "name": "Book of Serpents",
+    "description": "A powerful talisman as well as a grimoire. Anyone who hurts its owner is cursed with Decay.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Book_of_Serpents",
+    "kind": "Relic",
+    "element": "Earth"
+  },
+  {
+    "slug": "braid-of-a-seductress",
+    "name": "Braid of a Seductress",
+    "description": "Radiates an Aura that freezes any Minor enemy who wounds the owner of the relic with a melee attack.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Braid_of_a_Seductress",
+    "kind": "Relic",
+    "element": "Water"
+  },
+  {
+    "slug": "crown-of-fire",
+    "name": "Crown of Fire",
+    "description": "Dash applies the Fire elemental to a weapon for a short time.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Crown_of_Fire",
+    "kind": "Ring",
+    "element": "Fire"
+  },
+  {
+    "slug": "dynamo-ring",
+    "name": "Dynamo Ring",
+    "description": "Dashing electrocutes the last enemy damaged by firearms.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Dynamo_Ring",
+    "kind": "Ring",
+    "element": "Air"
+  },
+  {
+    "slug": "eye-of-the-madwoman",
+    "name": "Eye of the Madwoman",
+    "description": "An eye inked with the infant blood. The relic strikes any near death enemy with a heavenly lightning.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Eye_of_the_Madwoman",
+    "kind": "Relic",
+    "element": "Air"
+  },
+  {
+    "slug": "henbane",
+    "name": "Henbane",
+    "description": "Significantly increases the effectiveness of healing elixirs.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Henbane",
+    "kind": "Fetish",
+    "element": null
+  },
+  {
+    "slug": "kirfane",
+    "name": "Kirfane",
+    "description": "After landing multiple shots, a bolt of lightning arcs between nearby enemies.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Kirfane",
+    "kind": "Relic",
+    "element": "Air"
+  },
+  {
+    "slug": "mandrake",
+    "name": "Mandrake",
+    "description": "Prevents fatal damage once per expedition. Activated, restores some health, fully recharges spells, and grants a few seconds of immunity to any incoming damage.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Mandrake",
+    "kind": "Fetish",
+    "element": null
+  },
+  {
+    "slug": "meteor-ring",
+    "name": "Meteor Ring",
+    "description": "Slides are longer and create a damaging fire trail that burns enemies.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Meteor_Ring",
+    "kind": "Ring",
+    "element": "Fire"
+  },
+  {
+    "slug": "monkshood",
+    "name": "Monkshood",
+    "description": "Absorbing a Manifestation crystal adds a magical shield that neutralizes any damage once and then dissipates.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Monkshood",
+    "kind": "Fetish",
+    "element": null
+  },
+  {
+    "slug": "painted-tooth",
+    "name": "Painted Tooth",
+    "description": "A tooth found among witch's ashes. Critical shots on full health enemies ignite them.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Painted_Tooth",
+    "kind": "Relic",
+    "element": "Fire"
+  },
+  {
+    "slug": "parasite",
+    "name": "Parasite",
+    "description": "Curses the nearest enemy with Decay.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Parasite",
+    "kind": "Relic",
+    "element": "Earth"
+  },
+  {
+    "slug": "ring-of-excreta",
+    "name": "Ring of Excreta",
+    "description": "Dash leaves behind a delayed bomb that damages and knocks back enemies.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Ring_of_Excreta",
+    "kind": "Ring",
+    "element": "Earth"
+  },
+  {
+    "slug": "ring-of-obedience",
+    "name": "Ring of Obedience",
+    "description": "Dashing while looking at the last wounded enemy pushes them in the direction of the Dash.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Ring_of_Obedience",
+    "kind": "Ring",
+    "element": null
+  },
+  {
+    "slug": "ring-of-thorns",
+    "name": "Ring of Thorns",
+    "description": "Dodging a melee attack with Dash freezes the attacker. Killing them before they thaw occasionally creates an ammo-replenishing orb.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Ring_of_Thorns",
+    "kind": "Ring",
+    "element": "Water"
+  },
+  {
+    "slug": "ring-of-wings",
+    "name": "Ring of Wings",
+    "description": "Allows to Dash mid-air.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Ring_of_Wings",
+    "kind": "Ring",
+    "element": null
+  },
+  {
+    "slug": "scourge",
+    "name": "Scourge",
+    "description": "Prevents a fatal hit, removing bonus Stamina instead. Refreshes on regaining Focus.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Scourge",
+    "kind": "Relic",
+    "element": null
+  },
+  {
+    "slug": "severed-ear",
+    "name": "Severed Ear",
+    "description": "Reloading releases a shockwave that knocks back nearby enemies.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Severed_Ear",
+    "kind": "Relic",
+    "element": null
+  },
+  {
+    "slug": "shadowmist-ring",
+    "name": "Shadowmist Ring",
+    "description": "Dashing turns the ring bearer into a shadow mist that can pass through enemies.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Shadowmist_Ring",
+    "kind": "Ring",
+    "element": "Water"
+  },
+  {
+    "slug": "static-ring",
+    "name": "Static Ring",
+    "description": "Sliding leaves behind a lightning mote that shocks nearby enemies.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Static_Ring",
+    "kind": "Ring",
+    "element": "Air"
+  },
+  {
+    "slug": "yew",
+    "name": "Yew",
+    "description": "Collecting shield orbs sometimes dropped by enemies grants a temporary shield.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Yew",
+    "kind": "Fetish",
+    "element": null
+  }
+]

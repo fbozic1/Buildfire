@@ -1,0 +1,18 @@
+{
+  "gameVersion": "0.9.6",
+  "source": "wiki",
+  "wikiBase": "https://witchfire.wiki.gg",
+  "fetchedAt": "2026-12-04",
+  "counts": {
+    "weapons": 30,
+    "beads": 55,
+    "arcana": 121,
+    "spells": 19,
+    "magicalItems": 26,
+    "melee": 6,
+    "enemies": 62,
+    "incense": 18,
+    "prophecies": 18,
+    "omens": 11
+  }
+}

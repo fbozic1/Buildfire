@@ -1,0 +1,1256 @@
+[
+  {
+    "slug": "anointer",
+    "name": "Anointer",
+    "description": "",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Anointer",
+    "rank": "Faithful",
+    "rankLabel": "Faithful",
+    "gnosis": 3,
+    "health": 2600,
+    "damage": "4 - 35",
+    "variants": [],
+    "resistances": {
+      "physical": 35,
+      "fire": 75,
+      "air": 35,
+      "decay": -100,
+      "freeze": 50,
+      "stagger": 80
+    },
+    "exhaustThreshold": "60 / 90",
+    "stunThreshold": 100
+  },
+  {
+    "slug": "arcabusier",
+    "name": "Arcabusier",
+    "description": "",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Arcabusier",
+    "rank": "Minor",
+    "rankLabel": "Minor",
+    "gnosis": 0,
+    "health": 140,
+    "damage": "15 - 22",
+    "variants": [
+      "Elite"
+    ],
+    "resistances": {
+      "stagger": 66
+    },
+    "exhaustThreshold": "15",
+    "stunThreshold": 50
+  },
+  {
+    "slug": "assassin",
+    "name": "Assassin",
+    "description": "",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Assassin",
+    "rank": "Minor",
+    "rankLabel": "Minor",
+    "gnosis": 0,
+    "health": 160,
+    "damage": "18 - 20",
+    "variants": [
+      "Elite"
+    ],
+    "resistances": {},
+    "exhaustThreshold": "30",
+    "stunThreshold": 100
+  },
+  {
+    "slug": "astral-musketeer",
+    "name": "Astral Musketeer",
+    "description": "",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Astral_Musketeer",
+    "rank": "Minor",
+    "rankLabel": "Minor",
+    "gnosis": 4,
+    "health": 170,
+    "damage": "10 - 22",
+    "variants": [],
+    "resistances": {},
+    "exhaustThreshold": "30",
+    "stunThreshold": 100
+  },
+  {
+    "slug": "astral-revenant",
+    "name": "Astral Revenant",
+    "description": "",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Astral_Revenant",
+    "rank": "Minor",
+    "rankLabel": "Minor",
+    "gnosis": 4,
+    "health": 280,
+    "damage": "12.5 - 25",
+    "variants": [],
+    "resistances": {},
+    "exhaustThreshold": "30",
+    "stunThreshold": 100
+  },
+  {
+    "slug": "attercop",
+    "name": "Attercop",
+    "description": "",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Attercop",
+    "rank": "Minor",
+    "rankLabel": "Minor",
+    "gnosis": 1,
+    "health": 330,
+    "damage": "20",
+    "variants": [
+      "Elite"
+    ],
+    "resistances": {
+      "physical": 15,
+      "air": 15,
+      "burn": 50,
+      "stagger": 33
+    },
+    "exhaustThreshold": "60",
+    "stunThreshold": 100
+  },
+  {
+    "slug": "axeman",
+    "name": "Axeman",
+    "description": "",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Axeman",
+    "rank": "Minor",
+    "rankLabel": "Minor",
+    "gnosis": 3,
+    "health": 255,
+    "damage": "24 - 38",
+    "variants": [
+      "Elite",
+      "Ascended"
+    ],
+    "resistances": {
+      "physical": 15,
+      "freeze": 50,
+      "stagger": 60
+    },
+    "exhaustThreshold": "30",
+    "stunThreshold": 100
+  },
+  {
+    "slug": "bladesman",
+    "name": "Bladesman",
+    "description": "",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Bladesman",
+    "rank": "Minor",
+    "rankLabel": "Minor",
+    "gnosis": 3,
+    "health": 220,
+    "damage": "25 - 35",
+    "variants": [
+      "Elite",
+      "Ascended"
+    ],
+    "resistances": {
+      "physical": 20,
+      "air": 40,
+      "stagger": 50
+    },
+    "exhaustThreshold": "30",
+    "stunThreshold": 100
+  },
+  {
+    "slug": "bloater",
+    "name": "Bloater",
+    "description": "",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Bloater",
+    "rank": "Minor",
+    "rankLabel": "Minor",
+    "gnosis": 4,
+    "health": 350,
+    "damage": "",
+    "variants": [
+      "Elite",
+      "Ascended"
+    ],
+    "resistances": {
+      "physical": 5,
+      "fire": 5,
+      "earth": 5,
+      "water": 5,
+      "air": 35,
+      "stagger": 65
+    },
+    "exhaustThreshold": "30",
+    "stunThreshold": 100
+  },
+  {
+    "slug": "blunderbusser",
+    "name": "Blunderbusser",
+    "description": "",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Blunderbusser",
+    "rank": "Major",
+    "rankLabel": "Major",
+    "gnosis": 3,
+    "health": 560,
+    "damage": "3 - 45",
+    "variants": [
+      "Elite"
+    ],
+    "resistances": {
+      "physical": 35,
+      "fire": 35,
+      "air": 35,
+      "freeze": 50
+    },
+    "exhaustThreshold": "35 / 65",
+    "stunThreshold": 100
+  },
+  {
+    "slug": "bonsaire-the-illuminated",
+    "name": "Bonsaire, The Illuminated",
+    "description": "",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Bonsaire%2C_The_Illuminated",
+    "rank": "Other",
+    "rankLabel": "Bonsaire",
+    "gnosis": 0,
+    "health": 1600,
+    "damage": "18 - 24",
+    "variants": [],
+    "resistances": {
+      "freeze": 70,
+      "stagger": 75
+    },
+    "exhaustThreshold": "60",
+    "stunThreshold": 120
+  },
+  {
+    "slug": "buckler-swordsman",
+    "name": "Buckler Swordsman",
+    "description": "",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Buckler_Swordsman",
+    "rank": "Minor",
+    "rankLabel": "Minor",
+    "gnosis": 2,
+    "health": 250,
+    "damage": "10 - 24",
+    "variants": [
+      "Elite",
+      "Ascended"
+    ],
+    "resistances": {
+      "physical": 15,
+      "decay": 50
+    },
+    "exhaustThreshold": "30",
+    "stunThreshold": 100
+  },
+  {
+    "slug": "carrier",
+    "name": "Carrier",
+    "description": "",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Carrier",
+    "rank": "Minor",
+    "rankLabel": "Minor",
+    "gnosis": 4,
+    "health": 45,
+    "damage": "",
+    "variants": [
+      "Elite",
+      "Ascended"
+    ],
+    "resistances": {
+      "physical": 40,
+      "fire": 10,
+      "earth": 10,
+      "water": 10,
+      "air": 30
+    },
+    "exhaustThreshold": "10 / 20 / 30 / 40 / 50 / 60 / 70 / 80 / 90",
+    "stunThreshold": 100
+  },
+  {
+    "slug": "cleric",
+    "name": "Cleric",
+    "description": "",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Cleric",
+    "rank": "Minor",
+    "rankLabel": "Minor",
+    "gnosis": 4,
+    "health": 650,
+    "damage": "15 - 25",
+    "variants": [
+      "Elite",
+      "Ascended"
+    ],
+    "resistances": {
+      "physical": 20,
+      "air": 20,
+      "stagger": 60
+    },
+    "exhaustThreshold": "30",
+    "stunThreshold": 100
+  },
+  {
+    "slug": "concelebrant",
+    "name": "Concelebrant",
+    "description": "",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Concelebrant",
+    "rank": "Familiar",
+    "rankLabel": "Familiar",
+    "gnosis": 4,
+    "health": 4500,
+    "damage": "",
+    "variants": [],
+    "resistances": {
+      "physical": 55,
+      "air": 55,
+      "freeze": 70,
+      "stagger": 75
+    },
+    "exhaustThreshold": "70 / 150 / 225",
+    "stunThreshold": 320
+  },
+  {
+    "slug": "crossbowman",
+    "name": "Crossbowman",
+    "description": "",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Crossbowman",
+    "rank": "Minor",
+    "rankLabel": "Minor",
+    "gnosis": 1,
+    "health": 110,
+    "damage": "15",
+    "variants": [
+      "Elite",
+      "Ascended"
+    ],
+    "resistances": {
+      "physical": 20,
+      "air": 20
+    },
+    "exhaustThreshold": "30",
+    "stunThreshold": 100
+  },
+  {
+    "slug": "cultist",
+    "name": "Cultist",
+    "description": "",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Cultist",
+    "rank": "Minor",
+    "rankLabel": "Minor",
+    "gnosis": 1,
+    "health": 180,
+    "damage": "10 - 15",
+    "variants": [
+      "Elite",
+      "Ascended"
+    ],
+    "resistances": {},
+    "exhaustThreshold": "30",
+    "stunThreshold": 100
+  },
+  {
+    "slug": "cultist-archer",
+    "name": "Cultist Archer",
+    "description": "",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Cultist_Archer",
+    "rank": "Minor",
+    "rankLabel": "Minor",
+    "gnosis": 1,
+    "health": 180,
+    "damage": "15",
+    "variants": [
+      "Elite",
+      "Ascended"
+    ],
+    "resistances": {},
+    "exhaustThreshold": "30",
+    "stunThreshold": 100
+  },
+  {
+    "slug": "devotee",
+    "name": "Devotee",
+    "description": "",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Devotee",
+    "rank": "Major",
+    "rankLabel": "Major",
+    "gnosis": 2,
+    "health": 550,
+    "damage": "3 - 50",
+    "variants": [
+      "Elite"
+    ],
+    "resistances": {
+      "physical": 35,
+      "fire": 35,
+      "air": 35,
+      "freeze": 50,
+      "stagger": 80
+    },
+    "exhaustThreshold": "40 / 70",
+    "stunThreshold": 100
+  },
+  {
+    "slug": "dimacher",
+    "name": "Dimacher",
+    "description": "",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Dimacher",
+    "rank": "Familiar",
+    "rankLabel": "Familiar",
+    "gnosis": 3,
+    "health": 6000,
+    "damage": "20 - 33",
+    "variants": [],
+    "resistances": {
+      "physical": 60,
+      "air": 60,
+      "decay": -200,
+      "freeze": 70,
+      "stagger": 75
+    },
+    "exhaustThreshold": "80 / 190 / 270",
+    "stunThreshold": 400
+  },
+  {
+    "slug": "drowned-captain",
+    "name": "Drowned Captain",
+    "description": "",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Drowned_Captain",
+    "rank": "Faithful",
+    "rankLabel": "Faithful",
+    "gnosis": 0,
+    "health": 1700,
+    "damage": "15 - 31",
+    "variants": [],
+    "resistances": {
+      "freeze": 70,
+      "stagger": 66
+    },
+    "exhaustThreshold": "50",
+    "stunThreshold": 100
+  },
+  {
+    "slug": "executioner",
+    "name": "Executioner",
+    "description": "",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Executioner",
+    "rank": "Major",
+    "rankLabel": "Major",
+    "gnosis": 2,
+    "health": 300,
+    "damage": "30 - 40",
+    "variants": [
+      "Elite"
+    ],
+    "resistances": {
+      "physical": 25,
+      "fire": 35,
+      "air": 25,
+      "burn": 50,
+      "decay": -100,
+      "freeze": 75,
+      "stagger": 50
+    },
+    "exhaustThreshold": "35 / 70 / 105",
+    "stunThreshold": 140
+  },
+  {
+    "slug": "fallen-liberator",
+    "name": "Fallen Liberator",
+    "description": "",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Fallen_Liberator",
+    "rank": "Faithful",
+    "rankLabel": "Faithful",
+    "gnosis": 3,
+    "health": 3500,
+    "damage": "20 - 40",
+    "variants": [],
+    "resistances": {
+      "freeze": 70,
+      "stagger": 66
+    },
+    "exhaustThreshold": "50",
+    "stunThreshold": 100
+  },
+  {
+    "slug": "galley-slave",
+    "name": "Galley Slave",
+    "description": "",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Galley_Slave",
+    "rank": "Familiar",
+    "rankLabel": "Familiar",
+    "gnosis": 0,
+    "health": 3000,
+    "damage": "20 - 49",
+    "variants": [],
+    "resistances": {
+      "physical": 50,
+      "air": 60,
+      "freeze": 70,
+      "stagger": 70
+    },
+    "exhaustThreshold": "75 / 150 / 215",
+    "stunThreshold": 280
+  },
+  {
+    "slug": "gravedigger",
+    "name": "Gravedigger",
+    "description": "",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Gravedigger",
+    "rank": "Major",
+    "rankLabel": "Major",
+    "gnosis": 1,
+    "health": 550,
+    "damage": "10",
+    "variants": [],
+    "resistances": {
+      "physical": 35,
+      "fire": 35,
+      "air": 35,
+      "burn": 50,
+      "decay": -100,
+      "freeze": 75,
+      "stagger": 70
+    },
+    "exhaustThreshold": "40 / 80",
+    "stunThreshold": 130
+  },
+  {
+    "slug": "grenadier",
+    "name": "Grenadier",
+    "description": "",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Grenadier",
+    "rank": "Major",
+    "rankLabel": "Major",
+    "gnosis": 2,
+    "health": 440,
+    "damage": "20 - 40",
+    "variants": [
+      "Elite",
+      "Ascended"
+    ],
+    "resistances": {
+      "physical": 35,
+      "fire": 35,
+      "air": 35,
+      "burn": 50,
+      "freeze": 75,
+      "stagger": 70
+    },
+    "exhaustThreshold": "35 / 65",
+    "stunThreshold": 100
+  },
+  {
+    "slug": "halberdier",
+    "name": "Halberdier",
+    "description": "",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Halberdier",
+    "rank": "Minor",
+    "rankLabel": "Minor",
+    "gnosis": 1,
+    "health": 200,
+    "damage": "30 - 40",
+    "variants": [
+      "Elite"
+    ],
+    "resistances": {
+      "physical": 15,
+      "air": 15,
+      "burn": 50,
+      "stagger": 33
+    },
+    "exhaustThreshold": "30",
+    "stunThreshold": 100
+  },
+  {
+    "slug": "handgunner",
+    "name": "Handgunner",
+    "description": "",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Handgunner",
+    "rank": "Major",
+    "rankLabel": "Major",
+    "gnosis": 3,
+    "health": 500,
+    "damage": "26 - 35",
+    "variants": [
+      "Elite",
+      "Ascended"
+    ],
+    "resistances": {
+      "physical": 35,
+      "fire": 35,
+      "air": 35,
+      "freeze": 50,
+      "stagger": 80
+    },
+    "exhaustThreshold": "35 / 65",
+    "stunThreshold": 100
+  },
+  {
+    "slug": "high-executioner",
+    "name": "High Executioner",
+    "description": "",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/High_Executioner",
+    "rank": "Other",
+    "rankLabel": "High Executioner",
+    "gnosis": 1,
+    "health": 2300,
+    "damage": "30 - 40",
+    "variants": [],
+    "resistances": {
+      "physical": 35,
+      "fire": 35,
+      "air": 35,
+      "decay": -100,
+      "freeze": 50,
+      "stagger": 50
+    },
+    "exhaustThreshold": "50 / 100 / 150",
+    "stunThreshold": 200
+  },
+  {
+    "slug": "hollow-wretch",
+    "name": "Hollow Wretch",
+    "description": "",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Hollow_Wretch",
+    "rank": "Minor",
+    "rankLabel": "Minor",
+    "gnosis": 0,
+    "health": 80,
+    "damage": "15 - 24",
+    "variants": [
+      "Elite"
+    ],
+    "resistances": {
+      "freeze": 50
+    },
+    "exhaustThreshold": "30",
+    "stunThreshold": 100
+  },
+  {
+    "slug": "holy-sister",
+    "name": "Holy Sister",
+    "description": "",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Holy_Sister",
+    "rank": "Major",
+    "rankLabel": "Major",
+    "gnosis": 5,
+    "health": 800,
+    "damage": "10 - 50",
+    "variants": [],
+    "resistances": {
+      "physical": 35,
+      "fire": 35,
+      "air": 35,
+      "freeze": 50,
+      "stagger": 80
+    },
+    "exhaustThreshold": "40 / 70",
+    "stunThreshold": 100
+  },
+  {
+    "slug": "husk",
+    "name": "Husk",
+    "description": "",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Husk",
+    "rank": "Minor",
+    "rankLabel": "Minor",
+    "gnosis": 0,
+    "health": 100,
+    "damage": "15",
+    "variants": [
+      "Elite"
+    ],
+    "resistances": {},
+    "exhaustThreshold": "30",
+    "stunThreshold": 100
+  },
+  {
+    "slug": "husk-archer",
+    "name": "Husk Archer",
+    "description": "",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Husk_Archer",
+    "rank": "Minor",
+    "rankLabel": "Minor",
+    "gnosis": 0,
+    "health": 100,
+    "damage": "15",
+    "variants": [
+      "Elite",
+      "Ascended"
+    ],
+    "resistances": {},
+    "exhaustThreshold": "30",
+    "stunThreshold": 100
+  },
+  {
+    "slug": "lament",
+    "name": "Lament",
+    "description": "",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Lament",
+    "rank": "Minor",
+    "rankLabel": "Minor",
+    "gnosis": 4,
+    "health": 200,
+    "damage": "",
+    "variants": [
+      "Elite"
+    ],
+    "resistances": {
+      "physical": 30,
+      "water": 30,
+      "air": 30,
+      "stagger": 30
+    },
+    "exhaustThreshold": "30",
+    "stunThreshold": 100
+  },
+  {
+    "slug": "maceman",
+    "name": "Maceman",
+    "description": "",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Maceman",
+    "rank": "Minor",
+    "rankLabel": "Minor",
+    "gnosis": 3,
+    "health": 275,
+    "damage": "15 - 28",
+    "variants": [
+      "Elite"
+    ],
+    "resistances": {
+      "physical": 30,
+      "air": 50,
+      "shock": 50,
+      "stagger": 33
+    },
+    "exhaustThreshold": "30",
+    "stunThreshold": 100
+  },
+  {
+    "slug": "madman",
+    "name": "Madman",
+    "description": "",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Madman",
+    "rank": "Minor",
+    "rankLabel": "Minor",
+    "gnosis": 4,
+    "health": 80,
+    "damage": "15",
+    "variants": [],
+    "resistances": {},
+    "exhaustThreshold": "30",
+    "stunThreshold": 100
+  },
+  {
+    "slug": "marrowfly",
+    "name": "Marrowfly",
+    "description": "",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Marrowfly",
+    "rank": "Minor",
+    "rankLabel": "Minor",
+    "gnosis": 4,
+    "health": 80,
+    "damage": "",
+    "variants": [
+      "Elite",
+      "Ascended"
+    ],
+    "resistances": {
+      "physical": 25,
+      "fire": 45,
+      "earth": 25,
+      "water": 25,
+      "air": 25
+    },
+    "exhaustThreshold": "30",
+    "stunThreshold": 100
+  },
+  {
+    "slug": "master-sentinel",
+    "name": "Master Sentinel",
+    "description": "",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Master_Sentinel",
+    "rank": "Other",
+    "rankLabel": "Master Sentinel",
+    "gnosis": 3,
+    "health": 800,
+    "damage": "",
+    "variants": [],
+    "resistances": {
+      "air": 50,
+      "stagger": 50
+    },
+    "exhaustThreshold": "30",
+    "stunThreshold": 100
+  },
+  {
+    "slug": "mercenary",
+    "name": "Mercenary",
+    "description": "",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Mercenary",
+    "rank": "Minor",
+    "rankLabel": "Minor",
+    "gnosis": 0,
+    "health": 140,
+    "damage": "10 - 20",
+    "variants": [
+      "Elite"
+    ],
+    "resistances": {},
+    "exhaustThreshold": "30",
+    "stunThreshold": 100
+  },
+  {
+    "slug": "monk",
+    "name": "Monk",
+    "description": "",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Monk",
+    "rank": "Minor",
+    "rankLabel": "Minor",
+    "gnosis": 4,
+    "health": 180,
+    "damage": "",
+    "variants": [],
+    "resistances": {},
+    "exhaustThreshold": "30",
+    "stunThreshold": 100
+  },
+  {
+    "slug": "musketeer",
+    "name": "Musketeer",
+    "description": "",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Musketeer",
+    "rank": "Minor",
+    "rankLabel": "Minor",
+    "gnosis": 0,
+    "health": 170,
+    "damage": "15 - 22",
+    "variants": [
+      "Elite",
+      "Ascended"
+    ],
+    "resistances": {},
+    "exhaustThreshold": "30",
+    "stunThreshold": 100
+  },
+  {
+    "slug": "phantom",
+    "name": "Phantom",
+    "description": "",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Phantom",
+    "rank": "Minor",
+    "rankLabel": "Minor",
+    "gnosis": 3,
+    "health": 100,
+    "damage": "24",
+    "variants": [],
+    "resistances": {},
+    "exhaustThreshold": "30",
+    "stunThreshold": 100
+  },
+  {
+    "slug": "prophet-of-the-whispering-god",
+    "name": "Prophet of the Whispering God",
+    "description": "",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Prophet_of_the_Whispering_God",
+    "rank": "Other",
+    "rankLabel": "Whispered",
+    "gnosis": 4,
+    "health": 6000,
+    "damage": "15 - 35",
+    "variants": [],
+    "resistances": {
+      "freeze": 70,
+      "stagger": 85
+    },
+    "exhaustThreshold": "80 / 160",
+    "stunThreshold": 200
+  },
+  {
+    "slug": "revenant",
+    "name": "Revenant",
+    "description": "",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Revenant",
+    "rank": "Minor",
+    "rankLabel": "Minor",
+    "gnosis": 0,
+    "health": 80,
+    "damage": "12.5",
+    "variants": [
+      "Elite",
+      "Ascended"
+    ],
+    "resistances": {
+      "stagger": -40
+    },
+    "exhaustThreshold": "30",
+    "stunThreshold": 100
+  },
+  {
+    "slug": "screecher",
+    "name": "Screecher",
+    "description": "",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Screecher",
+    "rank": "Minor",
+    "rankLabel": "Minor",
+    "gnosis": 3,
+    "health": 150,
+    "damage": "20",
+    "variants": [],
+    "resistances": {},
+    "exhaustThreshold": "30",
+    "stunThreshold": 100
+  },
+  {
+    "slug": "sentinel",
+    "name": "Sentinel",
+    "description": "",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Sentinel",
+    "rank": "Other",
+    "rankLabel": "Sentinel",
+    "gnosis": 3,
+    "health": 350,
+    "damage": "",
+    "variants": [],
+    "resistances": {
+      "stagger": 50
+    },
+    "exhaustThreshold": "30",
+    "stunThreshold": 100
+  },
+  {
+    "slug": "sepulcher",
+    "name": "Sepulcher",
+    "description": "",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Sepulcher",
+    "rank": "Other",
+    "rankLabel": "Sepulcher",
+    "gnosis": 1,
+    "health": 2500,
+    "damage": "10",
+    "variants": [],
+    "resistances": {
+      "physical": 35,
+      "fire": 20,
+      "earth": 35,
+      "air": 35,
+      "decay": -100,
+      "freeze": 50,
+      "stagger": 80
+    },
+    "exhaustThreshold": "45 / 90",
+    "stunThreshold": 150
+  },
+  {
+    "slug": "shieldbearer",
+    "name": "Shieldbearer",
+    "description": "",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Shieldbearer",
+    "rank": "Faithful",
+    "rankLabel": "Faithful",
+    "gnosis": 0,
+    "health": 3500,
+    "damage": "24 - 30",
+    "variants": [],
+    "resistances": {
+      "physical": 35,
+      "air": 35,
+      "freeze": 70,
+      "stagger": 80
+    },
+    "exhaustThreshold": "50",
+    "stunThreshold": 150
+  },
+  {
+    "slug": "spinner",
+    "name": "Spinner",
+    "description": "",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Spinner",
+    "rank": "Minor",
+    "rankLabel": "Minor",
+    "gnosis": 1,
+    "health": 44,
+    "damage": "20",
+    "variants": [
+      "Elite",
+      "Ascended"
+    ],
+    "resistances": {
+      "burn": 50
+    },
+    "exhaustThreshold": "30",
+    "stunThreshold": 100
+  },
+  {
+    "slug": "spore-father",
+    "name": "Spore-father",
+    "description": "",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Spore-father",
+    "rank": "Other",
+    "rankLabel": "Spore-father",
+    "gnosis": 4,
+    "health": 2500,
+    "damage": "",
+    "variants": [],
+    "resistances": {
+      "physical": 49,
+      "fire": 48,
+      "earth": 50,
+      "water": 40,
+      "air": 49,
+      "freeze": 75,
+      "stagger": 85
+    },
+    "exhaustThreshold": "50",
+    "stunThreshold": 100
+  },
+  {
+    "slug": "spore-head",
+    "name": "Spore-head",
+    "description": "",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Spore-head",
+    "rank": "Major",
+    "rankLabel": "Major",
+    "gnosis": 4,
+    "health": 400,
+    "damage": "",
+    "variants": [
+      "Elite",
+      "Ascended"
+    ],
+    "resistances": {
+      "physical": 50,
+      "fire": 30,
+      "earth": 30,
+      "water": 30,
+      "air": 50,
+      "stagger": 80
+    },
+    "exhaustThreshold": "30",
+    "stunThreshold": 100
+  },
+  {
+    "slug": "spriggan",
+    "name": "Spriggan",
+    "description": "",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Spriggan",
+    "rank": "Minor",
+    "rankLabel": "Minor",
+    "gnosis": 0,
+    "health": 100,
+    "damage": "10",
+    "variants": [
+      "Elite",
+      "Ascended"
+    ],
+    "resistances": {},
+    "exhaustThreshold": "30",
+    "stunThreshold": 100
+  },
+  {
+    "slug": "stag-head",
+    "name": "Stag-head",
+    "description": "",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Stag-head",
+    "rank": "Major",
+    "rankLabel": "Major",
+    "gnosis": 4,
+    "health": 600,
+    "damage": "23 - 35",
+    "variants": [],
+    "resistances": {
+      "physical": 40,
+      "air": 10,
+      "stagger": 65
+    },
+    "exhaustThreshold": "30",
+    "stunThreshold": 100
+  },
+  {
+    "slug": "stone-golem",
+    "name": "Stone Golem",
+    "description": "",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Stone_Golem",
+    "rank": "Other",
+    "rankLabel": "Stone Golem",
+    "gnosis": 3,
+    "health": 2000,
+    "damage": "45",
+    "variants": [],
+    "resistances": {
+      "physical": 60,
+      "fire": 100,
+      "earth": 100,
+      "water": 100,
+      "air": 60,
+      "burn": 100,
+      "decay": 100,
+      "freeze": 100,
+      "stagger": 50
+    },
+    "exhaustThreshold": "80 / 190 / 270",
+    "stunThreshold": 400
+  },
+  {
+    "slug": "swordsman",
+    "name": "Swordsman",
+    "description": "",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Swordsman",
+    "rank": "Minor",
+    "rankLabel": "Minor",
+    "gnosis": 0,
+    "health": 200,
+    "damage": "20 - 40",
+    "variants": [
+      "Elite",
+      "Ascended"
+    ],
+    "resistances": {
+      "physical": 15,
+      "burn": 50,
+      "stagger": 33
+    },
+    "exhaustThreshold": "30",
+    "stunThreshold": 100
+  },
+  {
+    "slug": "thrall",
+    "name": "Thrall",
+    "description": "",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Thrall",
+    "rank": "Minor",
+    "rankLabel": "Minor",
+    "gnosis": 0,
+    "health": 120,
+    "damage": "14",
+    "variants": [
+      "Elite",
+      "Ascended"
+    ],
+    "resistances": {},
+    "exhaustThreshold": "30",
+    "stunThreshold": 100
+  },
+  {
+    "slug": "townswoman",
+    "name": "Townswoman",
+    "description": "",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Townswoman",
+    "rank": "Minor",
+    "rankLabel": "Minor",
+    "gnosis": 1,
+    "health": 300,
+    "damage": "20 - 25",
+    "variants": [
+      "Elite",
+      "Ascended"
+    ],
+    "resistances": {
+      "burn": 50,
+      "stagger": 30
+    },
+    "exhaustThreshold": "30",
+    "stunThreshold": 100
+  },
+  {
+    "slug": "warden",
+    "name": "Warden",
+    "description": "",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Warden",
+    "rank": "Other",
+    "rankLabel": "Warden",
+    "gnosis": 1,
+    "health": 700,
+    "damage": "",
+    "variants": [
+      "Elite"
+    ],
+    "resistances": {
+      "freeze": 75,
+      "stagger": 100
+    },
+    "exhaustThreshold": "",
+    "stunThreshold": null
+  },
+  {
+    "slug": "warrior-priest",
+    "name": "Warrior Priest",
+    "description": "",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Warrior_Priest",
+    "rank": "Major",
+    "rankLabel": "Major",
+    "gnosis": 5,
+    "health": 1000,
+    "damage": "10 - 35",
+    "variants": [
+      "Elite",
+      "Ascended"
+    ],
+    "resistances": {
+      "burn": 75,
+      "decay": 75,
+      "freeze": 75,
+      "shock": 75,
+      "stagger": 70
+    },
+    "exhaustThreshold": "45 / 70",
+    "stunThreshold": 100
+  },
+  {
+    "slug": "watch-commander",
+    "name": "Watch Commander",
+    "description": "",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Watch_Commander",
+    "rank": "Other",
+    "rankLabel": "Watch Commander",
+    "gnosis": 1,
+    "health": 1500,
+    "damage": "24 - 25",
+    "variants": [],
+    "resistances": {
+      "physical": 35,
+      "fire": 35,
+      "air": 35,
+      "decay": -100,
+      "freeze": 50,
+      "stagger": 80
+    },
+    "exhaustThreshold": "35 / 65",
+    "stunThreshold": 100
+  },
+  {
+    "slug": "widow",
+    "name": "Widow",
+    "description": "",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Widow",
+    "rank": "Familiar",
+    "rankLabel": "Familiar",
+    "gnosis": 1,
+    "health": 4500,
+    "damage": "10 - 40",
+    "variants": [],
+    "resistances": {
+      "physical": 55,
+      "air": 55,
+      "freeze": 70,
+      "stagger": 75
+    },
+    "exhaustThreshold": "70 / 150 / 225",
+    "stunThreshold": 320
+  },
+  {
+    "slug": "wretch",
+    "name": "Wretch",
+    "description": "",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Wretch",
+    "rank": "Minor",
+    "rankLabel": "Minor",
+    "gnosis": 4,
+    "health": 450,
+    "damage": "15 - 24",
+    "variants": [
+      "Elite"
+    ],
+    "resistances": {
+      "freeze": 50
+    },
+    "exhaustThreshold": "30",
+    "stunThreshold": 100
+  }
+]

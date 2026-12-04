@@ -1,0 +1,146 @@
+[
+  {
+    "slug": "prophecy-of-air",
+    "name": "Prophecy of Air",
+    "description": "Grants Arcana tied to the element of Air.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Prophecy_of_Air",
+    "omen": "Omen of the Indifferent Cosmos",
+    "arcanaType": "Air Element"
+  },
+  {
+    "slug": "prophecy-of-dead-eyes",
+    "name": "Prophecy of Dead Eyes",
+    "description": "Grants Arcana tied to Critical Hits.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Prophecy_of_Dead_Eyes",
+    "omen": "Omen of the Raven",
+    "arcanaType": "Dead Eyes"
+  },
+  {
+    "slug": "prophecy-of-destruction",
+    "name": "Prophecy of Destruction",
+    "description": "Grants Arcana tied to firearm damage.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Prophecy_of_Destruction",
+    "omen": "Omen of the Moonflower",
+    "arcanaType": "Destruction"
+  },
+  {
+    "slug": "prophecy-of-earth",
+    "name": "Prophecy of Earth",
+    "description": "Grants Arcana tied to the element of Earth.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Prophecy_of_Earth",
+    "omen": "Omen of the Raven",
+    "arcanaType": "Earth Element"
+  },
+  {
+    "slug": "prophecy-of-fire",
+    "name": "Prophecy of Fire",
+    "description": "Grants Arcana tied to the element of Fire.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Prophecy_of_Fire",
+    "omen": "Profound Omen of the Raven",
+    "arcanaType": "Fire Element"
+  },
+  {
+    "slug": "prophecy-of-firearms",
+    "name": "Prophecy of Firearms",
+    "description": "Grants Arcana tied to weapons.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Prophecy_of_Firearms",
+    "omen": "Profound Omen of the Moonflower",
+    "arcanaType": "Firearms"
+  },
+  {
+    "slug": "prophecy-of-gunpowder",
+    "name": "Prophecy of Gunpowder",
+    "description": "Grants Arcana tied to ammo.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Prophecy_of_Gunpowder",
+    "omen": "Profound Omen of the Raven",
+    "arcanaType": "Gunpowder"
+  },
+  {
+    "slug": "prophecy-of-health",
+    "name": "Prophecy of Health",
+    "description": "Grants Arcana tied to health.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Prophecy_of_Health",
+    "omen": "Omen of Synergy",
+    "arcanaType": "Health"
+  },
+  {
+    "slug": "prophecy-of-heaviness",
+    "name": "Prophecy of Heaviness",
+    "description": "Grants non-elemental Arcana tied to the Heavy Spell.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Prophecy_of_Heaviness",
+    "omen": "Omen of Opulence",
+    "arcanaType": "Heaviness"
+  },
+  {
+    "slug": "prophecy-of-lightness",
+    "name": "Prophecy of Lightness",
+    "description": "Grants non-elemental Arcana tied to the Light Spell.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Prophecy_of_Lightness",
+    "omen": "Omen of the Indifferent Cosmos",
+    "arcanaType": "Lightness"
+  },
+  {
+    "slug": "prophecy-of-nimble-fingers",
+    "name": "Prophecy of Nimble Fingers",
+    "description": "Grants Arcana tied to the reloading and handling of firearms.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Prophecy_of_Nimble_Fingers",
+    "omen": "Omen of Sacrifice",
+    "arcanaType": "Nimble Fingers"
+  },
+  {
+    "slug": "prophecy-of-spells",
+    "name": "Prophecy of Spells",
+    "description": "Grants Arcana tied to spells.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Prophecy_of_Spells",
+    "omen": "Omen of Synergy",
+    "arcanaType": "Spells"
+  },
+  {
+    "slug": "prophecy-of-stamina",
+    "name": "Prophecy of Stamina",
+    "description": "Grants Arcana tied to Stamina.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Prophecy_of_Stamina",
+    "omen": "Omen of Destined Opulence",
+    "arcanaType": "Stamina"
+  },
+  {
+    "slug": "prophecy-of-the-bull",
+    "name": "Prophecy of the Bull",
+    "description": "Grants Arcana that enhance an aggressive combat style.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Prophecy_of_the_Bull",
+    "omen": "Omen of the Indifferent Cosmos",
+    "arcanaType": "Bull"
+  },
+  {
+    "slug": "prophecy-of-the-serpent",
+    "name": "Prophecy of the Serpent",
+    "description": "Grants Arcana that enhance a cautious, tactical combat style.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Prophecy_of_the_Serpent",
+    "omen": "Omen of Opulence",
+    "arcanaType": "Serpent"
+  },
+  {
+    "slug": "prophecy-of-variety",
+    "name": "Prophecy of Variety",
+    "description": "Grants Arcana unrelated to weapons and spells.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Prophecy_of_Variety",
+    "omen": "Omen of Rot",
+    "arcanaType": "Variety"
+  },
+  {
+    "slug": "prophecy-of-water",
+    "name": "Prophecy of Water",
+    "description": "Grants Arcana tied to the element of Water.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Prophecy_of_Water",
+    "omen": "Omen of Rebirth",
+    "arcanaType": "Water Element"
+  },
+  {
+    "slug": "prophecy-of-witchfire",
+    "name": "Prophecy of Witchfire",
+    "description": "Grants Arcana tied to witchfire.",
+    "wikiUrl": "https://witchfire.wiki.gg/wiki/Prophecy_of_Witchfire",
+    "omen": "Omen of Destined Opulence",
+    "arcanaType": "Witchfire"
+  }
+]
