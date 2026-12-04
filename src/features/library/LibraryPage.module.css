@@ -103,6 +103,16 @@
   text-align: right;
 }
 
+.subLine {
+  display: block;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.noWrap {
+  white-space: nowrap;
+}
+
 .sortButton {
   font: inherit;
   letter-spacing: inherit;
@@ -128,6 +138,25 @@
   margin: 12px 0 0;
   font-size: 14px;
   color: var(--text-muted);
+}
+
+.noteMark {
+  color: var(--gold);
+}
+
+/* In a number cell the marker hangs into the padding, so the digits stay aligned. */
+.table .noteMark {
+  margin-right: -0.6em;
+  line-height: 0;
+}
+
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 .cards {

@@ -59,8 +59,14 @@ export function WeaponTable({ weapons }: { weapons: readonly Weapon[] }) {
           <tbody>
             {rows.map((w) => (
               <tr key={w.slug}>
-                <td><a href={w.wikiUrl} target="_blank" rel="noreferrer noopener">{w.name}</a></td>
-                <td>{w.weaponType}</td>
+                <td>
+                  <a href={w.wikiUrl} target="_blank" rel="noreferrer noopener">{w.name}</a>
+                  {w.description && <span className={styles.subLine}>{w.description}</span>}
+                </td>
+                <td className={styles.noWrap}>
+                  {w.weaponType}
+                  {w.fireMode && <span className={styles.subLine}>{w.fireMode}</span>}
+                </td>
                 <td>{w.range}</td>
                 <td><ElementList elements={w.elements} /></td>
                 <td className={`num ${styles.numCell}`}>{w.damage}</td>

@@ -108,7 +108,7 @@ function CategoryView({ category }: { category: LibraryCategoryKey }) {
           </label>
         ))}
         <p className={`num ${styles.count}`} role="status">
-          {view.count === 0 ? "No matches." : `${view.count} items`}
+          {view.count === 0 ? "No matches." : `${view.count} ${view.count === 1 ? "item" : "items"}`}
         </p>
       </div>
       {view.count > 0 && view.content}

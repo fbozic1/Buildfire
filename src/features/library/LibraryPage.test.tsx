@@ -13,7 +13,7 @@ describe("LibraryPage", () => {
     renderAt("/library/weapons");
     expect(bodyRows()).toHaveLength(gameData.weapons.length);
     await userEvent.click(screen.getByRole("button", { name: "Damage" }));
-    await userEvent.click(screen.getByRole("button", { name: "Damage" })); // drugi klik: silazno
+    await userEvent.click(screen.getByRole("button", { name: "Damage" })); // second click: descending
     const top = [...gameData.weapons].sort((a, b) => b.damage - a.damage || a.name.localeCompare(b.name))[0]!;
     expect(bodyRows()[0]).toHaveTextContent(top.name);
   });
@@ -24,14 +24,63 @@ describe("LibraryPage", () => {
     await userEvent.type(screen.getByRole("searchbox", { name: "Search" }), "vulture");
     expect(bodyRows()).toHaveLength(1);
   });
+  it("shows weapon descriptions and fire modes", () => {
+    renderAt("/library/weapons");
+    const row = bodyRows().find((r) => within(r).queryByRole("link", { name: "Vulture" }))!;
+    const [name, type] = within(row).getAllByRole("cell");
+    expect(name).toHaveTextContent("Fires a difficult to satiate arrow that actively seeks the next target after wounding one.");
+    expect(type).toHaveTextContent("Single Shot");
+  });
   it("shows bead requirements", () => {
     renderAt("/library/beads");
     const card = screen.getByRole("article", { name: "Ailment Power Bead I" });
     expect(card).toHaveTextContent("Requires Witchery 15");
   });
+  it("shows spell charges and recharge", () => {
+    renderAt("/library/spells");
+    expect(screen.getByRole("article", { name: "Fireballs" })).toHaveTextContent("Charges 2 · Recharge 25s");
+  });
+  it("shows melee damage and the special attack", () => {
+    renderAt("/library/melee");
+    const card = screen.getByRole("article", { name: "Zweihander" });
+    expect(card).toHaveTextContent("Base 20 · Charged 50 · Special: 180, 120");
+    expect(card).toHaveTextContent("Hold melee for a heavier blow. Hold longer to release a forward fire shockwave.");
+  });
+  it("shows enemy variants and thresholds", () => {
+    renderAt("/library/enemies");
+    const card = screen.getByRole("article", { name: "Axeman" });
+    expect(card).toHaveTextContent("Stun threshold 100 · Exhaust threshold 30");
+    expect(card).toHaveTextContent("Variants: Elite, Ascended");
+  });
+  it("shows the omen effect on prophecy cards", () => {
+    renderAt("/library/prophecies");
+    const card = screen.getByRole("article", { name: "Prophecy of Variety" });
+    expect(card).toHaveTextContent("Omen: Omen of Rot");
+    expect(card).toHaveTextContent(
+      "The awakened Arcana get a powerful boost that decreases with four absorbed Witchfire Manifestations and disappears with six.",
+    );
+  });
   it("shows the Gnosis table", () => {
     renderAt("/library/gnosis");
     expect(bodyRows()).toHaveLength(8);
+  });
+  it("marks the rosary slots of the Gnosis levels with a note and shows the note", () => {
+    renderAt("/library/gnosis");
+    const marked = bodyRows().filter((row) => within(row).queryByText("†"));
+    expect(marked.map((row) => within(row).getAllByRole("cell")[0]!.textContent)).toEqual(["V", "VI"]);
+    for (const row of marked) {
+      const rosarySlots = within(row).getAllByRole("cell")[1]!;
+      expect(within(rosarySlots).getByText("†")).toBeInTheDocument();
+      expect(within(rosarySlots).getByText("see note")).toBeInTheDocument();
+    }
+    const note = "Wiki pages disagree on rosary slots at this level; see assumption A-ROSARY-SLOTS.";
+    expect(screen.getByText(note)).toHaveTextContent(`† ${note}`);
+  });
+  it("counts the shown items", async () => {
+    renderAt("/library/weapons");
+    expect(screen.getByRole("status")).toHaveTextContent(`${gameData.weapons.length} items`);
+    await userEvent.type(screen.getByRole("searchbox", { name: "Search" }), "vulture");
+    expect(screen.getByRole("status")).toHaveTextContent(/^1 item$/);
   });
   it("says when nothing matches", async () => {
     renderAt("/library/arcana");

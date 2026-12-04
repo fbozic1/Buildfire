@@ -1,5 +1,12 @@
+import { gameData } from "../../data";
 import type { Arcanum, Bead, Element, Enemy, Incense, MagicalItem, MeleeWeapon, Prophecy, Resistances, Spell } from "../../data/schema";
 import styles from "./LibraryPage.module.css";
+
+/** Omen effects by omen name, shown on the prophecy cards. */
+const OMEN_EFFECTS = new Map(gameData.omens.map((omen) => [omen.name, omen.description]));
+
+/** The non-empty lines of a plain-text field. */
+const textLines = (text: string) => text.split("\n").filter(Boolean);
 
 export function ElementList({ elements }: { elements: readonly Element[] }) {
   return (
@@ -52,19 +59,35 @@ function details(props: CardProps): string[] {
         ? [`Requires ${props.item.requirements.map((r) => `${r.attribute} ${r.value}`).join(" · ")}`]
         : [];
     case "arcana":
-      return props.item.effectsText.split("\n").filter(Boolean);
+      return textLines(props.item.effectsText);
+    case "spells":
+      return [`Charges ${props.item.charges} · Recharge ${props.item.recharge}s`];
+    case "melee": {
+      const { specialAttack, baseDamage, chargedDamage, specialDamage } = props.item;
+      const damage = [`Base ${baseDamage}`, `Charged ${chargedDamage}`, ...(specialDamage ? [`Special: ${specialDamage}`] : [])];
+      return [...textLines(specialAttack), damage.join(" · ")];
+    }
     case "enemies": {
-      const { gnosis, health, damage, resistances } = props.item;
-      const lines = [`Gnosis ${gnosis} · Health ${health} · Damage ${damage}`];
-      const resist = resistanceText(resistances);
-      return resist ? [...lines, resist] : lines;
+      const { gnosis, health, damage, resistances, stunThreshold, exhaustThreshold, variants } = props.item;
+      const thresholds = [
+        ...(stunThreshold !== null ? [`Stun threshold ${stunThreshold}`] : []),
+        ...(exhaustThreshold ? [`Exhaust threshold ${exhaustThreshold}`] : []),
+      ];
+      return [
+        `Gnosis ${gnosis} · Health ${health} · Damage ${damage}`,
+        resistanceText(resistances),
+        thresholds.join(" · "),
+        variants.length > 0 ? `Variants: ${variants.join(", ")}` : "",
+      ].filter(Boolean);
     }
     case "incense":
       return props.item.ingredients.length > 0
         ? [`Ingredients: ${props.item.ingredients.map((i) => (i.amount === null ? i.name : `${i.name} ×${i.amount}`)).join(" · ")}`]
         : [];
-    case "prophecies":
-      return [`Omen: ${props.item.omen}`];
+    case "prophecies": {
+      const effect = OMEN_EFFECTS.get(props.item.omen);
+      return [`Omen: ${props.item.omen}`, ...(effect ? textLines(effect) : [])];
+    }
     default:
       return [];
   }
@@ -101,7 +124,7 @@ export function ItemCard(props: CardProps) {
   const titleId = `card-${category}-${item.slug}`;
   const kind = kindLabel(props);
   const elements = elementsOf(props);
-  const lines = [...item.description.split("\n").filter(Boolean), ...details(props)];
+  const lines = [...textLines(item.description), ...details(props)];
   return (
     <article className={styles.card} aria-labelledby={titleId}>
       <h2 id={titleId} className={styles.cardTitle}>{item.name}</h2>
