@@ -103,3 +103,57 @@ export const MeleeWeaponSchema = z.object({
   specialDamage: z.string(),
 });
 export type MeleeWeapon = z.infer<typeof MeleeWeaponSchema>;
+
+// World data (enemies, incense, prophecies, omens).
+
+export const RankSchema = z.enum(["Minor", "Major", "Faithful", "Familiar", "Other"]);
+export type Rank = z.infer<typeof RankSchema>;
+
+export const ResistancesSchema = z.object({
+  physical: z.number().optional(),
+  fire: z.number().optional(),
+  earth: z.number().optional(),
+  water: z.number().optional(),
+  air: z.number().optional(),
+  stun: z.number().optional(),
+  burn: z.number().optional(),
+  decay: z.number().optional(),
+  freeze: z.number().optional(),
+  shock: z.number().optional(),
+  stagger: z.number().optional(),
+});
+export type Resistances = z.infer<typeof ResistancesSchema>;
+
+export const EnemySchema = z.object({
+  ...ItemBaseShape,
+  rank: RankSchema,
+  rankLabel: z.string(),
+  gnosis: z.number().int().min(0).max(7),
+  health: z.number().positive(),
+  damage: z.string(),
+  variants: z.array(z.enum(["Elite", "Ascended"])),
+  resistances: ResistancesSchema,
+  exhaustThreshold: z.string(),
+  stunThreshold: z.number().nullable(),
+});
+export type Enemy = z.infer<typeof EnemySchema>;
+
+export const IncenseSchema = z.object({
+  ...ItemBaseShape,
+  ingredients: z.array(z.object({
+    name: z.string().min(1),
+    amount: z.number().int().positive().nullable(),
+  })),
+});
+export type Incense = z.infer<typeof IncenseSchema>;
+
+export const ProphecySchema = z.object({
+  ...ItemBaseShape,
+  omen: z.string().min(1),
+  arcanaType: z.string(),
+});
+export type Prophecy = z.infer<typeof ProphecySchema>;
+
+/** `description` holds the omen's effect. */
+export const OmenSchema = z.object({ ...ItemBaseShape });
+export type Omen = z.infer<typeof OmenSchema>;

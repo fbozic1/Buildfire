@@ -1,7 +1,9 @@
 import { z } from "zod";
 import {
-  ArcanumSchema, BeadSchema, MagicalItemSchema, MeleeWeaponSchema, SpellSchema, WeaponSchema,
-  type Arcanum, type Bead, type Element, type MagicalItem, type MeleeWeapon, type Range, type Spell, type Weapon,
+  ArcanumSchema, BeadSchema, EnemySchema, IncenseSchema, MagicalItemSchema, MeleeWeaponSchema, OmenSchema, ProphecySchema,
+  SpellSchema, WeaponSchema,
+  type Arcanum, type Bead, type Element, type Enemy, type Incense, type MagicalItem, type MeleeWeapon, type Omen,
+  type Prophecy, type Range, type Rank, type Resistances, type Spell, type Weapon,
 } from "../../src/data/schema";
 import { toSlug } from "../../src/data/slug";
 import type { CargoRow } from "./types";
@@ -192,4 +194,86 @@ export function normalizeMelee(row: CargoRow): MeleeWeapon {
       chargedDamage: num(t, row, "chargedDamage"),
       specialDamage: field(row, "specialDamage").trim(),
     }));
+}
+
+const KNOWN_RANKS: readonly string[] = ["Minor", "Major", "Faithful", "Familiar"];
+
+const RESISTANCE_FIELDS = {
+  physicalResistance: "physical",
+  fireResistance: "fire",
+  earthResistance: "earth",
+  waterResistance: "water",
+  airResistance: "air",
+  stunResistance: "stun",
+  burnResistance: "burn",
+  decayResistance: "decay",
+  freezeResistance: "freeze",
+  shockResistance: "shock",
+  staggerResistance: "stagger",
+} as const satisfies Record<string, keyof Resistances>;
+
+const ENEMY_VARIANTS = { Elite: "Elite", Ascended: "Ascended" } as const;
+
+export function normalizeEnemy(row: CargoRow): Enemy {
+  const t = "Enemy";
+  return guarded(t, row, () => {
+    const rankLabel = field(row, "rank").trim();
+    const rank: Rank = KNOWN_RANKS.includes(rankLabel) ? (rankLabel as Rank) : "Other";
+    const variants = field(row, "variants").split("/").map((v) => v.trim()).filter((v) => v !== "").map((variant) => {
+      if (!Object.hasOwn(ENEMY_VARIANTS, variant)) fail(t, row, `field "variants" has an unknown value: "${variant}"`);
+      return ENEMY_VARIANTS[variant as keyof typeof ENEMY_VARIANTS];
+    });
+    const resistances: Record<string, number> = {};
+    for (const [key, name] of Object.entries(RESISTANCE_FIELDS)) {
+      const value = optNum(t, row, key);
+      if (value !== null) resistances[name] = value;
+    }
+    return parseWith(t, row, EnemySchema, {
+      ...itemBase(row),
+      rank,
+      rankLabel,
+      gnosis: num(t, row, "gnosis"),
+      health: num(t, row, "health"),
+      damage: field(row, "damage").trim(),
+      variants,
+      resistances,
+      exhaustThreshold: field(row, "exhaustThreshold").trim(),
+      stunThreshold: optNum(t, row, "stunThreshold"),
+    });
+  });
+}
+
+export function normalizeIncense(row: CargoRow): Incense {
+  const t = "Alchemy";
+  return guarded(t, row, () => {
+    const ingredients = [1, 2].flatMap((index) => {
+      const name = field(row, `ingredient${index}`).trim();
+      const amount = optNum(t, row, `amount${index}`);
+      return name === "" ? [] : [{ name, amount }];
+    });
+    return parseWith(t, row, IncenseSchema, { ...itemBase(row), ingredients });
+  });
+}
+
+export function normalizeProphecy(row: CargoRow): Prophecy {
+  const t = "Prophecies";
+  return guarded(t, row, () =>
+    parseWith(t, row, ProphecySchema, {
+      ...itemBase(row),
+      omen: field(row, "omenName").trim(),
+      arcanaType: field(row, "arcanaType").trim(),
+    }));
+}
+
+export function normalizeOmen(row: CargoRow): Omen {
+  const t = "Omens";
+  return guarded(t, row, () => {
+    const base = itemBase(row);
+    return parseWith(t, row, OmenSchema, {
+      ...base,
+      description: wikitextToPlain(field(row, "effect")),
+      // Omens come from a CargoDeclare template page, so they have no page of their own.
+      wikiUrl: field(row, "page").startsWith("Template:") ? wikiUrlFor("Prophecies") : base.wikiUrl,
+    });
+  });
 }
