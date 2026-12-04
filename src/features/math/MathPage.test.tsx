@@ -24,4 +24,11 @@ describe("MathPage", () => {
     const crit = rows.find((r) => within(r).queryByText("A-CRIT"))!;
     expect(within(crit).getByRole("link", { name: "wiki" })).toHaveAttribute("href", "https://witchfire.wiki.gg/wiki/Game_Mechanics#Critical_Hit");
   });
+
+  it("states the role metrics and the ailment power values", () => {
+    renderPage();
+    expect(screen.getByText(/Backup by sustained DPS on the other target/)).toBeInTheDocument();
+    const power = screen.getByText(/multiplied by ailment power/);
+    expect(power).toHaveTextContent("1.25 with Ailment Power Bead I, 2 with Acute Ailment Bead and 2.25 with both");
+  });
 });

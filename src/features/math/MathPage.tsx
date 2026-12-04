@@ -13,6 +13,12 @@ function Formula({ children }: { children: string }) {
   );
 }
 
+function ailmentPowerBonus(slug: string): number {
+  const entry = gameData.effects.find((e) => e.kind === "bead" && e.slug === slug);
+  const effect = entry?.effects.find((e) => e.type === "ailmentPower");
+  return effect && "value" in effect && typeof effect.value === "number" ? effect.value : 0;
+}
+
 function StatusCell({ a }: { a: Assumption }) {
   const cls = `${styles.status} ${a.status === "assumed" ? styles.statusAssumed : a.status === "wiki" ? styles.statusWiki : ""}`;
   return a.source ? (
@@ -26,7 +32,8 @@ function StatusCell({ a }: { a: Assumption }) {
 
 export function MathPage() {
   const { burn, freeze, stun, shock, combos } = gameData.elements;
-  const burnBase = 1 + burn.magnitude + 1;
+  const powerBead = ailmentPowerBonus("ailment-power-bead-i");
+  const acuteBead = ailmentPowerBonus("acute-ailment-bead");
 
   return (
     <section className={styles.page}>
@@ -38,7 +45,7 @@ export function MathPage() {
       <h2 className={styles.heading}>Damage per hit</h2>
       <Formula>E_hit = D × crit × bonuses × (1 − resistance) × range × status</Formula>
       <p className={styles.text}>
-        E_hit is the expected damage of one shot. D is the weapon damage with its Mysterium. Resistance, range and status come from the target and the build.
+        E_hit is the expected damage of one shot. D is the weapon's damage from the wiki, or an adjusted value for a few special fire modes, such as Tempest's average hip-fire damage. Resistance, range and status come from the target and the build.
       </p>
 
       <h2 className={styles.heading}>Critical hits</h2>
@@ -47,7 +54,7 @@ export function MathPage() {
         w is the share of your hits that land on a weak spot, b is the Blessed Aim chance, c is the critical damage multiplier, n is the normal-hit multiplier of 1, and h is the extra bonus that Blessed Hits Bead gives to Blessed Aim crits.
       </p>
       <p className={styles.text}>
-        On Torment IV only critical hits deal damage, so the normal-hit term is 0. On Torment VI weapons cannot crit, so crit is 1. Shell weapons reload one shell at a time, so the Shell reload time is a per-shell figure.
+        On Torment IV only critical hits deal damage, so the normal-hit term is 0. On Torment VI weapons cannot crit, so crit is 1.
       </p>
 
       <h2 className={styles.heading}>Bonuses</h2>
@@ -61,7 +68,7 @@ export function MathPage() {
       <Formula>sustained DPS = (magazine + final bullet bonus) × E_hit ÷ (magazine ÷ fire rate + reload)</Formula>
       <Formula>ammo per load = (magazine + reserves) × E_hit</Formula>
       <p className={styles.text}>
-        Burst DPS ignores reloading, and sustained DPS includes one reload per magazine. Ammo per load is the total damage you can deal before you run dry.
+        Burst DPS ignores reloading, and sustained DPS includes one reload per magazine. Ammo per load is the total damage you can deal before you run dry. Shotguns and lever-action rifles with a reload speed under 1 load one shell at a time, so their reload is reload speed × magazine.
       </p>
 
       <h2 className={styles.heading}>Status effects</h2>
@@ -72,7 +79,7 @@ export function MathPage() {
         u is the uptime assumed for a source and d is the duration factor, so longer effects stay up more often. When several sources give the same status, the strongest active one counts.
       </p>
       <p className={styles.text}>
-        Burn adds {pct(burn.magnitude)} damage taken, multiplied by ailment power ({fmt(1)} + {fmt(burn.magnitude)} + {fmt(1)} = <span className="num">{fmt(burnBase)}</span> with the base ailment power bonuses).
+        Burn adds {pct(burn.magnitude)} damage taken, multiplied by ailment power: 1 without beads, {fmt(1 + powerBead)} with Ailment Power Bead I, {fmt(1 + acuteBead)} with Acute Ailment Bead and {fmt(1 + powerBead + acuteBead)} with both.
         Freeze adds {pct(freeze.damageTaken)} and Stun adds {pct(stun.damageTaken)}.
       </p>
       <p className={styles.text}>
@@ -95,7 +102,7 @@ export function MathPage() {
 
       <h2 className={styles.heading}>Build roles</h2>
       <p className={styles.text}>
-        Main is judged by sustained DPS, Backup by burst DPS, and Demonic by its ammo economy, which is the ammo per load formula above.
+        Main is measured by sustained DPS on the target you choose, Backup by sustained DPS on the other target (Crowd and Boss swap; a specific enemy is used for both), and Demonic by its damage per full load, the ammo per load formula above, with burst DPS shown beside it.
       </p>
 
       <h2 className={styles.heading}>Not in math</h2>
