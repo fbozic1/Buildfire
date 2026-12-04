@@ -108,6 +108,12 @@ describe("evaluateBuild", () => {
     expect(dps(faith)).toBeGreaterThan(dps(angelus));
     expect(dps(faith, { "A-BLESSED": 0 })).toBeCloseTo(dps(angelus), 12);
   });
+  it("lists A-BLESSED only when a Blessed Aim bead adds to the chance", () => {
+    const bead = { ...angelus, beads: ["blessed-aim-bead-i"], attributes: { ...DEFAULT_ATTRIBUTES, Faith: 15 } };
+    expect(usedIds(bead)).toContain("A-BLESSED");
+    expect(usedIds(angelus)).not.toContain("A-BLESSED");
+    expect(usedIds(bead, scenarioWith({ torment: "vi" }))).not.toContain("A-BLESSED");
+  });
   it("is deterministic", () => {
     const a = evaluateBuild(cainBuild, scenarioWith({ torment: "vii" }), gameData);
     expect(evaluateBuild(cainBuild, scenarioWith({ torment: "vii" }), gameData)).toEqual(a);

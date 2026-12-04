@@ -62,6 +62,8 @@ export function evaluateBuild(build: Build, scenario: Scenario, data: GameData):
     const elements = data.elements;
     const cycle = fireCycle(weapon, role, effects, track);
     // Under noCrits nothing crits, so the crit assumptions are not read.
+    // A-BLESSED: beads add to the chance after the curve; listed when a bead does (or the player overrides the base).
+    if (!keys.has("noCrits") && effects.some((e) => e.effect.type === "blessedAim" && e.value !== 0)) track.use("A-BLESSED");
     const blessedChance = keys.has("noCrits") ? 0 : blessedAimChance(track.optional("A-BLESSED") ?? stats.blessedAimChance, effects);
     const chances = keys.has("noCrits")
       ? { crit: 0, blessed: 0 }
