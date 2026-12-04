@@ -1,0 +1,8 @@
+node_modules/
+dist/
+coverage/
+data-raw/
+.superpowers/
+*.log
+.DS_Store
+.claude/settings.local.json
