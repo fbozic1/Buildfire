@@ -73,6 +73,11 @@ describe("build column", () => {
     expect(screen.getByText("Unlocks 5 rosary slots and 5 prophecy slots")).toBeInTheDocument();
   });
 
+  it("uses the singular for one slot at Gnosis 0", () => {
+    renderPlanner();
+    expect(screen.getByText("Unlocks 1 rosary slot")).toBeInTheDocument();
+  });
+
   it("shows the range line for Midas", async () => {
     const user = userEvent.setup();
     renderPlanner();

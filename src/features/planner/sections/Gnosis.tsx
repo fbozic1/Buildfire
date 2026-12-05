@@ -6,8 +6,9 @@ import styles from "../Planner.module.css";
 export function Gnosis() {
   const { state, dispatch } = usePlanner();
   const level = gameData.gnosis.find((g) => g.level === state.build.gnosis);
+  const slots = (n: number, noun: string) => `${n} ${noun} slot${n === 1 ? "" : "s"}`;
   const note = level
-    ? `Unlocks ${level.rosarySlots} rosary slots${level.prophecySlots > 0 ? ` and ${level.prophecySlots} prophecy slots` : ""}`
+    ? `Unlocks ${slots(level.rosarySlots, "rosary")}${level.prophecySlots > 0 ? ` and ${slots(level.prophecySlots, "prophecy")}` : ""}`
     : "";
   return (
     <section className={styles.section} aria-labelledby="planner-gnosis">
