@@ -22,7 +22,7 @@ The script prints a diff report against the existing snapshot of that version, o
 ### New game version
 
 1. Run `npm run data:fetch -- --game-version <x.y.z>` and review the printed diff.
-2. Export the game files with FModel (`docs/game-data-guide.md`) and run `npm run data:game -- --game-version <x.y.z>`; review the printed changes. A missing field stops the command; fix `scripts/data/game/manifest-<x.y.z>.ts`, starting from a copy of the previous version's manifest.
+2. Export the game files with FModel (`docs/game-data-guide.md`). Create `scripts/data/game/manifest-<x.y.z>.ts` from a copy of the previous version's manifest and register it in `MANIFESTS` in `scripts/data/fetch-game.ts`. Then run `npm run data:game -- --game-version <x.y.z>` and review the printed changes. A missing field stops the command; fix it in the new manifest.
 3. Copy `src/data/<old>/curated/` to `src/data/<x.y.z>/curated/` and update it for the new version.
 4. Change the import paths in `src/data/index.ts` to the new version folder.
 5. Update `CURRENT_GAME_VERSION` in `src/data/version.ts`. A test fails while it differs from the loaded data.

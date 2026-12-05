@@ -43,7 +43,7 @@
 - [ ] **7. Spremi u projekt.** FModel sprema u svoju *Output* mapu (putanja piše u *Settings*). Kopiraj izvezenu mapu `Witchfire` u:
   `C:\Projekti\Buildfire\data-raw\game\<verzija>\` (npr. `data-raw\game\0.9.6\`).
   Unutra moraju biti obje mape: `Witchfire\Content\Gameplay` i `Witchfire\Content\Characters`.
-  U istu mapu dodaj datoteku `VERSION.txt` s verzijom igre, datumom i platformom (Steam ili Epic). Ona je obavezna.
+  U istu mapu dodaj datoteku `VERSION.txt` s verzijom igre, datumom i platformom (Steam ili Epic). Ona je obavezna jer bilježi verziju, datum i platformu izvoza. Skripta tu datoteku ne čita, nego verziju uzima iz `--game-version` (korak 8), pa pazi da je to ista verzija kao u `VERSION.txt`.
 
 - [ ] **8. Pokreni skriptu.** U terminalu, u korijenu projekta (`C:\Projekti\Buildfire`):
   `npm run data:game -- --game-version <verzija>` (npr. `--game-version 0.9.6`).
