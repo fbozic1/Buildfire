@@ -1,4 +1,4 @@
-import type { Clamp, GameCurve, GameValues, GameWeapon, Weapon, WeaponOverride } from "../data/schema";
+import type { Clamp, GameCurve, GameValues, GameWeapon, GameWeaponTier, Weapon, WeaponOverride } from "../data/schema";
 import { classUptime, type AssumptionTracker } from "./assumptions";
 import { evalCurve, fullDamageDistance } from "./curves";
 import { appliesTo, type ActiveEffect } from "./resolve";
@@ -8,6 +8,8 @@ import type { Mysterium, Role } from "./types";
 export type WeaponStats = {
   damage: number;
   damageCurve: GameCurve | null;
+  /** The damage type of a hit (the tier row's DefaultPureDamageType); Physical on wiki numbers. */
+  damageType: GameWeaponTier["damageType"];
   rateOfFire: number;
   clipSize: number;
   maxAmmo: number;
@@ -73,6 +75,7 @@ export function weaponStats(input: WeaponStatsInput): WeaponStats {
     return {
       damage: override?.damage ?? weapon.damage,
       damageCurve: null,
+      damageType: "Physical",
       rateOfFire: weapon.rateOfFire * factor("rateOfFire", timed),
       clipSize,
       maxAmmo,
@@ -176,6 +179,7 @@ export function weaponStats(input: WeaponStatsInput): WeaponStats {
   return {
     damage: finite(damage),
     damageCurve,
+    damageType: tier.damageType,
     rateOfFire,
     clipSize,
     maxAmmo,

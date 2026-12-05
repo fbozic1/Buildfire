@@ -1,4 +1,4 @@
-import type { DamageCategory, Elements, GameStatuses, TormentModifierKey, Weapon } from "../data/schema";
+import type { DamageCategory, Elements, GameStatuses, Resistances, TormentModifierKey, Weapon } from "../data/schema";
 import { classUptime, type AssumptionTracker } from "./assumptions";
 import { damageAt, falloffFactor, tormentRangeFactor } from "./distance";
 import { appliesTo, type ActiveEffect } from "./resolve";
@@ -54,6 +54,20 @@ type Summed = Exclude<DamageCategory, "baseDamageCurrent">;
 
 /** A pool or stage multiplies by 1 plus its bonuses, never by less than 0. */
 const stage = (sum: number) => Math.max(0, 1 + sum);
+
+type DamageResistance = keyof Pick<Resistances, "physical" | "fire" | "earth" | "water" | "air">;
+
+// A-RES: a hit is reduced by the target's resistance to its damage type. Every bullet is Physical except Tempest's,
+// which is Air. A type without its own resistance counts as physical, so an unknown type never throws.
+function resistanceOf(damageType: WeaponStats["damageType"]): DamageResistance {
+  switch (damageType) {
+    case "Fire": return "fire";
+    case "Earth": return "earth";
+    case "Water": return "water";
+    case "Air": return "air";
+    default: return "physical";
+  }
+}
 
 /**
  * The expected damage of one hit, in the game's stages (spec 6.4):
@@ -139,7 +153,7 @@ export function expectedHit(input: HitInput): HitBreakdown {
   // B / D: BaseDamage from the base value, from the current value, and WeaponPower; then PreAdd and Torment I.
   const bonusFactor = stage(sums.baseDamage) * currentValue * stage(sums.weaponPower) * stage(sums.powerful) * torment;
 
-  const resistanceFactor = Math.max(0, 1 - (target.resistances.physical ?? 0) / 100);
+  const resistanceFactor = Math.max(0, 1 - (target.resistances[resistanceOf(ws.damageType)] ?? 0) / 100);
 
   // Distance (spec 6.6): Whisper's curve gives its damage at the distance; other weapons fall off past their aimed range.
   const base = ws.damageCurve ? damageAt(ws, input.distance) : ws.damage;

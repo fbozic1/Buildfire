@@ -56,6 +56,13 @@ describe("hand-computed DPS", () => {
   it("Vulture per full load", () => expect(solo("vulture", "demonic").ammoEconomy).toBeCloseTo((5 + 10) * 200 * 1.2, 9));
   it("Tempest uses the ramp average of the game files", () =>
     expect(solo("tempest", "demonic").ammoEconomy).toBeCloseTo((40 + 120) * 20.9625 * 1.12, 9));
+  it("Tempest on a Galley Slave: Air resistance 60 %, not physical 50 %", () => {
+    const r = solo("tempest", "demonic", scenarioWith({ target: "enemy", enemy: "galley-slave" }));
+    expect(r.hit.resistanceFactor).toBeCloseTo(0.4, 12);
+    expect(r.hit.expected).toBeCloseTo(20.9625 * 1.12 * 0.4, 9);
+    // Time to kill on the reference Galley Slave (health 3000): ⌈3000 ÷ (20.9625 × 1.12 × 0.4)⌉ = 320 shots.
+    expect(r.ttk.find((t) => t.enemy === "galley-slave")?.shots).toBe(320);
+  });
   it("All-Seeing Eye on a Holy Sister: head ×(1 + 0.5 × 1.7) = ×1.85, physical resistance 35 %", () =>
     expect(solo("all-seeing-eye", "main", scenarioWith({ target: "enemy", enemy: "holy-sister" })).hit.expected)
       .toBeCloseTo(38 * (0.6 + 0.4 * 1.85) * 0.65, 9));

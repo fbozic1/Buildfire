@@ -7,7 +7,7 @@ import { playerStats } from "./stats";
 import type { StatusState } from "./status";
 import { bossTarget, crowdTarget, enemyTarget, STANDARD_WEAK_SPOT } from "./target";
 import { activeEffect, noStatuses, scenarioWith, testWeapon, tracker } from "./test-helpers";
-import { weaponStats } from "./weaponStats";
+import { weaponStats, type WeaponStats } from "./weaponStats";
 
 // All-Seeing Eye at Mysterium 0 from the game files: damage 38, CriticalSectionMultiplier 1.7, CriticalDamageMultiplier 1,
 // full damage to 17 × 1.8 = 30.6 m aimed, then 6 m down to 5 %.
@@ -153,6 +153,17 @@ describe("expectedHit", () => {
     expect(hit({ target: enemy("grenadier") }).resistanceFactor).toBeCloseTo(0.65, 12);
     expect(hit({ target: enemy("stone-golem") }).resistanceFactor).toBeCloseTo(0.4, 12);
     expect(hit({ target: { ...enemy("husk"), resistances: { physical: 150 } } }).resistanceFactor).toBe(0);
+  });
+  it("uses the resistance of the weapon's damage type: Tempest is Air", () => {
+    const bladesman = enemyTarget("bladesman", "normal", gameData, tracker(), null)!;   // physical 20 %, Air 40 %
+    const tempest = gameData.weapons.find((w) => w.slug === "tempest")!;
+    expect(hit({ weapon: tempest, ws: statsOf(tempest), role: "demonic", target: bladesman }).resistanceFactor).toBeCloseTo(0.6, 12);
+    expect(hit({ target: bladesman }).resistanceFactor).toBeCloseTo(0.8, 12);
+    // Each game damage type reads its own resistance; an unknown one falls back to physical and never throws.
+    const typed = (damageType: string) =>
+      hit({ ws: { ...aseStats, damageType: damageType as WeaponStats["damageType"] }, target: { ...bladesman, resistances: { physical: 10, fire: 20, earth: 30, water: 40, air: 50 } } }).resistanceFactor;
+    expect(["Physical", "Fire", "Earth", "Water", "Air", "Plasma"].map(typed).map((f) => +f.toFixed(12))).toEqual([0.9, 0.8, 0.7, 0.6, 0.5, 0.9]);
+    expect(hit({ ws: { ...aseStats, damageType: "Air" }, target: bossTarget() }).resistanceFactor).toBe(1);
   });
   it("applies the Torment range rules by distance, not by weapon range", () => {
     const close = testWeapon({ range: "Close" });

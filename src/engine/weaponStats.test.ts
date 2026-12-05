@@ -43,6 +43,10 @@ describe("weaponStats", () => {
     expect(s.clipSize).toBe(40);
     expect(s.rateOfFire).toBeCloseTo(10, 9);
   });
+  it("carries the damage type of the tier row, Physical on wiki numbers", () => {
+    expect([ws("tempest").damageType, ws("all-seeing-eye").damageType]).toEqual(["Air", "Physical"]);
+    expect(ws("all-seeing-eye", { weapon: testWeapon(), game: undefined }).damageType).toBe("Physical");
+  });
   it("uses aimed range and falloff", () => {
     const s = ws("all-seeing-eye");
     expect(s).toMatchObject({ rangeM: { hip: 17, aimed: 17 * 1.8 }, falloff: { rangeM: 6, value: 0.05, cutoffM: 100 }, reloadSeconds: 4 });
