@@ -39,7 +39,7 @@
     ],
     "status": "assumed",
     "usedIn": "Crit chance",
-    "rationale": "Computed from the PlayerStatData and BlessedAimChanceCurve curves in the game files (Faith and Arsenal); enter a value to replace it. Checked by in-game test G4."
+    "rationale": "Computed from the PlayerStatData and BlessedAimChanceCurve curves in the game files (Faith and Arsenal); enter a value to replace it. To be checked by in-game test G4."
   },
   {
     "id": "A-ATTR-INPUT",
@@ -50,7 +50,7 @@
     "adjustable": false,
     "status": "assumed",
     "usedIn": "Blessed Aim and other attribute stats",
-    "rationale": "Attribute levels are your input; the stat curves come from PlayerStatData in the game files."
+    "rationale": "PlayerStatData gives each stat's attribute weights (<Attribute>Weight, such as FaithWeight), its StatCurve, MinValue and MaxValue. That the weighted sum of your build's attribute levels is the curve's input (0 to 100) is assumed. To be checked by in-game test G4."
   },
   {
     "id": "A-STACK",
@@ -72,18 +72,18 @@
     "adjustable": false,
     "status": "game-files",
     "usedIn": "Torment builds",
-    "rationale": "The Fallen Preyer bead curves are flat above level 100, and the Bead of Cain curve matches the maximum exactly (stats-report.md section 6), so the maximum is the fully grown value."
+    "rationale": "The Fallen Preyer bead curves (Rosary/Curves, over Actual<Attribute>Level, such as ActualFaithLevel for Bead of Cain) stay flat above level 100, and each wiki \"up to\" value equals the curve's value at 100, so the maximum is the fully grown value. No in-game test covers it."
   },
   {
     "id": "A-RES",
     "title": "Resistances",
-    "explanation": "Bullets are reduced by physical resistance, Decay by Earth and Shock chains by Air; status resistances shorten statuses.",
+    "explanation": "Bullets are reduced by physical resistance (Tempest's by Air), Decay by Earth and Shock chains by Air; status resistances shorten statuses.",
     "value": null,
-    "display": "bullets use physical resistance",
+    "display": "physical (Tempest: Air)",
     "adjustable": false,
     "status": "game-files",
     "usedIn": "Damage per hit, statuses",
-    "rationale": "A bullet is physical damage, except Tempest (Air). The shown resistance is the global factor plus the elemental one, read from the enemy files."
+    "rationale": "Each weapon's tier row (DefaultPureDamageType in its AttribData table) is Physical, except Tempest's (RayGunsAttribData), which is Air. EnemyData gives each enemy's Resistance plus <Element>Resistance (such as PhysicalResistance or AirResistance) for damage, and StatusResistance plus <Element>StatusResistance for statuses; the shown resistance is that sum. No in-game test covers it; the damage resistance sums match the wiki for every enemy."
   },
   {
     "id": "A-T-RANGE",
@@ -131,7 +131,7 @@
     "adjustable": false,
     "status": "game-files",
     "usedIn": "Fire cycle",
-    "rationale": "Weapon table TimeBetweenShots (min and max, by the tier row's rate-of-fire rating); G-tests on fire rate in the design spec section 9."
+    "rationale": "The weapon table (Archetypes) gives TimeBetweenShots, and BurstSize and BurstDelay for burst fire; the tier row's RateOfFire rating picks the point in a TimeBetweenShots range (A-TIER-INDEX). To be checked by in-game tests G12, G13 and G16, which time the shots."
   },
   {
     "id": "A-RELOAD",
@@ -142,7 +142,7 @@
     "adjustable": false,
     "status": "assumed",
     "usedIn": "Fire cycle",
-    "rationale": "Weapon table ReloadTime and AutoReloadDelay; weapon-timing-report.md; test G21 in the design spec section 9."
+    "rationale": "The weapon table (Archetypes) gives ReloadTime and AutoReloadDelay. That the delay adds to every reload from an empty magazine is assumed. To be checked by in-game test G21."
   },
   {
     "id": "A-SHELL",
@@ -153,7 +153,7 @@
     "adjustable": false,
     "status": "assumed",
     "usedIn": "Fire cycle",
-    "rationale": "weapon-timing-report.md section 3.3 (reload montages and the shell chain); test G3 in the design spec section 9."
+    "rationale": "The four shell weapons' blueprints set ReloadAbility to AbilityShotgunReload_C, and WeaponAnimations (M_Reload and CustomMontages) points to their reload montages, whose SequenceLength and ShellSequenceEnd or BulletSequenceEnd notify are read. That a reload from empty is this chain of montages, sped up so that one shell takes the weapon's ReloadTime, is assumed. To be checked by in-game test G3."
   },
   {
     "id": "A-KOSCHEI",
@@ -164,7 +164,7 @@
     "adjustable": false,
     "status": "assumed",
     "usedIn": "Fire cycle",
-    "rationale": "Koschei refill values (delay, min and max per second, ramp, ease power) in game/values.json; test G11 in the design spec section 9."
+    "rationale": "Koschei's perk (Perk_AR_Bone) gives AutoReloadDelayAfterShot, AutoReloadMinAmmoRefilledPerSecond, AutoReloadRampUpTime and AutoReloadEaseInPower, and PerkAbilityData (row Perk.AR.Bone.AmmoRefilledPerSecond) gives a refill rate. That this rate is the top speed, and how the rate eases up to it, are assumed. To be checked by in-game test G11."
   },
   {
     "id": "A-HANDLING",
@@ -175,7 +175,7 @@
     "adjustable": false,
     "status": "assumed",
     "usedIn": "Fire cycle",
-    "rationale": "Weapon table StatModifiers.ReloadTime applied to the Weapon Handling stat; checked by the reload tests in design spec section 9."
+    "rationale": "The weapon table (Archetypes) gives WeaponHandlingStat_ReloadTimeModifier, and PlayerStatData (row Stat.Main.WeaponHandling) gives the Weapon Handling stat. That the reload is ReloadTime plus the stat times this modifier is assumed. To be checked by in-game tests G4 and G22."
   },
   {
     "id": "A-T-POWER",
@@ -190,7 +190,7 @@
     ],
     "status": "assumed",
     "usedIn": "Torments V, VII and VIII",
-    "rationale": "TormentAbility_Base_01_04: ProcessStatusDamages compares the source with the player, so the boost reaches enemies' statuses only; tested in game by G7."
+    "rationale": "TormentAbility_Base_01_04: ProcessStatusDamages compares the source with the player, so the boost most likely reaches only enemies' statuses. To be checked by in-game test G7."
   },
   {
     "id": "A-UPTIME",
@@ -212,7 +212,7 @@
     "adjustable": false,
     "status": "assumed",
     "usedIn": "Statuses",
-    "rationale": "The per-rank durations are read from game.statuses (durations by normal, major and boss row), but how Witchery, beads and Lasting Element combine is an interpretation; checked by in-game test G9."
+    "rationale": "The durations by rank come from BPDimensionElementalComponent (BaseStatusDurations, BaseMajorStatusDurations, BaseBossStatusDurations), Witchery's Elemental Duration from PlayerStatData (row Stat.Main.ElementalDuration), the duration beads from BeadAbilityData (rows Bead.Stat.09.ElementalDuration and Bead.Spell.04.AilmentDurationModifier) and Lasting Element from BoostersAbilityData (row Booster.Spell.SPELL_02.BonusDuration). How these combine with each other and with the target's status resistance, and that a Miniboss uses the boss durations, are assumed. To be checked by in-game test G9."
   },
   {
     "id": "A-UPTIME-HIGH",
@@ -510,7 +510,7 @@
     "adjustable": false,
     "status": "assumed",
     "usedIn": "Weapon numbers",
-    "rationale": "Weapon table min/max ranges and the tier rows' indices; confirmed by comparing weapon numbers in game (design spec section 9)."
+    "rationale": "The weapon table (Archetypes) gives Min and Max for BaseDamage, TimeBetweenShots, ReloadTime, BaseRange and FalloffRange, and each tier row of the weapon type's AttribData table gives a 0 to 100 rating (Damage, RateOfFire, Reload, Range). That the rating picks the point in the range, with 0 at the weaker end, is assumed; it gives the wiki's numbers for every weapon with a range except Hangfire and Oracle. To be checked by in-game test G13."
   },
   {
     "id": "A-CLAMP",
@@ -521,7 +521,7 @@
     "adjustable": false,
     "status": "assumed",
     "usedIn": "Weapon numbers",
-    "rationale": "Weapon table Clamp fields; confirmed by in-game reload and fire rate checks (design spec section 9)."
+    "rationale": "The weapon table (Archetypes) gives BaseDamageClamp, TimeBetweenShotsClamp, ReloadTimeClamp and BaseRangeClamp, where a Max of 0 means no upper limit. That a limit applies to the final value, after Weapon Handling and bonuses, is assumed. To be checked by in-game tests G12 and G22."
   },
   {
     "id": "A-PELLETS",
@@ -532,7 +532,7 @@
     "adjustable": false,
     "status": "assumed",
     "usedIn": "Weapon numbers",
-    "rationale": "Weapon tier rows (pellets); confirmed by an in-game shotgun test (design spec section 9)."
+    "rationale": "The shotguns' tier rows (ShotgunsAttribData) give NumberOfPellets, and the weapon table (Archetypes) gives one BaseDamage. That BaseDamage is the damage of the whole shot, with every pellet hitting, is assumed. To be checked by in-game test G14."
   },
   {
     "id": "A-MAXAMMO",
@@ -543,7 +543,7 @@
     "adjustable": false,
     "status": "assumed",
     "usedIn": "Weapon numbers",
-    "rationale": "Weapon table MaxAmmo; confirmed by an in-game Large Magazine test (design spec section 9)."
+    "rationale": "The weapon table (Archetypes) gives MaxAmmo, and WeaponMaxAmmoStat_MaxAmmoModifier, through which the Ammo Reserves stat adds to it. That MaxAmmo is the total ammunition, so the reserves are MaxAmmo minus the magazine and a larger magazine is filled from them, is assumed. To be checked by in-game test G22."
   },
   {
     "id": "A-RAMP",
@@ -554,6 +554,6 @@
     "adjustable": false,
     "status": "assumed",
     "usedIn": "Weapon numbers",
-    "rationale": "Tempest's perk file (Gameplay/Weapons/Perks/InherentWeaponPerks/RayGun/Perk_RG.json) gives DamageRampupMaxMultiplier and DamageRampupDuration; the magazine average also uses the weapon table's TimeBetweenShots (Archetypes) and the tier row's ClipSize (RayGunsAttribData). That the damage grows in a straight line from the first shot is assumed. To be checked by in-game test G15."
+    "rationale": "Tempest's perk (Perk_RG) gives DamageRampupMaxMultiplier and DamageRampupDuration; the magazine average also uses the weapon table's TimeBetweenShots (Archetypes) and the tier row's ClipSize (RayGunsAttribData). That the damage grows in a straight line from the first shot is assumed. To be checked by in-game test G15."
   }
 ]

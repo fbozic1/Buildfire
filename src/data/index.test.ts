@@ -85,7 +85,33 @@ describe("assumption registry", () => {
     const ramp = (key: string) => gameData.game.values[`weapon.tempest.${key}`]?.value;
     expect(byId.get("A-RAMP")).toMatchObject({ value: null, adjustable: false, status: "assumed" });
     expect(byId.get("A-RAMP")?.explanation).toContain(`from ×1 at the first shot to ×${ramp("rampMaxMultiplier")} after ${ramp("rampSeconds")} s of firing`);
-    for (const field of ["Perk_RG.json", "DamageRampupMaxMultiplier", "DamageRampupDuration", "G15"]) expect(byId.get("A-RAMP")?.rationale).toContain(field);
+    for (const field of ["Perk_RG", "DamageRampupMaxMultiplier", "DamageRampupDuration", "G15"]) expect(byId.get("A-RAMP")?.rationale).toContain(field);
+  });
+  it("claims no in-game check that has not happened and cites only what a reader can open", () => {
+    for (const a of gameData.assumptions) {
+      const text = `${a.explanation} ${a.rationale}`;
+      if (a.status === "assumed") expect(text, a.id).not.toMatch(/confirm|verified|tested in game|(?<!to be )checked by/i);
+      expect(text, a.id).not.toMatch(/report\.md|design spec|spec section/i);
+    }
+  });
+  it("names the game file, field and in-game test of the weapon, attribute, resistance and duration rules", () => {
+    const cited: Record<string, string[]> = {
+      "A-TIER-INDEX": ["Archetypes", "AttribData", "RateOfFire", "G13"],
+      "A-CLAMP": ["Archetypes", "ReloadTimeClamp", "G12", "G22"],
+      "A-PELLETS": ["ShotgunsAttribData", "NumberOfPellets", "G14"],
+      "A-MAXAMMO": ["Archetypes", "MaxAmmo", "G22"],
+      "A-HANDLING": ["Archetypes", "WeaponHandlingStat_ReloadTimeModifier", "G4"],
+      "A-ROF": ["Archetypes", "TimeBetweenShots", "G16"],
+      "A-RELOAD": ["Archetypes", "AutoReloadDelay", "G21"],
+      "A-SHELL": ["WeaponAnimations", "AbilityShotgunReload_C", "G3"],
+      "A-KOSCHEI": ["Perk_AR_Bone", "PerkAbilityData", "G11"],
+      "A-ATTR-INPUT": ["PlayerStatData", "StatCurve", "G4"],
+      "A-RES": ["DefaultPureDamageType", "EnemyData", "AirResistance", "StatusResistance", "No in-game test"],
+      "A-DURATION": ["BPDimensionElementalComponent", "BaseStatusDurations", "PlayerStatData", "G9"],
+      "A-UPTO": ["Rosary/Curves", "ActualFaithLevel", "No in-game test"],
+    };
+    for (const [id, words] of Object.entries(cited))
+      for (const w of words) expect(byId.get(id)?.rationale, id).toMatch(new RegExp(`${w}\\b`));
   });
   it("cites a source for every wiki-backed entry", () => {
     for (const a of gameData.assumptions) if (a.status === "wiki") expect(a.source, a.id).toBeDefined();
