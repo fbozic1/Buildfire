@@ -8,7 +8,28 @@
         "Resistance": 0.1,
         "PhysicalResistance": 0.2,
         "FireResistance": -0.5,
+        "EarthResistance": 0.0,
+        "WaterResistance": 0.0,
+        "AirResistance": 0.0,
         "StatusResistance": 0.25,
+        "PhysicalStatusResistance": 0.0,
+        "FireStatusResistance": 0.0,
+        "EarthStatusResistance": 0.0,
+        "WaterStatusResistance": 0.0,
+        "AirStatusResistance": 1.0
+      },
+      "TestBrokenHusk": {
+        "MaxHealth": 120.0,
+        "Resistance": 0.1,
+        "PhysicalResistance": 0.2,
+        "FireResistance": -0.5,
+        "WaterResistance": 0.0,
+        "AirResistance": 0.0,
+        "StatusResistance": 0.25,
+        "PhysicalStatusResistance": 0.0,
+        "FireStatusResistance": 0.0,
+        "EarthStatusResistance": 0.0,
+        "WaterStatusResistance": 0.0,
         "AirStatusResistance": 1.0
       }
     }

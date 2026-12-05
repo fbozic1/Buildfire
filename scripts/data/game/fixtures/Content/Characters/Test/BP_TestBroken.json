@@ -1,0 +1,20 @@
+[
+  {
+    "Type": "BlueprintGeneratedClass",
+    "Name": "BP_TestBroken_C",
+    "Super": { "ObjectName": "BlueprintGeneratedClass'BPDimensionAICharacter_C'", "ObjectPath": "Witchfire/Content/Gameplay/AI/Bots/BPDimensionAICharacter.304" }
+  },
+  {
+    "Type": "DimensionBoneModifierComponent",
+    "Name": "BoneModifierComponent",
+    "Properties": {
+      "Sections": [
+        {
+          "SectionName": "Horn",
+          "bHasCriticalInfo": true,
+          "CriticalInfo": { "BaseDamageMultiplier": 1.0, "bDefaultCriticalSection": true }
+        }
+      ]
+    }
+  }
+]

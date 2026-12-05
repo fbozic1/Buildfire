@@ -7,7 +7,7 @@ import { FIXTURE_MANIFEST, FIXTURE_ROOT } from "./fixtures";
 describe("extractEnemies", () => {
   const [husk] = extractEnemies(FIXTURE_ROOT, FIXTURE_MANIFEST.enemies);
 
-  it("reads health and resistances, with a missing field as 0", () => {
+  it("reads health and resistances", () => {
     expect(GameEnemySchema.safeParse(husk).success).toBe(true);
     expect(husk).toMatchObject({ slug: "test-husk", blueprint: "Characters/Test/BP_TestHusk.json", health: 120 });
     expect(husk!.resistances).toEqual({ global: 0.1, physical: 0.2, fire: -0.5, earth: 0, water: 0, air: 0 });
@@ -42,5 +42,18 @@ describe("extractEnemies", () => {
     const bad = [{ ...FIXTURE_MANIFEST.enemies[0]!, enemyDataRow: "Missing" }];
     expect(() => extractEnemies(FIXTURE_ROOT, bad)).toThrow(GameDataError);
     expect(() => extractEnemies(FIXTURE_ROOT, bad)).toThrow(/test-husk.*EnemyData/);
+  });
+
+  it("stops on a missing resistance instead of reading 0", () => {
+    const bad = [{ ...FIXTURE_MANIFEST.enemies[0]!, enemyDataRow: "TestBrokenHusk" }];
+    expect(() => extractEnemies(FIXTURE_ROOT, bad)).toThrow(GameDataError);
+    expect(() => extractEnemies(FIXTURE_ROOT, bad)).toThrow("enemy test-husk: Gameplay/AI/Data/EnemyData.json → EarthResistance: missing");
+  });
+
+  it("stops on a missing weak-spot multiplier instead of reading 1", () => {
+    const bad = [{ ...FIXTURE_MANIFEST.enemies[0]!, blueprint: "Characters/Test/BP_TestBroken.json" }];
+    expect(() => extractEnemies(FIXTURE_ROOT, bad)).toThrow(GameDataError);
+    expect(() => extractEnemies(FIXTURE_ROOT, bad)).toThrow(
+      "enemy test-husk: Characters/Test/BP_TestBroken.json (Sections[0].CriticalInfo) → CriticalDamageMultiplier: missing");
   });
 });

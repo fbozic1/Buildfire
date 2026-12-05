@@ -11,15 +11,11 @@ const ELEMENTS = ["physical", "fire", "earth", "water", "air"] as const;
 
 type Row = Record<string, unknown>;
 
-// A field the game leaves out is 0.
-function optional(row: Row, field: string, ctx: string): number {
-  return row[field] === undefined ? 0 : readNumber(row, field, ctx, ENEMY_DATA);
-}
-
+// Every resistance field is required, so a field renamed by a patch stops the run instead of reading as 0.
 function factors(row: Row, suffix: "Resistance" | "StatusResistance", ctx: string): GameEnemy["resistances"] {
   const cap = (e: string) => e.charAt(0).toUpperCase() + e.slice(1);
-  const out = { global: optional(row, suffix, ctx), physical: 0, fire: 0, earth: 0, water: 0, air: 0 };
-  for (const e of ELEMENTS) out[e] = optional(row, `${cap(e)}${suffix}`, ctx);
+  const out = { global: readNumber(row, suffix, ctx, ENEMY_DATA), physical: 0, fire: 0, earth: 0, water: 0, air: 0 };
+  for (const e of ELEMENTS) out[e] = readNumber(row, `${cap(e)}${suffix}`, ctx, ENEMY_DATA);
   return out;
 }
 
@@ -67,10 +63,12 @@ function toSection(raw: unknown, i: number, file: string, ctx: string): GameSect
   const name = getPath(raw, "SectionName");
   if (typeof name !== "string") throw new GameDataError(ctx, file, `${at}.SectionName`, "missing");
   const info = getPath(raw, "CriticalInfo");
-  const mult = (field: string) => (getPath(info, field) === undefined ? 1 : readNumber(info, field, ctx, `${file} (${at}.CriticalInfo)`));
+  const enabled = getPath(raw, "bHasCriticalInfo") === true;
+  // A section with crit info must carry both multipliers; a section with none is not a weak spot (multipliers 1).
+  const hasInfo = enabled || info !== undefined;
+  const mult = (field: string) => (hasInfo ? readNumber(info, field, ctx, `${file} (${at}.CriticalInfo)`) : 1);
   const base = mult("BaseDamageMultiplier");
   const crit = mult("CriticalDamageMultiplier");
-  const enabled = getPath(raw, "bHasCriticalInfo") === true;
   const hasHp = getPath(raw, "bHasHitPointsInfo") === true;
   const hp = getPath(raw, "HitPointsInfo");
   return {
