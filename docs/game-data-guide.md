@@ -73,6 +73,7 @@ Testovi su poredani po tome koliko mijenjaju DPS. **Prvi krug (G1–G10)** je na
 - Gdje test uspoređuje dvije štete (glava i tijelo, s bonusom i bez njega), koristi **omjer**. Tako se otpornosti neprijatelja pokrate.
 - Za svaki test zapiši verziju igre, Gnosis, oružje i Mysterium razinu, atribute, beadove, neprijatelja i udaljenost.
 - Svaki test ponovi **3 puta**.
+- **Atributi utječu na brojke.** „Očekivano“ vrijedi kad su Arsenal, Blood i Mind na 0. Igra ih čita ovako: Weapon Handling = 0,8 Arsenal + 0,2 Blood (kraći reload), Weapon Range = Arsenal (veći domet pune štete), Ammo Reserves = 0,8 Arsenal + 0,2 Mind (veća ukupna municija). Zato se vremena reloada (G3, G11, G12, G13, G21), dometi (G2) i ukupna municija (G22) mijenjaju s atributima. Likovi u pravilu nemaju sve atribute na 0, pa u tom slučaju **upiši razine atributa u stupac `atributi` u `tests.csv`** i ništa ne „opovrgavaj“ sam: očekivanja ću preračunati za tvoje razine. Blessed Aim i trajanje statusa ovise o Faithu, Arsenalu i Witcheryju; G4 i G9 navode vlastite razine, a G22 vlastite uvjete.
 - Brojke u „Očekivano“ vrijede za Mysterium 0, osim ako piše drukčije. Ako brojevi štete nisu prikazani, broji pogotke do smrti (HP neprijatelja ÷ očekivana šteta).
 
 ### Prvi krug (najveći utjecaj na DPS)
