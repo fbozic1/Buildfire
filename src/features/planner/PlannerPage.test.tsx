@@ -350,3 +350,149 @@ describe("results column", () => {
     else expect(within(results()).queryByText("Damage per full ammo")).not.toBeInTheDocument();
   });
 });
+
+describe("torment and assumptions", () => {
+  const results = () => screen.getByRole("complementary", { name: "Results" });
+  const pickInto = async (user: ReturnType<typeof userEvent.setup>, opener: string, title: string, name: string) => {
+    await user.click(screen.getByRole("button", { name: opener }));
+    await user.click(within(screen.getByRole("dialog", { name: title })).getByRole("button", { name }));
+  };
+  const scenario = (patch: object) => ({ ...DEFAULT_SCENARIO, ...patch });
+  const tormentSelect = () => screen.getByRole("combobox", { name: "Torment" });
+  const tormentSection = () => screen.getByRole("region", { name: "Torment" });
+  const openAssumptions = async (user: ReturnType<typeof userEvent.setup>) => {
+    await user.click(within(results()).getByRole("button", { name: /^⚠ \d+ assumptions?$/ }));
+    return within(results()).getByRole("list", { name: "Assumptions" });
+  };
+
+  it("Torment I gives the engine's number", async () => {
+    const user = userEvent.setup();
+    renderPlanner();
+    await pickMain(user, "Midas");
+    expect(within(tormentSelect()).getAllByRole("option").map((o) => o.textContent))
+      .toEqual(["None", ...gameData.torments.map((t) => t.name)]);
+    await user.selectOptions(tormentSelect(), "Torment I");
+    const dps = evaluateBuild(withMain("midas"), scenario({ torment: "i" }), gameData).main!.sustainedDps;
+    expect(within(results()).getAllByText(formatDps(dps)).length).toBeGreaterThan(0);
+  });
+
+  it("Torment IV lists its modifier as in math and warns that Whisper cannot crit", async () => {
+    const user = userEvent.setup();
+    renderPlanner();
+    await pickInto(user, "Demonic: empty", "Choose Demonic weapon", "Whisper");
+    await user.selectOptions(tormentSelect(), "Torment IV");
+    const item = within(tormentSection()).getByText("Only Critical Hits inflict damage").closest("li")!;
+    expect(within(item).getByText("In math")).toBeInTheDocument();
+    expect(within(results()).getByText("Whisper cannot crit, so it deals no damage while only critical hits count."))
+      .toBeInTheDocument();
+  });
+
+  it("limits Torment Alpha to three modifiers and disables the exclusive pair", async () => {
+    const user = userEvent.setup();
+    renderPlanner();
+    await user.selectOptions(tormentSelect(), "Torment Alpha");
+    const group = screen.getByRole("group", { name: "Alpha modifiers (choose 3)" });
+    expect(within(group).getAllByRole("checkbox")).toHaveLength(13);
+    await user.click(within(group).getByRole("checkbox", { name: "Everyone has more health" }));
+    expect(within(group).getByRole("checkbox", { name: "Everyone has less health" })).toBeDisabled();
+    const boxes = within(group).getAllByRole("checkbox");
+    const free = boxes.filter((b) => !(b as HTMLInputElement).disabled && !(b as HTMLInputElement).checked);
+    await user.click(free[0]!);
+    await user.click(free[1]!);
+    for (const b of within(group).getAllByRole("checkbox")) {
+      if (!(b as HTMLInputElement).checked) expect(b).toBeDisabled();
+      else expect(b).toBeEnabled();
+    }
+  });
+
+  it("says Torment VII needs Gnosis VII at Gnosis 0", async () => {
+    const user = userEvent.setup();
+    renderPlanner();
+    await user.selectOptions(tormentSelect(), "Torment VII");
+    expect(within(tormentSection()).getByText("Needs Gnosis VII.")).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "VII" }));
+    expect(within(tormentSection()).queryByText("Needs Gnosis VII.")).not.toBeInTheDocument();
+  });
+
+  it("shows the 18 m note for Torment IV and for Alpha with the far modifier, and hides it with a distance", async () => {
+    const user = userEvent.setup();
+    renderPlanner();
+    await user.selectOptions(tormentSelect(), "Torment IV");
+    expect(within(results()).getByText("Torment IV measures every weapon at 18 m.")).toBeInTheDocument();
+    await user.click(within(results()).getByRole("radio", { name: "All weapons at" }));
+    expect(within(results()).queryByText(/measures every weapon at/)).not.toBeInTheDocument();
+    await user.selectOptions(tormentSelect(), "Torment Alpha");
+    await user.click(screen.getByRole("checkbox", { name: "Firearms deal normal damage only to distant enemies" }));
+    expect(within(results()).queryByText(/measures every weapon at/)).not.toBeInTheDocument();
+    await user.click(within(results()).getByRole("radio", { name: "Each weapon at its full-damage range" }));
+    expect(within(results()).getByText("Torment Alpha measures every weapon at 18 m.")).toBeInTheDocument();
+  });
+
+  it("typing a distance while Each weapon is checked switches to All weapons at", async () => {
+    renderPlanner();
+    const each = within(results()).getByRole("radio", { name: "Each weapon at its full-damage range" });
+    expect(each).toBeChecked();
+    const field = within(results()).getByRole("spinbutton", { name: "Distance in metres" });
+    fireEvent.change(field, { target: { value: "25" } });
+    expect(each).not.toBeChecked();
+    expect(within(results()).getByRole("radio", { name: "All weapons at" })).toBeChecked();
+    expect(field).toHaveValue(25);
+  });
+
+  it("counts the assumptions on the button and lists them", async () => {
+    const user = userEvent.setup();
+    renderPlanner();
+    await pickMain(user, "Midas");
+    const used = resultOf(withMain("midas")).assumptionsUsed;
+    const button = within(results()).getByRole("button", { name: `⚠ ${used.length} assumptions` });
+    expect(button).toHaveAttribute("aria-expanded", "false");
+    await user.click(button);
+    expect(button).toHaveAttribute("aria-expanded", "true");
+    const list = within(results()).getByRole("list", { name: "Assumptions" });
+    expect(within(list).getAllByRole("listitem")).toHaveLength(used.length);
+    expect(within(list).getByRole("spinbutton", { name: "Weak spot hits" })).toHaveValue(40);
+    expect(within(results()).getByRole("link", { name: "How it's calculated" })).toHaveAttribute("href", "/math");
+  });
+
+  it("overrides and resets an assumption", async () => {
+    const user = userEvent.setup();
+    renderPlanner();
+    await pickMain(user, "Midas");
+    const list = await openAssumptions(user);
+    const field = within(list).getByRole("spinbutton", { name: "Weak spot hits" });
+    expect(within(list).queryByRole("button", { name: "Reset Weak spot hits" })).not.toBeInTheDocument();
+    fireEvent.change(field, { target: { value: "55" } });
+    const dps = evaluateBuild(withMain("midas"), scenario({ overrides: { "A-WEAKSPOT": 0.55 } }), gameData)
+      .main!.sustainedDps;
+    expect(field).toHaveValue(55);
+    expect(within(results()).getAllByText(formatDps(dps)).length).toBeGreaterThan(0);
+    await user.click(within(list).getByRole("button", { name: "Reset Weak spot hits" }));
+    expect(field).toHaveValue(40);
+  });
+
+  it("clamps a percentage to 100 and ignores text", async () => {
+    const user = userEvent.setup();
+    renderPlanner();
+    await pickMain(user, "Midas");
+    const list = await openAssumptions(user);
+    const field = within(list).getByRole("spinbutton", { name: "Weak spot hits" });
+    fireEvent.change(field, { target: { value: "250" } });
+    expect(field).toHaveValue(100);
+    fireEvent.change(field, { target: { value: "abc" } });
+    expect(field).toHaveValue(100);
+  });
+
+  it("shows an empty field with the display as placeholder for a null value and says 1 assumption", async () => {
+    const user = userEvent.setup();
+    renderPlanner();
+    await pickMain(user, "Midas");
+    const used = resultOf(withMain("midas")).assumptionsUsed;
+    if (used.some((u) => u.id === "A-BLESSED")) {
+      const list = await openAssumptions(user);
+      const field = within(list).getByRole("spinbutton", { name: "Base Blessed Aim" });
+      expect(field).toHaveValue(null);
+      expect(field).toHaveAttribute("placeholder", "from Faith and Arsenal");
+    }
+    expect(used.length).toBeGreaterThan(1);
+  });
+});

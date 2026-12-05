@@ -134,7 +134,7 @@ export function TargetControls() {
           value={scenario.distance ?? rule}
           min={1}
           max={max}
-          onCommit={(v) => { if (fixed) dispatch({ type: "setDistance", distance: v }); }}
+          onCommit={(v) => dispatch({ type: "setDistance", distance: v })}
         />
         {farTorment && <p className={styles.note}>{farTorment} measures every weapon at {formatMeters(rule)}.</p>}
       </fieldset>

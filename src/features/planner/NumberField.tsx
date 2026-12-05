@@ -3,7 +3,9 @@ import styles from "./Planner.module.css";
 type NumberFieldProps = {
   /** The accessible name. */
   label: string;
-  value: number;
+  /** Null shows an empty field. */
+  value: number | null;
+  placeholder?: string;
   min: number;
   max: number;
   step?: number;
@@ -14,7 +16,7 @@ type NumberFieldProps = {
  * A controlled number input. Empty or non-finite text is ignored; any other value is clamped to [min, max] and
  * committed. The field always shows the state's value, so a rejected edit snaps back.
  */
-export function NumberField({ label, value, min, max, step = 1, onCommit }: NumberFieldProps) {
+export function NumberField({ label, value, placeholder, min, max, step = 1, onCommit }: NumberFieldProps) {
   return (
     <input
       type="number"
@@ -23,7 +25,8 @@ export function NumberField({ label, value, min, max, step = 1, onCommit }: Numb
       min={min}
       max={max}
       step={step}
-      value={value}
+      value={value ?? ""}
+      placeholder={placeholder}
       onChange={(e) => {
         const text = e.target.value;
         if (text.trim() === "") return;

@@ -7,6 +7,7 @@ import { Gnosis } from "./sections/Gnosis";
 import { Rosary } from "./sections/Rosary";
 import { RunExtras } from "./sections/RunExtras";
 import { Spells, Weapons } from "./sections/Weapons";
+import { Torment } from "./sections/Torment";
 
 export function PlannerPage() {
   const { dispatch } = usePlanner();
@@ -25,6 +26,7 @@ export function PlannerPage() {
         <Gear />
         <Rosary />
         <Attributes />
+        <Torment />
         <RunExtras />
       </section>
       <ResultsColumn />
