@@ -120,7 +120,26 @@
       - **R25–R27:** tri sitnice u tekstu čekaju fazu 3 (vidi „Za sljedeće faze“).
       - **R28:** u ekstraktoru oružja nedostajući `NumberOfPellets` i dalje se čita kao 1. Prije prvog `data:game` na novom izvozu treba ga učiniti obaveznim, kao polja neprijatelja.
       - **Napomena za fazu 4:** `scenario.ignoreAttributes` danas samo ukida uvjete beadova i uzima vrijednosti „up to“. Statovi igrača uvijek idu iz atributa builda. Optimizer treba odlučiti smije li zastavica utjecati i na statove.
-2. **Plan faze 3 (planer) je sljedeći korak**, jer je faza 2b spojena u `main`. Plan se piše skillom `superpowers:writing-plans` prema glavnom specu, a odgođene stavke iz faze 2b čekaju u „Za sljedeće faze“. **Vlasnik je 4. 12. 2026. odlučio** (svaki put preporučenu opciju):
+2. **Plan faze 3 (planer) je napisan** 5. 12. 2026. i commitan na `main` (`e302ef1`): [plans/2026-12-05-buildfire-phase-3-planner.md](plans/2026-12-05-buildfire-phase-3-planner.md).
+   - **Sadržaj:** 11 taskova:
+     1. engine za planer
+     2. stanje
+     3. link (lz-string, format v1)
+     4. kandidati i razlike
+     5. picker
+     6. stranica i oružja
+     7. rosary, atributi i Arcana
+     8. rezultati
+     9. Torment i pretpostavke
+     10. link u sučelju i „Copy link“
+     11. tekstovi R25–R27 i README
+   - Plan ima 15 svojih odluka, npr. da adresa prati stanje, da „Better swaps“ ide u fazu 4 i da se Mysterium prenosi pri zamjeni. Vlasnik ih može promijeniti.
+   - **Vlasnik je zatražio compact prije izvedbe. Taskovi još nisu pokrenuti.**
+   - **Sljedeće:**
+     1. Vlasnik pregleda plan i bira način izvedbe. Preporuka je Subagent-driven, kao u fazama 2 i 2b.
+     2. Zatim se grana `phase-3-planner` otvara iz `main`.
+     3. Izvedba prati pravila iz točke 1.5: bez Co-Authored-By, screenshotovi na vlastitom serveru na portu 5174, a 5173 se ne dira.
+   - **Odluke vlasnika od 4. 12. 2026.** (svaki put je izabrana preporučena opcija) ugrađene su u plan:
    - **Time to kill:** kad je meta konkretni neprijatelj, njegov red TTK-a dolazi prvi, a tri referentna neprijatelja ostaju ispod za usporedbu. `BuildResult` zato treba i red za odabranog neprijatelja.
    - **Bilješke oružja** (što nije uračunato, npr. nabijeni pucnji Judgmenta) prikazuju se ispod DPS-a opremljenog oružja i kao drugi red u pickeru. Šest oružja ima takvu bilješku.
    - **Neispravne vrijednosti u linku** (Gnosis izvan raspona, nepoznata varijanta, Torment ili vrsta mete): build se ipak otvara, svaka neispravna vrijednost vraća se na zadanu, a ista traka kao za promijenjene predmete navodi što je vraćeno.
