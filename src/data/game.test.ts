@@ -59,4 +59,12 @@ describe("game-file data", () => {
     expect(g.stats.elementalDuration).toMatchObject({ min: 1, max: 1.5, normalized: true });
     expect((g.values["spell.stormball.shockChain"]!.value as number[]).map((x) => +x.toFixed(4))).toEqual([0.225, 0.3, 0.375, 0.375]);
   });
+
+  it("keeps the registry's Torment values equal to the game files", () => {
+    // The engine reads A-T-DMG and A-T-HEALTH, while the math page prints game.torments: a patch must change both.
+    const value = (id: string) => gameData.assumptions.find((a) => a.id === id)?.value ?? Number.NaN;
+    expect(1 + value("A-T-DMG")).toBeCloseTo(g.torments.rangedDamageMultiplier, 12);
+    expect(value("A-T-HEALTH")).toBeCloseTo(1 + g.torments.healthUpCoefficient, 12);
+    expect(1 / value("A-T-HEALTH")).toBeCloseTo(1 + g.torments.healthDownCoefficient, 12);
+  });
 });
