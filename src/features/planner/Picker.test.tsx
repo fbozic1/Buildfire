@@ -133,4 +133,21 @@ describe("Picker", () => {
     expect(last).toHaveFocus();
     expect(search).toBeInTheDocument();
   });
+
+  it("still closes on Escape after a click on a non-focusable part of the panel", async () => {
+    const { user, onClose } = setup();
+    await user.click(screen.getByRole("heading", { name: "Pick a weapon" }));
+    await user.keyboard("{Escape}");
+    expect(onClose).toHaveBeenCalledTimes(1);
+  });
+
+  it("still keeps Tab inside the dialog after a click on a non-focusable part of the panel", async () => {
+    const { user } = setup();
+    await user.click(screen.getByRole("heading", { name: "Pick a weapon" }));
+    await user.tab();
+    expect(screen.getByRole("dialog")).toContainElement(document.activeElement as HTMLElement);
+    await user.click(screen.getByRole("heading", { name: "Pick a weapon" }));
+    await user.tab({ shift: true });
+    expect(screen.getByRole("dialog")).toContainElement(document.activeElement as HTMLElement);
+  });
 });
