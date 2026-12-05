@@ -3,6 +3,8 @@ import { Footer } from "../components/Footer";
 import { Header } from "../components/Header";
 import { LibraryPage } from "../features/library/LibraryPage";
 import { MathPage } from "../features/math/MathPage";
+import { PlannerProvider } from "../features/planner/PlannerContext";
+import { PlannerPage } from "../features/planner/PlannerPage";
 import { Placeholder } from "./Placeholder";
 
 function Layout() {
@@ -29,9 +31,9 @@ function NotFound() {
 export function AppRoutes() {
   return (
     <Routes>
-      <Route element={<Layout />}>
-        <Route index element={<Placeholder title="Planner" />} />
-        <Route path="planner" element={<Placeholder title="Planner" />} />
+      <Route element={<PlannerProvider><Layout /></PlannerProvider>}>
+        <Route index element={<PlannerPage />} />
+        <Route path="planner" element={<PlannerPage />} />
         <Route path="torments" element={<Placeholder title="Torments" />} />
         <Route path="library" element={<Navigate to="/library/weapons" replace />} />
         <Route path="library/:category" element={<LibraryPage />} />

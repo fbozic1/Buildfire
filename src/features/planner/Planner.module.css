@@ -1,0 +1,219 @@
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.page {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+  padding-top: 24px;
+}
+
+.build {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-width: 0;
+}
+
+.results {
+  position: sticky;
+  top: 16px;
+  padding: 16px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+
+.toolbar {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.heading {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 500;
+  color: var(--gold-bright);
+}
+
+.note {
+  margin: 0;
+  color: var(--text-muted);
+}
+
+.button {
+  align-self: flex-start;
+  padding: 4px 12px;
+  color: var(--text);
+  font: inherit;
+  background: transparent;
+  border: 1px solid var(--line-strong);
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.button:hover {
+  border-color: var(--gold);
+}
+
+.gnosisRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.gnosisButton {
+  min-width: 40px;
+  padding: 6px 10px;
+  color: var(--text);
+  font: inherit;
+  background: var(--panel);
+  border: 1px solid var(--line-strong);
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.gnosisButton:hover {
+  border-color: var(--gold);
+}
+
+.gnosisButton[aria-pressed="true"] {
+  color: var(--gold-bright);
+  border-color: var(--gold);
+  background: var(--panel-2);
+}
+
+.slots {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 12px;
+}
+
+.slotBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.slot {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
+  min-height: 84px;
+  padding: 10px 12px;
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  background: var(--panel);
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.slot:hover {
+  border-color: var(--gold);
+}
+
+.slotEmpty {
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border-style: dashed;
+}
+
+.choose {
+  color: var(--text-muted);
+}
+
+.slotLabel {
+  display: block;
+}
+
+.itemName {
+  color: var(--gold-bright);
+  font-size: 1.1rem;
+}
+
+.itemDetail {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.itemElements {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.inactive {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  font-style: italic;
+}
+
+.demonic {
+  border-color: var(--warn-line);
+}
+
+.demonic.slotEmpty {
+  border-color: var(--warn-line);
+}
+
+.bead {
+  border-radius: 999px;
+}
+
+.mysterium {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.mysterium select {
+  padding: 2px 6px;
+  color: var(--text);
+  font: inherit;
+  background: var(--panel-2);
+  border: 1px solid var(--line-strong);
+  border-radius: 4px;
+}
+
+.range {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.bigNumber {
+  margin: 4px 0 0;
+  color: var(--gold-bright);
+  font-size: 3rem;
+  line-height: 1;
+}
+
+@media (max-width: 900px) {
+  .page {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .results {
+    position: static;
+  }
+}

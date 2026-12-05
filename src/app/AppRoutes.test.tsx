@@ -20,10 +20,14 @@ describe("AppRoutes", () => {
     expect(screen.getByText("game v0.9.6 · wiki + game files")).toBeInTheDocument();
   });
   it.each([["/", "Planner"], ["/planner", "Planner"], ["/torments", "Torments"], ["/math", "How it's calculated"]])(
-    "renders placeholder at %s", (path, title) => {
+    "renders the page heading at %s", (path, title) => {
       renderAt(path);
       expect(screen.getByRole("heading", { level: 1, name: title })).toBeInTheDocument();
     });
+  it("keeps /torments a placeholder", () => {
+    renderAt("/torments");
+    expect(screen.getByText("Coming in a later phase.")).toBeInTheDocument();
+  });
   it("redirects /library to /library/weapons", () => {
     renderAt("/library");
     expect(screen.getByTestId("path")).toHaveTextContent("/library/weapons");

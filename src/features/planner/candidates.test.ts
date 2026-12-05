@@ -3,7 +3,7 @@ import { gameData } from "../../data";
 import type { GameData } from "../../data/schema";
 import { evaluateBuild, itemMathStatus, weaponNote } from "../../engine";
 import type { ItemKind } from "../../engine";
-import { candidatesFor, metricValues, type Candidate, type CandidateList } from "./candidates";
+import { candidatesFor, metricValues, slotItem, type Candidate, type CandidateList } from "./candidates";
 import { initialPlannerState, plannerReducer, withPick, type GearSlot, type PlannerState, type SlotRef } from "./state";
 
 const MAIN: SlotRef = { kind: "weapon", role: "main" };
@@ -356,5 +356,22 @@ describe("metricValues", () => {
     const b = evaluate(stateWith([BACKUP, "cricket"]));
     expect(metricValues(b)).toEqual([0, b.backup?.sustainedDps, 0]);
     expect(metricValues(evaluate(initialPlannerState()))).toEqual([0, 0, 0]);
+  });
+});
+
+describe("slotItem", () => {
+  it("is null for an empty slot", () => {
+    expect(slotItem(MAIN, initialPlannerState(), gameData)).toBeNull();
+  });
+  it("gives the name and detail the picker shows, and the item's elements", () => {
+    const state = stateWith([MAIN, "midas"]);
+    const row = candidate(list(MAIN, state), "midas");
+    const weapon = gameData.weapons.find((w) => w.slug === "midas")!;
+    expect(slotItem(MAIN, state, gameData)).toEqual({ name: row.name, detail: row.detail, elements: weapon.elements });
+  });
+  it("reads the single element of a magical item", () => {
+    const item = gameData.magicalItems.find((i) => i.kind === "Relic" && i.element !== null)!;
+    const state = stateWith([gear("relic"), item.slug]);
+    expect(slotItem(gear("relic"), state, gameData)?.elements).toEqual([item.element]);
   });
 });

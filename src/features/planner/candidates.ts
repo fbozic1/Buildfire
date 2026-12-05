@@ -1,6 +1,6 @@
 import { evaluateBuild, itemMathStatus, weaponNote } from "../../engine";
 import type { BuildResult, Role } from "../../engine";
-import type { Attribute, GameData, MagicalItem, MathStatus, Spell, Weapon } from "../../data/schema";
+import type { Attribute, Element, GameData, MagicalItem, MathStatus, Spell, Weapon } from "../../data/schema";
 import { currentSlug, withPick, type GearSlot, type PlannerState, type SlotRef } from "./state";
 
 // The picker's list for one slot (spec §6.10): every item the slot can take, what the picker shows for it, and how
@@ -148,4 +148,40 @@ export function candidatesFor(slot: SlotRef, state: PlannerState, data: GameData
     return byName(a.candidate, b.candidate);
   });
   return { metricLabel: metric.label, base: before[metric.index], candidates: rows.map((r) => r.candidate) };
+}
+
+/** The elements of an item: its `elements`, or its single `element`, or none. */
+function elementsOf(item: object): readonly Element[] {
+  if ("elements" in item && Array.isArray(item.elements)) return item.elements as Element[];
+  if ("element" in item && typeof item.element === "string") return [item.element as Element];
+  return [];
+}
+
+/** The items a slot's pool is made of, by slug: the source of an item's elements. */
+function itemsOf(slot: SlotRef, data: GameData): readonly object[] {
+  switch (slot.kind) {
+    case "weapon": return data.weapons;
+    case "gear": return GEAR_KINDS[slot.slot] === "Light" || GEAR_KINDS[slot.slot] === "Heavy" ? data.spells : data.magicalItems;
+    case "melee": return data.melee;
+    case "incense": return data.incense;
+    case "bead": return data.beads;
+    case "arcanum": return data.arcana;
+    case "prophecy": return data.prophecies;
+    case "enemy": return data.enemies;
+  }
+}
+
+/**
+ * What a slot shows for its item: the name and detail the picker shows for it, and its elements. null when the slot
+ * is empty. Runs no engine.
+ */
+export function slotItem(
+  slot: SlotRef, state: PlannerState, data: GameData,
+): { name: string; detail: string | null; elements: readonly Element[] } | null {
+  const slug = currentSlug(state, slot);
+  if (slug === null) return null;
+  const picked = poolOf(slot, state, data).find((e) => e.slug === slug);
+  if (!picked) return null;
+  const item = itemsOf(slot, data).find((i) => (i as Item).slug === slug);
+  return { name: picked.name, detail: picked.detail, elements: item ? elementsOf(item) : [] };
 }
