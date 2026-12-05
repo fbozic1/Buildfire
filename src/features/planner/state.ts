@@ -6,7 +6,7 @@ import type { Attribute, TormentModifierKey } from "../../data/schema";
 
 export type PlannerState = { build: Build; scenario: Scenario };
 export const ATTRIBUTE_MAX = 100;
-const MAX_ALPHA_MODIFIERS = 3;
+export const MAX_ALPHA_MODIFIERS = 3;
 
 export type GearSlot = "lightSpell" | "heavySpell" | "relic" | "fetish" | "ring";
 export type SlotRef =

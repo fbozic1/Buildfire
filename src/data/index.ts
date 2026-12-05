@@ -1,5 +1,7 @@
+import { z } from "zod";
 import { resolveGameRefs } from "./game-refs";
-import { GameDataSchema, GameValuesSchema, type GameData } from "./schema";
+import { GameDataSchema, GameValuesSchema, VersionChangeSchema, type GameData, type VersionChange } from "./schema";
+import versionChangeList from "./version-changes.json";
 import meta from "./0.9.6/meta.json";
 import weapons from "./0.9.6/weapons.json";
 import beads from "./0.9.6/beads.json";
@@ -35,3 +37,6 @@ export const gameData: GameData = GameDataSchema.parse({
     torments: gameTorments, values,
   },
 });
+
+/** The items changed in each game version, for links built for an older version. */
+export const versionChanges: VersionChange[] = z.array(VersionChangeSchema).parse(versionChangeList);

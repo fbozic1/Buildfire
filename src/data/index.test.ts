@@ -1,6 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { gameData } from "./index";
-import { AssumptionSchema, COLLECTION_KEYS, EffectEntrySchema, TormentModifierSchema, type EffectEntry } from "./schema";
+import { z } from "zod";
+import { gameData, versionChanges } from "./index";
+import {
+  AssumptionSchema, COLLECTION_KEYS, EffectEntrySchema, TormentModifierSchema, VersionChangeSchema, type EffectEntry,
+} from "./schema";
 import { CURRENT_GAME_VERSION } from "./version";
 
 describe("gameData", () => {
@@ -30,6 +33,18 @@ describe("gameData", () => {
   });
   it("rejects in-math modifiers without a key", () =>
     expect(TormentModifierSchema.safeParse({ text: "x", hook: "in-math", key: null }).success).toBe(false));
+});
+
+describe("versionChanges", () => {
+  it("is a list that passes the schema", () => {
+    expect(Array.isArray(versionChanges)).toBe(true);
+    expect(z.array(VersionChangeSchema).safeParse(versionChanges).success).toBe(true);
+  });
+  it("rejects a version that is not x.y.z and a changed item that is not a slug", () => {
+    expect(VersionChangeSchema.safeParse({ version: "0.9", changed: [] }).success).toBe(false);
+    expect(VersionChangeSchema.safeParse({ version: "0.9.7", changed: ["Midas"] }).success).toBe(false);
+    expect(VersionChangeSchema.safeParse({ version: "0.9.7", changed: ["midas"] }).success).toBe(true);
+  });
 });
 
 const SPEC_IDS = ["A-CRIT", "A-BLESSED", "A-STACK", "A-UPTO", "A-RES", "A-T-RANGE", "A-FALLOFF", "A-ROF", "A-RELOAD",

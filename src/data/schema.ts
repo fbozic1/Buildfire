@@ -583,3 +583,8 @@ export const GameDataSchema = z.object({
   game: GameFilesSchema,
 });
 export type GameData = z.infer<typeof GameDataSchema>;
+
+// Items whose numbers changed in a game version (curated), named by the planner for links built for an older version.
+
+export const VersionChangeSchema = z.object({ version: z.string().regex(/^\d+\.\d+\.\d+$/), changed: z.array(SlugSchema) });
+export type VersionChange = z.infer<typeof VersionChangeSchema>;
