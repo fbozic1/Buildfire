@@ -6,7 +6,7 @@ import { AppRoutes } from "../../app/AppRoutes";
 import { gameData } from "../../data";
 import { DEFAULT_SCENARIO, emptyBuild, evaluateBuild } from "../../engine";
 import type { Build, Mysterium } from "../../engine";
-import { formatDps, formatMeters } from "./format";
+import { formatDps, formatMeters, formatSeconds } from "./format";
 
 const renderPlanner = () =>
   render(<MemoryRouter initialEntries={["/planner"]}><AppRoutes /></MemoryRouter>);
@@ -201,5 +201,152 @@ describe("rosary, attributes and run extras", () => {
     expect(screen.queryByRole("button", { name: "Add prophecy" })).not.toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: "IV" }));
     expect(screen.getByRole("button", { name: "Add prophecy" })).toBeInTheDocument();
+  });
+});
+
+describe("results column", () => {
+  const results = () => screen.getByRole("complementary", { name: "Results" });
+  const pickInto = async (user: ReturnType<typeof userEvent.setup>, opener: string, title: string, name: string) => {
+    await user.click(screen.getByRole("button", { name: opener }));
+    await user.click(within(screen.getByRole("dialog", { name: title })).getByRole("button", { name }));
+  };
+  const scenario = (patch: object) => ({ ...DEFAULT_SCENARIO, ...patch });
+
+  it("measures the Boss for Main and the Crowd for Backup", async () => {
+    const user = userEvent.setup();
+    renderPlanner();
+    await pickMain(user, "Midas");
+    await pickInto(user, "Backup: empty", "Choose Backup weapon", "Cricket");
+    expect(within(results()).getByText("Main · Midas · Crowd")).toBeInTheDocument();
+    await user.click(within(results()).getByRole("button", { name: "Boss" }));
+    expect(within(results()).getByRole("button", { name: "Boss" })).toHaveAttribute("aria-pressed", "true");
+    expect(within(results()).getByText("Main · Midas · Boss")).toBeInTheDocument();
+    expect(within(results()).getByText("Backup · Cricket · Crowd")).toBeInTheDocument();
+  });
+
+  it("opens the enemy picker and lists the chosen enemy first in the time to kill", async () => {
+    const user = userEvent.setup();
+    renderPlanner();
+    await pickMain(user, "Midas");
+    await pickInto(user, "Enemy", "Choose enemy", "Husk");
+    expect(screen.getByRole("button", { name: "Enemy: Husk" })).toBeInTheDocument();
+    const rows = within(within(results()).getByRole("list", { name: "Time to kill" })).getAllByRole("listitem");
+    const names = rows.map((r) => (r.querySelector("[data-enemy]") as HTMLElement).textContent);
+    expect(names).toEqual(["Husk", "Swordsman", "Grenadier", "Galley Slave"]);
+    const r = evaluateBuild(withMain("midas"), scenario({ target: "enemy", enemy: "husk" }), gameData);
+    const first = r.main!.ttk[0]!;
+    expect(rows[0]!.textContent).toContain(formatSeconds(first.seconds));
+    expect(rows[0]!.textContent).toContain(first.shots === 1 ? "1 shot" : `${first.shots} shots`);
+  });
+
+  it("disables the variant for a Boss and the missing variants of an enemy", async () => {
+    const user = userEvent.setup();
+    renderPlanner();
+    const variant = within(results()).getByRole("combobox", { name: "Variant" });
+    expect(variant).toBeEnabled();
+    await user.click(within(results()).getByRole("button", { name: "Boss" }));
+    expect(variant).toBeDisabled();
+    expect(within(results()).getByText("Bosses have no variants.")).toBeInTheDocument();
+    await pickInto(user, "Enemy", "Choose enemy", "Husk");
+    expect(variant).toBeEnabled();
+    expect(within(variant).getByRole("option", { name: "Elite" })).toBeEnabled();
+    expect(within(variant).getByRole("option", { name: "Ascended" })).toBeDisabled();
+    expect(within(variant).getByRole("option", { name: "Elite + Ascended" })).toBeDisabled();
+    await user.selectOptions(variant, "Elite");
+    expect(variant).toHaveValue("elite");
+  });
+
+  it("measures every weapon at one distance", async () => {
+    const user = userEvent.setup();
+    renderPlanner();
+    await pickMain(user, "Midas");
+    const each = within(results()).getByRole("radio", { name: "Each weapon at its full-damage range" });
+    expect(each).toBeChecked();
+    await user.click(within(results()).getByRole("radio", { name: "All weapons at" }));
+    const field = within(results()).getByRole("spinbutton", { name: "Distance in metres" });
+    expect(field).toHaveValue(gameData.game.torments.rangeRuleM);
+    fireEvent.change(field, { target: { value: "30" } });
+    const dps = evaluateBuild(withMain("midas"), scenario({ distance: 30 }), gameData).main!.sustainedDps;
+    expect(within(results()).getAllByText(formatDps(dps)).length).toBeGreaterThan(0);
+    await user.click(each);
+    expect(each).toBeChecked();
+    expect(within(results()).getAllByText(formatDps(resultOf(withMain("midas")).main!.sustainedDps)).length)
+      .toBeGreaterThan(0);
+  });
+
+  it("keeps the distance within 1 and the maximum and ignores text", async () => {
+    const user = userEvent.setup();
+    renderPlanner();
+    await user.click(within(results()).getByRole("radio", { name: "All weapons at" }));
+    const field = within(results()).getByRole("spinbutton", { name: "Distance in metres" });
+    expect(field).toHaveAttribute("min", "1");
+    expect(field).toHaveAttribute("max", "100");
+    fireEvent.change(field, { target: { value: "500" } });
+    expect(field).toHaveValue(100);
+    fireEvent.change(field, { target: { value: "abc" } });
+    expect(field).toHaveValue(100);
+    fireEvent.change(field, { target: { value: "0" } });
+    expect(field).toHaveValue(1);
+  });
+
+  it("sets the weak spot share and keeps it within 0 to 100", async () => {
+    const user = userEvent.setup();
+    renderPlanner();
+    await pickMain(user, "Midas");
+    const field = within(results()).getByRole("spinbutton", { name: "Weak spot hits (%)" });
+    expect(field).toHaveValue(40);
+    fireEvent.change(field, { target: { value: "60" } });
+    const dps = evaluateBuild(withMain("midas"), scenario({ overrides: { "A-WEAKSPOT": 0.6 } }), gameData)
+      .main!.sustainedDps;
+    expect(field).toHaveValue(60);
+    expect(within(results()).getAllByText(formatDps(dps)).length).toBeGreaterThan(0);
+    fireEvent.change(field, { target: { value: "150" } });
+    expect(field).toHaveValue(100);
+    fireEvent.change(field, { target: { value: "abc" } });
+    expect(field).toHaveValue(100);
+  });
+
+  it("shows a Demonic row and no Main without NaN or undefined", async () => {
+    const user = userEvent.setup();
+    const { container } = renderPlanner();
+    await pickInto(user, "Demonic: empty", "Choose Demonic weapon", "Vulture");
+    expect(within(results()).getByText("Choose a Main weapon to see its DPS.")).toBeInTheDocument();
+    expect(within(results()).getByText("Demonic · Vulture")).toBeInTheDocument();
+    for (const bad of ["NaN", "undefined", "Infinity"]) expect(container.textContent).not.toContain(bad);
+  });
+
+  it("says a weapon is disabled by an arcanum", async () => {
+    const user = userEvent.setup();
+    const { container } = renderPlanner();
+    await pickMain(user, "Midas");
+    await pickInto(user, "Backup: empty", "Choose Backup weapon", "Cricket");
+    await pickInto(user, "Add arcanum", "Choose arcanum", "Silent Secondary");
+    expect(within(results()).getByText("Backup · Cricket · Boss")).toBeInTheDocument();
+    expect(within(results()).getByText("Disabled by an arcanum in this run.")).toBeInTheDocument();
+    for (const bad of ["NaN", "undefined", "Infinity"]) expect(container.textContent).not.toContain(bad);
+  });
+
+  it("shows the weapon note of Judgment", async () => {
+    const user = userEvent.setup();
+    renderPlanner();
+    await pickMain(user, "Judgment");
+    expect(within(results()).getByText(/^Charged shots/)).toBeInTheDocument();
+  });
+
+  it("warns about a bead whose requirements are not met", async () => {
+    const user = userEvent.setup();
+    renderPlanner();
+    await pickInto(user, "Add bead", "Choose bead", "Acute Ailment Bead");
+    expect(within(results()).getByText("Check your build")).toBeInTheDocument();
+    expect(within(results()).getByText("Acute Ailment Bead needs Witchery 30; it does not count.")).toBeInTheDocument();
+  });
+
+  it("shows the damage per full ammo only when ammo matters", async () => {
+    const user = userEvent.setup();
+    renderPlanner();
+    await pickMain(user, "Midas");
+    const r = resultOf(withMain("midas"));
+    if (r.ammoRelevant) expect(within(results()).getByText("Damage per full ammo")).toBeInTheDocument();
+    else expect(within(results()).queryByText("Damage per full ammo")).not.toBeInTheDocument();
   });
 });

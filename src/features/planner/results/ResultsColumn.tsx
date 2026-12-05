@@ -1,19 +1,62 @@
-import { formatDps } from "../format";
+import { formatDps, formatSeconds } from "../format";
 import { usePlanner } from "../PlannerContext";
 import styles from "../Planner.module.css";
+import { warningText } from "../warnings";
+import { gameData } from "../../../data";
+import { TargetControls } from "./TargetControls";
+import { enemyName, WeaponRows } from "./WeaponRows";
+import { VARIANT_LABELS } from "../labels";
 
-/** Temporary: only the headline number until the full results arrive. */
 export function ResultsColumn() {
   const { result } = usePlanner();
+  const { main } = result;
+  const seen = new Set<string>();
+  const warnings = result.warnings.filter((w) => {
+    const key = `${w.code}:${w.slug ?? ""}`;
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
+
   return (
     <aside className={styles.results} aria-label="Results">
-      {result.main ? (
-        <>
-          <p className="label">Sustained DPS</p>
-          <p className={`${styles.bigNumber} num`}>{formatDps(result.main.sustainedDps)}</p>
-        </>
-      ) : (
-        <p className={styles.note}>Choose a Main weapon to see its DPS.</p>
+      <TargetControls />
+      <WeaponRows />
+
+      {main && (
+        <section className={styles.weaponBlock}>
+          <p className="label">Time to kill · Main</p>
+          <ul className={styles.ttkList} aria-label="Time to kill">
+            {main.ttk.map((row) => (
+              <li key={`${row.enemy}:${row.variant}`} className={styles.resultRow}>
+                <span data-enemy>
+                  {enemyName(row.enemy)}{row.variant === "normal" ? "" : ` (${VARIANT_LABELS[row.variant]})`}
+                </span>
+                <span className="num">
+                  {formatSeconds(row.seconds)} · {row.shots === null ? "—" : row.shots === 1 ? "1 shot" : `${row.shots} shots`}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {main && result.ammoRelevant && (
+        <section className={styles.weaponBlock}>
+          <div className={styles.resultRow}>
+            <span>Damage per full ammo</span>
+            <span className="num">{formatDps(main.ammoEconomy)}</span>
+          </div>
+        </section>
+      )}
+
+      {warnings.length > 0 && (
+        <section className={styles.warnings} aria-label="Warnings">
+          <p className="label">Check your build</p>
+          <ul>
+            {warnings.map((w) => <li key={`${w.code}:${w.slug ?? ""}`}>{warningText(w, gameData)}</li>)}
+          </ul>
+        </section>
       )}
     </aside>
   );
