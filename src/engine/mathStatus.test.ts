@@ -15,7 +15,8 @@ describe("math labels", () => {
   });
   it("marks approximate weapons", () => {
     const approx = (slug: string) => isApproximate(gameData, gameData.weapons.find((w) => w.slug === slug)!);
-    expect(["koschei", "martyr", "falling-star", "tempest", "judgment", "all-seeing-eye"].map(approx))
-      .toEqual([true, true, true, false, false, false]);
+    // Spec 6.2: the charge of Falling Star, Judgment and Hypnosis stays a note with the ≈ mark.
+    expect(["koschei", "martyr", "falling-star", "tempest", "judgment", "hypnosis", "all-seeing-eye"].map(approx))
+      .toEqual([true, true, true, false, true, true, false]);
   });
 });

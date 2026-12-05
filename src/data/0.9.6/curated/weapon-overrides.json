@@ -1,7 +1,7 @@
 [
   {
     "slug": "judgment",
-    "approximate": false,
+    "approximate": true,
     "note": "Charged shots (Mysterium II, up to ×1.8 after 0.7 s) are not counted; uncharged fire uses the generic model.",
     "source": "https://witchfire.wiki.gg/wiki/Judgment"
   },
@@ -14,7 +14,7 @@
   {
     "slug": "koschei",
     "approximate": true,
-    "note": "Burst fire and the self-loading reload use the generic model.",
+    "note": "Burst fire and the self-refill are computed from the game files: Koschei has no reload, and after a short pause in firing its magazine refills itself at a rising rate (A-KOSCHEI).",
     "source": "https://witchfire.wiki.gg/wiki/Koschei"
   },
   {
@@ -38,7 +38,7 @@
   },
   {
     "slug": "hypnosis",
-    "approximate": false,
+    "approximate": true,
     "note": "Perfect shots after a 1.3 s charge (Mysterium) are not counted.",
     "source": "https://witchfire.wiki.gg/wiki/Hypnosis"
   }
