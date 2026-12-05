@@ -39,7 +39,8 @@
 - **Podaci iz igre su izvezeni i analizirani** (4. 12. 2026.), vidi „Nalazi iz podataka igre“.
   - Analiza je pokazala da se mijenja i sam model, a ne samo brojke.
   - **Odluka vlasnika (4. 12. 2026.):** prvo se radi faza 2b (podaci iz igre), a tek onda faza 3 (planer).
-- **Faza 2b (podaci iz igre) je gotova** (5. 12. 2026.) na grani `phase-2b-game-data`, prema [planu faze 2b](plans/2026-12-04-buildfire-phase-2b-game-data.md). **Čeka odluku vlasnika o spajanju u `main`.**
+- **Faza 2b (podaci iz igre) je gotova i spojena u `main`** (5. 12. 2026.), prema [planu faze 2b](plans/2026-12-04-buildfire-phase-2b-game-data.md).
+  - Rad je išao na grani `phase-2b-game-data`. Vlasnik je odabrao „1, spoji u main“, pa je grana spojena fast-forwardom na `e0a6809` i zatim obrisana. Na `main` je nakon spajanja prošlo 437 testova, typecheck i build.
   - Izvedena je Subagent-driven. Svaki od 16 taskova pregledao je zaseban reviewer. Task 16 trebao je dva kratka kruga ispravaka.
   - Završni review cijele grane (Fable) našao je 5 važnih stvari:
     - Tempest se umanjivao fizičkom otpornošću umjesto zračne (Air).
@@ -103,7 +104,7 @@
       - jedan val ispravaka na Opusu i njegov ponovni review
       - završna provjera iz plana, uključujući pregled screenshotova `#/math` i `#/library/weapons`
 
-      **Ostaje samo odluka vlasnika o spajanju u `main`.** Ledger izvedbe (`.superpowers/sdd/…`) obrisan je nakon završnog reviewa, kao u fazi 2. Ono što kasnije faze trebaju prepisano je ovdje: odluke u točki 7, odgođene stavke u „Za sljedeće faze“ i iskustva u „Iskustva iz izvođenja faze 2b“.
+      Grana je spojena u `main` 5. 12. 2026. Ledger izvedbe (`.superpowers/sdd/…`) obrisan je nakon završnog reviewa, kao u fazi 2. Ono što kasnije faze trebaju prepisano je ovdje: odluke u točki 7, odgođene stavke u „Za sljedeće faze“ i iskustva u „Iskustva iz izvođenja faze 2b“.
    6. **Testovi u igri G1–G22** su u [../game-data-guide.md](../game-data-guide.md), Dio 2. Vlasnik ih radi kad stigne, a ne blokiraju nijednu fazu. Ako odgovor zna iz igranja, upiše ga i test preskoči. Rezultati idu u `data-raw/game/<verzija>/tests.csv`. Iz njih se pretpostavke prebacuju na „measured“ ili „game-files“.
    7. **Odluke donesene tijekom izvedbe faze 2b** (R1–R28). Za kasnije faze važne su ove:
       - **R8:** tip neprijatelja čita se preko enuma `E_LoreEnemyType`, jer redak lore tablice ima `NewEnumeratorN`, a ne ime tipa.
@@ -119,7 +120,7 @@
       - **R25–R27:** tri sitnice u tekstu čekaju fazu 3 (vidi „Za sljedeće faze“).
       - **R28:** u ekstraktoru oružja nedostajući `NumberOfPellets` i dalje se čita kao 1. Prije prvog `data:game` na novom izvozu treba ga učiniti obaveznim, kao polja neprijatelja.
       - **Napomena za fazu 4:** `scenario.ignoreAttributes` danas samo ukida uvjete beadova i uzima vrijednosti „up to“. Statovi igrača uvijek idu iz atributa builda. Optimizer treba odlučiti smije li zastavica utjecati i na statove.
-2. **Plan faze 3 (planer)** dolazi nakon faze 2b. **Vlasnik je 4. 12. 2026. odlučio** (svaki put preporučenu opciju):
+2. **Plan faze 3 (planer) je sljedeći korak**, jer je faza 2b spojena u `main`. Plan se piše skillom `superpowers:writing-plans` prema glavnom specu, a odgođene stavke iz faze 2b čekaju u „Za sljedeće faze“. **Vlasnik je 4. 12. 2026. odlučio** (svaki put preporučenu opciju):
    - **Time to kill:** kad je meta konkretni neprijatelj, njegov red TTK-a dolazi prvi, a tri referentna neprijatelja ostaju ispod za usporedbu. `BuildResult` zato treba i red za odabranog neprijatelja.
    - **Bilješke oružja** (što nije uračunato, npr. nabijeni pucnji Judgmenta) prikazuju se ispod DPS-a opremljenog oružja i kao drugi red u pickeru. Šest oružja ima takvu bilješku.
    - **Neispravne vrijednosti u linku** (Gnosis izvan raspona, nepoznata varijanta, Torment ili vrsta mete): build se ipak otvara, svaka neispravna vrijednost vraća se na zadanu, a ista traka kao za promijenjene predmete navodi što je vraćeno.
