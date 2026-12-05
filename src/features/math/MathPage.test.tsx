@@ -12,7 +12,7 @@ describe("MathPage", () => {
     expect(screen.getByRole("heading", { level: 1, name: "How it's calculated" })).toBeInTheDocument();
     for (const f of ["E_hit = D × bonuses × crit × status × resistance × falloff × Torment",
       "weak spot = base × (1 + (multiplier − 1) × weapon factor)", "uptime = 1 − (1 − u)^d",
-      "Decay tick with Burn = tick × (1 + Burn) × 1.5"]) expect(screen.getByText(f)).toBeInTheDocument();
+      "status = (1 + Burn) × (1 + Freeze + Stun)", "Decay tick with Burn = tick × (1 + Burn) × 1.5"]) expect(screen.getByText(f)).toBeInTheDocument();
     for (const h of ["Damage per hit", "Critical hits", "Attributes", "Distance", "Fire cycle", "Status effects", "Targets", "Torments"]) {
       expect(screen.getByRole("heading", { level: 2, name: h })).toBeInTheDocument();
     }
@@ -82,5 +82,10 @@ describe("MathPage", () => {
       "A Crowd is the main target plus 2 extra Minor enemies (A-CROWD), where Shock chains and crowd hits land. " +
       "A Boss is one Boss-type enemy and counts as powerful.");
     expect(screen.getByText("Direct spell damage")).toBeInTheDocument();
+  });
+
+  it("counts Whispered enemies as powerful, as the engine does", () => {
+    renderPage();
+    expect(screen.getByText(/Powerful means/)).toHaveTextContent("Powerful means Miniboss, Boss or Whispered (A-POWERFUL).");
   });
 });

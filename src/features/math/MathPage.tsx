@@ -193,7 +193,7 @@ export function MathPage() {
         </table>
       </div>
       <Formula>uptime = 1 − (1 − u)^d</Formula>
-      <Formula>status = (1 + Burn) × (1 + Freeze) × (1 + Stun)</Formula>
+      <Formula>status = (1 + Burn) × (1 + Freeze + Stun)</Formula>
       <Formula>{`Decay tick with Burn = tick × (1 + Burn) × ${fmt(combos.decayBurn)}`}</Formula>
       <p className={styles.text}>
         u is the uptime assumed for a source. d is the duration factor: the duration at the enemy's rank relative to a Normal enemy, times your Elemental Duration, beads and Lasting Element, so longer effects stay up more often (A-DURATION). When several sources give the same status, the strongest active one counts.
@@ -211,7 +211,7 @@ export function MathPage() {
 
       <h2 className={styles.heading}>Targets</h2>
       <p className={styles.text}>
-        An enemy's type is Minor, Major, Miniboss or Boss. Powerful means Miniboss or Boss (A-POWERFUL). Elite and Ascended variants have double health, and an enemy that is both has triple health (A-VARIANT). Cleansing Fire needs an enemy that is both Elite and Ascended.
+        An enemy's type is Minor, Major, Miniboss, Boss or Whispered (the Prophet of the Whispering God). Powerful means Miniboss, Boss or Whispered (A-POWERFUL). Elite and Ascended variants have double health, and an enemy that is both has triple health (A-VARIANT). Cleansing Fire needs an enemy that is both Elite and Ascended.
       </p>
       <p className={styles.text}>
         A Crowd is the main target plus {fmt(crowdExtra)} extra Minor enemies (A-CROWD), where Shock chains and crowd hits land. A Boss is one Boss-type enemy and counts as powerful. A specific enemy uses its own health, resistances and variants, and a variant it lacks counts as normal; Crowd and Boss ignore resistances. A resistance never makes damage negative.
