@@ -67,6 +67,12 @@ const GEAR_KINDS = {
   lightSpell: "Light", heavySpell: "Heavy", relic: "Relic", fetish: "Fetish", ring: "Ring",
 } as const satisfies Record<GearSlot, Spell["kind"] | MagicalItem["kind"]>;
 
+/**
+ * The items at a list's other indexes: an item cannot be picked twice. The slot's own item stays a candidate (the
+ * current one).
+ */
+const atOtherIndexes = (slugs: readonly string[], index: number) => new Set(slugs.filter((_, i) => i !== index));
+
 /** The items the slot offers, in data order. */
 function poolOf(slot: SlotRef, state: PlannerState, data: GameData): Entry[] {
   const { build } = state;
@@ -92,9 +98,8 @@ function poolOf(slot: SlotRef, state: PlannerState, data: GameData): Entry[] {
     case "melee": return data.melee.map(outsideMath);
     case "incense": return data.incense.map(outsideMath);
     case "bead": {
-      // The bead in this slot stays (it is the current one); a bead in another slot cannot be picked twice.
-      const elsewhere = new Set(build.beads.filter((_, i) => i !== slot.index));
-      return data.beads.filter((b) => !elsewhere.has(b.slug)).map((b) => entry(b, itemMathStatus(data, "bead", b.slug), {
+      const taken = atOtherIndexes(build.beads, slot.index);
+      return data.beads.filter((b) => !taken.has(b.slug)).map((b) => entry(b, itemMathStatus(data, "bead", b.slug), {
         detail: b.beadType,
         // The engine counts a bead only when every requirement is met.
         requirements: b.requirements.map((r) => ({
@@ -103,12 +108,12 @@ function poolOf(slot: SlotRef, state: PlannerState, data: GameData): Entry[] {
       }));
     }
     case "arcanum": {
-      const chosen = new Set(build.arcana.map((a) => a.slug));
-      return data.arcana.filter((a) => !chosen.has(a.slug)).map((a) => entry(a, itemMathStatus(data, "arcanum", a.slug)));
+      const taken = atOtherIndexes(build.arcana.map((a) => a.slug), slot.index);
+      return data.arcana.filter((a) => !taken.has(a.slug)).map((a) => entry(a, itemMathStatus(data, "arcanum", a.slug)));
     }
     case "prophecy": {
-      const chosen = new Set(build.prophecies);
-      return data.prophecies.filter((p) => !chosen.has(p.slug)).map(outsideMath);
+      const taken = atOtherIndexes(build.prophecies, slot.index);
+      return data.prophecies.filter((p) => !taken.has(p.slug)).map(outsideMath);
     }
     case "enemy":
       return data.enemies.map((e) => entry(e, null, { detail: `${e.rankLabel} · ${e.health} HP` }));

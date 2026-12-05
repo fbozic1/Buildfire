@@ -81,7 +81,7 @@ describe("candidatesFor: the pool of each slot", () => {
     expect(offered(ENEMY)).toEqual(slugs(gameData.enemies));
   });
 
-  it("leaves out the beads at other indexes and every arcanum and prophecy already chosen", () => {
+  it("leaves out the beads, arcana and prophecies at other indexes", () => {
     const s = stateWith(
       [bead(0), "bead-of-cain"], [bead(1), "health-bead-ii"],
       [arc(0), "accelerant"], [arc(1), "silent-ring"],
@@ -90,13 +90,29 @@ describe("candidatesFor: the pool of each slot", () => {
     const offered = (slot: SlotRef) => slugsOf(list(slot, s)).sort();
     const allBut = (items: readonly { slug: string }[], ...chosen: string[]) =>
       items.map((i) => i.slug).filter((slug) => !chosen.includes(slug)).sort();
-    // The bead in this slot stays: it is the current one.
+    // The item in this slot stays (it is the current one); one at another index cannot be picked twice.
     expect(offered(bead(0))).toEqual(allBut(gameData.beads, "health-bead-ii"));
+    expect(offered(arc(0))).toEqual(allBut(gameData.arcana, "silent-ring"));
+    expect(offered(pro(0))).toEqual(allBut(gameData.prophecies, "prophecy-of-dead-eyes"));
+    // A new place, past the end of the list, takes none of them.
     expect(offered(bead(2))).toEqual(allBut(gameData.beads, "bead-of-cain", "health-bead-ii"));
-    for (const slot of [arc(0), arc(2)]) expect(offered(slot)).toEqual(allBut(gameData.arcana, "accelerant", "silent-ring"));
-    for (const slot of [pro(0), pro(2)]) {
-      expect(offered(slot)).toEqual(allBut(gameData.prophecies, "prophecy-of-air", "prophecy-of-dead-eyes"));
-    }
+    expect(offered(arc(2))).toEqual(allBut(gameData.arcana, "accelerant", "silent-ring"));
+    expect(offered(pro(2))).toEqual(allBut(gameData.prophecies, "prophecy-of-air", "prophecy-of-dead-eyes"));
+  });
+
+  it("keeps the slot's own arcanum and prophecy, marked current", () => {
+    const s = stateWith(
+      [MAIN, "midas"], [arc(0), "dulled-primary"], [arc(1), "silent-ring"],
+      [pro(0), "prophecy-of-air"], [pro(1), "prophecy-of-dead-eyes"],
+    );
+    const arcana = list(arc(0), s);
+    // Picking the arcanum the slot already holds changes nothing, while the other arcana do change the Main DPS.
+    expect(candidate(arcana, "dulled-primary")).toMatchObject({ current: true, delta: 0 });
+    expect(arcana.candidates.filter((c) => c.delta !== 0).length).toBeGreaterThan(0);
+    expect(slugsOf(arcana)).not.toContain("silent-ring");
+    const prophecies = list(pro(0), s);
+    expect(candidate(prophecies, "prophecy-of-air")).toMatchObject({ current: true, delta: null });
+    expect(slugsOf(prophecies)).not.toContain("prophecy-of-dead-eyes");
   });
 });
 
