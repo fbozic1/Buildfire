@@ -1,5 +1,6 @@
 import type { EnemyType, GameData, GameEnemy, GameSection, Rank, Resistances } from "../data/schema";
 import type { AssumptionTracker } from "./assumptions";
+import { sectionMultiplier } from "./hit";
 import { indexData } from "./lookup";
 import type { EngineWarning, Scenario, TargetKind, Variant } from "./types";
 
@@ -24,14 +25,18 @@ export type Target = {
   extraTargets: number;
 };
 
-/** The main weak spot: the default critical section (enabled or not), else the one with the highest crit, else standard. */
+/**
+ * The main weak spot (A-WEAKSPOT): the default critical section (enabled or not), else the one with the highest
+ * multiplier, base × crit (the section multiplier at a weapon factor of 1), else standard.
+ */
 export function weakSpotOf(sections: readonly GameSection[]): WeakSpot {
   let best: WeakSpot | null = null;
   for (const s of sections) {
     const c = s.critical;
     if (!c) continue;
-    if (c.isDefault) return { base: c.base, crit: c.crit };
-    if (!best || c.crit > best.crit) best = { base: c.base, crit: c.crit };
+    const spot = { base: c.base, crit: c.crit };
+    if (c.isDefault) return spot;
+    if (!best || sectionMultiplier(spot, 1) > sectionMultiplier(best, 1)) best = spot;
   }
   return best ?? STANDARD_WEAK_SPOT;
 }

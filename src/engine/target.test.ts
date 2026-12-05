@@ -22,6 +22,13 @@ describe("targets", () => {
     expect(t("executioner").weakSpot.crit).toBe(1);
     expect(weakSpotOf([])).toEqual(STANDARD_WEAK_SPOT);
   });
+  it("takes the section with the highest multiplier when none is the default", () => {
+    // Invented sections: the highest crit is the Horn (1 × 1.5 = 1.5), the highest multiplier the Core (2 × 1.2 = 2.4).
+    const section = (name: string, base: number, crit: number) =>
+      ({ name, critical: { base, crit, isDefault: false, enabled: true }, hitPoints: 0, blocksDamage: false });
+    expect(weakSpotOf([section("Horn", 1, 1.5), section("Core", 2, 1.2)])).toEqual({ base: 2, crit: 1.2 });
+    expect(weakSpotOf([section("Core", 2, 1.2), section("Horn", 1, 1.5)])).toEqual({ base: 2, crit: 1.2 });
+  });
   it("counts Miniboss, Boss and Whispered as powerful", () =>
     expect(["stone-golem", "anointer", "dimacher", "prophet-of-the-whispering-god", "warden"].map((s) => t(s).powerful)).toEqual([false, true, true, true, false]));
   it("does not make variants powerful and does not record A-POWERFUL", () => {
