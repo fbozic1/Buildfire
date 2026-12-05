@@ -151,7 +151,7 @@ const MATH_KIND: Partial<Record<CardProps["category"], ItemKind>> = {
   prophecies: "prophecy",
 };
 
-const MATH_LABELS = { "in-math": "In math", partial: "Partly in math", "not-in-math": "Not in math" } as const;
+export const MATH_LABELS = { "in-math": "In math", partial: "Partly in math", "not-in-math": "Not in math" } as const;
 
 function MathLine({ kind, slug }: { kind: ItemKind; slug: string }) {
   const note = itemMathNote(gameData, kind, slug);

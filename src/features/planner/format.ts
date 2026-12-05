@@ -1,0 +1,40 @@
+const MINUS = "\u2212";
+const DASH = "\u2014";
+
+const signed = (n: number, text: string) => (n < 0 ? `${MINUS}${text}` : `+${text}`);
+
+/** A DPS-like number: whole above 100, one decimal below, a dash when it is not a number. */
+export function formatDps(n: number): string {
+  if (!Number.isFinite(n)) return DASH;
+  if (n === 0) return "0";
+  const text = Math.abs(n) >= 100 ? String(Math.round(Math.abs(n))) : Math.abs(n).toFixed(1);
+  return n < 0 ? `${MINUS}${text}` : text;
+}
+
+/** A signed difference: a percentage of `base` when it is positive, otherwise an absolute number. */
+export function formatDelta(delta: number | null, base: number): string {
+  if (delta === null || !Number.isFinite(delta) || !Number.isFinite(base)) return DASH;
+  if (base > 0) {
+    const p = (delta / base) * 100;
+    if (!Number.isFinite(p) || Math.abs(p) < 0.05) return DASH;
+    const text = Math.abs(p) < 10 ? Math.abs(p).toFixed(1) : String(Math.round(Math.abs(p)));
+    return `${signed(p, text)} %`;
+  }
+  if (Math.abs(delta) < 0.005) return DASH;
+  return signed(delta, formatDps(Math.abs(delta)));
+}
+
+export function formatSeconds(s: number | null): string {
+  if (s === null || !Number.isFinite(s)) return DASH;
+  return `${Number(s.toFixed(1))} s`;
+}
+
+export function formatMeters(m: number): string {
+  if (!Number.isFinite(m)) return DASH;
+  return `${Number(m.toFixed(1))} m`;
+}
+
+export function formatShare(x: number): string {
+  if (!Number.isFinite(x)) return DASH;
+  return `${Math.round(x * 100)} %`;
+}

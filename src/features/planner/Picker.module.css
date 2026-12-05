@@ -1,0 +1,166 @@
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 6vh 16px 16px;
+  background: rgba(0, 0, 0, 0.65);
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  max-width: 640px;
+  max-height: 88vh;
+  padding: 16px;
+  background: var(--panel);
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.title {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 500;
+  color: var(--gold-bright);
+}
+
+.remove {
+  padding: 4px 12px;
+  color: var(--text);
+  background: transparent;
+  border: 1px solid var(--line-strong);
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.remove:hover {
+  border-color: var(--gold);
+}
+
+.search {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.search input {
+  padding: 6px 10px;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--line-strong);
+  border-radius: 4px;
+  font: inherit;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  padding: 8px 10px;
+  color: var(--text);
+  text-align: left;
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  font: inherit;
+  cursor: pointer;
+}
+
+.row:hover {
+  border-color: var(--gold);
+}
+
+.current {
+  border-color: var(--gold);
+}
+
+.main {
+  display: block;
+  min-width: 0;
+}
+
+.name {
+  display: block;
+  color: var(--gold-bright);
+}
+
+.desc {
+  display: block;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.badge {
+  color: var(--gold);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: 0.75rem;
+}
+
+.detail,
+.summary,
+.math,
+.reqs {
+  display: block;
+}
+
+.note {
+  display: block;
+  font-style: italic;
+  color: var(--text-muted);
+}
+
+.met {
+  margin-right: 8px;
+  color: var(--text-muted);
+}
+
+.unmet {
+  margin-right: 8px;
+  color: var(--warn-text);
+}
+
+.delta {
+  flex: none;
+  min-width: 4.5em;
+  text-align: right;
+  color: var(--text);
+}
+
+.empty {
+  margin: 0;
+  color: var(--text-muted);
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
