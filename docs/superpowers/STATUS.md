@@ -1,6 +1,6 @@
 # Buildfire: stanje projekta
 
-**Ažurirano:** 4. 12. 2026.
+**Ažurirano:** 5. 12. 2026.
 
 ## Gdje smo
 
@@ -39,10 +39,40 @@
 - **Podaci iz igre su izvezeni i analizirani** (4. 12. 2026.), vidi „Nalazi iz podataka igre“.
   - Analiza je pokazala da se mijenja i sam model, a ne samo brojke.
   - **Odluka vlasnika (4. 12. 2026.):** prvo se radi faza 2b (podaci iz igre), a tek onda faza 3 (planer).
-- **Faza 2b se izvodi** (4. 12. 2026.) na grani `phase-2b-game-data`, Subagent-driven.
-  - Gotovi su i pregledani taskovi 1–15 od 16 (zadnji commit taska je `b008f49`).
-  - Stanje na grani: 423 testa prolaze, a typecheck i build su čisti. `npm run data:game -- --game-version 0.9.6` ponovno pokrenut ne mijenja ništa.
-  - Ostaju Task 16 (vodič za izvoz i testove u igri), završni review cijele grane i spajanje u `main` uz potvrdu vlasnika.
+- **Faza 2b (podaci iz igre) je gotova** (5. 12. 2026.) na grani `phase-2b-game-data`, prema [planu faze 2b](plans/2026-12-04-buildfire-phase-2b-game-data.md). **Čeka odluku vlasnika o spajanju u `main`.**
+  - Izvedena je Subagent-driven. Svaki od 16 taskova pregledao je zaseban reviewer. Task 16 trebao je dva kratka kruga ispravaka.
+  - Završni review cijele grane (Fable) našao je 5 važnih stvari:
+    - Tempest se umanjivao fizičkom otpornošću umjesto zračne (Air).
+    - Na `#/math` je stajala stara formula statusa.
+    - Library je Tempestovu štetu prikazivao kao neokrugljen broj.
+    - Četiri pretpostavke tvrdile su da su potvrđene testom u igri koji još nije napravljen.
+    - Vrijednosti Tormenta I bile su spremljene na dva mjesta bez veze.
+  - Sve je ispravljeno u jednom valu (10 commitova), uz još nekoliko sitnica, a ponovni review potvrdio je svih 19 ispravaka.
+  - Reviewer je pokrenuo `evaluateBuild` na 148.500 kombinacija, uključujući NaN, beskonačno i negativne vrijednosti. Nije bilo nijedne greške ni NaN-a.
+- **Stanje na kraju faze 2b** (HEAD `576934f`):
+  - 437 testova prolazi, a typecheck i build su čisti.
+  - JS je 681 kB (171 kB gzip), a na kraju faze 2 bio je 554 kB.
+  - `npm run data:game -- --game-version 0.9.6` ponovno pokrenut ne mijenja nijednu datoteku.
+  - Svih 36 commitova ima privremenog autora, a nijedan nema Co-Authored-By.
+- **Što je faza 2b donijela:**
+  - **Skripta `npm run data:game -- --game-version <v>`.**
+    - Čita lokalni FModel izvoz samo kao JSON, prema manifestu verzije (`scripts/data/game/manifest-0.9.6.ts`).
+    - Piše sedam datoteka činjenica u `src/data/0.9.6/game/` i ispisuje izvještaj razlika.
+    - Na nepoznatom ili nedostajućem polju staje i javlja datoteku i polje.
+  - **Engine** sada računa po modelu iz datoteka igre:
+    - statovi iz atributa
+    - Mysterium retci
+    - domet i pad štete
+    - shell reload
+    - Koschei koji se sam puni
+    - trajanje statusa po rangu neprijatelja
+    - weak spotovi po neprijatelju, Elite i Ascended
+    - pravilo 18 m u Tormentima III i IV
+    - Tempestov rast štete i Air šteta
+    - Whisperova krivulja udaljenosti
+  - **Registar ima 44 pretpostavke.** Svako tumačenje je pretpostavka A-…, a njezino obrazloženje navodi datoteku, polje i test u igri G1–G22.
+  - **Stranice:** `#/math` objašnjava novi model, a Library prikazuje brojke iz igre, domete i weak spotove.
+  - **Vodič** [../game-data-guide.md](../game-data-guide.md) opisuje izvoz mapa `Gameplay` i `Characters` i 22 testa u igri s očekivanim brojkama.
 
 ## Sljedeći koraci
 
@@ -67,21 +97,27 @@
       - koje pretpostavke prelaze u status `game-files`, a koje ostaju
       - kako se iz `data-raw` dobivaju verzionirani podaci u `src/data/` (samo predmeti s wikija, samo brojke, sirovi izvoz nikad)
    4. ✅ **Plan faze 2b** je napisan 4. 12. 2026.: [plans/2026-12-04-buildfire-phase-2b-game-data.md](plans/2026-12-04-buildfire-phase-2b-game-data.md). Ima 16 taskova: shemu, skriptu (3 taska), manifest i generirane podatke, hookove, engine (7 taskova), `#/math`, Library i vodič. Vlasnik je odabrao izvedbu **Subagent-driven** (4. 12. 2026.), uz compact prije početka.
-   5. **Izvedba** Subagent-driven na grani `phase-2b-game-data` traje (stanje 4. 12. 2026.: taskovi 1–15 gotovi, zastanak prije Taska 16 zbog compacta). Nastavlja se riječju „nastavi“:
-      1. Učitati skill `superpowers:subagent-driven-development` s planom. Ledger postoji: `.superpowers/sdd/2026-12-04-buildfire-phase-2b-game-data/progress.md` (izvan gita). Prvo pročitati `references/resuming.md` iz skilla, pa vjerovati ledgeru i `git log`.
-      2. Sljedeći je Task 16 (brief `task-16-brief.md` je već u istoj mapi). Vodič je na hrvatskom, rodno neutralan, a čitatelju se obraća u drugom licu.
-      3. Zatim završni review cijele grane, prema `references/final-review.md`, na najjačem modelu (Fable, kao u fazi 2). Reviewer dobiva popis odgođenih sitnica iz ledgera.
-      4. Na kraju završna provjera iz plana, pa `superpowers:finishing-a-development-branch`. Spajanje u `main` samo uz potvrdu vlasnika.
-      5. Pravila za dispatch ostaju ista: bez Co-Authored-By, provjera CR i UTF-8, Vitest iz `C:/Projekti/Buildfire`, `data-raw` samo za čitanje, nikad gašenje procesa po imenu, obavezan RED korak. Za screenshotove agent pokreće vlastiti vite na portu 5174 (`--strictPort`, po potrebi `--bypass-lock`) i gasi ga po PID-u. Na portu 5173 radi tuđi server, koji se ne dira.
-      6. Modeli: Sonnet za većinu taskova i reviewa, Opus za Taskove 5, 12 i 13 i njihove reviewe, Fable za završni review.
-   6. **Testovi u igri** su u dizajnu, §9: prvi krug G1–G10 i drugi krug G11–G22. U `docs/game-data-guide.md` ulaze u Tasku 16.
-   7. **Odluke donesene tijekom izvedbe faze 2b.** Puni popis R1–R18 je u ledgeru. Za kasnije faze važne su ove:
+   5. ✅ **Izvedba** Subagent-driven na grani `phase-2b-game-data` je gotova (5. 12. 2026.):
+      - 16 taskova
+      - završni review na Fableu
+      - jedan val ispravaka na Opusu i njegov ponovni review
+      - završna provjera iz plana, uključujući pregled screenshotova `#/math` i `#/library/weapons`
+
+      **Ostaje samo odluka vlasnika o spajanju u `main`.** Ledger izvedbe (`.superpowers/sdd/…`) obrisan je nakon završnog reviewa, kao u fazi 2. Ono što kasnije faze trebaju prepisano je ovdje: odluke u točki 7, odgođene stavke u „Za sljedeće faze“ i iskustva u „Iskustva iz izvođenja faze 2b“.
+   6. **Testovi u igri G1–G22** su u [../game-data-guide.md](../game-data-guide.md), Dio 2. Vlasnik ih radi kad stigne, a ne blokiraju nijednu fazu. Ako odgovor zna iz igranja, upiše ga i test preskoči. Rezultati idu u `data-raw/game/<verzija>/tests.csv`. Iz njih se pretpostavke prebacuju na „measured“ ili „game-files“.
+   7. **Odluke donesene tijekom izvedbe faze 2b** (R1–R28). Za kasnije faze važne su ove:
       - **R8:** tip neprijatelja čita se preko enuma `E_LoreEnemyType`, jer redak lore tablice ima `NewEnumeratorN`, a ne ime tipa.
       - **R11:** wiki stagger 100 kod Wardena je imunitet. Igra ga bilježi praznim pragovima, ne otpornošću. Engine stagger ne čita. Faza koja prikazuje stagger iz podataka igre mora prazne pragove tretirati kao imunitet.
       - **R12:** Anti-Element, Blindfire i Cleansing Fire u igri su množitelji. Hook ih čita s `"excess": true` (vrijednost − 1), a `values.json` ostaje činjenica.
       - **R13:** vrijednost krivulje statova manja od 1e-6 računa se kao 0. Krivulje počinju od 1,1374318e-8, što je artefakt editora.
       - **R15:** `HitInput` zadržava `weapon` zbog pravila `nonAutomatic`.
       - **R17:** granica od 100 m (cutoff) provjerava se prije dometa nišanjenja.
+      - **R19:** očekivane brojke u vodiču su predviđanja enginea. Neke su izračunate iz datoteka igre, a ne prepisane iz izvještaja, jer test potvrđuje ili ruši upravo ono što engine pretpostavlja.
+      - **R20:** test G8 koristi Husk Archera, jer wiki za Huska ima samo Elite varijantu.
+      - **R21:** Judgment i Hypnosis imaju oznaku ≈ (`approximate: true`), kako traži spec §6.2: nabijeni pucnji nisu uračunati. Plan je tražio `false`.
+      - **R22:** nova pretpostavka A-RAMP: Tempestova šteta raste linearno od prvog metka (spec §6.2), a provjerava se testom G15.
+      - **R25–R27:** tri sitnice u tekstu čekaju fazu 3 (vidi „Za sljedeće faze“).
+      - **R28:** u ekstraktoru oružja nedostajući `NumberOfPellets` i dalje se čita kao 1. Prije prvog `data:game` na novom izvozu treba ga učiniti obaveznim, kao polja neprijatelja.
       - **Napomena za fazu 4:** `scenario.ignoreAttributes` danas samo ukida uvjete beadova i uzima vrijednosti „up to“. Statovi igrača uvijek idu iz atributa builda. Optimizer treba odlučiti smije li zastavica utjecati i na statove.
 2. **Plan faze 3 (planer)** dolazi nakon faze 2b. **Vlasnik je 4. 12. 2026. odlučio** (svaki put preporučenu opciju):
    - **Time to kill:** kad je meta konkretni neprijatelj, njegov red TTK-a dolazi prvi, a tri referentna neprijatelja ostaju ispod za usporedbu. `BuildResult` zato treba i red za odabranog neprijatelja.
@@ -229,12 +265,72 @@ Stavke iz reviewa koje nisu blokirale spajanje:
   - `meta.json` nema revizije wiki stranica.
   - `wikiUrl` treba ograničiti na https ili na `wikiBase`, a `counts` vezati uz ključeve kolekcija. To treba prije izvora `game-files`.
   - Dobro bi došla zaštita od nepoznatih HTML entiteta.
-- **Faza 4:** podatke treba izdvojiti u lijeno učitavan chunk (JS je sada 554 kB).
+- **Faza 4:** podatke treba izdvojiti u lijeno učitavan chunk (JS je nakon faze 2b 681 kB).
 - **Faza 5:**
   - error boundary
   - `npm test` u deploy poslu
   - pristupačna imena tablica
   - mobilni prikaz
+
+Stavke iz faze 2b koje nisu blokirale spajanje (završni review i reviewi taskova):
+
+- **Faza 3, prolaz kroz tekstove:**
+  - **R25:** A-POWERFUL u stupcu „Default“ još piše „Miniboss and Boss types“, a objašnjenje u istom retku i engine broje i Whispered. Tekst je prikovan testom iz plana, pa treba promijeniti oboje.
+  - **R26:** README, korak „New game version“, kaže da se nedostajuće polje popravlja u manifestu. Imena polja neprijatelja i oružja zapravo su u ekstraktorima. Greška ionako navodi datoteku i polje.
+  - **R27:** obrazloženja A-WEAKSPOT i A-DECAY-TICK nemaju broj testa (G1, G10).
+- **Faza 3, planer:**
+  - Unos udaljenosti treba ograničiti na granicu od 100 m. Iza nje sada pada samo izravni pogodak, a Decay, pogoci po Crowdu i Whisperovih 50 i dalje se računaju.
+  - A-ADS-RANGE treba navesti i kad se domet nišanjenja samo prikazuje.
+  - Whisper pod Tormentom IV nanosi 0 štete, jer ne može critati. Planer treba reći zašto, npr. upozorenjem.
+  - Prikaz staggera iz podataka igre mora prazne pragove tretirati kao imunitet (R11).
+- **Prije prvog `data:game` na novom izvozu:**
+  - `NumberOfPellets` treba postati obavezan (R28).
+  - Pregledaj i ostala polja oružja koja se čitaju sa zadanom vrijednošću.
+- **Faza 4:**
+  - Otvoreno pitanje: dobivaju li Ascended neprijatelji otpornost na Air (R28)? Podaci to ne pokazuju. Kandidat je za test u igri.
+  - `scenario.ignoreAttributes` (napomena u točki 1.7).
+- **Faza 5, izgled:**
+  - Oznaka `*` („razlikuje se od wikija“) pali se i kad wiki samo odreže decimale, npr. Duelist 4,17 prema 4,1.
+  - Tekst „full damage to N m“ lomi se u tri retka u uskom stupcu Range.
+  - Weak spotovi neprijatelja prikazuju sirova imena sekcija (`Arm_L`, `Skull_LF`), a kod Concelebranta je redak dugačak.
+- **Sitnice u kodu iz faze 2b:**
+  - Usporedba po code pointu napisana je četiri puta u `scripts/data/game/`.
+  - Greška zod sheme u `fetch-game.ts` izlazi kao sirovi ZodError.
+  - Upis datoteka nije atomaran, pa greška usred upisa može ostaviti djelomičnu mapu `game/`.
+  - `fireCycle` ima opcionalni peti parametar `weapon`.
+  - Pravilo „ne može critati“ postoji i u `evaluate.ts` i u `hit.ts`.
+  - Testovi Libraryja čitaju ćelije po indeksu.
+  - **Testovi koje vrijedi dodati:**
+    - tri moda `statusDuration` u `effects.json`
+    - Fast Reload i Large Magazine kroz cijeli ciklus paljbe
+    - bilješke neprijatelja u Libraryju
+    - sortiranje po brojkama iz igre
+
+## Iskustva iz izvođenja faze 2b (za sljedeće faze)
+
+- **Pre-flight provjera** je prije prvog dispatcha našla rupe u planu. Najvažnije:
+  - U popisu datoteka nekih taskova nedostajale su datoteke koje task mora mijenjati.
+  - Tempestov golden test pao bi već u Tasku 8.
+  - Tip neprijatelja u izvozu je enum `NewEnumeratorN`, a ne ime.
+  - Svaka rupa riješena je odlukom u ledgeru prije nego što je ijedan task zapeo.
+- **Iznimka u tablici speca treba vlastiti korak i test u planu.** A-RES je glasio „fizička šteta, osim Tempesta (Air)“. Plan je tražio samo tekst, pa je iznimku tek završni review našao kao bug.
+- **Brojčana pretpostavka sa statusom `game-files`:** engine je čita iz `game/*.json`, ili test veže obje kopije. Inače nakon patcha `#/math` pokazuje novu brojku, a engine računa sa starom.
+- **Screenshotovi:**
+  - Moraju obuhvatiti cijelu stranicu. Screenshot Taska 15 završio je dva retka iznad pokvarene Tempestove ćelije.
+  - Headless Edge zapne na vite dev serveru, zbog HMR websocketa uz `--virtual-time-budget`. Pouzdano radi ovako:
+    1. `npm run build`.
+    2. Vlastiti `vite preview --port 5174 --strictPort`.
+    3. Edge s vlastitim `--user-data-dir`, kroz `timeout 75`.
+    4. Prozor 1400×15000 za `#/math`, koja je duga oko 9.600 px.
+    5. Server se zatim gasi po PID-u.
+- **Agent koji zapne:** jedan ponovni review prekinut je nakon 600 s bez napretka. Ponovljeni dispatch uspio je uz uputu da report zapisuje odmah i odustane od naredbe koja traje dulje od dvije minute.
+- **Modeli:**
+  - Sonnet je bio dovoljan za većinu taskova i reviewa.
+  - Opus je radio Taskove 5, 12 i 13, val ispravaka i njihove reviewe.
+  - Fable je na završnom reviewu našao 5 važnih stvari i fuzzao engine.
+- **Vodič za testove u igri:**
+  - Očekivane brojke trebaju izričit uvjet, npr. Arsenal, Blood i Mind na 0.
+  - Nalaz reviewa provjerava se u kodu prije ispravka. Prijedlog da se G18 doda na popis testova ovisnih o atributima nije prihvaćen, jer engine Whisperovu štetu čita samo iz njegove krivulje udaljenosti.
 
 ## Iskustva iz izvođenja faze 2 (za sljedeće faze)
 
