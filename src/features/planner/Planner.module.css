@@ -194,8 +194,13 @@
   transform: translateY(-50%);
 }
 
-.beadOff {
-  opacity: 0.75;
+/* An inactive slot dims its orb and border only; its text keeps full contrast. */
+.beadOff .slot {
+  border-color: var(--line);
+}
+
+.beadOff .bead::before {
+  opacity: 0.45;
 }
 
 .beadOff .itemName {
