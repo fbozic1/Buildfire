@@ -177,7 +177,90 @@
 }
 
 .bead {
+  position: relative;
+  padding-left: 48px;
   border-radius: 999px;
+}
+
+.bead::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 14px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #f1dcae, #a67c3d 55%, #3d2a14);
+  transform: translateY(-50%);
+}
+
+.beadOff {
+  opacity: 0.75;
+}
+
+.beadOff .itemName {
+  color: var(--text-muted);
+}
+
+.attributes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 12px;
+}
+
+.attribute {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.stepper {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.stepButton {
+  width: 32px;
+  height: 32px;
+  color: var(--text);
+  font: inherit;
+  background: var(--panel);
+  border: 1px solid var(--line-strong);
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.stepButton:hover {
+  border-color: var(--gold);
+}
+
+.numberField {
+  width: 64px;
+  height: 32px;
+  padding: 0 6px;
+  color: var(--text);
+  font: inherit;
+  text-align: center;
+  background: var(--panel-2);
+  border: 1px solid var(--line-strong);
+  border-radius: 4px;
+}
+
+.extras {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.extras[open] > .summary {
+  margin-bottom: 12px;
+}
+
+.summary {
+  color: var(--gold-bright);
+  font-size: 1.1rem;
+  cursor: pointer;
 }
 
 .mysterium {

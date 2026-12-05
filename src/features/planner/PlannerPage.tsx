@@ -1,8 +1,11 @@
 import { usePlanner } from "./PlannerContext";
 import styles from "./Planner.module.css";
 import { ResultsColumn } from "./results/ResultsColumn";
+import { Attributes } from "./sections/Attributes";
 import { Gear } from "./sections/Gear";
 import { Gnosis } from "./sections/Gnosis";
+import { Rosary } from "./sections/Rosary";
+import { RunExtras } from "./sections/RunExtras";
 import { Spells, Weapons } from "./sections/Weapons";
 
 export function PlannerPage() {
@@ -20,6 +23,9 @@ export function PlannerPage() {
         <Weapons />
         <Spells />
         <Gear />
+        <Rosary />
+        <Attributes />
+        <RunExtras />
       </section>
       <ResultsColumn />
     </div>
