@@ -81,6 +81,12 @@ describe("assumption registry", () => {
     expect(byId.get("A-ROSARY-SLOTS")).not.toHaveProperty("source");
     for (const field of ["BeadSlotRequirements", "BPDimensionPlayerCharacter"]) expect(byId.get("A-ROSARY-SLOTS")?.rationale).toContain(field);
   });
+  it("lists Tempest's linear damage ramp with the numbers of the game files", () => {
+    const ramp = (key: string) => gameData.game.values[`weapon.tempest.${key}`]?.value;
+    expect(byId.get("A-RAMP")).toMatchObject({ value: null, adjustable: false, status: "assumed" });
+    expect(byId.get("A-RAMP")?.explanation).toContain(`from ×1 at the first shot to ×${ramp("rampMaxMultiplier")} after ${ramp("rampSeconds")} s of firing`);
+    for (const field of ["Perk_RG.json", "DamageRampupMaxMultiplier", "DamageRampupDuration", "G15"]) expect(byId.get("A-RAMP")?.rationale).toContain(field);
+  });
   it("cites a source for every wiki-backed entry", () => {
     for (const a of gameData.assumptions) if (a.status === "wiki") expect(a.source, a.id).toBeDefined();
   });

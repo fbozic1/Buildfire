@@ -544,5 +544,16 @@
     "status": "assumed",
     "usedIn": "Weapon numbers",
     "rationale": "Weapon table MaxAmmo; confirmed by an in-game Large Magazine test (design spec section 9)."
+  },
+  {
+    "id": "A-RAMP",
+    "title": "Tempest's damage ramp",
+    "explanation": "Tempest's hip-fire damage grows linearly from ×1 at the first shot to ×2 after 3 s of firing; the average over a magazine is used.",
+    "value": null,
+    "display": "linear from the first shot",
+    "adjustable": false,
+    "status": "assumed",
+    "usedIn": "Weapon numbers",
+    "rationale": "Tempest's perk file (Gameplay/Weapons/Perks/InherentWeaponPerks/RayGun/Perk_RG.json) gives DamageRampupMaxMultiplier and DamageRampupDuration; the magazine average also uses the weapon table's TimeBetweenShots (Archetypes) and the tier row's ClipSize (RayGunsAttribData). That the damage grows in a straight line from the first shot is assumed. To be checked by in-game test G15."
   }
 ]

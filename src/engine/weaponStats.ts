@@ -141,6 +141,8 @@ export function weaponStats(input: WeaponStatsInput): WeaponStats {
   const rampSeconds = num(`weapon.${game.slug}.rampSeconds`);
   const rampMax = num(`weapon.${game.slug}.rampMaxMultiplier`);
   if (rampSeconds !== null && rampMax !== null) {
+    // A-RAMP: the damage grows linearly from ×1 at the first shot to rampMax after rampSeconds; a magazine's average is used.
+    track.use("A-RAMP");
     const rampShots = rateOfFire * rampSeconds;
     let total = 0;
     for (let k = 0; k < clipSize; k++) total += 1 + (rampMax - 1) * (rampShots > 0 ? Math.min(1, k / rampShots) : 1);

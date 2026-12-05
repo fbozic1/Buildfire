@@ -230,7 +230,7 @@ Jednostavna formula „0,6 s × broj metaka“ daje Echo 3,6 s. Ako izmjeriš to
 
 *Očekivano:*
 - Spin-up: 0,3 s bez nišanjenja, 0,6 s s nišanjenjem.
-- Šteta raste od 13 do 26 kroz 3 s i ostaje na 26. Prosjek po metku kroz magazin od 40 je ≈ 21 (Buildfire sada 20,96); ≈ 21,9 ako sat počinje tek nakon spin-upa.
+- Šteta raste od 13 do 26 kroz 3 s i ostaje na 26 (A-RAMP: Buildfire pretpostavlja linearan rast od prvog metka). Prosjek po metku kroz magazin od 40 je ≈ 21 (Buildfire sada 20,96); ≈ 21,9 ako sat počinje tek nakon spin-upa.
 - S nišanjenjem: jedan nalet od 169 (13 × 13) uz 8 potrošenih metaka.
 
 #### G16. Ritam pucanja

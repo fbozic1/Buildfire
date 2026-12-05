@@ -69,6 +69,16 @@ describe("weaponStats", () => {
     expect(ids).toContain("A-TIER-INDEX");
     expect(ids).toContain("A-MAXAMMO");
   });
+  it("records the damage ramp only for a weapon that has one", () => {
+    const ids = (slug: string) => {
+      const track = tracker();
+      ws(slug, { track });
+      return track.list().map((u) => u.id);
+    };
+    expect(ids("tempest")).toContain("A-RAMP");
+    expect(ids("angelus")).not.toContain("A-RAMP");
+    expect(ids("koschei")).not.toContain("A-RAMP");
+  });
   it("falls back to wiki numbers without game data", () => {
     const s = ws("all-seeing-eye", { weapon: testWeapon(), game: undefined });
     expect(s).toMatchObject({ damage: 10, rateOfFire: 10, clipSize: 20, maxAmmo: 120, reloadSeconds: 2, csm: 2.5, falloff: null });
