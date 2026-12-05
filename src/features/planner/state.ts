@@ -118,6 +118,8 @@ function withPickImpl(state: PlannerState, slot: SlotRef, slug: string | null): 
       return prophecies ? withBuild(state, { prophecies }) : state;
     }
     case "arcanum": {
+      // The arcanum already at this index stays as it is, tier included; any other arcanum starts at tier 0.
+      if (slug !== null && build.arcana[slot.index]?.slug === slug) return state;
       const arcana = editList(build.arcana, slot.index, slug === null ? null : { slug, tier: 0 });
       return arcana ? withBuild(state, { arcana }) : state;
     }

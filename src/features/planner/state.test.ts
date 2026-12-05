@@ -73,6 +73,16 @@ describe("pick", () => {
     expect(s.build.arcana).toEqual([{ slug: "cricket", tier: 0 }]);
     expect(withPick(s, arc(0), null).build.arcana).toEqual([]);
   });
+  it("keeps an arcanum, tier included, when it is picked again at its own index", () => {
+    let s = withPick(initialPlannerState(), arc(0), "fire-rate-boost");
+    s = plannerReducer(s, { type: "setArcanumTier", index: 0, tier: 2 });
+    expect(withPick(s, arc(0), "fire-rate-boost")).toBe(s);
+    expect(plannerReducer(s, { type: "pick", slot: arc(0), slug: "fire-rate-boost" })).toBe(s);
+    expect(withPick(s, arc(0), "accelerant").build.arcana).toEqual([{ slug: "accelerant", tier: 0 }]);
+    // Only the arcanum at this very index is kept; one from another index is a different pick here.
+    const two = withPick(s, arc(1), "accelerant");
+    expect(withPick(two, arc(0), "accelerant").build.arcana[0]).toEqual({ slug: "accelerant", tier: 0 });
+  });
   it("adds and removes prophecies", () => {
     let s = withPick(initialPlannerState(), pro(0), "midas");
     s = withPick(s, pro(1), "cricket");

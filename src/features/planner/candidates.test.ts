@@ -161,6 +161,14 @@ describe("candidatesFor: metric and differences", () => {
     }
   });
 
+  it("gives the slot's own arcanum no difference at a higher tier", () => {
+    const atTier0 = stateWith([MAIN, "hypnosis"], [arc(0), "fire-rate-boost"]);
+    const s = plannerReducer(atTier0, { type: "setArcanumTier", index: 0, tier: 2 });
+    // The tier changes the Main DPS, so a pick that dropped it back to tier 0 would show a difference.
+    expect(evaluate(s).main?.sustainedDps).not.toBe(evaluate(atTier0).main?.sustainedDps);
+    expect(candidate(list(arc(0), s), "fire-rate-boost")).toMatchObject({ current: true, delta: 0 });
+  });
+
   it("uses the candidate's own DPS for an empty Main slot", () => {
     const s = initialPlannerState();
     const l = list(MAIN, s);
