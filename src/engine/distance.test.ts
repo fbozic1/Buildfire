@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { gameData } from "../data";
 import { DEFAULT_ATTRIBUTES } from "./defaults";
-import { damageAt, evaluationDistance, falloffFactor, tormentRangeFactor } from "./distance";
+import { damageAt, evaluationDistance, falloffFactor, maxDistanceM, tormentRangeFactor } from "./distance";
 import { playerStats } from "./stats";
 import { tracker } from "./test-helpers";
 import { weaponStats } from "./weaponStats";
@@ -114,4 +114,8 @@ describe("tormentRangeFactor", () => {
     tormentRangeFactor(20, new Set(["rangeRuleClose"]), 18, track);
     expect(ids(track)).toEqual(["A-T-RANGE"]);
   });
+});
+
+describe("maxDistanceM", () => {
+  it("caps the distance at the shortest cut-off range", () => expect(maxDistanceM(gameData)).toBe(100));
 });

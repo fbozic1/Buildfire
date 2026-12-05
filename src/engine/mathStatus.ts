@@ -17,6 +17,11 @@ export function itemMathNote(data: GameData, kind: ItemKind, slug: string): stri
   return indexData(data).effects.get(`${kind}:${slug}`)?.note ?? null;
 }
 
+/** A weapon's note from weapon-overrides.json; null when it has none. */
+export function weaponNote(data: GameData, slug: string): string | null {
+  return indexData(data).overrides.get(slug)?.note ?? null;
+}
+
 /** "game" when any effect of the hook takes a value from the game's files. */
 export function itemMathSource(data: GameData, kind: ItemKind, slug: string): "game" | "wiki" | null {
   const entry = indexData(data).effects.get(`${kind}:${slug}`);

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { gameData } from "../data";
-import { isApproximate, itemMathNote, itemMathStatus } from "./mathStatus";
+import { isApproximate, itemMathNote, itemMathStatus, weaponNote } from "./mathStatus";
 
 describe("math labels", () => {
   it("labels items", () => {
@@ -18,5 +18,12 @@ describe("math labels", () => {
     // Spec 6.2: the charge of Falling Star, Judgment and Hypnosis stays a note with the ≈ mark.
     expect(["koschei", "martyr", "falling-star", "tempest", "judgment", "hypnosis", "all-seeing-eye"].map(approx))
       .toEqual([true, true, true, false, true, true, false]);
+  });
+});
+
+describe("weaponNote", () => {
+  it("returns a weapon's note from the overrides", () => {
+    expect(weaponNote(gameData, "judgment")).toMatch(/^Charged shots/);
+    expect(weaponNote(gameData, "midas")).toBeNull();
   });
 });

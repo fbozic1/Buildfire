@@ -3,7 +3,7 @@ import { AssumptionTracker } from "./assumptions";
 import { DEFAULT_SCENARIO, REFERENCE_ENEMIES, emptyBuild } from "./defaults";
 import { ammoEconomy, burstHitDps, fireCycle, sustainedHitDps, sustainedShotsPerSecond } from "./cycle";
 import { evaluationDistance } from "./distance";
-import { blessedAimChance, critChances, expectedHit } from "./hit";
+import { blessedAimChance, canCrit, clamp01, critChances, expectedHit } from "./hit";
 import { indexData } from "./lookup";
 import { isApproximate } from "./mathStatus";
 import {
@@ -18,7 +18,6 @@ import type {
   Build, BuildResult, EngineWarning, ResultStatusKey, Role, Scenario, StatusSummary, TtkResult, WeaponResult,
 } from "./types";
 
-const clamp01 = (x: number) => Math.min(1, Math.max(0, x));
 const RESULT_STATUS_KEYS: readonly ResultStatusKey[] = ["burn", "freeze", "shock", "decay", "stun"];
 
 /** A weapon's numbers in a build: its game-file row at its Mysterium, with the build's hooks and stats. */
@@ -42,6 +41,9 @@ export function evaluateBuild(build: Build, scenario: Scenario, data: GameData):
   const index = indexData(data);
   const stats = playerStats(build.attributes, data.game.stats, track);
   const referenceSlugs = REFERENCE_ENEMIES.filter((slug) => index.enemies.has(slug));
+  // The chosen enemy's time to kill comes first, then the reference enemies without it.
+  const chosenSlug = scenario.target === "enemy" && scenario.enemy !== null && index.enemies.has(scenario.enemy) ? scenario.enemy : null;
+  const ttkSlugs = chosenSlug === null ? referenceSlugs : [chosenSlug, ...referenceSlugs.filter((slug) => slug !== chosenSlug)];
 
   // Targets: Main and Demonic on the chosen one, Backup on the other one.
   // Crowd and Boss are built lazily so their assumptions are listed only when a weapon is measured on them.
@@ -68,7 +70,7 @@ export function evaluateBuild(build: Build, scenario: Scenario, data: GameData):
       hit: { base: 0, critFactor: 0, bonusFactor: 0, resistanceFactor: 0, falloffFactor: 0, rangeFactor: 0, statusFactor: 0, expected: 0 },
       statuses: { burn: { ...none }, freeze: { ...none }, shock: { ...none }, decay: { ...none }, stun: { ...none } },
       burstDps: 0, sustainedDps: 0, chainDps: 0, dotDps: 0, crowdHitDps: 0, ammoEconomy: 0,
-      ttk: referenceSlugs.map((enemy) => ({ enemy, variant: "normal" as const, shots: null, seconds: null })),
+      ttk: ttkSlugs.map((enemy) => ({ enemy, variant: "normal" as const, shots: null, seconds: null })),
     };
   };
 
@@ -80,13 +82,16 @@ export function evaluateBuild(build: Build, scenario: Scenario, data: GameData):
     const elements = data.elements;
     const gameStatuses = data.game.statuses;
     const ws = statsOfWeapon(data, rw, role, effects, stats, track);
+    if (keys.has("critOnly") && ws.noCrit) warnings.push({ code: "critOnlyNoCrit", slug: weapon.slug });
+    // The planner always shows the aimed range, so it is in use whenever the game files give a falloff.
+    if (ws.falloff !== null) track.use("A-ADS-RANGE");
     const cycle = fireCycle(ws, role, effects, track, weapon);
     // Under noCrits, or with a weapon that cannot crit, nothing crits, so the crit assumptions are not read.
-    const canCrit = !keys.has("noCrits") && !ws.noCrit;
+    const critable = canCrit(keys, ws);
     // A-BLESSED: beads add to the chance after the curve; listed when a bead does (or the player overrides the base).
-    if (canCrit && effects.some((e) => e.effect.type === "blessedAim" && e.value !== 0)) track.use("A-BLESSED");
-    const blessedChance = canCrit ? blessedAimChance(track.optional("A-BLESSED") ?? stats.blessedAimChance, effects) : 0;
-    const chances = canCrit
+    if (critable && effects.some((e) => e.effect.type === "blessedAim" && e.value !== 0)) track.use("A-BLESSED");
+    const blessedChance = critable ? blessedAimChance(track.optional("A-BLESSED") ?? stats.blessedAimChance, effects) : 0;
+    const chances = critable
       ? critChances(clamp01(track.value("A-WEAKSPOT")), blessedChance, keys)
       : { crit: 0, blessed: 0 };
     const measure = (at: Target) => {
@@ -111,7 +116,7 @@ export function evaluateBuild(build: Build, scenario: Scenario, data: GameData):
     const crowdPerShot = crowdDamage * target.extraTargets * chances.crit;
     const crowdHitDps = crowdPerShot * sustainedShotsPerSecond(cycle);
 
-    const ttk: TtkResult[] = referenceSlugs.flatMap((slug) => {
+    const ttk: TtkResult[] = ttkSlugs.flatMap((slug) => {
       const at = enemyTarget(slug, scenario.variant, data, track, null);
       if (!at) return [];
       track.use("A-TTK");

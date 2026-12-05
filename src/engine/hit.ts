@@ -34,7 +34,12 @@ export function sectionMultiplier(spot: WeakSpot, csm: number): number {
   return Math.max(0, spot.base * (1 + (spot.crit - 1) * csm));
 }
 
-const clamp01 = (x: number) => Math.min(1, Math.max(0, x));
+export const clamp01 = (x: number) => Math.min(1, Math.max(0, x));
+
+/** Nothing crits under noCrits, and a weapon that cannot crit never does. */
+export function canCrit(tormentKeys: ReadonlySet<TormentModifierKey>, ws: Pick<WeaponStats, "noCrit">): boolean {
+  return !tormentKeys.has("noCrits") && !ws.noCrit;
+}
 
 const sumOf = (effects: readonly ActiveEffect[], type: ActiveEffect["effect"]["type"]) =>
   effects.reduce((acc, e) => (e.effect.type === type ? acc + e.value : acc), 0);
@@ -78,7 +83,6 @@ function resistanceOf(damageType: WeaponStats["damageType"]): DamageResistance {
  */
 export function expectedHit(input: HitInput): HitBreakdown {
   const { weapon, ws, role, effects, target, statuses, tormentKeys, gameStatuses, track } = input;
-  const noCrits = tormentKeys.has("noCrits");
   const critOnly = tormentKeys.has("critOnly");
 
   // Damage effects: value × uptime class × condition, added up per category.
@@ -121,12 +125,12 @@ export function expectedHit(input: HitInput): HitBreakdown {
 
   // Kinds of hit: normal, weak spot (share w) and Blessed Aim, which crits like a weak-spot hit (A-WEAKSPOT).
   // Under Torment VI, or with a weapon that cannot crit, only normal hits are left and no crit assumption is read.
-  const canCrit = !noCrits && !ws.noCrit;
-  const w = canCrit ? clamp01(track.value("A-WEAKSPOT")) : 0;
-  const p = canCrit ? clamp01(input.blessedChance) : 0;
-  if (canCrit) track.use("A-CRIT");
-  const blessedBonus = canCrit ? sumOf(effects, "blessedHits") : 0;
-  const cWeak = canCrit ? sectionMultiplier(target.weakSpot, ws.csm) * ws.cdm * stage(sums.crit) : 0;
+  const critable = canCrit(tormentKeys, ws);
+  const w = critable ? clamp01(track.value("A-WEAKSPOT")) : 0;
+  const p = critable ? clamp01(input.blessedChance) : 0;
+  if (critable) track.use("A-CRIT");
+  const blessedBonus = critable ? sumOf(effects, "blessedHits") : 0;
+  const cWeak = critable ? sectionMultiplier(target.weakSpot, ws.csm) * ws.cdm * stage(sums.crit) : 0;
   const cBlessed = cWeak * (1 + blessedBonus);
 
   // PostAdd: Freeze, Stun, Anti-Element and Cleansing Fire, and Blindfire on normal hits only.
@@ -139,7 +143,7 @@ export function expectedHit(input: HitInput): HitBreakdown {
   let critFactor = pNormal + crits;
   let staged = pNormal * qNormal + crits * qCrit;
   // Critical Burn: on a burning enemy every hit crits on the weak spot (burn uptime only).
-  if (canCrit && effects.some((e) => e.effect.type === "critOnStatus" && e.effect.status === "burn")) {
+  if (critable && effects.some((e) => e.effect.type === "critOnStatus" && e.effect.status === "burn")) {
     const allCrit = w * cWeak + (1 - w) * cWeak * (1 + p * blessedBonus);
     const u = statuses.burn.uptime;
     critFactor = (1 - u) * critFactor + u * allCrit;

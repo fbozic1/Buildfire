@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { gameData } from "../data";
 import type { DamageCategory, TormentModifierKey } from "../data/schema";
 import { DEFAULT_ATTRIBUTES } from "./defaults";
-import { critChances, expectedHit, sectionMultiplier, type HitInput } from "./hit";
+import { canCrit, critChances, expectedHit, sectionMultiplier, type HitInput } from "./hit";
 import { playerStats } from "./stats";
 import type { StatusState } from "./status";
 import { bossTarget, crowdTarget, enemyTarget, STANDARD_WEAK_SPOT } from "./target";
@@ -213,5 +213,13 @@ describe("expectedHit", () => {
     expect(ids({ effects: [bonus("powerful", 0.25)] })).toContain("A-POWERFUL");
     expect(ids({ effects: [activeEffect({ type: "damage", category: "powerful", value: 0.25, appliesTo: "main" })], role: "backup" })).not.toContain("A-POWERFUL");
     expect(ids({ effects: [bonus("baseDamage", 0.1)], target: bossTarget() })).not.toContain("A-POWERFUL");
+  });
+});
+
+describe("canCrit", () => {
+  it("cannot crit under noCrits or with a weapon that cannot crit", () => {
+    expect(canCrit(new Set(["noCrits"]), { noCrit: false })).toBe(false);
+    expect(canCrit(new Set(), { noCrit: true })).toBe(false);
+    expect(canCrit(new Set(), { noCrit: false })).toBe(true);
   });
 });

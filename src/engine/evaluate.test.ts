@@ -217,3 +217,25 @@ describe("distance", () => {
     expect(usedIds(whisper, scenarioWith({ distance: 12 })).filter((id) => ["A-ADS-RANGE", "A-FALLOFF"].includes(id))).toEqual([]);
   });
 });
+
+describe("evaluateBuild for the planner", () => {
+  const midasMain = { ...buildWith({}), weapons: { main: pick("midas"), backup: null, demonic: null } };
+  it("lists the chosen enemy's time to kill first, then the reference enemies", () => {
+    const r = evaluateBuild(midasMain, { ...DEFAULT_SCENARIO, target: "enemy", enemy: "husk" }, gameData);
+    expect(r.main!.ttk.map((t) => t.enemy)).toEqual(["husk", "swordsman", "grenadier", "galley-slave"]);
+  });
+  it("does not repeat a reference enemy that is the target", () => {
+    const r = evaluateBuild(midasMain, { ...DEFAULT_SCENARIO, target: "enemy", enemy: "grenadier" }, gameData);
+    expect(r.main!.ttk.map((t) => t.enemy)).toEqual(["grenadier", "swordsman", "galley-slave"]);
+  });
+  it("warns that a weapon that cannot crit deals no damage when only crits count", () => {
+    const whisper = buildWith({ weapons: { main: null, backup: null, demonic: "whisper" } });
+    expect(evaluateBuild(whisper, { ...DEFAULT_SCENARIO, torment: "iv" }, gameData).warnings)
+      .toContainEqual({ code: "critOnlyNoCrit", slug: "whisper" });
+    expect(evaluateBuild(whisper, DEFAULT_SCENARIO, gameData).warnings)
+      .not.toContainEqual({ code: "critOnlyNoCrit", slug: "whisper" });
+  });
+  it("lists A-ADS-RANGE when an aimed range comes from the game files", () => {
+    expect(usedIds(midasMain, DEFAULT_SCENARIO)).toContain("A-ADS-RANGE");
+  });
+});

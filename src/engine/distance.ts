@@ -1,4 +1,4 @@
-import type { TormentModifierKey } from "../data/schema";
+import type { GameData, TormentModifierKey } from "../data/schema";
 import type { AssumptionTracker } from "./assumptions";
 import { evalCurve } from "./curves";
 import type { WeaponStats } from "./weaponStats";
@@ -64,4 +64,10 @@ export function tormentRangeFactor(
   if (at === null) return 1;
   const outside = (keys.has("rangeRuleClose") && at > rangeRuleM) || (keys.has("rangeRuleFar") && at < rangeRuleM);
   return outside ? track.value("A-T-RANGE") : 1;
+}
+
+/** The farthest distance the planner offers: the shortest cut-off range of the game's weapons, 100 m without any. */
+export function maxDistanceM(data: GameData): number {
+  const cutoffs = data.game.weapons.map((w) => w.cutoffRangeM.min);
+  return cutoffs.length === 0 ? 100 : Math.min(...cutoffs);
 }
