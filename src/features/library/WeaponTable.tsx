@@ -57,7 +57,9 @@ export function WeaponTable({ weapons }: { weapons: readonly Weapon[] }) {
           const st = neutralWeaponStats(gameData, w.slug);
           if (!st) return [];
           const crit = st.noCrit ? 100 : Math.round(100 * sectionMultiplier(STANDARD_WEAK_SPOT, st.csm));
-          return [[w.slug, { damage: st.damage, critDamagePct: crit, rateOfFire: st.rateOfFire, reloadSpeed: st.reloadSeconds, magSize: st.clipSize, ammoReserves: st.reserves }] as const];
+          // The same data the fire cycle reads: a shell chain reloads one shell per reload time, a self-refill has no reload.
+          const reloadNote = st.shellReload ? "per shell" : st.refill ? "refills itself" : null;
+          return [[w.slug, { damage: st.damage, critDamagePct: crit, rateOfFire: st.rateOfFire, reloadSpeed: st.reloadSeconds, magSize: st.clipSize, ammoReserves: st.reserves, reloadNote }] as const];
         }),
       ),
     [weapons],
@@ -117,8 +119,11 @@ export function WeaponTable({ weapons }: { weapons: readonly Weapon[] }) {
                 <td><ElementList elements={w.elements} /></td>
                 {(() => {
                   const g = game.get(w.slug);
-                  const cell = (text: string, differs: boolean, wiki: number) => (
-                    <td className={`num ${styles.numCell}`}><Value text={text} differs={differs} wiki={wiki} /></td>
+                  const cell = (text: string, differs: boolean, wiki: number, sub: string | null = null) => (
+                    <td className={`num ${styles.numCell}`}>
+                      <Value text={text} differs={differs} wiki={wiki} />
+                      {sub && <>{" "}<span className={`${styles.subLine} ${styles.noWrap}`}>{sub}</span></>}
+                    </td>
                   );
                   if (!g) {
                     return (
@@ -129,12 +134,14 @@ export function WeaponTable({ weapons }: { weapons: readonly Weapon[] }) {
                       </>
                     );
                   }
+                  // Damage is shown to 2 decimals (Tempest's ramp average is not whole), and the shown value is compared.
+                  const damage = trim2(g.damage);
                   return (
                     <>
-                      {cell(String(g.damage), g.damage !== w.damage, w.damage)}
+                      {cell(damage, Number(damage) !== w.damage, w.damage)}
                       {cell(String(g.critDamagePct), g.critDamagePct !== w.critDamagePct, w.critDamagePct)}
                       {cell(trim2(g.rateOfFire), round1(g.rateOfFire) !== w.rateOfFire, w.rateOfFire)}
-                      {cell(g.reloadSpeed.toFixed(2), round1(g.reloadSpeed) !== w.reloadSpeed, w.reloadSpeed)}
+                      {cell(g.reloadSpeed.toFixed(2), round1(g.reloadSpeed) !== w.reloadSpeed, w.reloadSpeed, g.reloadNote)}
                       {cell(String(g.magSize), g.magSize !== w.magSize, w.magSize)}
                       {cell(String(g.ammoReserves), g.ammoReserves !== w.ammoReserves, w.ammoReserves)}
                     </>

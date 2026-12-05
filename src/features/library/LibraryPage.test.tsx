@@ -106,6 +106,23 @@ describe("LibraryPage", () => {
     expect(cells("All-Seeing Eye")[2]).toHaveTextContent("full damage to 17 m");
     expect(screen.getByText(/Values from the game's files at Mysterium 0/)).toBeInTheDocument();
   });
+  it("rounds Tempest's average ramp damage and marks it against the wiki", () => {
+    renderAt("/library/weapons");
+    const damage = within(bodyRows().find((r) => within(r).queryByRole("link", { name: "Tempest" }))!).getAllByRole("cell")[4]!;
+    expect(damage).toHaveTextContent(/^20\.96\*, differs from the wiki, which lists 13$/);
+    expect(damage.querySelector("sup")).toHaveAttribute("title", "Wiki: 13");
+  });
+  it("says when the reload is per shell and when the weapon refills itself", () => {
+    renderAt("/library/weapons");
+    const reload = (name: string) => within(bodyRows().find((r) => within(r).queryByRole("link", { name }))!).getAllByRole("cell")[7]!;
+    // The game files give these four a shell chain and Koschei a self-refill.
+    const nameOf = (slug: string) => gameData.weapons.find((w) => w.slug === slug)!.name;
+    const shell = gameData.game.weapons.filter((g) => g.shellReload).map((g) => nameOf(g.slug));
+    expect(shell).toEqual(["Echo", "Judgment", "Nemesis", "Psychopomp"]);
+    for (const name of shell) expect(reload(name)).toHaveTextContent(/^0\.60 per shell$/);
+    expect(reload("Koschei")).toHaveTextContent(/^1\.00 refills itself$/);
+    expect(reload("Midas")).toHaveTextContent(/^4\.00$/);
+  });
   it("shows weak spots and Powerful on enemy cards", () => {
     renderAt("/library/enemies");
     const card = (name: string) => screen.getByRole("article", { name });
