@@ -482,17 +482,21 @@ describe("torment and assumptions", () => {
     expect(field).toHaveValue(100);
   });
 
-  it("shows an empty field with the display as placeholder for a null value and says 1 assumption", async () => {
+  it("shows an empty field with the display as placeholder for A-BLESSED", async () => {
     const user = userEvent.setup();
     renderPlanner();
+    const build = {
+      ...withMain("midas"), beads: ["blessed-aim-bead-i"], attributes: { ...emptyBuild().attributes, Faith: 15 },
+    };
+    const used = resultOf(build).assumptionsUsed;
+    expect(used.map((u) => u.id)).toContain("A-BLESSED");
     await pickMain(user, "Midas");
-    const used = resultOf(withMain("midas")).assumptionsUsed;
-    if (used.some((u) => u.id === "A-BLESSED")) {
-      const list = await openAssumptions(user);
-      const field = within(list).getByRole("spinbutton", { name: "Base Blessed Aim" });
-      expect(field).toHaveValue(null);
-      expect(field).toHaveAttribute("placeholder", "from Faith and Arsenal");
-    }
-    expect(used.length).toBeGreaterThan(1);
+    await pickInto(user, "Add bead", "Choose bead", "Blessed Aim Bead I");
+    fireEvent.change(screen.getByRole("spinbutton", { name: "Faith" }), { target: { value: "15" } });
+    const list = await openAssumptions(user);
+    expect(within(results()).getByRole("button", { name: `⚠ ${used.length} assumptions` })).toBeInTheDocument();
+    const field = within(list).getByRole("spinbutton", { name: "Base Blessed Aim" });
+    expect(field).toHaveValue(null);
+    expect(field).toHaveAttribute("placeholder", "from Faith and Arsenal");
   });
 });
