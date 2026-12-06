@@ -2,14 +2,20 @@ import { gameData } from "../../data";
 import type { TormentModifierKey } from "../../data/schema";
 import { AlphaModifierPicker } from "../planner/AlphaModifierPicker";
 import { HOOK_LABELS } from "../planner/labels";
+import type { TormentSettings, TormentTarget } from "../optimizer/model";
+import { BuildCards } from "./BuildCards";
+import { SettingsPanel } from "./SettingsPanel";
 import styles from "./Torments.module.css";
 
 type Torment = (typeof gameData.torments)[number];
 
-export function TormentDetails({ torment, alphaChosen, onToggleAlpha }: {
+export function TormentDetails({ torment, settings, onToggleAlpha, onWeakSpot, onTarget, onToggleBead }: {
   torment: Torment;
-  alphaChosen: readonly TormentModifierKey[];
+  settings: TormentSettings;
   onToggleAlpha: (key: TormentModifierKey) => void;
+  onWeakSpot: (weakSpot: number) => void;
+  onTarget: (target: TormentTarget) => void;
+  onToggleBead: (slug: string) => void;
 }) {
   const numeral = gameData.gnosis.find((g) => g.level === torment.gnosis)?.numeral ?? String(torment.gnosis);
   return (
@@ -25,7 +31,7 @@ export function TormentDetails({ torment, alphaChosen, onToggleAlpha }: {
         {torment.id === "alpha" ? (
           <>
             <p>Three random modifiers. Choose the ones you got.</p>
-            <AlphaModifierPicker chosen={alphaChosen} onToggle={onToggleAlpha} />
+            <AlphaModifierPicker chosen={settings.alphaModifiers} onToggle={onToggleAlpha} />
           </>
         ) : (
           <ul className={styles.mods}>
@@ -47,7 +53,16 @@ export function TormentDetails({ torment, alphaChosen, onToggleAlpha }: {
           <a href={`${gameData.meta.wikiBase}/wiki/Torments`} target="_blank" rel="noreferrer">Source: Witchfire Wiki</a>
         </section>
       )}
-      {/* Task 9: settings panel and the three best-build cards go here. */}
+      <SettingsPanel
+        torment={torment}
+        weakSpot={settings.weakSpot}
+        target={settings.target}
+        lockedBeads={settings.lockedBeads}
+        onWeakSpot={onWeakSpot}
+        onTarget={onTarget}
+        onToggleBead={onToggleBead}
+      />
+      <BuildCards torment={torment} settings={settings} />
     </div>
   );
 }

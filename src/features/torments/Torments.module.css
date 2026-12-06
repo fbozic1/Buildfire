@@ -133,3 +133,151 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+.settings {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 420px;
+  margin-bottom: 16px;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  border-radius: 3px;
+}
+
+.settings h2 {
+  margin: 0;
+}
+
+.toggleRow {
+  display: flex;
+  gap: 6px;
+}
+
+.toggle {
+  flex: 1;
+  padding: 4px 8px;
+  color: var(--text);
+  font: inherit;
+  background: transparent;
+  border: 1px solid var(--line-strong);
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.toggle[aria-pressed="true"] {
+  color: var(--gold-bright);
+  border-color: var(--gold);
+  background: var(--panel-2);
+}
+
+.toggle:focus-visible,
+.open:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.weakSpotRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.weakSpotValue {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.locks {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.lock {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.builds {
+  margin-bottom: 24px;
+}
+
+.buildsTitle {
+  margin: 0 0 4px;
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--gold-bright);
+}
+
+.note {
+  margin: 0 0 12px;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  border-radius: 3px;
+}
+
+.card p {
+  margin: 0;
+}
+
+.bigNumber {
+  color: var(--gold-bright);
+  font-size: 44px;
+  line-height: 1;
+}
+
+.ammoRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.weapons {
+  font-weight: 600;
+}
+
+.needs,
+.why {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.open {
+  align-self: flex-start;
+  margin-top: auto;
+  color: var(--gold-bright);
+}
+
+@media (max-width: 900px) {
+  .cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

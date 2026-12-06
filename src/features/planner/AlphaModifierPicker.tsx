@@ -14,15 +14,18 @@ function keyText(key: TormentModifierKey): string {
   return key;
 }
 
+/** Whether an exclusive partner of the key is among the chosen ones. */
+export function partnerChosen(key: TormentModifierKey, chosen: readonly TormentModifierKey[]): boolean {
+  return gameData.game.torments.exclusivePairs.some(([a, b]) =>
+    (a === key && chosen.includes(b)) || (b === key && chosen.includes(a)));
+}
+
 /** The 13 Alpha modifiers as checkboxes: at most three, and a key whose exclusive partner is chosen is disabled. */
 export function AlphaModifierPicker({ chosen, onToggle }: {
   chosen: readonly TormentModifierKey[];
   onToggle: (key: TormentModifierKey) => void;
 }) {
   const full = chosen.length >= MAX_ALPHA_MODIFIERS;
-  const partnerChosen = (key: TormentModifierKey) =>
-    gameData.game.torments.exclusivePairs.some(([a, b]) =>
-      (a === key && chosen.includes(b)) || (b === key && chosen.includes(a)));
   return (
     <fieldset className={styles.alphaModifiers}>
       <legend className="label">Alpha modifiers (choose 3)</legend>
@@ -33,7 +36,7 @@ export function AlphaModifierPicker({ chosen, onToggle }: {
             <input
               type="checkbox"
               checked={checked}
-              disabled={!checked && (full || partnerChosen(key))}
+              disabled={!checked && (full || partnerChosen(key, chosen))}
               onChange={() => onToggle(key)}
             />
             {keyText(key)}

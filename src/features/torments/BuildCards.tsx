@@ -1,0 +1,76 @@
+import { useMemo } from "react";
+import { gameData } from "../../data";
+import { CURRENT_GAME_VERSION } from "../../data/version";
+import { AttributeSchema } from "../../data/schema";
+import { evaluateBuild } from "../../engine";
+import { bareState, tormentKeys, toPlannerState, type TormentSettings } from "../optimizer/model";
+import { whySentence } from "../optimizer/why";
+import { formatDps } from "../planner/format";
+import { encodeLink } from "../planner/link";
+import { Link } from "react-router";
+import { useTormentBuilds } from "./useTormentBuilds";
+import styles from "./Torments.module.css";
+
+type Torment = (typeof gameData.torments)[number];
+
+const nameOf = (slug: string) => gameData.weapons.find((w) => w.slug === slug)?.name ?? slug;
+
+export function BuildCards({ torment, settings }: { torment: Torment; settings: TormentSettings }) {
+  const { status, builds } = useTormentBuilds(settings);
+  const keys = useMemo(() => tormentKeys(settings, gameData), [settings]);
+  const showsAmmo = keys.has("noAmmoDrops");
+  const cards = useMemo(() => builds.map((build, i) => {
+    const state = toPlannerState(build.pick, settings, gameData);
+    const main = evaluateBuild(state.build, state.scenario, gameData).main;
+    const bareBuild = bareState(build.pick.main, settings, gameData);
+    const bare = evaluateBuild(bareBuild.build, bareBuild.scenario, gameData).main;
+    const needs = AttributeSchema.options
+      .filter((a) => state.build.attributes[a] > 0)
+      .map((a) => `${a} ${state.build.attributes[a]}`);
+    return {
+      rank: i + 1,
+      main,
+      why: main && bare ? whySentence(main, bare, keys) : null,
+      weapons: [build.pick.main, build.pick.backup, build.pick.demonic]
+        .filter((s): s is string => s !== null).map(nameOf).join(" · "),
+      needs: needs.length > 0 ? `Needs ${needs.join(" · ")}` : "No attribute requirements",
+      href: `/b/${encodeLink(state, CURRENT_GAME_VERSION)}`,
+    };
+  }), [builds, settings, keys]);
+
+  return (
+    <section className={styles.builds}>
+      <h2 className={styles.buildsTitle}>Best builds for {torment.name}</h2>
+      <p className={styles.note}>
+        Computed with Mysterium III, the attributes each build&apos;s beads need, and every item.
+      </p>
+      {showsAmmo && <p className={styles.note}>Ranked by Main DPS and damage per full ammo together.</p>}
+      {status === "needsModifiers" && <p>Choose 3 modifiers to compute the best builds.</p>}
+      {status === "computing" && <p role="status">Computing the best builds…</p>}
+      {status === "error" && <p role="alert">The best builds could not be computed.</p>}
+      {status === "done" && (
+        <ol className={styles.cards} aria-label="Best builds">
+          {cards.map((card) => (
+            <li key={card.rank} className={styles.card}>
+              <p className="label">#{card.rank}</p>
+              <p className="label">Main DPS</p>
+              <p className={`num ${styles.bigNumber}`}>{card.main ? formatDps(card.main.sustainedDps) : "–"}</p>
+              {showsAmmo && card.main && (
+                <p className={styles.ammoRow}>
+                  <span className="label">Damage per full ammo</span>
+                  <span className="num">{formatDps(card.main.ammoEconomy)}</span>
+                </p>
+              )}
+              <p className={styles.weapons}>{card.weapons}</p>
+              <p className={styles.needs}>{card.needs}</p>
+              {card.why !== null && <p className={styles.why}>{card.why}</p>}
+              <Link to={card.href} className={styles.open} aria-label={`Open build #${card.rank} in the planner`}>
+                Open in planner
+              </Link>
+            </li>
+          ))}
+        </ol>
+      )}
+    </section>
+  );
+}
