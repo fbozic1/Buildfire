@@ -94,16 +94,17 @@
   - Vlasnik je izabrao „A, 1“.
     - A: nalaz I2 ostaje objašnjen napomenom, a opcija B se ne radi.
     - 1: `main` je fast-forwardom došao s `a13b80e` na `a171bf5`. Na `main` prolazi 855 testova, a typecheck i build su čisti. Grana `phase-4-optimizer` je obrisana.
-- **Faza 4b (builder za odabrana oružja i izbor Prophecies) je u izvedbi** od 6. 12. 2026.
-  - Izvodi se Subagent-driven, na grani `phase-4b-builder`, odvojenoj od `main` na `cbae1ea`.
-  - Pre-flight je gotov, a nijedan task još nije pokrenut. Vlasnik je zatražio compact prije početka.
-  - **Sljedeći korak:** Task 1 na Opusu, kad vlasnik kaže „nastavi“. Detalji su u „Sljedeći koraci“, točka 3 (4b).
   - Svih 10 taskova i korak 6b gotovi su i pregledani (`a13b80e..79707ab`).
   - Završni pregled na Fableu dao je ocjenu „With fixes“: 0 kritičnih i 2 važna nalaza.
   - Jedan val ispravaka (`8fe245c`, `5aec9e7`) potvrđen je ponovnim pregledom.
   - Završna provjera prošla je na `5aec9e7`.
   - Nestabilan test ispravljen je u `1e30c2f`. Nakon toga tri puna prolaza zaredom dala su 855 od 855.
   - Stanje i način nastavka su u „Sljedeći koraci“, točka 3. Odluke su u „Odluke donesene tijekom faze 4“.
+- **Faza 4b (builder za odabrana oružja i izbor Prophecies) je u izvedbi** od 6. 12. 2026.
+  - Izvodi se Subagent-driven, na grani `phase-4b-builder`, odvojenoj od `main` na `cbae1ea`.
+  - **Svih 10 taskova je gotovo i pregledano** (`c4fd321..fdb4116`). Na grani prolazi 914 testova, a typecheck je čist.
+  - **Sljedeći korak:** završni pregled cijele grane na Fableu, kad vlasnik kaže. Zatim slijede jedan val ispravaka, završna provjera iz plana i vlasnikov izbor spajanja. Detalji su u „Sljedeći koraci“, točka 3 (4b).
+  - Odluke izvođenja i poznata ograničenja su u „Odluke donesene tijekom faze 4b“.
 
 ## Sljedeći koraci
 
@@ -368,7 +369,15 @@
        - **Pre-flight je gotov.** Plan je provjeren prema kodu i podacima, a slugovi iz testova postoje. Dvije odluke:
          - R-P1: Task 6 ne dira `PlannerPage.tsx`, nego `applyBuild` tamo uvodi Task 8;
          - R-P2: Task 9 smije prilagoditi postojeće testove kartica, jer link sada nosi i Prophecies.
-       - **Sljedeće:** Task 1 (opća pretraga) na Opusu. BASE je STATUS commit na grani.
+       - **Taskovi su gotovi** (6. 12. 2026.): svih 10 je izvedeno i pregledano, `c4fd321..fdb4116`. Na grani prolazi 914 testova.
+         - Task 3 dobio je drugi prolaz opreme kad builder sam popuni Backup ili Demonic (R-T3-1).
+         - Krugovi popravaka bili su dva: u Tasku 5 test O-2 grupe, a u Tasku 8 test za otvoreni prijedlog i stare odgovore.
+         - Sitni nalazi iz pregleda zapisani su u ledgeru kao „minor (deferred)“. Završni pregled odlučuje koje treba popraviti prije spajanja.
+       - **Sljedeće:** završni pregled cijele grane na Fableu, kad vlasnik kaže (spremljena želja: prije velikog koraka sve spremiti i pričekati). Zatim slijede:
+         - jedan val ispravaka i jedan ponovni pregled;
+         - završna provjera iz plana;
+         - popis odluka;
+         - vlasnikov izbor spajanja.
    - **5: dorada i objava.** Vlasnik je 6. 12. 2026. dogovorio i tab **„Guide“**: upute sa slikama, plus poveznicu „New here? Read the guide“ na praznom planeru. Slike se snimaju iz prave aplikacije, kad je izgled konačan.
 
 ## Nalazi iz podataka igre (0.9.6)
@@ -444,6 +453,29 @@
   - **„Powerful“** se čita iz lore tipa (Miniboss ili Boss). Stone Golem je Major, pa nije powerful. Za Propheta se ne zna.
   - **Reload** je `ReloadTime`: montaža se ubrzava ✓ (`GetReloadPlayRate`). Shell reload iz praznog vjerojatno traje dulje (Echo ≈ 7,4 s umjesto 3,6 s). Koschei se iz praznog puni ≈ 4,2 s.
 - **Otvoreno (kod igre, testovi u igri):** Decay tick na neprijatelju (nije 1 s), pad Shock lanca (polje ne postoji), Burn od 25 % i kombinacije s Burnom (nisu 0).
+
+## Odluke donesene tijekom faze 4b
+
+Izvedba je Subagent-driven. Svaka odluka ima razlog i cijenu ako je pogrešna, a cijeli tijek je u ledgeru `.superpowers/sdd/2026-12-06-buildfire-phase-4b-builder/progress.md`.
+
+- **R-P1:** Task 6 ne dira `PlannerPage.tsx`. `applyBuild` tamo uvodi Task 8, da jedan task ne ostavi neiskorišten kod.
+- **R-P2:** Task 9 smije prilagoditi postojeće testove kartica čiji se očekivani link gradi iz `toPlannerState(pick)`. Grade ga s `withProphecies(…)`, jer link sada nosi i Prophecies. Nijedna provjera nije maknuta.
+- **R-T3-1:** kad builder sam popuni prazan Backup ili Demonic, opremu i beadove traži još jednom, s tim oružjima.
+  - Bez toga je 75 od 100 stanja s praznim Backupom na drugi klik nudilo novu promjenu. Za Angelus je Main DPS rastao sa 145,7 na 153,1.
+  - Cijena: najviše oko dvostruko više poziva enginea. Izmjereno je do 2.577 poziva i 232 ms, a budžet je 6.000 poziva i 2 s.
+- **R-T3-2, poznato ograničenje (vlasnik odlučuje kasnije):** builder može zamijeniti igračev predmet nižeg Mysteriuma novim predmetom na III.
+  - Primjer: Oracle na II i Burning Stake na 0. Builder stavlja Rotten Fiend na III, jer je to bolje od Burning Stakea na 0.
+  - Nakon Applyja build više ne pamti da je igračev Burning Stake bio na 0. Zato Better swaps, a i drugi klik buildera, predlažu Burning Stake natrag na Mysteriumu III (+7,83).
+  - Prijedlog i dalje kaže „New weapons, spells and items at Mysterium III.“
+  - Moguće rješenje za kasnije: pamtiti igračev Mysterium za predmete koje je builder zamijenio.
+- **R-T3-3, poznato ograničenje:** zajednička pretraga ne nalazi optimum za 4 od 25 Maina. Provjera je bila iscrpna pretraga na Gnosisu V s atributima 0. Razlike su: Hunger 2,78 %, Ricochet 2,62 %, Heart Eater 2,14 % i Martyr 1,78 %.
+  - Svaki od njih traži tri istodobne promjene: heavy spell, relic i ring.
+  - Pretraga je po dizajnu heuristika (6.11). Jača pretraga promijenila bi Torment JSON, a on u ovoj fazi mora ostati isti do bajta. Angelus je popravio R-T3-1.
+- **R-T5-1 i R-T5-2:** četiri postojeća testa Better swapsa polazila su od predmeta izvan matematike (`health-bead-i`, `shadowmist-ring`). Novo pravilo (dizajn 6.9) te pozicije namjerno preskače.
+  - Testovi zato sada polaze od predmeta u matematici (`bead-of-cain` i najslabiji ring u matematici). Sve provjere su ostale.
+  - Jedan od njih (test O-2 grupe) bez toga bi prolazio trivijalno.
+- **R-T6-1:** Apply unutar 200 ms od obične promjene, čiji upis još čeka, taj upis odbacuje, isto kao Start over. Kroz sučelje se to ne može dogoditi: svaka promjena zatvara prijedlog, a računanje i klik traju dulje od 200 ms.
+- **R-T7-1:** test „describes a change row by row“ dobio je redove „Backup DPS“ i „Demonic“, koje pravilo iz dizajna 6.8 traži jer se te vrijednosti u tom primjeru mijenjaju. Plan ih je izostavio.
 
 ## Odluke donesene tijekom faze 4
 
