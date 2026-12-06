@@ -1,3 +1,4 @@
+import { BuilderProvider } from "./builder/BuilderContext";
 import { LinkBanner } from "./LinkBanner";
 import styles from "./Planner.module.css";
 import { ResultsColumn } from "./results/ResultsColumn";
@@ -11,11 +12,12 @@ import { Torment } from "./sections/Torment";
 import { useLinkSync } from "./useLinkSync";
 
 export function PlannerPage() {
-  const { startOver } = useLinkSync();
+  const { startOver, applyBuild } = useLinkSync();
   return (
     <div className={styles.page}>
       <h1 className={styles.srOnly}>Planner</h1>
       <LinkBanner />
+      <BuilderProvider apply={applyBuild}>
       <section className={styles.build} aria-label="Build">
         <div className={styles.toolbar}>
           <button type="button" className={styles.button} onClick={startOver}>
@@ -32,6 +34,7 @@ export function PlannerPage() {
         <RunExtras />
       </section>
       <ResultsColumn />
+      </BuilderProvider>
     </div>
   );
 }

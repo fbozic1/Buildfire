@@ -586,3 +586,51 @@
   clip-path: inset(50%);
   white-space: nowrap;
 }
+
+.builderStart {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.builderStart p {
+  margin: 0;
+}
+
+.builderButton {
+  align-self: stretch;
+  padding: 8px 12px;
+  text-align: center;
+}
+
+.builderRows {
+  margin: 8px 0 0;
+}
+
+.builderRow {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 3px 0;
+  border-bottom: 1px dotted var(--line);
+}
+
+.builderRow dt,
+.builderRow dd {
+  margin: 0;
+}
+
+.builderRow dd {
+  text-align: right;
+}
+
+.builderActions {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.weaponBlock h2:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}

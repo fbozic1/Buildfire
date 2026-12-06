@@ -1,3 +1,4 @@
+import { BuilderButton } from "../builder/BuilderButton";
 import { gameData } from "../../../data";
 import { formatMeters } from "../format";
 import { slotLabel } from "../labels";
@@ -49,6 +50,7 @@ export function Weapons() {
       <button type="button" className={styles.button} onClick={() => dispatch({ type: "swapMainBackup" })}>
         Swap Main and Backup
       </button>
+      <BuilderButton />
     </section>
   );
 }

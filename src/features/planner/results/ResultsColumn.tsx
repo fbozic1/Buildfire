@@ -1,3 +1,4 @@
+import { BuilderPanel } from "../builder/BuilderPanel";
 import { formatDps, formatSeconds } from "../format";
 import { usePlanner } from "../PlannerContext";
 import styles from "../Planner.module.css";
@@ -23,6 +24,7 @@ export function ResultsColumn() {
   return (
     <aside className={styles.results} aria-label="Results">
       <TargetControls />
+      <BuilderPanel />
       <WeaponRows />
 
       {main && (
