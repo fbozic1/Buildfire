@@ -34,7 +34,9 @@ export function ResultsColumn() {
                   {enemyName(row.enemy)}{row.variant === "normal" ? "" : ` (${VARIANT_LABELS[row.variant]})`}
                 </span>
                 <span className="num">
-                  {formatSeconds(row.seconds)} · {row.shots === null ? "—" : row.shots === 1 ? "1 shot" : `${row.shots} shots`}
+                  {row.shots === null
+                    ? "—"
+                    : `${formatSeconds(row.seconds)} · ${row.shots === 1 ? "1 shot" : `${row.shots} shots`}`}
                 </span>
               </li>
             ))}
