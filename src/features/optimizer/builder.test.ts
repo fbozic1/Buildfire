@@ -47,6 +47,7 @@ describe("buildAround", () => {
     expect(b.beads[0]).toBe("ailment-immunity-bead");
     expect(b.relic).toEqual({ slug: "biting-tongue", mysterium: 0 });
     expect(b.ring).toEqual({ slug: "ring-of-excreta", mysterium: 1 });
+    expect(b.beads.length).toBeLessThanOrEqual(gameData.gnosis.find((g) => g.level === 5)!.rosarySlots);
   }, 30_000);
 
   it("never places a bead whose requirements the attributes do not meet", () => {
@@ -54,11 +55,21 @@ describe("buildAround", () => {
     for (const slug of buildAround(s, gameData)!.state.build.beads) expect(requirementsMet(slug, s)).toBe(true);
   }, 30_000);
 
+  it("drops a bead the player holds whose requirements the attributes do not meet", () => {
+    const s = stateWith({ main: ["oracle", 3], gnosis: 5, beads: ["blessed-aim-bead-i"] }); // it needs Faith 15; all 0
+    expect(requirementsMet("blessed-aim-bead-i", s)).toBe(false);
+    const p = buildAround(s, gameData)!;
+    for (const slug of p.state.build.beads) expect(requirementsMet(slug, s)).toBe(true);
+    // A change is in fact proposed: the current build is not at least as good as the proposal (plan decision 3).
+    expect(lexicographicallyAtLeast(metrics(s), metrics(p.state))).toBe(false);
+  }, 30_000);
+
   it("keeps the player's item at its own Mysterium and puts new items at III", () => {
     const s = stateWith({ main: ["oracle", 2], gnosis: 5, heavySpell: ["burning-stake", 0] });
     const b = buildAround(s, gameData)!.state.build;
     expect(b.weapons.main).toEqual({ slug: "oracle", mysterium: 2 });
     if (b.heavySpell?.slug === "burning-stake") expect(b.heavySpell.mysterium).toBe(0);
+    else if (b.heavySpell !== null) expect(b.heavySpell.mysterium).toBe(3);
     for (const g of ["lightSpell", "relic", "fetish", "ring"] as const) {
       if (b[g] !== null) expect(b[g]!.mysterium).toBe(3);
     }
