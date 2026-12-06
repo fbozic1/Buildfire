@@ -18,22 +18,22 @@ export function PlannerPage() {
       <h1 className={styles.srOnly}>Planner</h1>
       <LinkBanner />
       <BuilderProvider apply={applyBuild}>
-      <section className={styles.build} aria-label="Build">
-        <div className={styles.toolbar}>
-          <button type="button" className={styles.button} onClick={startOver}>
-            Start over
-          </button>
-        </div>
-        <Gnosis />
-        <Weapons />
-        <Spells />
-        <Gear />
-        <Rosary />
-        <Attributes />
-        <Torment />
-        <RunExtras />
-      </section>
-      <ResultsColumn />
+        <section className={styles.build} aria-label="Build">
+          <div className={styles.toolbar}>
+            <button type="button" className={styles.button} onClick={startOver}>
+              Start over
+            </button>
+          </div>
+          <Gnosis />
+          <Weapons />
+          <Spells />
+          <Gear />
+          <Rosary />
+          <Attributes />
+          <Torment />
+          <RunExtras />
+        </section>
+        <ResultsColumn />
       </BuilderProvider>
     </div>
   );
