@@ -17,7 +17,8 @@
     "randomModifierCount": 0,
     "tips": [
       "Close-range weapons can make enemies switch from ranged to melee attacks."
-    ]
+    ],
+    "tipBeads": []
   },
   {
     "id": "ii",
@@ -44,7 +45,8 @@
     "tips": [
       "The map still works while the minimap is off.",
       "Melee damage is dangerous; a close-range shotgun-type weapon helps."
-    ]
+    ],
+    "tipBeads": []
   },
   {
     "id": "iii",
@@ -76,7 +78,8 @@
     "tips": [
       "Fatum and Rotweaver are very effective.",
       "Yew is suggested."
-    ]
+    ],
+    "tipBeads": []
   },
   {
     "id": "iv",
@@ -114,6 +117,9 @@
       "Ailment Immunity Bead cancels the storm and the Decay bombs.",
       "Blessed Aim works with the crit-only rule.",
       "Protective Devices are not affected by Torment modifiers."
+    ],
+    "tipBeads": [
+      "ailment-immunity-bead"
     ]
   },
   {
@@ -151,6 +157,9 @@
       "Ailment Immunity Bead cancels the first two modifiers.",
       "All-Seeing Eye and Rotweaver (Decay) and Fatum (Freeze) are good for clearing.",
       "Yew is suggested."
+    ],
+    "tipBeads": [
+      "ailment-immunity-bead"
     ]
   },
   {
@@ -188,7 +197,8 @@
     "tips": [
       "Stay at medium to far range.",
       "Hangfire and Ricochet are suggested; Echo, Angelus, Freeze and Yew are also mentioned."
-    ]
+    ],
+    "tipBeads": []
   },
   {
     "id": "vii",
@@ -231,6 +241,10 @@
       "Ammo Preservation Bead with Ammo Reserves Bead I helps.",
       "Burst damage is preferred.",
       "Burning Stake, Torch Turrets and Standard and Demonic Ammo Packs help."
+    ],
+    "tipBeads": [
+      "ammo-preservation-bead",
+      "ammo-reserves-bead-i"
     ]
   },
   {
@@ -264,6 +278,9 @@
       "Painful Recharge with Conjurer Incense gives healing via bleed.",
       "Bloodthirst Incense helps with a small-magazine weapon.",
       "Ailment Immunity Bead removes the first modifier's downside."
+    ],
+    "tipBeads": [
+      "ailment-immunity-bead"
     ]
   },
   {
@@ -278,6 +295,7 @@
     "firstReward": null,
     "modifiers": [],
     "randomModifierCount": 3,
-    "tips": []
+    "tips": [],
+    "tipBeads": []
   }
 ]

@@ -212,6 +212,7 @@ export const TormentSchema = z.object({
   modifiers: z.array(TormentModifierSchema),
   randomModifierCount: z.number().int().min(0),
   tips: z.array(z.string().min(1)),
+  tipBeads: z.array(SlugSchema),
 });
 export type Torment = z.infer<typeof TormentSchema>;
 

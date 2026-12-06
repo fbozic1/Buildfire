@@ -31,6 +31,17 @@ describe("gameData", () => {
     expect(t[3]!.modifiers).toContainEqual({ text: "Only Critical Hits inflict damage", hook: "in-math", key: "critOnly" });
     expect(t[8]).toMatchObject({ modifiers: [], randomModifierCount: 3 });
   });
+  it("names the beads the wiki tips recommend, and every one exists", () => {
+    const t = gameData.torments;
+    const slugs = new Set(gameData.beads.map((b) => b.slug));
+    for (const x of t) for (const b of x.tipBeads) expect(slugs.has(b), b).toBe(true);
+    const tip = (id: string) => t.find((x) => x.id === id)?.tipBeads;
+    expect(tip("iv")).toEqual(["ailment-immunity-bead"]);
+    expect(tip("v")).toEqual(["ailment-immunity-bead"]);
+    expect(tip("viii")).toEqual(["ailment-immunity-bead"]);
+    expect(tip("vii")).toEqual(["ammo-preservation-bead", "ammo-reserves-bead-i"]);
+    for (const id of ["i", "ii", "iii", "vi", "alpha"]) expect(tip(id), id).toEqual([]);
+  });
   it("rejects in-math modifiers without a key", () =>
     expect(TormentModifierSchema.safeParse({ text: "x", hook: "in-math", key: null }).success).toBe(false));
 });
