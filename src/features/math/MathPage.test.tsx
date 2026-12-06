@@ -39,6 +39,19 @@ describe("MathPage", () => {
     );
   });
 
+  it("describes the builder after Best builds, with Mysterium III and the Prophecy ranking", () => {
+    renderPage();
+    const best = screen.getByRole("heading", { level: 2, name: "Best builds" });
+    const builder = screen.getByRole("heading", { level: 2, name: "The builder" });
+    expect(best.compareDocumentPosition(builder) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(screen.getByText(/Every new item, and a Backup the builder picks, counts at Mysterium III/)).toBeInTheDocument();
+    const prophecies = screen.getByText(/^Each Prophecy is scored by/);
+    expect(prophecies).toHaveTextContent("Arcana");
+    expect(prophecies).toHaveTextContent("The Torment builds get their Prophecies by the same rule.");
+    expect(screen.getByText(/it is not proven optimal/)).toBeInTheDocument();
+    expect(screen.queryByText(/provably|guaranteed/i)).toBeNull();
+  });
+
   it("explains stages, crit, distance and the 18 m rule with numbers from the data", () => {
     renderPage();
     expect(screen.getByText(/so together they give/)).toHaveTextContent("×2.5");

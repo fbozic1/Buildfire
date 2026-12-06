@@ -215,7 +215,7 @@ Radi u Web Workeru.
   2. Tri najbolja builda imaju **tri različita Main oružja**.
   3. Za svaki od njih bira se najbolji Backup (bilo koje drugo standardno oružje, uz već odabrane beadove) i najbolji Demonic.
   4. Ostali slotovi ostaju kakvi jesu ili se označe „no DPS effect“.
-- **Optimizer nikad ne bira Arcana ni Prophecies.** Arcana su nasumična unutar runa, a Prophecies ne ulaze u izračun. Torment buildovi nemaju Arcana. U planeru se Arcana koje je igrač dodao uračunavaju u rezultate, ali ne ulaze u prijedloge zamjena.
+- **Optimizer nikad ne bira Arcana. Prophecies bira po Arcanima koja mogu donijeti (faza 4b).** Arcana su nasumična unutar runa, a Prophecies ne ulaze u izračun. Torment buildovi nemaju Arcana. U planeru se Arcana koje je igrač dodao uračunavaju u rezultate, ali ne ulaze u prijedloge zamjena.
 - **Torment buildovi pretpostavljaju Mysterium III** za sva standardna oružja, jer Tormenti traže Gnosis V ili više (kasna igra).
 - **Torment Alpha:** igrač odabere 3 modifikatora koje je dobio, pa se rezultati računaju uživo. Nema unaprijed izračunatih rezultata.
 - **Torment VII** („No ammo chests or drops“) rangira Main oružja po geometrijskoj sredini DPS-a i štete po punom punjenju (`√(DPS · ammoEconomy)`). Na kartici se prikazuju obje brojke. Tako build koji brzo potroši municiju ne može biti prvi.

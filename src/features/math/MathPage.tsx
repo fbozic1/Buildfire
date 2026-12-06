@@ -243,12 +243,35 @@ export function MathPage() {
       <ul className={styles.list}>
         <li>Attributes are exactly what the build's beads require, and the rest are 0. Your own attributes are not used.</li>
         <li>Each build gets Mysterium III on weapons, spells, relic, fetish and ring, and the Gnosis of the Torment, so 5 rosary slots.</li>
-        <li>Every item that has a math hook is available, with no per-Gnosis availability. Arcana and Prophecies stay empty, as do melee and incense.</li>
+        <li>Every item that has a math hook is available, with no per-Gnosis availability. Arcana stay empty, as do melee and incense. Prophecies are filled by the rule under The builder.</li>
         <li>The score is Main sustained DPS. With "No ammo chests or drops", it is the geometric mean of that DPS and the damage per full ammo, and both numbers are shown.</li>
         <li>Ties go to the build with fewer assumptions, then to the alphabetical name.</li>
       </ul>
       <p className={styles.text}>
         Better swaps does not search for a whole build. It tries each spell, relic, fetish, ring and bead in place of what the build has, one change at a time, and shows the change in Main DPS. It uses your own attributes, Gnosis and Mysterium: a swapped-in spell or item keeps the Mysterium of the one it replaces, or 0 in an empty slot. It suggests only beads whose requirements your attributes meet, and never suggests weapons or Arcana. It shows the best swap for two different slots, with the whole rosary as one slot. Because it keeps your attributes and looks at Main DPS alone, it can still suggest a change to a build opened from the Torments page.
+      </p>
+
+      <h2 className={styles.heading}>The builder</h2>
+      <p className={styles.text}>
+        The planner's "Build the rest around these weapons" button builds the best build around the weapons you chose, for your attributes, Gnosis and Mysterium. It shows the result with Apply and Cancel. The search is the same heuristic as for the Torments page: it is not proven optimal, only checked against exhaustive search on smaller item sets.
+      </p>
+      <p className={styles.text}>
+        It keeps your Main, and your Backup and Demonic if you chose them, each at your Mysterium. It keeps your attributes as hard requirements, so it never places a bead they do not meet. It keeps your Gnosis, which sets the rosary and Prophecy slots, and your melee, incense and the Arcana you added. It also keeps every item outside the damage math in its slot, for example a survival bead.
+      </p>
+      <p className={styles.text}>
+        It changes the spells, relic, fetish, ring and beads that have a DPS effect. It fills an empty Backup or Demonic with the best weapon, and it fills the Prophecies.
+      </p>
+      <p className={styles.text}>
+        An item you already have in the same slot keeps your Mysterium. Every new item, and a Backup the builder picks, counts at Mysterium III.
+      </p>
+      <p className={styles.text}>
+        The build with the highest Main DPS wins. If that ties, the higher Backup DPS wins, and then the higher Demonic damage per load. A change is offered only if one of the three rises. Otherwise the builder says your build is already the best it finds.
+      </p>
+      <p className={styles.text}>
+        Apply writes the proposal as a new step in your history, so Back returns exactly the build before it. Cancel and Close leave your build as it was.
+      </p>
+      <p className={styles.text}>
+        Each Prophecy is scored by the average Main DPS gain of the Arcana it can grant, measured at tier 0. Arcana outside the math count as 0. The slots fill best first: 3 at Gnosis IV, 5 at V and 7 at VI and VII, and none below IV. Only Prophecies that help are placed, so a slot can stay empty. Arcana themselves are never placed, because they are random in a run. This assumes that each Prophecy brings Arcana of its own type, which the in-game test G23 in the game data guide checks. The Torment builds get their Prophecies by the same rule.
       </p>
 
       <h2 className={styles.heading}>Not in math</h2>
