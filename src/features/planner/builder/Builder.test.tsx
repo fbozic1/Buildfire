@@ -228,5 +228,8 @@ describe("the builder in the planner", () => {
     expect(screen.getByRole("button", BUILD)).toHaveFocus();
     expect(screen.getByRole("button", { name: "Main: Midas" })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Backup: Cricket" })).toBeInTheDocument();
+    // Nothing the proposal holds was applied.
+    expect(screen.getByRole("button", { name: "Light spell: Fireballs" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Heavy spell: empty" })).toBeInTheDocument();
   });
 });
