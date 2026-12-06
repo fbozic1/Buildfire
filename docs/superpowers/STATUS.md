@@ -100,7 +100,10 @@
   - Završna provjera prošla je na `5aec9e7`.
   - Nestabilan test ispravljen je u `1e30c2f`. Nakon toga tri puna prolaza zaredom dala su 855 od 855.
   - Stanje i način nastavka su u „Sljedeći koraci“, točka 3. Odluke su u „Odluke donesene tijekom faze 4“.
-- **Faza 4b (builder za odabrana oružja i izbor Prophecies) je GOTOVA na grani `phase-4b-builder` i čeka vlasnikov izbor** (6. 12. 2026.).
+- **Faza 4b (builder za odabrana oružja i izbor Prophecies) je GOTOVA i SPOJENA u `main` (6. 12. 2026.).** Izvedena je prema [planu faze 4b](plans/2026-12-06-buildfire-phase-4b-builder.md).
+  - Vlasnikov izbor bio je „A, 1“:
+    - A: ograničenje R-T3-2 prihvaća se onako kako ga opisuju README i `#/math`;
+    - 1: `main` je fast-forwardom došao s `cbae1ea` na `bc25f16`. Na `main` prolazi 917 testova, a typecheck i build su čisti. Grana `phase-4b-builder` je obrisana.
   - Izvedena je Subagent-driven, na grani odvojenoj od `main` na `cbae1ea`.
   - Svih 10 taskova gotovo je i pregledano (`c4fd321..fdb4116`).
   - Završni pregled na Fableu dao je ocjenu „With fixes“: 0 kritičnih i 3 važna nalaza.
@@ -109,7 +112,6 @@
     - 917 testova prolazi, a typecheck i build su čisti;
     - Torment JSON je isti do bajta, a najsporiji Torment traje 1.573 ms;
     - worker je bez podataka.
-  - **Čeka se vlasnik:** treba odluka o ograničenju R-T3-2 i izbor spajanja (1 spaja u `main`, 3 ostavlja granu).
   - Odluke izvođenja, poznata ograničenja i rezultati su u „Odluke donesene tijekom faze 4b“.
 
 ## Sljedeći koraci
@@ -387,7 +389,7 @@
          - Jedan val ispravaka (Opus, `c42b588..3485907`) riješio je I1–I3 i sitne nalaze n1–n3, r3 i r7. Ponovni pregled potvrdio je sve.
          - Završna provjera prošla je na `3485907`.
          - Ledger izvedbe obrisan je po pravilu SDD-a. Zapis su sada ovaj STATUS i git povijest.
-       - **Sljedeće:** vlasnik bira način spajanja i odlučuje o R-T3-2. Pravilo Mysteriuma iz dizajna 6.4 može se prihvatiti onako kako je opisano ili kasnije promijeniti.
+       - **Spojeno u `main`** (6. 12. 2026., vlasnikov izbor „A, 1“): `main` je na `bc25f16`, a R-T3-2 se prihvaća onako kako je opisan. Sljedeća je faza 5.
    - **5: dorada i objava.** Vlasnik je 6. 12. 2026. dogovorio i tab **„Guide“**: upute sa slikama, plus poveznicu „New here? Read the guide“ na praznom planeru. Slike se snimaju iz prave aplikacije, kad je izgled konačan.
 
 ## Nalazi iz podataka igre (0.9.6)
@@ -473,7 +475,7 @@ Izvedba je Subagent-driven. Svaka odluka ima razlog i cijenu ako je pogrešna, a
 - **R-T3-1:** kad builder sam popuni prazan Backup ili Demonic, opremu i beadove traži još jednom, s tim oružjima.
   - Bez toga je 75 od 100 stanja s praznim Backupom na drugi klik nudilo novu promjenu. Za Angelus je Main DPS rastao sa 145,7 na 153,1.
   - Cijena: najviše oko dvostruko više poziva enginea. Izmjereno je do 2.577 poziva i 232 ms, a budžet je 6.000 poziva i 2 s.
-- **R-T3-2, poznato ograničenje (vlasnik odlučuje kasnije):** builder može zamijeniti igračev predmet nižeg Mysteriuma novim predmetom na III.
+- **R-T3-2, poznato ograničenje, prihvaćeno vlasnikovim izborom A (6. 12. 2026.):** builder može zamijeniti igračev predmet nižeg Mysteriuma novim predmetom na III.
   - Primjer: Oracle na II i Burning Stake na 0. Builder stavlja Rotten Fiend na III, jer je to bolje od Burning Stakea na 0.
   - Nakon Applyja build više ne pamti da je igračev Burning Stake bio na 0. Zato Better swaps, a i drugi klik buildera, predlažu Burning Stake natrag na Mysteriumu III (+7,83).
   - Prijedlog i dalje kaže „New weapons, spells and items at Mysterium III.“
@@ -687,7 +689,7 @@ Stavke iz reviewa koje nisu blokirale spajanje:
     - velika brojka ima 44 px, a sažetak je u vlastitom retku (u mockupu 30 px i u istom retku);
     - raspored i boje redova;
     - razmak napomena.
-  - **R-T3-2 i R-T3-3**, poznata ograničenja (vidi „Odluke donesene tijekom faze 4b“). Moguća rješenja:
+  - **R-T3-2 i R-T3-3**, poznata ograničenja (vidi „Odluke donesene tijekom faze 4b“). R-T3-2 je prihvaćen vlasnikovim izborom A. Moguća rješenja, ako se ikad budu htjela:
     - pamćenje igračevog Mysteriuma za zamijenjene predmete;
     - jača pretraga s trostrukom promjenom opreme, uz novi Torment JSON.
   - **N-a:** kad builder samo popuni oružje ili raste samo Backup ili Demonic, sažetak glasi „Main DPS, now 165 · —“.
