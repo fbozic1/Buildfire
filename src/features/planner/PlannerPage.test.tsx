@@ -1,9 +1,9 @@
-import { act, fireEvent, render, screen, within } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import LZString from "lz-string";
 import { StrictMode, useEffect, type ReactNode } from "react";
 import { flushSync } from "react-dom";
-import { MemoryRouter, useLocation, useNavigate } from "react-router";
+import { HashRouter, MemoryRouter, useLocation, useNavigate } from "react-router";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { AppRoutes } from "../../app/AppRoutes";
 import { gameData, versionChanges } from "../../data";
@@ -613,8 +613,23 @@ describe("share links", () => {
   }
   const renderAt = (path: string, seen?: string[], extra?: ReactNode) =>
     render(<MemoryRouter initialEntries={[path]}><AppRoutes /><LocationProbe seen={seen} />{extra}</MemoryRouter>);
+  /** Renders the app in the browser's own history at `path`, after an entry of another page that Back can reach. */
+  const renderInBrowser = (path: string) => {
+    window.history.pushState(null, "", "#/torments");
+    window.history.pushState(null, "", `#${path}`);
+    return render(<HashRouter><AppRoutes /></HashRouter>);
+  };
+  /** The browser's Back, with every render and effect it causes: jsdom moves through its history after a tick. */
+  const goBack = () => act(async () => {
+    window.history.back();
+    await new Promise((resolve) => { setTimeout(resolve, 0); });
+  });
+  const withAttributes = (patch: Partial<Build["attributes"]>): PlannerState => ({
+    ...initialPlannerState(), build: { ...emptyBuild(), attributes: { ...emptyBuild().attributes, ...patch } },
+  });
 
   afterEach(() => {
+    vi.useRealTimers();
     vi.restoreAllMocks();
   });
 
@@ -699,7 +714,9 @@ describe("share links", () => {
     expect(path()).toMatch(/^\/b\/[A-Za-z0-9+$-]+$/);
     expect(decodeLink(payloadOf(path()), gameData, OPTS)).toEqual({ state: withMainState("midas"), notes: [] });
     await user.selectOptions(screen.getByRole("combobox", { name: "Main Mysterium" }), "III");
-    expect(decodeLink(payloadOf(path()), gameData, OPTS)).toEqual({ state: withMainState("midas", 3), notes: [] });
+    // A change soon after a write goes out when the write window ends.
+    await waitFor(() => expect(decodeLink(payloadOf(path()), gameData, OPTS))
+      .toEqual({ state: withMainState("midas", 3), notes: [] }));
   });
 
   it("opens a link pasted while the planner shows another build", async () => {
@@ -712,16 +729,22 @@ describe("share links", () => {
     expect(path()).toBe(to);
   });
 
+  // fireEvent.click inside flushSync, not userEvent: only so does a click render before the router's transition lands.
   it("keeps a quick second change while the router has not caught up with the first", () => {
+    vi.useFakeTimers();
     renderAt("/planner");
     fireEvent.click(screen.getByRole("button", { name: "I" }));
     expect(path()).toBe(linkTo({ ...initialPlannerState(), build: { ...emptyBuild(), gnosis: 1 } }));
+    // The write window ends, so the next change is written at once.
+    act(() => { vi.advanceTimersByTime(200); });
     // The router applies a navigation as a transition: the second click renders before the address of the first.
     act(() => {
       flushSync(() => { fireEvent.click(screen.getByRole("button", { name: "II" })); });
       flushSync(() => { fireEvent.click(screen.getByRole("button", { name: "III" })); });
     });
     expect(screen.getByRole("button", { name: "III" })).toHaveAttribute("aria-pressed", "true");
+    // III came inside the window that the write of II opened: it goes out when that window ends.
+    act(() => { vi.advanceTimersByTime(200); });
     expect(path()).toBe(linkTo({ ...initialPlannerState(), build: { ...emptyBuild(), gnosis: 3 } }));
   });
 
@@ -733,6 +756,94 @@ describe("share links", () => {
     expect(path()).toBe("/planner");
   });
 
+  it("clears the banner with Start over", async () => {
+    const user = userEvent.setup();
+    renderAt(editedLink(withMainState("midas"), (json) => { json.build.gnosis = 9; }));
+    expect(banner()).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Start over" }));
+    expect(banner()).not.toBeInTheDocument();
+  });
+
+  it("brings the build back with the browser's Back after Start over, without a banner", async () => {
+    const user = userEvent.setup();
+    const to = linkTo(withMainState("midas"));
+    renderInBrowser(to);
+    await user.click(screen.getByRole("button", { name: "Start over" }));
+    expect(screen.getByRole("button", { name: "Main: empty" })).toBeInTheDocument();
+    expect(window.location.hash).toBe("#/planner");
+    await goBack();
+    expect(screen.getByRole("button", { name: "Main: Midas" })).toBeInTheDocument();
+    expect(window.location.hash).toBe(`#${to}`);
+    expect(banner()).not.toBeInTheDocument();
+  });
+
+  it("keeps an undismissed banner and the build after Library and the browser's Back", async () => {
+    const user = userEvent.setup();
+    renderInBrowser(editedLink(withMainState("midas"), (json) => { json.build.gnosis = 9; }));
+    const note = "Gnosis had an invalid value and was reset to 0.";
+    expect(within(screen.getByRole("status", { name: "About this link" })).getByText(note)).toBeInTheDocument();
+    await user.click(within(screen.getByRole("navigation", { name: "Main" })).getByRole("link", { name: "Library" }));
+    expect(window.location.hash).toBe("#/library/weapons");
+    await goBack();
+    expect(screen.getByRole("button", { name: "Main: Midas" })).toBeInTheDocument();
+    expect(within(screen.getByRole("status", { name: "About this link" })).getByText(note)).toBeInTheDocument();
+    expect(window.location.hash).toBe(`#${linkTo(withMainState("midas"))}`);
+  });
+
+  it("writes 150 changes made inside one 200 ms window at most twice and ends on the last one", () => {
+    vi.useFakeTimers();
+    renderInBrowser("/planner");
+    const writes = vi.spyOn(window.history, "replaceState");
+    fireEvent.click(screen.getByRole("button", { name: "Raise Faith" }));
+    expect(window.location.hash).toBe(`#${linkTo(withAttributes({ Faith: 1 }))}`);
+    for (let i = 1; i < 100; i++) fireEvent.click(screen.getByRole("button", { name: "Raise Faith" }));
+    for (let i = 0; i < 50; i++) fireEvent.click(screen.getByRole("button", { name: "Raise Arsenal" }));
+    act(() => { vi.advanceTimersByTime(200); });
+    expect(window.location.hash).toBe(`#${linkTo(withAttributes({ Faith: 100, Arsenal: 50 }))}`);
+    expect(writes.mock.calls.length).toBeLessThanOrEqual(2);
+  });
+
+  it("drops a write still waiting when the player leaves the planner", () => {
+    vi.useFakeTimers();
+    renderInBrowser("/planner");
+    fireEvent.click(screen.getByRole("button", { name: "Raise Faith" }));
+    fireEvent.click(screen.getByRole("button", { name: "Raise Faith" }));
+    fireEvent.click(within(screen.getByRole("navigation", { name: "Main" })).getByRole("link", { name: "Library" }));
+    expect(window.location.hash).toBe("#/library/weapons");
+    act(() => { vi.advanceTimersByTime(200); });
+    expect(window.location.hash).toBe("#/library/weapons");
+  });
+
+  it("follows an edit back to an earlier build", () => {
+    vi.useFakeTimers();
+    renderInBrowser("/planner");
+    fireEvent.click(screen.getByRole("button", { name: "Raise Faith" }));
+    act(() => { vi.advanceTimersByTime(200); });
+    fireEvent.click(screen.getByRole("button", { name: "Raise Faith" }));
+    expect(window.location.hash).toBe(`#${linkTo(withAttributes({ Faith: 2 }))}`);
+    fireEvent.click(screen.getByRole("button", { name: "Lower Faith" }));
+    act(() => { vi.advanceTimersByTime(200); });
+    expect(window.location.hash).toBe(`#${linkTo(withAttributes({ Faith: 1 }))}`);
+    fireEvent.click(screen.getByRole("button", { name: "Lower Faith" }));
+    act(() => { vi.advanceTimersByTime(200); });
+    expect(window.location.hash).toBe("#/planner");
+  });
+
+  it("keeps the page when the browser refuses an address write, and the address catches up after", () => {
+    vi.useFakeTimers();
+    renderInBrowser("/planner");
+    const refuse = vi.spyOn(window.history, "replaceState").mockImplementation(() => {
+      throw new DOMException("Attempt to use history.replaceState() more than 100 times per 10 seconds", "SecurityError");
+    });
+    fireEvent.click(screen.getByRole("button", { name: "Raise Faith" }));
+    expect(screen.getByRole("heading", { level: 1, name: "Planner" })).toBeInTheDocument();
+    expect(screen.getByRole("spinbutton", { name: "Faith" })).toHaveValue(1);
+    expect(window.location.hash).toBe("#/planner");
+    refuse.mockRestore();
+    act(() => { vi.advanceTimersByTime(200); });
+    expect(window.location.hash).toBe(`#${linkTo(withAttributes({ Faith: 1 }))}`);
+  });
+
   it("copies the link of the current build", async () => {
     const user = userEvent.setup();
     renderAt("/planner");
@@ -741,7 +852,8 @@ describe("share links", () => {
     await user.click(screen.getByRole("button", { name: "Copy link" }));
     expect(await screen.findByText("Link copied")).toBeInTheDocument();
     const link = await navigator.clipboard.readText();
-    expect(link).toBe(`${pageAddress()}#${path()}`);
+    // Copy link encodes the build itself; the address catches up when the write window ends.
+    await waitFor(() => expect(link).toBe(`${pageAddress()}#${path()}`));
     expect(link).toMatch(/#\/b\/[A-Za-z0-9+$-]+$/);
     expect(decodeLink(payloadOf(link), gameData, OPTS)).toEqual({ state: withMainState("midas", 3), notes: [] });
   });
@@ -785,7 +897,7 @@ describe("share links", () => {
     expect(weakSpot).toHaveValue(100);
     const state = withMainState("midas");
     state.scenario = { ...state.scenario, distance: maxDistanceM(gameData), overrides: { "A-WEAKSPOT": 1 } };
-    expect(decodeLink(payloadOf(path()), gameData, OPTS)).toEqual({ state, notes: [] });
+    await waitFor(() => expect(decodeLink(payloadOf(path()), gameData, OPTS)).toEqual({ state, notes: [] }));
   });
 });
 

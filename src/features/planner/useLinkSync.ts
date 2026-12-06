@@ -1,5 +1,5 @@
-import { useEffect, useRef } from "react";
-import { useNavigate, useParams } from "react-router";
+import { useCallback, useEffect, useRef } from "react";
+import { useNavigate, useParams, type NavigateFunction } from "react-router";
 import { gameData, versionChanges } from "../../data";
 import { CURRENT_GAME_VERSION } from "../../data/version";
 import { decodeLink, encodeLink } from "./link";
@@ -7,42 +7,102 @@ import { usePlanner } from "./PlannerContext";
 import { isInitialState, type PlannerState } from "./state";
 
 const LINK_OPTIONS = { version: CURRENT_GAME_VERSION, changes: versionChanges };
+/** At most one address write per window of this length: WebKit throws after 100 writes in 10 seconds. */
+const WRITE_WINDOW_MS = 200;
+/** The address /planner, among the payloads of /b/<payload>: a payload is never empty. */
+const PLANNER = "";
 
 type LinkSync = {
-  /** The route's payload when the effect last ran: a link opens only when the route changes. */
-  route: string | undefined;
-  /** The payloads the planner wrote, in order, that the route has not shown yet. */
+  /** The route's address when the effect last ran: a link opens only when the route changes. */
+  route: string;
+  /** The addresses the planner wrote, in order, that the route has not shown yet. */
   written: string[];
   /** The state a link's load replaces: the address waits until the loaded state has rendered. */
   loading: PlannerState | null;
+  /** The address the state asks for, as of the effect's last run. */
+  want: string;
+  /** The open write window; null when the last write is at least a window old. */
+  timer: ReturnType<typeof setTimeout> | null;
+  /** A write waits for the end of the window. */
+  pending: boolean;
+  /** Start over was pressed: its write of /planner is a push, so Back brings the build back. */
+  startOver: boolean;
+  /** The router's navigate as of the effect's last run, for the write at the end of a window. */
+  navigate: NavigateFunction;
 };
+
+/** The latest address: the last write the route has not shown yet, otherwise the route's. */
+const latest = (s: LinkSync) => s.written.at(-1) ?? s.route;
+
+/** Ends the write window now and drops a write that waits for its end. */
+function closeWindow(s: LinkSync): void {
+  if (s.timer !== null) clearTimeout(s.timer);
+  s.timer = null;
+  s.pending = false;
+}
+
+/**
+ * Writes the address the state asks for, unless it is already the latest, and opens a write window. A refused write
+ * (a browser can throw on too many writes) leaves the address behind, and the end of the window tries again.
+ */
+function write(s: LinkSync): void {
+  s.pending = false;
+  if (s.want === latest(s)) return;
+  s.timer = setTimeout(() => {
+    s.timer = null;
+    if (s.pending) write(s);
+  }, WRITE_WINDOW_MS);
+  const push = s.startOver && s.want === PLANNER;
+  s.written.push(s.want);
+  try {
+    s.navigate(s.want === PLANNER ? "/planner" : `/b/${s.want}`, { replace: !push });
+    s.startOver = false;
+  } catch {
+    s.written.pop();
+    s.pending = true;
+  }
+}
 
 /**
  * Keeps the build and the address `#/b/<payload>` in step (plan decision 2), in one effect that runs in order:
  * 1. A payload that comes from outside (a link opened, pasted or reached with Back) is decoded and loaded, with its
- *    notes for the banner. The address then waits for the loaded state, so an opened link never passes through
- *    /planner, even when StrictMode runs the effect twice.
- * 2. The address follows the state: `/b/<payload>` for a build and `/planner` for the empty one, always with replace.
- * The router applies each navigation later, as a transition, so the route can still show an older payload after the
- * state has changed again. The route reaching a payload the planner wrote is therefore its own echo, never a link.
+ *    notes for the banner, unless it is the payload of the build already shown (Library and Back keep the banner).
+ *    The address then waits for the loaded state, so an opened link never passes through /planner, even when
+ *    StrictMode runs the effect twice.
+ * 2. The address follows the state: `/b/<payload>` for a build and `/planner` for the empty one, with replace. The
+ *    first change after a quiet window is written at once; later changes inside the window wait for its end and go out
+ *    as one write of the latest state (ruling F-e). Start over's write is a push, written at once (ruling F-a).
+ * The router applies each navigation later, as a transition, so the route can still show an older address after the
+ * state has changed again. The route reaching an address the planner wrote is therefore its own echo, never a link.
+ * Returns Start over: the empty build, no banner, and a new history entry.
  */
-export function useLinkSync(): void {
+export function useLinkSync(): { startOver: () => void } {
   const { payload } = useParams();
   const navigate = useNavigate();
   const { state, dispatch, setNotes } = usePlanner();
-  const sync = useRef<LinkSync>({ route: undefined, written: [], loading: null });
+  const sync = useRef<LinkSync>({
+    route: PLANNER, written: [], loading: null, want: PLANNER, timer: null, pending: false, startOver: false, navigate,
+  });
+
+  // A write still waiting when the planner goes is dropped, so it never lands on another page such as /library.
+  useEffect(() => () => closeWindow(sync.current), []);
 
   useEffect(() => {
     const s = sync.current;
-    if (payload !== s.route) {
-      s.route = payload;
-      const own = payload === undefined ? -1 : s.written.indexOf(payload);
+    s.navigate = navigate;
+    const route = payload ?? PLANNER;
+    if (route !== s.route) {
+      s.route = route;
+      const own = s.written.indexOf(route);
       if (own >= 0) {
         // The router has caught up with this write; the writes before it are behind it.
         s.written.splice(0, own + 1);
       } else {
+        // An address from outside replaces whatever was waiting to be written.
         s.written = [];
-        if (payload !== undefined) {
+        s.pending = false;
+        s.startOver = false;
+        if (payload !== undefined && payload !== encodeLink(state, CURRENT_GAME_VERSION)) {
           const link = decodeLink(payload, gameData, LINK_OPTIONS);
           s.loading = state;
           dispatch({ type: "load", state: link.state });
@@ -53,14 +113,26 @@ export function useLinkSync(): void {
     }
     if (state === s.loading) return;
     s.loading = null;
-    if (isInitialState(state)) {
-      if (payload !== undefined) navigate("/planner", { replace: true });
-      return;
-    }
-    const encoded = encodeLink(state, CURRENT_GAME_VERSION);
-    if (encoded !== payload && encoded !== s.written.at(-1)) {
-      s.written.push(encoded);
-      navigate(`/b/${encoded}`, { replace: true });
+    s.want = isInitialState(state) ? PLANNER : encodeLink(state, CURRENT_GAME_VERSION);
+    if (s.want === latest(s)) {
+      s.pending = false;
+      s.startOver = false;
+    } else if (s.startOver && s.want === PLANNER) {
+      // Start over's push goes out at once, in place of a write waiting for the window.
+      closeWindow(s);
+      write(s);
+    } else if (s.timer === null) {
+      write(s);
+    } else {
+      s.pending = true;
     }
   }, [payload, state, dispatch, setNotes, navigate]);
+
+  const startOver = useCallback(() => {
+    sync.current.startOver = true;
+    dispatch({ type: "reset" });
+    setNotes([]);
+  }, [dispatch, setNotes]);
+
+  return { startOver };
 }
