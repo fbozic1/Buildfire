@@ -100,11 +100,17 @@
   - Završna provjera prošla je na `5aec9e7`.
   - Nestabilan test ispravljen je u `1e30c2f`. Nakon toga tri puna prolaza zaredom dala su 855 od 855.
   - Stanje i način nastavka su u „Sljedeći koraci“, točka 3. Odluke su u „Odluke donesene tijekom faze 4“.
-- **Faza 4b (builder za odabrana oružja i izbor Prophecies) je u izvedbi** od 6. 12. 2026.
-  - Izvodi se Subagent-driven, na grani `phase-4b-builder`, odvojenoj od `main` na `cbae1ea`.
-  - **Svih 10 taskova je gotovo i pregledano** (`c4fd321..fdb4116`). Na grani prolazi 914 testova, a typecheck je čist.
-  - **Sljedeći korak:** završni pregled cijele grane na Fableu, kad vlasnik kaže. Zatim slijede jedan val ispravaka, završna provjera iz plana i vlasnikov izbor spajanja. Detalji su u „Sljedeći koraci“, točka 3 (4b).
-  - Odluke izvođenja i poznata ograničenja su u „Odluke donesene tijekom faze 4b“.
+- **Faza 4b (builder za odabrana oružja i izbor Prophecies) je GOTOVA na grani `phase-4b-builder` i čeka vlasnikov izbor** (6. 12. 2026.).
+  - Izvedena je Subagent-driven, na grani odvojenoj od `main` na `cbae1ea`.
+  - Svih 10 taskova gotovo je i pregledano (`c4fd321..fdb4116`).
+  - Završni pregled na Fableu dao je ocjenu „With fixes“: 0 kritičnih i 3 važna nalaza.
+  - Jedan val ispravaka (`c42b588..3485907`) potvrđen je ponovnim pregledom.
+  - **Završna provjera prošla je na `3485907`:**
+    - 917 testova prolazi, a typecheck i build su čisti;
+    - Torment JSON je isti do bajta, a najsporiji Torment traje 1.573 ms;
+    - worker je bez podataka.
+  - **Čeka se vlasnik:** treba odluka o ograničenju R-T3-2 i izbor spajanja (1 spaja u `main`, 3 ostavlja granu).
+  - Odluke izvođenja, poznata ograničenja i rezultati su u „Odluke donesene tijekom faze 4b“.
 
 ## Sljedeći koraci
 
@@ -373,11 +379,15 @@
          - Task 3 dobio je drugi prolaz opreme kad builder sam popuni Backup ili Demonic (R-T3-1).
          - Krugovi popravaka bili su dva: u Tasku 5 test O-2 grupe, a u Tasku 8 test za otvoreni prijedlog i stare odgovore.
          - Sitni nalazi iz pregleda zapisani su u ledgeru kao „minor (deferred)“. Završni pregled odlučuje koje treba popraviti prije spajanja.
-       - **Sljedeće:** završni pregled cijele grane na Fableu, kad vlasnik kaže (spremljena želja: prije velikog koraka sve spremiti i pričekati). Zatim slijede:
-         - jedan val ispravaka i jedan ponovni pregled;
-         - završna provjera iz plana;
-         - popis odluka;
-         - vlasnikov izbor spajanja.
+       - **Završni pregled i val ispravaka su gotovi** (6. 12. 2026.). Vlasnikova riječ bila je: „Može, pokreni Fable pregled“.
+         - Fable je dao ocjenu „With fixes“, s tri važna nalaza:
+           - I1: Apply bi ispod Gnosisa IV potiho obrisao igračeve Prophecies;
+           - I2: panel nije pratio mockup A;
+           - I3: ograničenje R-T3-2 traži rečenicu u dokumentaciji.
+         - Jedan val ispravaka (Opus, `c42b588..3485907`) riješio je I1–I3 i sitne nalaze n1–n3, r3 i r7. Ponovni pregled potvrdio je sve.
+         - Završna provjera prošla je na `3485907`.
+         - Ledger izvedbe obrisan je po pravilu SDD-a. Zapis su sada ovaj STATUS i git povijest.
+       - **Sljedeće:** vlasnik bira način spajanja i odlučuje o R-T3-2. Pravilo Mysteriuma iz dizajna 6.4 može se prihvatiti onako kako je opisano ili kasnije promijeniti.
    - **5: dorada i objava.** Vlasnik je 6. 12. 2026. dogovorio i tab **„Guide“**: upute sa slikama, plus poveznicu „New here? Read the guide“ na praznom planeru. Slike se snimaju iz prave aplikacije, kad je izgled konačan.
 
 ## Nalazi iz podataka igre (0.9.6)
@@ -475,7 +485,32 @@ Izvedba je Subagent-driven. Svaka odluka ima razlog i cijenu ako je pogrešna, a
   - Testovi zato sada polaze od predmeta u matematici (`bead-of-cain` i najslabiji ring u matematici). Sve provjere su ostale.
   - Jedan od njih (test O-2 grupe) bez toga bi prolazio trivijalno.
 - **R-T6-1:** Apply unutar 200 ms od obične promjene, čiji upis još čeka, taj upis odbacuje, isto kao Start over. Kroz sučelje se to ne može dogoditi: svaka promjena zatvara prijedlog, a računanje i klik traju dulje od 200 ms.
-- **R-T7-1:** test „describes a change row by row“ dobio je redove „Backup DPS“ i „Demonic“, koje pravilo iz dizajna 6.8 traži jer se te vrijednosti u tom primjeru mijenjaju. Plan ih je izostavio.
+- **R-T7-1:** test „describes a change row by row“ dobio je redove „Backup DPS“ i „Demonic“. Pravilo iz dizajna 6.8 traži ih jer se te vrijednosti u tom primjeru mijenjaju, a plan ih je izostavio.
+- **R-F-1:** jedan val ispravaka nakon završnog pregleda pokrio je:
+  - I1, uz r3;
+  - I2, uz r5 i r6;
+  - rečenicu za I3 i tekst N-d;
+  - n1–n3 i r7.
+
+  Za I1 izabran je prvi prijedlog pregleda: ispod Gnosisa IV builder ne dira igračeve Prophecies (dizajn 6.10), pa je takav slučaj „best“. Odluku o R-T3-2 donosi vlasnik, a rečenica u dokumentaciji opisuje trenutno ponašanje.
+- **R-F-2:** sitni nalazi označeni s „može čekati“ nisu ušli u val ispravaka. Zapisani su u „Za sljedeće faze“, pod „Faza 4b, ostaci“.
+- **R-F-3:** stavke koje završni pregled nije ocjenjivao:
+  - zamjena svih Prophecies od Gnosisa IV naviše ostaje (vlasnikov izbor 11);
+  - promjena pravila Mysteriuma pitanje je za vlasnika;
+  - pretpostavku o Arcanima provjerava test G23;
+  - `role="status"` ostaje kako ga traži plan;
+  - stvarno vrijeme u pregledniku i Torment JSON pokrila je završna provjera.
+- **Završna provjera (`3485907`):**
+  - 65 datoteka i 917 testova; typecheck i build su čisti.
+  - `data:torments`, pokrenut tri puta, ne mijenja ništa. Najsporiji Torment traje 1.573 ms.
+  - `package.json` je isti kao na `main`.
+  - Glavni chunk ima 796,5 kB (nakon faze 4 bio je 781,8 kB). Worker ima 154,3 kB (bio je 149,7 kB) i nema podataka.
+  - Nijedan od 21 commita nema co-authored redak. Sve 32 promijenjene datoteke su u UTF-8 s LF.
+  - Nema localStoragea, sessionStoragea ni cookieja.
+  - U pravom pregledniku, preko CDP-a:
+    - prijedlog stiže za 83 ms;
+    - nakon Applyja planer pokazuje 167, a Better swaps ne nalazi zamjenu;
+    - Back vraća točno prijašnji build.
 
 ## Odluke donesene tijekom faze 4
 
@@ -646,6 +681,33 @@ Vlasnik je prihvatio plan kakav jest, uključujući 15 „Odluka plana“. Tijek
 ## Za sljedeće faze
 
 Stavke iz reviewa koje nisu blokirale spajanje:
+
+- **Faza 4b, ostaci** (ništa od ovoga ne blokira spajanje; odluka R-F-2):
+  - **Izgled prema mockupu A, izvan vala ispravaka:**
+    - velika brojka ima 44 px, a sažetak je u vlastitom retku (u mockupu 30 px i u istom retku);
+    - raspored i boje redova;
+    - razmak napomena.
+  - **R-T3-2 i R-T3-3**, poznata ograničenja (vidi „Odluke donesene tijekom faze 4b“). Moguća rješenja:
+    - pamćenje igračevog Mysteriuma za zamijenjene predmete;
+    - jača pretraga s trostrukom promjenom opreme, uz novi Torment JSON.
+  - **N-a:** kad builder samo popuni oružje ili raste samo Backup ili Demonic, sažetak glasi „Main DPS, now 165 · —“.
+  - **N-b:** redak Prophecy može glasiti „— on average“ kad je dobitak manji od 0,05 %.
+  - **N-c:** bead izvan matematike preko broja slotova (nakon spuštanja Gnosisa) postaje zaključan i istisne bead u matematici.
+  - **N-e:** kad Back zatvori prijedlog s fokusom, fokus pada na `body`.
+  - **r1:** ponovni pokušaj nakon greške odmah pokaže spremljenu grešku. Rješenje pripada zajedničkom hooku `useOptimizerResult`.
+  - **N-f/n4:** `builder.ts` kopira privatne dijelove `search.ts` (`EPSILON`, `GEAR_SLOTS`, `gains`…). Izvesti ih iz `search.ts` kad se on idući put mijenja.
+  - **Tekst:**
+    - `#/math` „Not in math“ i dalje navodi „Prophecies and omens“ (t1);
+    - u §6.10 glavnog speca ostatak retka „Prophecies ne ulaze u izračun“ stoji uz novu rečenicu (t2).
+  - **Testovi koje vrijedi pooštriti:**
+    - `start` u pretrazi i prednost prve vrijednosti (M1–M3);
+    - Prophecies (m1–m4);
+    - `handle` (o1);
+    - `useLinkSync` (p2–p3);
+    - `proposalView` (q4);
+    - testovi buildera r2, r4 i r8;
+    - n2 ne izdvaja filtar beadova iz `start`, a n3 ima labavu granicu.
+  - Ovo je sažetak. Ledger izvedbe s punim opisima obrisan je nakon završnog pregleda, po pravilu SDD-a.
 
 - **Faza 3:** sve je riješeno u fazi 3.
   - Odluke iz „Sljedeći koraci“, točka 2, ugrađene su u plan i izvedene.
