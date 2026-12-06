@@ -171,6 +171,28 @@ describe("the builder in the planner", () => {
     expect(within(panel()!).getByText(formatDps(proposalView(client.requests[1]!.state, newer, gameData).mainAfter))).toBeInTheDocument();
   });
 
+  it("closes an open proposal on a change and never shows an old answer while a new one computes", async () => {
+    const client = manualClient();
+    const user = userEvent.setup();
+    renderPlanner(ownersLink, client.client);
+    await user.click(screen.getByRole("button", BUILD));
+    await client.resolve(0, answer(aProposalFor(client.requests[0]!)));
+    expect(await screen.findByRole("region", { name: /^Builder ·/ })).toBeInTheDocument();
+
+    await user.click(screen.getByRole("button", { name: "Boss" }));
+    expect(panel()).toBeNull();
+    // Back to the build the proposal was asked for: it stays closed, although its answer is still known.
+    await user.click(screen.getByRole("button", { name: "Crowd" }));
+    expect(panel()).toBeNull();
+
+    await user.click(screen.getByRole("button", { name: "Boss" }));
+    await user.click(screen.getByRole("button", BUILD));
+    expect(client.requests).toHaveLength(2);
+    expect(panel()).toBeNull();
+    expect(screen.queryByRole("button", { name: "Apply" })).toBeNull();
+    expect(screen.getByText("Computing the build…")).toHaveAttribute("role", "status");
+  });
+
   it("offers only the Prophecies when the gear is already the best", async () => {
     const client = manualClient();
     const user = userEvent.setup();
