@@ -3,7 +3,7 @@ import { evaluateBuild } from "../../engine";
 import { candidatesFor, metricValues, slotItem } from "../planner/candidates";
 import { currentSlug, withPick, type GearSlot, type PlannerState, type SlotRef } from "../planner/state";
 
-// The planner's "Better swaps" (spec §6.10, §7.2): the single-item swaps that raise the Main DPS most. Pure.
+// The planner's "Better swaps" (spec 6.10, 7.2): the single-item swaps that raise the Main DPS most. Pure.
 
 export type Swap = {
   slot: SlotRef; from: { slug: string; name: string } | null; to: { slug: string; name: string };
@@ -56,7 +56,7 @@ export function betterSwaps(state: PlannerState, data: GameData, limit = 2): Swa
     const list = candidatesFor(slot, state, data);
     for (const c of list.candidates) {
       if (c.current || c.delta === null || !(c.delta > EPSILON)) continue;
-      // Spec �6.10: only beads whose requirements the attributes meet. Not left to the engine's skipping, which can
+      // Spec 6.10: only beads whose requirements the attributes meet. Not left to the engine's skipping, which can
       // still change the Main DPS (it removes the current bead, or lets an overflow bead into the slot).
       if (c.requirements.some((r) => !r.met)) continue;
       // The Backup and Demonic differences only break ties; the picker's list does not return them.
