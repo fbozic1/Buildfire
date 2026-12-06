@@ -56,6 +56,9 @@ export function betterSwaps(state: PlannerState, data: GameData, limit = 2): Swa
     const list = candidatesFor(slot, state, data);
     for (const c of list.candidates) {
       if (c.current || c.delta === null || !(c.delta > EPSILON)) continue;
+      // Spec §6.10: only beads whose requirements the attributes meet. Not left to the engine's skipping, which can
+      // still change the Main DPS (it removes the current bead, or lets an overflow bead into the slot).
+      if (c.requirements.some((r) => !r.met)) continue;
       // The Backup and Demonic differences only break ties; the picker's list does not return them.
       const after = measure(withPick(state, slot, c.slug), data);
       ranked.push({

@@ -77,6 +77,16 @@ describe("betterSwaps", () => {
     expect(all.some((w) => w.to.slug === "blessed-hits-bead")).toBe(false);
   });
 
+  it("never suggests an unmet bead into an occupied index, even when the swap lets an overflow bead in", () => {
+    // Gnosis 0 has one slot: bead-of-cain (no effect) fills it and bead-of-barachiel overflows. Replacing index 0
+    // with a bead the engine skips would let the overflow bead in, which raises the Main DPS.
+    const s = withGnosis(stateWith([MAIN, "midas"], [bead(0), "bead-of-cain"], [bead(1), "bead-of-barachiel"]), 0);
+    const unmet = new Set(gameData.beads.filter((b) => b.requirements.some((r) => s.build.attributes[r.attribute] < r.value)).map((b) => b.slug));
+    expect(candidatesFor(bead(0), s, gameData).candidates.some((c) => unmet.has(c.slug) && (c.delta ?? 0) > 1e-9)).toBe(true);
+    const suggested = betterSwaps(s, gameData, 1000).filter((w) => w.slot.kind === "bead");
+    expect(suggested.filter((w) => unmet.has(w.to.slug))).toEqual([]);
+  });
+
   it("looks at one rosary index with Gnosis 0 and one bead", () => {
     const s = withGnosis(stateWith([MAIN, "midas"], [bead(0), "health-bead-i"]), 0);
     const beads = betterSwaps(s, gameData, 1000).filter((w) => w.slot.kind === "bead");
