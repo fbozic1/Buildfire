@@ -15,9 +15,9 @@ const midas = () => stateWith([MAIN, "midas"]);
 const withGnosis = (s: PlannerState, gnosis: 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7): PlannerState =>
   plannerReducer(s, { type: "setGnosis", gnosis });
 
-/** Every positive Main-DPS candidate of the positions Decision 12 names, as the picker's own lists give them. */
+/** Every positive Main-DPS candidate of the positions Decision 12 and O-1 name (no Main weapon), as the picker's own lists give them. */
 function expected(s: PlannerState, beadIndexes: number[]) {
-  const slots: SlotRef[] = [MAIN, ...GEAR_SLOTS.map(gear), ...beadIndexes.map(bead)];
+  const slots: SlotRef[] = [...GEAR_SLOTS.map(gear), ...beadIndexes.map(bead)];
   return slots.flatMap((slot) =>
     candidatesFor(slot, s, gameData).candidates
       .filter((c) => !c.current && c.delta !== null && c.delta > 1e-9)
@@ -28,6 +28,11 @@ const slotKey = (slot: SlotRef) => JSON.stringify(slot);
 describe("betterSwaps", () => {
   it("returns nothing without a Main weapon", () => {
     expect(betterSwaps(initialPlannerState(), gameData)).toEqual([]);
+  });
+
+  it("never suggests the Main weapon (owner decision O-1)", () => {
+    for (const w of betterSwaps(midas(), gameData, 1000)) expect(w.slot.kind).not.toBe("weapon");
+    for (const w of betterSwaps(midas(), gameData)) expect(["gear", "bead"]).toContain(w.slot.kind);
   });
 
   it("gives at most two positive, finite swaps, the first the best of all candidates", () => {
@@ -59,15 +64,19 @@ describe("betterSwaps", () => {
     const all = betterSwaps(midas(), gameData, 1000);
     const lightSwap = all.find((w) => w.slot.kind === "gear" && w.slot.slot === "lightSpell");
     if (lightSwap) expect(lightSwap.from).toBeNull();
-    const mainSwap = all.find((w) => w.slot.kind === "weapon");
-    if (mainSwap) expect(mainSwap.from).toEqual({ slug: "midas", name: gameData.weapons.find((x) => x.slug === "midas")?.name });
+    // Fill the ring slot with the weakest ring: a swap there then names it as `from`.
+    const rings = candidatesFor(gear("ring"), midas(), gameData).candidates;
+    const weakest = rings[rings.length - 1];
+    if (!weakest) throw new Error("no rings");
+    const filledState = stateWith([MAIN, "midas"], [gear("ring"), weakest.slug]);
+    const filled = betterSwaps(filledState, gameData, 1000).find((w) => w.slot.kind === "gear" && w.slot.slot === "ring");
+    expect(filled?.from).toEqual({ slug: weakest.slug, name: weakest.name });
     expect(all.some((w) => w.from === null)).toBe(true);
   });
 
   it("never suggests Arcana, Backup or Demonic", () => {
     for (const w of betterSwaps(midas(), gameData, 1000)) {
-      expect(w.slot.kind === "weapon" ? w.slot.role : "main").toBe("main");
-      expect(["weapon", "gear", "bead"]).toContain(w.slot.kind);
+      expect(["gear", "bead"]).toContain(w.slot.kind);
     }
   });
 
@@ -105,7 +114,7 @@ describe("betterSwaps", () => {
 
   it("orders by difference, then position, then name", () => {
     const all = betterSwaps(withGnosis(midas(), 5), gameData, 1000);
-    const POS = ["weapon", "gear", "bead"];
+    const POS = ["gear", "bead"];
     for (let i = 1; i < all.length; i++) {
       const a = all[i - 1];
       const b = all[i];

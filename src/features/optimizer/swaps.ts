@@ -4,6 +4,7 @@ import { candidatesFor, metricValues, slotItem } from "../planner/candidates";
 import { currentSlug, withPick, type GearSlot, type PlannerState, type SlotRef } from "../planner/state";
 
 // The planner's "Better swaps" (spec 6.10, 7.2): the single-item swaps that raise the Main DPS most. Pure.
+// Only spells, items and rosary beads (owner decision O-1): never the Main weapon, Backup, Demonic or Arcana.
 
 export type Swap = {
   slot: SlotRef; from: { slug: string; name: string } | null; to: { slug: string; name: string };
@@ -15,8 +16,8 @@ export type Ranked = { swap: Swap; deltas: readonly [number, number, number]; po
 
 const EPSILON = 1e-9;
 const GEAR_SLOTS: readonly GearSlot[] = ["lightSpell", "heavySpell", "relic", "fetish", "ring"];
-/** Positions before the rosary: the Main weapon, then the gear slots; rosary index i is ROSARY_FIRST + i. */
-const ROSARY_FIRST = 1 + GEAR_SLOTS.length;
+/** Positions before the rosary: the gear slots; rosary index i is ROSARY_FIRST + i. */
+const ROSARY_FIRST = GEAR_SLOTS.length;
 
 const nameOrder = new Intl.Collator("en");
 
@@ -31,13 +32,12 @@ export function compareRanked(a: Ranked, b: Ranked): number {
   return nameOrder.compare(a.swap.to.name, b.swap.to.name);
 }
 
-/** The positions looked at: Main, the gear slots, and the rosary slots the Gnosis allows (one empty one included). */
+/** The positions looked at: the gear slots, and the rosary slots the Gnosis allows (one empty one included). */
 function positions(state: PlannerState, data: GameData): { slot: SlotRef; position: number }[] {
   const rosarySlots = data.gnosis.find((g) => g.level === state.build.gnosis)?.rosarySlots ?? 1;
   const beadCount = Math.min(rosarySlots, state.build.beads.length + 1);
   return [
-    { slot: { kind: "weapon", role: "main" }, position: 0 },
-    ...GEAR_SLOTS.map((slot, i): { slot: SlotRef; position: number } => ({ slot: { kind: "gear", slot }, position: 1 + i })),
+    ...GEAR_SLOTS.map((slot, i): { slot: SlotRef; position: number } => ({ slot: { kind: "gear", slot }, position: i })),
     ...Array.from({ length: beadCount }, (_, index): { slot: SlotRef; position: number } =>
       ({ slot: { kind: "bead", index }, position: ROSARY_FIRST + index })),
   ];
