@@ -42,7 +42,8 @@ export function BuildCards({ torment, settings }: { torment: Torment; settings: 
     <section className={styles.builds}>
       <h2 className={styles.buildsTitle}>Best builds for {torment.name}</h2>
       <p className={styles.note}>
-        Computed with Mysterium III, the attributes each build&apos;s beads need, and every item.
+        Computed with Mysterium III, the attributes each build&apos;s beads need, and every item.{" "}
+        In the planner, Better swaps keeps the attributes as they are and looks at Main DPS alone, so it may still suggest a change.
       </p>
       {showsAmmo && <p className={styles.note}>Ranked by Main DPS and damage per full ammo together.</p>}
       {status === "needsModifiers" && <p>Choose 3 modifiers to compute the best builds.</p>}

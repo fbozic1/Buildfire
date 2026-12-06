@@ -27,6 +27,18 @@ describe("MathPage", () => {
     expect(within(list as HTMLElement).getAllByRole("listitem")).toHaveLength(5);
   });
 
+  it("scopes the five rules to the Torments page and describes Better swaps separately", () => {
+    renderPage();
+    expect(screen.getByText(/^The Torments page looks for the build with the highest score\./)).toBeInTheDocument();
+    const swaps = screen.getByText(/^Better swaps does not search for a whole build/);
+    expect(swaps).toHaveTextContent("one change at a time");
+    expect(swaps).toHaveTextContent("your own attributes, Gnosis and Mysterium");
+    expect(swaps).toHaveTextContent("never suggests weapons or Arcana");
+    expect(swaps).toHaveTextContent(
+      "Because it keeps your attributes and looks at Main DPS alone, it can still suggest a change to a build opened from the Torments page.",
+    );
+  });
+
   it("explains stages, crit, distance and the 18 m rule with numbers from the data", () => {
     renderPage();
     expect(screen.getByText(/so together they give/)).toHaveTextContent("×2.5");

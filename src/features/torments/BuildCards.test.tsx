@@ -69,8 +69,10 @@ describe("best-build cards", () => {
   it("shows the stored builds of Torment IV in order, with numbers from evaluateBuild and no computing", () => {
     renderAt("/torments/iv");
     expect(screen.getByRole("heading", { level: 2, name: "Best builds for Torment IV" })).toBeInTheDocument();
-    expect(screen.getByText("Computed with Mysterium III, the attributes each build's beads need, and every item."))
-      .toBeInTheDocument();
+    expect(screen.getByText(
+      "Computed with Mysterium III, the attributes each build's beads need, and every item. " +
+      "In the planner, Better swaps keeps the attributes as they are and looks at Main DPS alone, so it may still suggest a change.",
+    )).toBeInTheDocument();
     expect(screen.queryByText(/Computing/)).not.toBeInTheDocument();
     const stored = storedTormentBuilds("iv", "crowd")!;
     const cards = cardsOf();
@@ -164,6 +166,19 @@ describe("best-build cards", () => {
       expect(decode(hrefOf(cardsOf()[0]!)).state.scenario.overrides).toEqual({ "A-WEAKSPOT": 0.6 });
     }, LIVE);
   }, 60000);
+
+  it("keeps the stored builds when a fractional weak spot rounds to the default", async () => {
+    const user = userEvent.setup();
+    renderAt("/torments/iv");
+    const field = screen.getByRole("spinbutton", { name: "Weak spot hits (%)" });
+    await user.clear(field);
+    await user.type(field, "40.4");
+    await user.tab();
+    expect(field).toHaveValue(40);
+    expect(screen.queryByText(/Computing/)).not.toBeInTheDocument();
+    expect(screen.getByRole("list", { name: "Best builds" })).toBeInTheDocument();
+    expect(decode(hrefOf(cardsOf()[0]!)).state.scenario.overrides).toEqual({});
+  });
 
   it("shows the answer to the newest settings, never an older one, whatever order the answers come in", async () => {
     const user = userEvent.setup();

@@ -238,7 +238,7 @@ export function MathPage() {
 
       <h2 className={styles.heading}>Best builds</h2>
       <p className={styles.text}>
-        The Torments page and Better swaps look for the build with the highest score. The search is a heuristic checked against exhaustive search on smaller item sets, not a proof of the best possible build. It follows these rules:
+        The Torments page looks for the build with the highest score. The search is a heuristic checked against exhaustive search on smaller item sets, not a proof of the best possible build. It follows these rules:
       </p>
       <ul className={styles.list}>
         <li>Attributes are exactly what the build's beads require, and the rest are 0. Your own attributes are not used.</li>
@@ -247,6 +247,9 @@ export function MathPage() {
         <li>The score is Main sustained DPS. With "No ammo chests or drops", it is the geometric mean of that DPS and the damage per full ammo, and both numbers are shown.</li>
         <li>Ties go to the build with fewer assumptions, then to the alphabetical name.</li>
       </ul>
+      <p className={styles.text}>
+        Better swaps does not search for a whole build. It tries each spell, relic, fetish, ring and bead in place of what the build has, one change at a time, and shows the change in Main DPS. It uses your own attributes, Gnosis and Mysterium: a swapped-in spell or item keeps the Mysterium of the one it replaces, or 0 in an empty slot. It suggests only beads whose requirements your attributes meet, and never suggests weapons or Arcana. It shows the best swap for two different slots, with the whole rosary as one slot. Because it keeps your attributes and looks at Main DPS alone, it can still suggest a change to a build opened from the Torments page.
+      </p>
 
       <h2 className={styles.heading}>Not in math</h2>
       <ul className={styles.list}>
