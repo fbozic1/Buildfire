@@ -78,7 +78,6 @@
   - Vlasnik je izabrao „1, spoji u main“. `main` je fast-forwardan s grane `phase-3-planner` na `b3da209`, a grana je obrisana.
   - Na `main` prolazi 714 testova, a typecheck i build su čisti.
   - Grana je imala 31 commit koda i ispravaka (`758d1f6..85336f9`) te commitove STATUS-a.
-- **Plan faze 4 (optimizer i Torments) je napisan** 6. 12. 2026. i commitan na `main`. Taskovi još nisu pokrenuti: vlasnik je prije toga zatražio compact. Vidi „Sljedeći koraci“, točka 3.
   - **Rad:**
     - 11 taskova iz plana;
     - jedan val ispravaka nakon završnog pregleda;
@@ -91,6 +90,9 @@
     - Kod ne koristi localStorage, sessionStorage ni cookieje.
     - Screenshotovi su pregledani: 1400 px, 800 px, traka linka, `#/math` i laptop 1366×768.
   - **Odluke izvođenja** su u odjeljku „Odluke donesene tijekom faze 3“.
+- **Faza 4 (optimizer i Torments) je u izvedbi** od 6. 12. 2026., na grani `phase-4-optimizer`, prema [planu faze 4](plans/2026-12-06-buildfire-phase-4-optimizer.md).
+  - Gotovi su i pregledani Taskovi 1–8 i korak 6b. Task 9 je napravljen, a njegov pregled traži jedan krug ispravaka testova. Ostaju Task 10 i završni pregled.
+  - Stanje, sljedeći koraci i način nastavka su u „Sljedeći koraci“, točka 3. Odluke su u „Odluke donesene tijekom faze 4“.
 
 ## Sljedeći koraci
 
@@ -235,13 +237,55 @@
        - Kartica ne sprema brojke, nego ih računa iz `evaluateBuild`.
        - Better swaps gledaju samo Main oružje, spellove, predmete i rosary, a ne Arcana, Backup ni Demonic.
        - Izdvajanje podataka u zaseban chunk ide u fazu 5 (brzina).
-     - **Sljedeće:** vlasnik je zatražio compact prije pokretanja taskova (6. 12. 2026.).
-       - Nakon „nastavi“ vlasnik bira način izvedbe. Preporuka je Subagent-driven, kao u fazama 2, 2b i 3.
-       - Izvedba ide na grani `phase-4-optimizer` iz `main`.
-       - Prijedlog modela:
-         - Opus za Task 2 (pretraga) i Task 5 (worker, red i StrictMode), te za njihove preglede;
-         - Sonnet za ostale taskove;
-         - Fable za završni pregled.
+     - **Izvedba (od 6. 12. 2026., u tijeku):**
+       - Nakon compacta vlasnik je rekao „nastavi“. Faza se zato izvodi Subagent-driven na grani `phase-4-optimizer`, odvojenoj od `main` na `a13b80e` u istom checkoutu.
+       - **Ledger izvedbe** je `.superpowers/sdd/2026-12-06-buildfire-phase-4-optimizer/progress.md`, izvan gita. Sadrži odluke, nalaze i sitnice za završni pregled.
+         - Uz ledger su datoteke za agente: `global-constraints.md` (pravila, odluke R-… i O-…), `plan-context.md` (odluke plana) te briefovi, izvještaji i paketi za preglede.
+         - Nakon compacta prvo se čita ledger.
+       - **Gotovo i pregledano** (`a13b80e..4db9c0d`):
+         1. **Task 1, model Torment builda:** `02712ac`.
+         2. **Task 2, pretraga:** `1f7f552`.
+            - Pretraga je šira od plana: beam od 3 te zamjene u parovima i trojkama (R-T2-a).
+            - Plan je predviđao običnu pohlepnu pretragu, koja bi promašila najbolji build za do 7,4 %. Proširena nalazi optimum u svih 1.232 provjerena slučaja.
+            - Jedna pretraga traje 0,6–1,4 s.
+         3. **Task 3, rečenica „zašto“:** `aa3f413`.
+         4. **Task 4, Better swaps kao čista funkcija:** `7e07df1`. Uz dva kruga ispravaka:
+            - `e037d10`: bead s neispunjenim uvjetom više se nikad ne predlaže;
+            - `124ec92`: uklonjen je bajt koji nije bio valjani UTF-8.
+         5. **Task 5, Web Worker, red zahtjeva i provider:** `9af7849`. Uz jedan krug ispravaka, `fa32ab4`:
+            - greške se bilježe u konzolu;
+            - ako Worker padne, zahtjevi u tijeku ponovno se izvedu u istoj niti.
+         6. **Task 6, panel „Better swaps“ u planeru:** `b361b0c` i `c40c57e`. Korak 6b, prema odluci O-2: `e7bb9a2`.
+         7. **Task 7, zadani buildovi:** `1e31f6d`.
+            - `npm run data:torments` izračuna 16 pretraga i piše uvijek istu datoteku, do bajta.
+            - `npm run build` ga pokreće prvi.
+         8. **Task 8, stranica Torments (popis i detalji):** `2510500`.
+       - **Task 9, postavke i tri kartice:** `4db9c0d`.
+         - Pregled (Opus) ocijenio je kod ispravnim. Našao je 3 važna nalaza:
+           - testovi ne mogu uhvatiti zastarjeli rezultat;
+           - dva klika idu kroz `fireEvent` umjesto kroz `userEvent`;
+           - ime linka „Open in planner“ ne sadrži vidljivi tekst.
+         - Krug ispravaka 1 je sljedeći korak.
+       - **Stanje na `4db9c0d`:**
+         - 848 testova prolazi, a typecheck i build su čisti.
+         - Glavni JS ima 779,7 kB (nakon faze 3 bio je 740,6 kB).
+         - Chunk workera ima 149,7 kB i ne sadrži podatke.
+         - Vlastiti screenshotovi planera i stranica `#/torments/iv` i `#/torments/vii` su pregledani.
+       - **Sljedeće:**
+         1. **Task 9, krug ispravaka 1.** Nastavlja implementer Taska 9, a zatim slijedi kratki ponovni pregled. Ispravci:
+            - kontrolirani lažni klijent, tako da testovi stvarno uhvate zastarjeli rezultat (Review Focus 1);
+            - `userEvent` umjesto `fireEvent`;
+            - ime linka „Open in planner, build #N“ (R-T9-a).
+         2. **Task 10:** README i odjeljak „Best builds“ na `#/math`. Tekst opisuje proširenu pretragu i ne tvrdi da je ona uvijek bolja od obične.
+         3. **Kraj faze:**
+            - završni pregled cijele grane na Fableu i jedan val ispravaka;
+            - završna provjera iz plana;
+            - popis svih odluka s cijenom;
+            - izbor spajanja, koji je na vlasniku.
+       - **Modeli dosad:**
+         - Opus: Taskovi 2 i 5, njihovi pregledi, pregled Taska 9 i ponovni pregled Taska 5.
+         - Sonnet: sve ostalo.
+         - Haiku: jedan mali ponovni pregled.
    - **4b: builder za odabrana oružja.** To je nova, zasebna značajka. Vlasnik ju je zatražio 6. 12. 2026.
      - **Što radi:**
        - Igrač odabere Main i Backup.
@@ -329,6 +373,43 @@
   - **„Powerful“** se čita iz lore tipa (Miniboss ili Boss). Stone Golem je Major, pa nije powerful. Za Propheta se ne zna.
   - **Reload** je `ReloadTime`: montaža se ubrzava ✓ (`GetReloadPlayRate`). Shell reload iz praznog vjerojatno traje dulje (Echo ≈ 7,4 s umjesto 3,6 s). Koschei se iz praznog puni ≈ 4,2 s.
 - **Otvoreno (kod igre, testovi u igri):** Decay tick na neprijatelju (nije 1 s), pad Shock lanca (polje ne postoji), Burn od 25 % i kombinacije s Burnom (nisu 0).
+
+## Odluke donesene tijekom faze 4
+
+Faza je u izvedbi, a ovo je stanje do pregleda Taska 9. Puni zapis je u ledgeru (`.superpowers/sdd/2026-12-06-buildfire-phase-4-optimizer/progress.md`). Uz svaku odluku piše što košta ako je pogrešna.
+
+**Odluke vlasnika tijekom izvedbe (6. 12. 2026.):**
+
+- **O-1, Better swaps bez Main oružja** („Može, samo spellovi, predmeti i beadovi“):
+  - Panel predlaže samo spellove, predmete i beadove. Nikad ne predlaže Main, Backup, Demonic ni Arcana.
+  - Usporedba oružja ostaje u pickeru Main slota, koji je poredan po DPS razlici.
+  - Razlog: s praznim buildom i Midasom oba prijedloga bila su zamjena Main oružja.
+- **O-2, najbolja zamjena za dva različita slota** („Može, dva različita slota“):
+  - Slot je skupina po natpisu retka: Light spell, Heavy spell, Relic, Fetish, Ring i Rosary.
+  - Cijeli rosary je jedna skupina (odluka kontrolera R-O2), pa dva prijedloga ne mogu biti isti bead.
+  - Primjer koji je vlasnik vidio: oba prijedloga bila su za Heavy spell.
+
+**Odluke kontrolera:**
+
+- **R-P1:** Better swaps se redaju po razlici Main DPS-a, zatim Backup DPS-a, pa Demonica (spec §6.10). Tek nakon toga odlučuju pozicija i ime.
+  - Cijena: drukčiji redoslijed samo kod točno jednakih razlika.
+- **R-P2:** hook bez providera vraća „idle“ i ne baca grešku.
+  - Cijena: nikakva, jer je provider u aplikaciji uvijek tu.
+- **R-P3:** polje weak spota na stranici Torments ima isti natpis kao u planeru, „Weak spot hits (%)“.
+  - Cijena: samo tekst.
+- **R-P4:** izjednačenje u pretrazi rješava se ovim redom: manje pretpostavki, ime, pozicija. Tako kaže spec; plan je stavljao poziciju prije imena.
+  - Cijena: drukčiji izbor samo kod točno jednakog dobitka.
+- **R-P5, izmijenjena nakon pregleda Taska 5:** kad Worker padne, zahtjevi u tijeku ponovno se izvode u istoj niti, a greška se bilježi u konzolu. Prvotna verzija ih je odbijala, pa bi stranica pokazala grešku iako rezerva radi.
+  - Cijena: zahtjev koji bi sam srušio worker izvede se jednom u glavnoj niti.
+- **R-T2-a:** pretraga je šira od plana: beam od 3 te zamjene u parovima i trojkama. Obična pretraga promašivala je najbolji build za do 7,4 %; za Torment I našla je 979 umjesto 1.057 DPS-a.
+  - Cijena: oko 3× više računanja. `npm run build` traje oko 14 s dulje, a živa pretraga 0,7–1,4 s.
+- **R-T5-a:** `AppRoutes` ima opcionalni prop `optimizerClient`, da testovi mogu ubaciti klijent.
+  - Cijena: jedan prop.
+- **R-T5-b:** provjera chunka workera premještena je u Task 6, jer prije njega nitko ne uvozi optimizer.
+  - Cijena: nikakva.
+- **R-T9-a:** link „Open in planner“ dobiva ime „Open in planner, build #N“, umjesto planskog „Open build #N in the planner“. Pravilo je WCAG 2.5.3: vidljivi tekst mora biti dio imena, kao kod P3 u fazi 3.
+  - Cijena: samo tekst imena.
+- **Kodiranje:** jedan je implementer Python skriptom upisao bajt u cp1252. Od tada svaki agent uz CR provjerava i valjani UTF-8 (`iconv`).
 
 ## Odluke donesene tijekom faze 3
 
@@ -567,6 +648,23 @@ Stavke iz faze 3 koje nisu blokirale spajanje (završni pregled, val ispravaka, 
   - **Usporedba imena:** jednaka imena kandidata padaju na redoslijed podataka, bez završne usporedbe po slugu.
   - **Plan:** redak 372 plana faze 3 još kaže da tier pada na 0. Vrijedi T4-e.
   - **Planner u navigaciji** je poseban slučaj unutar petlje u `Header`.
+
+## Iskustva iz izvođenja faze 4 (dosad)
+
+- **Pre-flight provjera** je prije Taska 1 našla pet rupa u planu. Sve su riješene odlukom u ledgeru:
+  - redoslijed zamjena prema specu;
+  - ponašanje bez providera;
+  - natpis weak spota;
+  - redoslijed izjednačenja;
+  - Worker koji padne nakon pokretanja.
+- **Provjera na punim skupovima predmeta isplatila se.** Opus je u Tasku 2 iscrpno provjerio 32 slučaja na punim skupovima (oko 1,6 milijuna izračuna po slučaju). Pokazalo se da bi obična pohlepna pretraga iz plana promašila najbolji build nekih Tormenta. Iscrpna provjera iz plana, na smanjenim skupovima, to nije uhvatila.
+- **Headless Edge s `--virtual-time-budget`** snimi stranicu prije nego što Web Worker odgovori, pa je „Better swaps“ na slici bio prazan. Za stvarno stanje treba CDP u stvarnom vremenu: skripta čeka da se pojave redovi, pa tek onda snima.
+- **Vlasnik je usred faze donio dvije odluke o „Better swaps“** (O-1 i O-2). Obje su došle nakon kratkog primjera s pravim brojkama, pa se mjerenje na stvarnom buildu isplatilo.
+- **Zaključano računalo** zaustavilo je agenta za pregled Taska 9 na sat vremena. TaskStop i nastavak iz transkripta (SendMessage) sačuvali su sve što je već pregledao.
+- **Trajanje:**
+  - Opus implementer za Taskove 2 i 5: 25–37 minuta.
+  - Sonnet taskovi: 1,5–6 minuta.
+  - Opus pregledi: 6–12 minuta.
 
 ## Iskustva iz izvođenja faze 3
 
