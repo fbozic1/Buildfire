@@ -259,13 +259,13 @@ export function MathPage() {
         It keeps your Main, and your Backup and Demonic if you chose them, each at your Mysterium. It keeps your attributes as hard requirements, so it never places a bead they do not meet. It keeps your Gnosis, which sets the rosary and Prophecy slots, and your melee, incense and the Arcana you added. It also keeps every item outside the damage math in its slot, for example a survival bead.
       </p>
       <p className={styles.text}>
-        It changes the spells, relic, fetish, ring and beads that have a DPS effect. It fills an empty Backup or Demonic with the best weapon, and it fills the Prophecies.
+        It changes the spells, relic, fetish, ring and beads that have a DPS effect. It fills an empty Backup or Demonic with the best weapon, and it fills the Prophecies. At Gnosis IV and above it replaces the Prophecies you had; below Gnosis IV there are no Prophecy slots, so it leaves yours as they are.
       </p>
       <p className={styles.text}>
-        An item you already have in the same slot keeps your Mysterium. Every new item, and a Backup the builder picks, counts at Mysterium III.
+        An item you already have in the same slot keeps your Mysterium. Every new item, and a Backup the builder picks, counts at Mysterium III. A new item at Mysterium III can therefore replace yours at a lower Mysterium, and after Apply, Better swaps or a second build may suggest yours back at Mysterium III.
       </p>
       <p className={styles.text}>
-        The build with the highest Main DPS wins. If that ties, the higher Backup DPS wins, and then the higher Demonic damage per load. A change is offered only if one of the three rises. Otherwise the builder says your build is already the best it finds.
+        The build with the highest Main DPS wins. If that ties, the higher Backup DPS wins, and then the higher Demonic damage per load. A change is offered only if one of the three rises. The one exception is the Prophecies: when only they would change, the builder offers just those. Otherwise it says your build is already the best it finds.
       </p>
       <p className={styles.text}>
         Apply writes the proposal as a new step in your history, so Back returns exactly the build before it. Cancel and Close leave your build as it was.

@@ -45,6 +45,12 @@ describe("MathPage", () => {
     const builder = screen.getByRole("heading", { level: 2, name: "The builder" });
     expect(best.compareDocumentPosition(builder) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     expect(screen.getByText(/Every new item, and a Backup the builder picks, counts at Mysterium III/)).toBeInTheDocument();
+    expect(screen.getByText(/can therefore replace yours at a lower Mysterium/)).toHaveTextContent(
+      "after Apply, Better swaps or a second build may suggest yours back at Mysterium III.");
+    expect(screen.getByText(/A change is offered only if one of the three rises\./)).toHaveTextContent(
+      "The one exception is the Prophecies: when only they would change, the builder offers just those.");
+    expect(screen.getByText(/At Gnosis IV and above it replaces the Prophecies you had/)).toHaveTextContent(
+      "below Gnosis IV there are no Prophecy slots, so it leaves yours as they are.");
     const prophecies = screen.getByText(/^Each Prophecy is scored by/);
     expect(prophecies).toHaveTextContent("Arcana");
     expect(prophecies).toHaveTextContent("The Torment builds get their Prophecies by the same rule.");

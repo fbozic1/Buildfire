@@ -61,11 +61,11 @@ What it keeps:
 - Your melee, incense and the Arcana you added.
 - Every item outside the damage math, in its slot (for example a survival bead).
 
-What it changes: spells, relic, fetish, ring and beads that have a DPS effect; an empty Backup or Demonic, which it fills with the best weapon; and the Prophecies.
+What it changes: spells, relic, fetish, ring and beads that have a DPS effect; an empty Backup or Demonic, which it fills with the best weapon; and the Prophecies. At Gnosis IV and above it replaces the Prophecies you had; below Gnosis IV there are no Prophecy slots, so it leaves yours as they are.
 
-Mysterium: an item you already have in the same slot keeps your Mysterium. Every new item, and a Backup the builder picks, counts at Mysterium III.
+Mysterium: an item you already have in the same slot keeps your Mysterium. Every new item, and a Backup the builder picks, counts at Mysterium III. A new item at Mysterium III can therefore replace yours at a lower Mysterium, and after Apply, Better swaps or a second build may suggest yours back at Mysterium III.
 
-Objective: the highest Main DPS first, then Backup DPS, then Demonic damage per load. A change is offered only if one of them rises. Otherwise the builder says your build is already the best it finds. The search is a heuristic, the same one the Torment builds use, and it is not proven optimal.
+Objective: the highest Main DPS first, then Backup DPS, then Demonic damage per load. A change is offered only if one of them rises. The one exception is the Prophecies: when only they would change, the builder offers just those. Otherwise it says your build is already the best it finds. The search is a heuristic, the same one the Torment builds use, and it is not proven optimal.
 
 Apply writes the proposal as a new history entry, so Back returns exactly the build before it. Cancel and Close leave your build as it was.
 
