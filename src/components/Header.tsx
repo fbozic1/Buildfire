@@ -1,5 +1,6 @@
 import { Link, NavLink } from "react-router";
 import { CURRENT_GAME_VERSION } from "../data/version";
+import { CopyLinkButton } from "../features/planner/CopyLinkButton";
 import styles from "./Header.module.css";
 
 const NAV_ITEMS = [
@@ -23,7 +24,10 @@ export function Header() {
           </NavLink>
         ))}
       </nav>
-      <span className={styles.version}>game v{CURRENT_GAME_VERSION} · wiki + game files</span>
+      <div className={styles.end}>
+        <CopyLinkButton />
+        <span className={styles.version}>game v{CURRENT_GAME_VERSION} · wiki + game files</span>
+      </div>
     </header>
   );
 }

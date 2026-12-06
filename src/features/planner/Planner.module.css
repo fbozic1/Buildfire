@@ -72,6 +72,61 @@
   border-color: var(--gold);
 }
 
+/* The link banner spans both columns, above them. */
+.banner {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 16px;
+  background: var(--panel-2);
+  border: 1px solid var(--line-strong);
+  border-left: 3px solid var(--gold);
+  border-radius: 6px;
+}
+
+.bannerTitle {
+  margin: 0 0 6px;
+  font-weight: 400;
+}
+
+.bannerList {
+  margin: 0;
+  padding-left: 18px;
+}
+
+/* Copy link, in the header. */
+.share {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+
+/* With .button: centred in the header row, in the header's smaller text. */
+.shareButton {
+  align-self: center;
+  font-size: 14px;
+}
+
+.shareStatus {
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.shareField {
+  width: 280px;
+  max-width: 100%;
+  padding: 4px 8px;
+  color: var(--text);
+  font: inherit;
+  font-size: 14px;
+  background: var(--panel-2);
+  border: 1px solid var(--line-strong);
+  border-radius: 4px;
+}
+
 .gnosisRow {
   display: flex;
   flex-wrap: wrap;

@@ -1,7 +1,8 @@
 .header {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 32px;
+  gap: 16px 32px;
   padding: 16px 32px;
   background: var(--panel);
   border-bottom: 1px solid var(--line);
@@ -34,8 +35,17 @@
   color: var(--gold);
 }
 
-.version {
+/* Copy link (on the planner's routes) and the version, at the right end. */
+.end {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px 24px;
   margin-left: auto;
+}
+
+.version {
   font-size: 14px;
   color: var(--text-muted);
 }

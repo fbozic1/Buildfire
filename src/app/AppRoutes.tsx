@@ -34,6 +34,7 @@ export function AppRoutes() {
       <Route element={<PlannerProvider><Layout /></PlannerProvider>}>
         <Route index element={<PlannerPage />} />
         <Route path="planner" element={<PlannerPage />} />
+        <Route path="b/:payload" element={<PlannerPage />} />
         <Route path="torments" element={<Placeholder title="Torments" />} />
         <Route path="library" element={<Navigate to="/library/weapons" replace />} />
         <Route path="library/:category" element={<LibraryPage />} />

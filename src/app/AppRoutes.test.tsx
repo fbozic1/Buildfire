@@ -1,6 +1,10 @@
 import { render, screen, within } from "@testing-library/react";
 import { MemoryRouter, useLocation } from "react-router";
 import { describe, expect, it } from "vitest";
+import { CURRENT_GAME_VERSION } from "../data/version";
+import { emptyBuild } from "../engine";
+import { encodeLink } from "../features/planner/link";
+import { initialPlannerState } from "../features/planner/state";
 import { AppRoutes } from "./AppRoutes";
 
 function LocationProbe() {
@@ -8,6 +12,10 @@ function LocationProbe() {
 }
 const renderAt = (path: string) =>
   render(<MemoryRouter initialEntries={[path]}><AppRoutes /><LocationProbe /></MemoryRouter>);
+/** The link of a build with Midas as Main. */
+const LINK = `/b/${encodeLink({
+  ...initialPlannerState(), build: { ...emptyBuild(), weapons: { ...emptyBuild().weapons, main: { slug: "midas", mysterium: 0 } } },
+}, CURRENT_GAME_VERSION)}`;
 
 describe("AppRoutes", () => {
   it("shows brand, nav and data version", () => {
@@ -19,11 +27,23 @@ describe("AppRoutes", () => {
     }
     expect(screen.getByText("game v0.9.6 · wiki + game files")).toBeInTheDocument();
   });
-  it.each([["/", "Planner"], ["/planner", "Planner"], ["/torments", "Torments"], ["/math", "How it's calculated"]])(
-    "renders the page heading at %s", (path, title) => {
-      renderAt(path);
-      expect(screen.getByRole("heading", { level: 1, name: title })).toBeInTheDocument();
-    });
+  it.each([
+    ["/", "Planner"], ["/planner", "Planner"], [LINK, "Planner"], ["/torments", "Torments"], ["/math", "How it's calculated"],
+  ])("renders the page heading at %s", (path, title) => {
+    renderAt(path);
+    expect(screen.getByRole("heading", { level: 1, name: title })).toBeInTheDocument();
+  });
+  it("shows Copy link in the header on the planner's routes only", () => {
+    const routes: [string, boolean][] = [
+      ["/", true], ["/planner", true], [LINK, true], ["/library/weapons", false], ["/math", false], ["/torments", false],
+    ];
+    for (const [path, shown] of routes) {
+      const { unmount } = renderAt(path);
+      const header = screen.getByRole("banner");
+      expect(within(header).queryAllByRole("button", { name: "Copy link" }), path).toHaveLength(shown ? 1 : 0);
+      unmount();
+    }
+  });
   it("keeps /torments a placeholder", () => {
     renderAt("/torments");
     expect(screen.getByText("Coming in a later phase.")).toBeInTheDocument();

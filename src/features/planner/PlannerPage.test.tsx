@@ -1,12 +1,18 @@
-import { fireEvent, render, screen, within } from "@testing-library/react";
+import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { MemoryRouter } from "react-router";
-import { describe, expect, it } from "vitest";
+import LZString from "lz-string";
+import { StrictMode, useEffect, type ReactNode } from "react";
+import { flushSync } from "react-dom";
+import { MemoryRouter, useLocation, useNavigate } from "react-router";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { AppRoutes } from "../../app/AppRoutes";
-import { gameData } from "../../data";
-import { DEFAULT_SCENARIO, emptyBuild, evaluateBuild } from "../../engine";
+import { gameData, versionChanges } from "../../data";
+import { CURRENT_GAME_VERSION } from "../../data/version";
+import { DEFAULT_SCENARIO, emptyBuild, evaluateBuild, maxDistanceM } from "../../engine";
 import type { Build, Mysterium } from "../../engine";
 import { formatDps, formatMeters, formatSeconds } from "./format";
+import { decodeLink, encodeLink } from "./link";
+import { initialPlannerState, type PlannerState } from "./state";
 
 const renderPlanner = () =>
   render(<MemoryRouter initialEntries={["/planner"]}><AppRoutes /></MemoryRouter>);
@@ -498,5 +504,192 @@ describe("torment and assumptions", () => {
     const field = within(list).getByRole("spinbutton", { name: "Base Blessed Aim" });
     expect(field).toHaveValue(null);
     expect(field).toHaveAttribute("placeholder", "from Faith and Arsenal");
+  });
+});
+
+describe("share links", () => {
+  const OPTS = { version: CURRENT_GAME_VERSION, changes: versionChanges };
+  const results = () => screen.getByRole("complementary", { name: "Results" });
+  const banner = () => screen.queryByRole("status", { name: "About this link" });
+  const path = () => screen.getByTestId("path").textContent ?? "";
+  /** The payload of a path `/b/<payload>` or of a link `…#/b/<payload>`: a payload never holds "/". */
+  const payloadOf = (text: string) => text.split("/b/").pop() ?? "";
+  const linkTo = (state: PlannerState) => `/b/${encodeLink(state, CURRENT_GAME_VERSION)}`;
+  const pageAddress = () => `${window.location.origin}${window.location.pathname}`;
+  const withMainState = (slug: string, mysterium: Mysterium = 0): PlannerState => ({
+    ...initialPlannerState(), build: withMain(slug, mysterium),
+  });
+  /** The payload of a state's link after an edit of its v1 JSON: a hand-edited link. */
+  const editedLink = (state: PlannerState, edit: (json: { build: Record<string, unknown> }) => void) => {
+    const json = JSON.parse(LZString.decompressFromEncodedURIComponent(encodeLink(state, CURRENT_GAME_VERSION)));
+    edit(json);
+    return `/b/${LZString.compressToEncodedURIComponent(JSON.stringify(json))}`;
+  };
+  /** The big number of the Main weapon: the text just above "Sustained DPS". */
+  const bigNumber = () =>
+    within(screen.getByRole("region", { name: "Main weapon" })).getByText("Sustained DPS").previousElementSibling?.textContent;
+
+  /** The current path; `seen` collects every path the app renders. */
+  function LocationProbe({ seen }: { seen?: string[] }) {
+    const { pathname } = useLocation();
+    useEffect(() => { seen?.push(pathname); }, [pathname, seen]);
+    return <output data-testid="path">{pathname}</output>;
+  }
+  /** Opens a link from outside the planner, as a link pasted into the address bar. */
+  function OpenLink({ to }: { to: string }) {
+    const navigate = useNavigate();
+    return <button type="button" onClick={() => navigate(to)}>Open pasted link</button>;
+  }
+  const renderAt = (path: string, seen?: string[], extra?: ReactNode) =>
+    render(<MemoryRouter initialEntries={[path]}><AppRoutes /><LocationProbe seen={seen} />{extra}</MemoryRouter>);
+
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
+  it("opens a shared build", () => {
+    renderAt(linkTo(withMainState("midas")));
+    expect(screen.getByRole("button", { name: "Main: Midas" })).toBeInTheDocument();
+    expect(banner()).not.toBeInTheDocument();
+  });
+
+  it("stays on the link it opens and never passes through /planner", () => {
+    const seen: string[] = [];
+    const to = linkTo(withMainState("midas"));
+    renderAt(to, seen);
+    expect(screen.getByRole("button", { name: "Main: Midas" })).toBeInTheDocument();
+    expect(path()).toBe(to);
+    expect(seen).toEqual([to]);
+  });
+
+  it("stays on the link it opens under StrictMode, which runs each effect twice", () => {
+    const seen: string[] = [];
+    const to = linkTo(withMainState("midas"));
+    render(
+      <StrictMode>
+        <MemoryRouter initialEntries={[to]}><AppRoutes /><LocationProbe seen={seen} /></MemoryRouter>
+      </StrictMode>,
+    );
+    expect(screen.getByRole("button", { name: "Main: Midas" })).toBeInTheDocument();
+    expect(path()).toBe(to);
+    expect(seen.filter((p) => p !== to)).toEqual([]);
+  });
+
+  it("lists what a link had to change and dismisses the list (Review Focus 1)", async () => {
+    const user = userEvent.setup();
+    renderAt(editedLink(withMainState("midas"), (json) => { json.build.gnosis = 9; }));
+    const status = screen.getByRole("status", { name: "About this link" });
+    expect(within(status).getAllByRole("listitem").map((li) => li.textContent))
+      .toEqual(["Gnosis had an invalid value and was reset to 0."]);
+    expect(screen.getByRole("button", { name: "Main: Midas" })).toBeInTheDocument();
+    expect(path()).toBe(linkTo(withMainState("midas")));
+    await user.click(within(status).getByRole("button", { name: "Dismiss" }));
+    expect(banner()).not.toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Main: Midas" })).toBeInTheDocument();
+  });
+
+  it("starts empty with a note when a link cannot be read (Review Focus 2)", () => {
+    renderAt("/b/%25%25%25");
+    const status = screen.getByRole("status", { name: "About this link" });
+    expect(within(status).getByText("This link could not be read. The planner starts with an empty build."))
+      .toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Main: empty" })).toBeInTheDocument();
+    expect(path()).toBe("/planner");
+  });
+
+  it("keeps the address in step with the build", async () => {
+    const user = userEvent.setup();
+    renderAt("/planner");
+    await pickMain(user, "Midas");
+    expect(path()).toMatch(/^\/b\/[A-Za-z0-9+$-]+$/);
+    expect(decodeLink(payloadOf(path()), gameData, OPTS)).toEqual({ state: withMainState("midas"), notes: [] });
+    await user.selectOptions(screen.getByRole("combobox", { name: "Main Mysterium" }), "III");
+    expect(decodeLink(payloadOf(path()), gameData, OPTS)).toEqual({ state: withMainState("midas", 3), notes: [] });
+  });
+
+  it("opens a link pasted while the planner shows another build", async () => {
+    const user = userEvent.setup();
+    const to = linkTo(withMainState("cricket"));
+    renderAt("/planner", undefined, <OpenLink to={to} />);
+    await pickMain(user, "Midas");
+    await user.click(screen.getByRole("button", { name: "Open pasted link" }));
+    expect(screen.getByRole("button", { name: "Main: Cricket" })).toBeInTheDocument();
+    expect(path()).toBe(to);
+  });
+
+  it("keeps a quick second change while the router has not caught up with the first", () => {
+    renderAt("/planner");
+    fireEvent.click(screen.getByRole("button", { name: "I" }));
+    expect(path()).toBe(linkTo({ ...initialPlannerState(), build: { ...emptyBuild(), gnosis: 1 } }));
+    // The router applies a navigation as a transition: the second click renders before the address of the first.
+    act(() => {
+      flushSync(() => { fireEvent.click(screen.getByRole("button", { name: "II" })); });
+      flushSync(() => { fireEvent.click(screen.getByRole("button", { name: "III" })); });
+    });
+    expect(screen.getByRole("button", { name: "III" })).toHaveAttribute("aria-pressed", "true");
+    expect(path()).toBe(linkTo({ ...initialPlannerState(), build: { ...emptyBuild(), gnosis: 3 } }));
+  });
+
+  it("goes back to /planner with Start over", async () => {
+    const user = userEvent.setup();
+    renderAt(linkTo(withMainState("midas")));
+    await user.click(screen.getByRole("button", { name: "Start over" }));
+    expect(screen.getByRole("button", { name: "Main: empty" })).toBeInTheDocument();
+    expect(path()).toBe("/planner");
+  });
+
+  it("copies the link of the current build", async () => {
+    const user = userEvent.setup();
+    renderAt("/planner");
+    await pickMain(user, "Midas");
+    await user.selectOptions(screen.getByRole("combobox", { name: "Main Mysterium" }), "III");
+    await user.click(screen.getByRole("button", { name: "Copy link" }));
+    expect(await screen.findByText("Link copied")).toBeInTheDocument();
+    const link = await navigator.clipboard.readText();
+    expect(link).toBe(`${pageAddress()}#${path()}`);
+    expect(link).toMatch(/#\/b\/[A-Za-z0-9+$-]+$/);
+    expect(decodeLink(payloadOf(link), gameData, OPTS)).toEqual({ state: withMainState("midas", 3), notes: [] });
+  });
+
+  it("shows the link in a read-only field when copying fails", async () => {
+    const user = userEvent.setup();
+    vi.spyOn(navigator.clipboard, "writeText").mockRejectedValue(new Error("denied"));
+    renderAt(linkTo(withMainState("midas")));
+    await user.click(screen.getByRole("button", { name: "Copy link" }));
+    const field = await screen.findByRole("textbox", { name: "Share link" });
+    expect(field).toHaveValue(`${pageAddress()}#${linkTo(withMainState("midas"))}`);
+    expect(field).toHaveAttribute("readonly");
+    expect(screen.getByText("Copy this link:")).toBeInTheDocument();
+    expect(screen.queryByText("Link copied")).not.toBeInTheDocument();
+  });
+
+  it("opens a copied link with the same build and big number (smoke test, spec §9)", async () => {
+    const user = userEvent.setup();
+    const first = renderAt("/planner");
+    await pickMain(user, "Midas");
+    const big = bigNumber();
+    expect(big).toBe(formatDps(resultOf(withMain("midas")).main!.sustainedDps));
+    await user.click(screen.getByRole("button", { name: "Copy link" }));
+    await screen.findByText("Link copied");
+    const link = await navigator.clipboard.readText();
+    first.unmount();
+    renderAt(`/b/${payloadOf(link)}`);
+    expect(screen.getByRole("button", { name: "Main: Midas" })).toBeInTheDocument();
+    expect(bigNumber()).toBe(big);
+  });
+
+  it("writes the clamped extremes of the fields into a link that reads without notes", async () => {
+    const user = userEvent.setup();
+    renderAt("/planner");
+    await pickMain(user, "Midas");
+    const distance = within(results()).getByRole("spinbutton", { name: "Distance in metres" });
+    const weakSpot = within(results()).getByRole("spinbutton", { name: "Weak spot hits (%)" });
+    fireEvent.change(distance, { target: { value: "500" } });
+    fireEvent.change(weakSpot, { target: { value: "150" } });
+    expect(distance).toHaveValue(maxDistanceM(gameData));
+    expect(weakSpot).toHaveValue(100);
+    const state = withMainState("midas");
+    state.scenario = { ...state.scenario, distance: maxDistanceM(gameData), overrides: { "A-WEAKSPOT": 1 } };
+    expect(decodeLink(payloadOf(path()), gameData, OPTS)).toEqual({ state, notes: [] });
   });
 });
