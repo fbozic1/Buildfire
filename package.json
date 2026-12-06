@@ -5,13 +5,14 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc --noEmit && vite build",
+    "build": "npm run data:torments && tsc --noEmit && vite build",
     "preview": "vite preview",
     "test": "vitest run",
     "test:watch": "vitest",
     "typecheck": "tsc --noEmit",
     "data:fetch": "tsx scripts/data/fetch-wiki.ts",
-    "data:game": "tsx scripts/data/fetch-game.ts"
+    "data:game": "tsx scripts/data/fetch-game.ts",
+    "data:torments": "tsx scripts/torments/precompute.ts"
   },
   "dependencies": {
     "@fontsource/eb-garamond": "^5.3.0",

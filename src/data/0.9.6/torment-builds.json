@@ -1,0 +1,1014 @@
+{
+  "gameVersion": "0.9.6",
+  "weakSpot": 0.4,
+  "torments": {
+    "i": {
+      "crowd": [
+        {
+          "pick": {
+            "main": "fatum",
+            "backup": "psychopomp",
+            "demonic": "soul-eater",
+            "lightSpell": "lightning-bolt",
+            "heavySpell": "burning-stake",
+            "relic": "eye-of-the-madwoman",
+            "fetish": null,
+            "ring": "static-ring",
+            "beads": [
+              "acute-ailment-bead",
+              "ailment-power-bead-i",
+              "ammo-preservation-bead",
+              "blessed-fire-bead",
+              "elemental-duration-bead-i"
+            ]
+          },
+          "score": 1057.0185480462476
+        },
+        {
+          "pick": {
+            "main": "psychopomp",
+            "backup": "fatum",
+            "demonic": "soul-eater",
+            "lightSpell": "lightning-bolt",
+            "heavySpell": "burning-stake",
+            "relic": "eye-of-the-madwoman",
+            "fetish": null,
+            "ring": "static-ring",
+            "beads": [
+              "acute-ailment-bead",
+              "ailment-power-bead-i",
+              "ammo-preservation-bead",
+              "blessed-fire-bead",
+              "elemental-duration-bead-i"
+            ]
+          },
+          "score": 740.3341056065386
+        },
+        {
+          "pick": {
+            "main": "tribunal",
+            "backup": "fatum",
+            "demonic": "soul-eater",
+            "lightSpell": "lightning-bolt",
+            "heavySpell": "burning-stake",
+            "relic": "painted-tooth",
+            "fetish": null,
+            "ring": "static-ring",
+            "beads": [
+              "acute-ailment-bead",
+              "ailment-power-bead-i",
+              "ammo-preservation-bead",
+              "blessed-hits-bead",
+              "elemental-duration-bead-i"
+            ]
+          },
+          "score": 738.9897023222733
+        }
+      ],
+      "boss": [
+        {
+          "pick": {
+            "main": "psychopomp",
+            "backup": "fatum",
+            "demonic": "soul-eater",
+            "lightSpell": "stigma-diabolicum",
+            "heavySpell": "cornucopia",
+            "relic": "eye-of-the-madwoman",
+            "fetish": null,
+            "ring": "dynamo-ring",
+            "beads": [
+              "ammo-preservation-bead",
+              "bead-of-cain",
+              "blessed-aim-bead-ii",
+              "blessed-fire-bead",
+              "blessed-hits-bead"
+            ]
+          },
+          "score": 606.8105516724216
+        },
+        {
+          "pick": {
+            "main": "fatum",
+            "backup": "tribunal",
+            "demonic": "soul-eater",
+            "lightSpell": "stigma-diabolicum",
+            "heavySpell": "burning-stake",
+            "relic": "eye-of-the-madwoman",
+            "fetish": null,
+            "ring": "dynamo-ring",
+            "beads": [
+              "acute-ailment-bead",
+              "bead-of-cain",
+              "blessed-fire-bead",
+              "blessed-hits-bead",
+              "elemental-duration-bead-i"
+            ]
+          },
+          "score": 585.5010898042896
+        },
+        {
+          "pick": {
+            "main": "tribunal",
+            "backup": "fatum",
+            "demonic": "soul-eater",
+            "lightSpell": "stigma-diabolicum",
+            "heavySpell": "burning-stake",
+            "relic": "eye-of-the-madwoman",
+            "fetish": null,
+            "ring": "crown-of-fire",
+            "beads": [
+              "acute-ailment-bead",
+              "ammo-preservation-bead",
+              "bead-of-cain",
+              "blessed-hits-bead",
+              "elemental-duration-bead-i"
+            ]
+          },
+          "score": 536.7367331701038
+        }
+      ]
+    },
+    "ii": {
+      "crowd": [
+        {
+          "pick": {
+            "main": "fatum",
+            "backup": "rotweaver",
+            "demonic": "soul-eater",
+            "lightSpell": "lightning-bolt",
+            "heavySpell": "burning-stake",
+            "relic": "eye-of-the-madwoman",
+            "fetish": null,
+            "ring": "static-ring",
+            "beads": [
+              "acute-ailment-bead",
+              "ailment-power-bead-i",
+              "ammo-preservation-bead",
+              "blessed-fire-bead",
+              "elemental-duration-bead-i"
+            ]
+          },
+          "score": 704.6790320308319
+        },
+        {
+          "pick": {
+            "main": "tribunal",
+            "backup": "koschei",
+            "demonic": "soul-eater",
+            "lightSpell": "lightning-bolt",
+            "heavySpell": "burning-stake",
+            "relic": "painted-tooth",
+            "fetish": null,
+            "ring": "static-ring",
+            "beads": [
+              "acute-ailment-bead",
+              "ailment-power-bead-i",
+              "ammo-preservation-bead",
+              "blessed-hits-bead",
+              "elemental-duration-bead-i"
+            ]
+          },
+          "score": 492.65980154818214
+        },
+        {
+          "pick": {
+            "main": "psychopomp",
+            "backup": "fatum",
+            "demonic": "soul-eater",
+            "lightSpell": "lightning-bolt",
+            "heavySpell": "cornucopia",
+            "relic": "eye-of-the-madwoman",
+            "fetish": null,
+            "ring": "static-ring",
+            "beads": [
+              "ammo-preservation-bead",
+              "blessed-aim-bead-ii",
+              "blessed-fire-bead",
+              "blessed-hits-bead",
+              "elemental-duration-bead-i"
+            ]
+          },
+          "score": 476.0539149838962
+        }
+      ],
+      "boss": [
+        {
+          "pick": {
+            "main": "fatum",
+            "backup": "tribunal",
+            "demonic": "soul-eater",
+            "lightSpell": "stigma-diabolicum",
+            "heavySpell": "miasma",
+            "relic": "painted-tooth",
+            "fetish": null,
+            "ring": "crown-of-fire",
+            "beads": [
+              "acute-ailment-bead",
+              "ailment-power-bead-i",
+              "bead-of-cain",
+              "blessed-fire-bead",
+              "elemental-duration-bead-i"
+            ]
+          },
+          "score": 441.66370239146795
+        },
+        {
+          "pick": {
+            "main": "psychopomp",
+            "backup": "fatum",
+            "demonic": "soul-eater",
+            "lightSpell": "stigma-diabolicum",
+            "heavySpell": "cornucopia",
+            "relic": "eye-of-the-madwoman",
+            "fetish": null,
+            "ring": "dynamo-ring",
+            "beads": [
+              "ammo-preservation-bead",
+              "bead-of-cain",
+              "blessed-aim-bead-ii",
+              "blessed-fire-bead",
+              "blessed-hits-bead"
+            ]
+          },
+          "score": 415.3711554328885
+        },
+        {
+          "pick": {
+            "main": "tribunal",
+            "backup": "fatum",
+            "demonic": "soul-eater",
+            "lightSpell": "pyre-skull",
+            "heavySpell": "miasma",
+            "relic": "painted-tooth",
+            "fetish": null,
+            "ring": "crown-of-fire",
+            "beads": [
+              "acute-ailment-bead",
+              "ailment-power-bead-i",
+              "ammo-preservation-bead",
+              "bead-of-cain",
+              "elemental-duration-bead-i"
+            ]
+          },
+          "score": 392.54098378770266
+        }
+      ]
+    },
+    "iii": {
+      "crowd": [
+        {
+          "pick": {
+            "main": "fatum",
+            "backup": "psychopomp",
+            "demonic": "soul-eater",
+            "lightSpell": "lightning-bolt",
+            "heavySpell": "burning-stake",
+            "relic": "eye-of-the-madwoman",
+            "fetish": null,
+            "ring": "static-ring",
+            "beads": [
+              "acute-ailment-bead",
+              "ailment-power-bead-i",
+              "ammo-preservation-bead",
+              "blessed-fire-bead",
+              "elemental-duration-bead-i"
+            ]
+          },
+          "score": 1057.0185480462476
+        },
+        {
+          "pick": {
+            "main": "psychopomp",
+            "backup": "fatum",
+            "demonic": "soul-eater",
+            "lightSpell": "lightning-bolt",
+            "heavySpell": "burning-stake",
+            "relic": "eye-of-the-madwoman",
+            "fetish": null,
+            "ring": "static-ring",
+            "beads": [
+              "acute-ailment-bead",
+              "ailment-power-bead-i",
+              "ammo-preservation-bead",
+              "blessed-fire-bead",
+              "elemental-duration-bead-i"
+            ]
+          },
+          "score": 740.3341056065386
+        },
+        {
+          "pick": {
+            "main": "tribunal",
+            "backup": "fatum",
+            "demonic": "soul-eater",
+            "lightSpell": "lightning-bolt",
+            "heavySpell": "burning-stake",
+            "relic": "painted-tooth",
+            "fetish": null,
+            "ring": "static-ring",
+            "beads": [
+              "acute-ailment-bead",
+              "ailment-power-bead-i",
+              "ammo-preservation-bead",
+              "blessed-hits-bead",
+              "elemental-duration-bead-i"
+            ]
+          },
+          "score": 738.9897023222733
+        }
+      ],
+      "boss": [
+        {
+          "pick": {
+            "main": "psychopomp",
+            "backup": "fatum",
+            "demonic": "soul-eater",
+            "lightSpell": "stigma-diabolicum",
+            "heavySpell": "cornucopia",
+            "relic": "eye-of-the-madwoman",
+            "fetish": null,
+            "ring": "dynamo-ring",
+            "beads": [
+              "ammo-preservation-bead",
+              "bead-of-cain",
+              "blessed-aim-bead-ii",
+              "blessed-fire-bead",
+              "blessed-hits-bead"
+            ]
+          },
+          "score": 606.8105516724216
+        },
+        {
+          "pick": {
+            "main": "fatum",
+            "backup": "tribunal",
+            "demonic": "soul-eater",
+            "lightSpell": "stigma-diabolicum",
+            "heavySpell": "burning-stake",
+            "relic": "eye-of-the-madwoman",
+            "fetish": null,
+            "ring": "dynamo-ring",
+            "beads": [
+              "acute-ailment-bead",
+              "bead-of-cain",
+              "blessed-fire-bead",
+              "blessed-hits-bead",
+              "elemental-duration-bead-i"
+            ]
+          },
+          "score": 585.5010898042896
+        },
+        {
+          "pick": {
+            "main": "tribunal",
+            "backup": "fatum",
+            "demonic": "soul-eater",
+            "lightSpell": "stigma-diabolicum",
+            "heavySpell": "burning-stake",
+            "relic": "eye-of-the-madwoman",
+            "fetish": null,
+            "ring": "crown-of-fire",
+            "beads": [
+              "acute-ailment-bead",
+              "ammo-preservation-bead",
+              "bead-of-cain",
+              "blessed-hits-bead",
+              "elemental-duration-bead-i"
+            ]
+          },
+          "score": 536.7367331701038
+        }
+      ]
+    },
+    "iv": {
+      "crowd": [
+        {
+          "pick": {
+            "main": "oracle",
+            "backup": "koschei",
+            "demonic": "soul-eater",
+            "lightSpell": "lightning-bolt",
+            "heavySpell": "burning-stake",
+            "relic": "eye-of-the-madwoman",
+            "fetish": null,
+            "ring": "static-ring",
+            "beads": [
+              "acute-ailment-bead",
+              "blessed-aim-bead-i",
+              "blessed-aim-bead-ii",
+              "blessed-hits-bead",
+              "elemental-duration-bead-i"
+            ]
+          },
+          "score": 303.12390465756187
+        },
+        {
+          "pick": {
+            "main": "hailstorm",
+            "backup": "oracle",
+            "demonic": "soul-eater",
+            "lightSpell": "stigma-diabolicum",
+            "heavySpell": "burning-stake",
+            "relic": "eye-of-the-madwoman",
+            "fetish": null,
+            "ring": "static-ring",
+            "beads": [
+              "ailment-power-bead-i",
+              "blessed-aim-bead-i",
+              "blessed-aim-bead-ii",
+              "blessed-hits-bead",
+              "elemental-duration-bead-i"
+            ]
+          },
+          "score": 302.71785004024605
+        },
+        {
+          "pick": {
+            "main": "koschei",
+            "backup": "rotweaver",
+            "demonic": "soul-eater",
+            "lightSpell": "lightning-bolt",
+            "heavySpell": "burning-stake",
+            "relic": "eye-of-the-madwoman",
+            "fetish": null,
+            "ring": "static-ring",
+            "beads": [
+              "acute-ailment-bead",
+              "blessed-aim-bead-ii",
+              "blessed-fire-bead",
+              "blessed-hits-bead",
+              "elemental-duration-bead-i"
+            ]
+          },
+          "score": 278.7394848731766
+        }
+      ],
+      "boss": [
+        {
+          "pick": {
+            "main": "basilisk",
+            "backup": "midas",
+            "demonic": "soul-eater",
+            "lightSpell": "stigma-diabolicum",
+            "heavySpell": "miasma",
+            "relic": "eye-of-the-madwoman",
+            "fetish": null,
+            "ring": "dynamo-ring",
+            "beads": [
+              "acute-ailment-bead",
+              "blessed-aim-bead-i",
+              "blessed-aim-bead-ii",
+              "blessed-hits-bead",
+              "elemental-duration-bead-i"
+            ]
+          },
+          "score": 291.6341267008967
+        },
+        {
+          "pick": {
+            "main": "oracle",
+            "backup": "hailstorm",
+            "demonic": "soul-eater",
+            "lightSpell": "pyre-skull",
+            "heavySpell": "miasma",
+            "relic": "painted-tooth",
+            "fetish": null,
+            "ring": "crown-of-fire",
+            "beads": [
+              "acute-ailment-bead",
+              "ailment-power-bead-i",
+              "blessed-aim-bead-ii",
+              "blessed-hits-bead",
+              "elemental-duration-bead-i"
+            ]
+          },
+          "score": 288.24627954033093
+        },
+        {
+          "pick": {
+            "main": "midas",
+            "backup": "koschei",
+            "demonic": "soul-eater",
+            "lightSpell": "stigma-diabolicum",
+            "heavySpell": "miasma",
+            "relic": "eye-of-the-madwoman",
+            "fetish": null,
+            "ring": "crown-of-fire",
+            "beads": [
+              "acute-ailment-bead",
+              "ailment-power-bead-i",
+              "blessed-aim-bead-ii",
+              "blessed-fire-bead",
+              "elemental-duration-bead-i"
+            ]
+          },
+          "score": 282.7925400394107
+        }
+      ]
+    },
+    "v": {
+      "crowd": [
+        {
+          "pick": {
+            "main": "fatum",
+            "backup": "rotweaver",
+            "demonic": "soul-eater",
+            "lightSpell": "lightning-bolt",
+            "heavySpell": "burning-stake",
+            "relic": "eye-of-the-madwoman",
+            "fetish": null,
+            "ring": "static-ring",
+            "beads": [
+              "acute-ailment-bead",
+              "ailment-power-bead-i",
+              "ammo-preservation-bead",
+              "blessed-fire-bead",
+              "elemental-duration-bead-i"
+            ]
+          },
+          "score": 704.6790320308319
+        },
+        {
+          "pick": {
+            "main": "tribunal",
+            "backup": "koschei",
+            "demonic": "soul-eater",
+            "lightSpell": "lightning-bolt",
+            "heavySpell": "burning-stake",
+            "relic": "painted-tooth",
+            "fetish": null,
+            "ring": "static-ring",
+            "beads": [
+              "acute-ailment-bead",
+              "ailment-power-bead-i",
+              "ammo-preservation-bead",
+              "blessed-hits-bead",
+              "elemental-duration-bead-i"
+            ]
+          },
+          "score": 492.65980154818214
+        },
+        {
+          "pick": {
+            "main": "psychopomp",
+            "backup": "fatum",
+            "demonic": "soul-eater",
+            "lightSpell": "lightning-bolt",
+            "heavySpell": "cornucopia",
+            "relic": "eye-of-the-madwoman",
+            "fetish": null,
+            "ring": "static-ring",
+            "beads": [
+              "ammo-preservation-bead",
+              "blessed-aim-bead-ii",
+              "blessed-fire-bead",
+              "blessed-hits-bead",
+              "elemental-duration-bead-i"
+            ]
+          },
+          "score": 476.0539149838962
+        }
+      ],
+      "boss": [
+        {
+          "pick": {
+            "main": "fatum",
+            "backup": "tribunal",
+            "demonic": "soul-eater",
+            "lightSpell": "stigma-diabolicum",
+            "heavySpell": "miasma",
+            "relic": "painted-tooth",
+            "fetish": null,
+            "ring": "crown-of-fire",
+            "beads": [
+              "acute-ailment-bead",
+              "ailment-power-bead-i",
+              "bead-of-cain",
+              "blessed-fire-bead",
+              "elemental-duration-bead-i"
+            ]
+          },
+          "score": 441.66370239146795
+        },
+        {
+          "pick": {
+            "main": "psychopomp",
+            "backup": "fatum",
+            "demonic": "soul-eater",
+            "lightSpell": "stigma-diabolicum",
+            "heavySpell": "cornucopia",
+            "relic": "eye-of-the-madwoman",
+            "fetish": null,
+            "ring": "dynamo-ring",
+            "beads": [
+              "ammo-preservation-bead",
+              "bead-of-cain",
+              "blessed-aim-bead-ii",
+              "blessed-fire-bead",
+              "blessed-hits-bead"
+            ]
+          },
+          "score": 415.3711554328885
+        },
+        {
+          "pick": {
+            "main": "tribunal",
+            "backup": "fatum",
+            "demonic": "soul-eater",
+            "lightSpell": "pyre-skull",
+            "heavySpell": "miasma",
+            "relic": "painted-tooth",
+            "fetish": null,
+            "ring": "crown-of-fire",
+            "beads": [
+              "acute-ailment-bead",
+              "ailment-power-bead-i",
+              "ammo-preservation-bead",
+              "bead-of-cain",
+              "elemental-duration-bead-i"
+            ]
+          },
+          "score": 392.54098378770266
+        }
+      ]
+    },
+    "vi": {
+      "crowd": [
+        {
+          "pick": {
+            "main": "fatum",
+            "backup": "rotweaver",
+            "demonic": "soul-eater",
+            "lightSpell": "lightning-bolt",
+            "heavySpell": "burning-stake",
+            "relic": "eye-of-the-madwoman",
+            "fetish": null,
+            "ring": "static-ring",
+            "beads": [
+              "acute-ailment-bead",
+              "ailment-power-bead-i",
+              "ammo-preservation-bead",
+              "bead-of-barachiel",
+              "elemental-duration-bead-i"
+            ]
+          },
+          "score": 626.073867336747
+        },
+        {
+          "pick": {
+            "main": "tribunal",
+            "backup": "rotweaver",
+            "demonic": "soul-eater",
+            "lightSpell": "lightning-bolt",
+            "heavySpell": "burning-stake",
+            "relic": "painted-tooth",
+            "fetish": null,
+            "ring": "static-ring",
+            "beads": [
+              "acute-ailment-bead",
+              "ailment-power-bead-i",
+              "ammo-preservation-bead",
+              "bead-of-barachiel",
+              "elemental-duration-bead-i"
+            ]
+          },
+          "score": 459.09776490416573
+        },
+        {
+          "pick": {
+            "main": "psychopomp",
+            "backup": "rotweaver",
+            "demonic": "soul-eater",
+            "lightSpell": "lightning-bolt",
+            "heavySpell": "burning-stake",
+            "relic": "eye-of-the-madwoman",
+            "fetish": null,
+            "ring": "static-ring",
+            "beads": [
+              "acute-ailment-bead",
+              "ailment-power-bead-i",
+              "ammo-preservation-bead",
+              "bead-of-barachiel",
+              "elemental-duration-bead-i"
+            ]
+          },
+          "score": 440.64396377479443
+        }
+      ],
+      "boss": [
+        {
+          "pick": {
+            "main": "fatum",
+            "backup": "tribunal",
+            "demonic": "soul-eater",
+            "lightSpell": "pyre-skull",
+            "heavySpell": "miasma",
+            "relic": "painted-tooth",
+            "fetish": null,
+            "ring": "crown-of-fire",
+            "beads": [
+              "acute-ailment-bead",
+              "ailment-power-bead-i",
+              "ammo-preservation-bead",
+              "bead-of-cain",
+              "elemental-duration-bead-i"
+            ]
+          },
+          "score": 395.2672747417439
+        },
+        {
+          "pick": {
+            "main": "tribunal",
+            "backup": "fatum",
+            "demonic": "soul-eater",
+            "lightSpell": "pyre-skull",
+            "heavySpell": "miasma",
+            "relic": "painted-tooth",
+            "fetish": null,
+            "ring": "crown-of-fire",
+            "beads": [
+              "acute-ailment-bead",
+              "ailment-power-bead-i",
+              "ammo-preservation-bead",
+              "bead-of-cain",
+              "elemental-duration-bead-i"
+            ]
+          },
+          "score": 381.18724791159775
+        },
+        {
+          "pick": {
+            "main": "psychopomp",
+            "backup": "fatum",
+            "demonic": "soul-eater",
+            "lightSpell": "pyre-skull",
+            "heavySpell": "miasma",
+            "relic": "painted-tooth",
+            "fetish": null,
+            "ring": "crown-of-fire",
+            "beads": [
+              "acute-ailment-bead",
+              "ailment-power-bead-i",
+              "ammo-preservation-bead",
+              "bead-of-cain",
+              "elemental-duration-bead-i"
+            ]
+          },
+          "score": 379.4880468836286
+        }
+      ]
+    },
+    "vii": {
+      "crowd": [
+        {
+          "pick": {
+            "main": "fatum",
+            "backup": "rotweaver",
+            "demonic": "soul-eater",
+            "lightSpell": "lightning-bolt",
+            "heavySpell": "burning-stake",
+            "relic": "eye-of-the-madwoman",
+            "fetish": null,
+            "ring": "static-ring",
+            "beads": [
+              "acute-ailment-bead",
+              "ailment-power-bead-i",
+              "ammo-preservation-bead",
+              "blessed-fire-bead",
+              "elemental-duration-bead-i"
+            ]
+          },
+          "score": 5852.656396574161
+        },
+        {
+          "pick": {
+            "main": "tribunal",
+            "backup": "koschei",
+            "demonic": "soul-eater",
+            "lightSpell": "lightning-bolt",
+            "heavySpell": "burning-stake",
+            "relic": "painted-tooth",
+            "fetish": null,
+            "ring": "static-ring",
+            "beads": [
+              "acute-ailment-bead",
+              "ailment-power-bead-i",
+              "ammo-preservation-bead",
+              "ammo-reserves-bead-i",
+              "elemental-duration-bead-i"
+            ]
+          },
+          "score": 4313.196944158409
+        },
+        {
+          "pick": {
+            "main": "koschei",
+            "backup": "rotweaver",
+            "demonic": "soul-eater",
+            "lightSpell": "lightning-bolt",
+            "heavySpell": "burning-stake",
+            "relic": "eye-of-the-madwoman",
+            "fetish": null,
+            "ring": "static-ring",
+            "beads": [
+              "acute-ailment-bead",
+              "ailment-power-bead-i",
+              "ammo-preservation-bead",
+              "blessed-fire-bead",
+              "elemental-duration-bead-i"
+            ]
+          },
+          "score": 4029.5178772194417
+        }
+      ],
+      "boss": [
+        {
+          "pick": {
+            "main": "fatum",
+            "backup": "tribunal",
+            "demonic": "soul-eater",
+            "lightSpell": "stigma-diabolicum",
+            "heavySpell": "burning-stake",
+            "relic": "eye-of-the-madwoman",
+            "fetish": null,
+            "ring": "crown-of-fire",
+            "beads": [
+              "acute-ailment-bead",
+              "ammo-preservation-bead",
+              "bead-of-cain",
+              "blessed-hits-bead",
+              "elemental-duration-bead-i"
+            ]
+          },
+          "score": 3090.986515064516
+        },
+        {
+          "pick": {
+            "main": "koschei",
+            "backup": "fatum",
+            "demonic": "soul-eater",
+            "lightSpell": "stigma-diabolicum",
+            "heavySpell": "burning-stake",
+            "relic": "eye-of-the-madwoman",
+            "fetish": null,
+            "ring": "dynamo-ring",
+            "beads": [
+              "acute-ailment-bead",
+              "ammo-preservation-bead",
+              "bead-of-cain",
+              "blessed-fire-bead",
+              "elemental-duration-bead-i"
+            ]
+          },
+          "score": 3011.0400723190614
+        },
+        {
+          "pick": {
+            "main": "tribunal",
+            "backup": "fatum",
+            "demonic": "soul-eater",
+            "lightSpell": "stigma-diabolicum",
+            "heavySpell": "burning-stake",
+            "relic": "eye-of-the-madwoman",
+            "fetish": null,
+            "ring": "crown-of-fire",
+            "beads": [
+              "acute-ailment-bead",
+              "ammo-preservation-bead",
+              "bead-of-cain",
+              "blessed-hits-bead",
+              "elemental-duration-bead-i"
+            ]
+          },
+          "score": 2984.162449277657
+        }
+      ]
+    },
+    "viii": {
+      "crowd": [
+        {
+          "pick": {
+            "main": "fatum",
+            "backup": "rotweaver",
+            "demonic": "soul-eater",
+            "lightSpell": "lightning-bolt",
+            "heavySpell": "burning-stake",
+            "relic": "eye-of-the-madwoman",
+            "fetish": null,
+            "ring": "static-ring",
+            "beads": [
+              "acute-ailment-bead",
+              "ailment-power-bead-i",
+              "ammo-preservation-bead",
+              "blessed-fire-bead",
+              "elemental-duration-bead-i"
+            ]
+          },
+          "score": 704.6790320308319
+        },
+        {
+          "pick": {
+            "main": "tribunal",
+            "backup": "koschei",
+            "demonic": "soul-eater",
+            "lightSpell": "lightning-bolt",
+            "heavySpell": "burning-stake",
+            "relic": "painted-tooth",
+            "fetish": null,
+            "ring": "static-ring",
+            "beads": [
+              "acute-ailment-bead",
+              "ailment-power-bead-i",
+              "ammo-preservation-bead",
+              "blessed-hits-bead",
+              "elemental-duration-bead-i"
+            ]
+          },
+          "score": 492.65980154818214
+        },
+        {
+          "pick": {
+            "main": "psychopomp",
+            "backup": "fatum",
+            "demonic": "soul-eater",
+            "lightSpell": "lightning-bolt",
+            "heavySpell": "cornucopia",
+            "relic": "eye-of-the-madwoman",
+            "fetish": null,
+            "ring": "static-ring",
+            "beads": [
+              "ammo-preservation-bead",
+              "blessed-aim-bead-ii",
+              "blessed-fire-bead",
+              "blessed-hits-bead",
+              "elemental-duration-bead-i"
+            ]
+          },
+          "score": 476.0539149838962
+        }
+      ],
+      "boss": [
+        {
+          "pick": {
+            "main": "fatum",
+            "backup": "tribunal",
+            "demonic": "soul-eater",
+            "lightSpell": "stigma-diabolicum",
+            "heavySpell": "miasma",
+            "relic": "painted-tooth",
+            "fetish": null,
+            "ring": "crown-of-fire",
+            "beads": [
+              "acute-ailment-bead",
+              "ailment-power-bead-i",
+              "bead-of-cain",
+              "blessed-fire-bead",
+              "elemental-duration-bead-i"
+            ]
+          },
+          "score": 441.66370239146795
+        },
+        {
+          "pick": {
+            "main": "psychopomp",
+            "backup": "fatum",
+            "demonic": "soul-eater",
+            "lightSpell": "stigma-diabolicum",
+            "heavySpell": "cornucopia",
+            "relic": "eye-of-the-madwoman",
+            "fetish": null,
+            "ring": "dynamo-ring",
+            "beads": [
+              "ammo-preservation-bead",
+              "bead-of-cain",
+              "blessed-aim-bead-ii",
+              "blessed-fire-bead",
+              "blessed-hits-bead"
+            ]
+          },
+          "score": 415.3711554328885
+        },
+        {
+          "pick": {
+            "main": "tribunal",
+            "backup": "fatum",
+            "demonic": "soul-eater",
+            "lightSpell": "pyre-skull",
+            "heavySpell": "miasma",
+            "relic": "painted-tooth",
+            "fetish": null,
+            "ring": "crown-of-fire",
+            "beads": [
+              "acute-ailment-bead",
+              "ailment-power-bead-i",
+              "ammo-preservation-bead",
+              "bead-of-cain",
+              "elemental-duration-bead-i"
+            ]
+          },
+          "score": 392.54098378770266
+        }
+      ]
+    }
+  }
+}
