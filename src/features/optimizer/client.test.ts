@@ -1,0 +1,299 @@
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { gameData } from "../../data";
+import type { TormentId } from "../../engine";
+import { initialPlannerState, withPick } from "../planner/state";
+import { createDefaultClient, createInlineClient, createWorkerClient, type WorkerLike } from "./client";
+import { handleRequest, type OptimizerRequest, type OptimizerResult } from "./handle";
+import { defaultTormentSettings } from "./model";
+
+const swapsFor = (main: string): OptimizerRequest =>
+  ({ kind: "swaps", state: withPick(initialPlannerState(), { kind: "weapon", role: "main" }, main) });
+const tormentFor = (torment: TormentId): OptimizerRequest =>
+  ({ kind: "torment", settings: defaultTormentSettings(torment, gameData) });
+// Stand-in answers from the fake worker: the client passes them through, so the tests compare them by identity.
+const swapsAnswer = (): OptimizerResult => ({ kind: "swaps", swaps: [] });
+const tormentAnswer = (): OptimizerResult => ({ kind: "torment", builds: [] });
+
+type Settled<T> = { done: boolean; value?: T; error?: unknown };
+/** How a promise settled; its handlers are attached at once, so a rejection is never unhandled. */
+function track<T>(promise: Promise<T>): Settled<T> {
+  const settled: Settled<T> = { done: false };
+  promise.then(
+    (value) => { settled.done = true; settled.value = value; },
+    (error: unknown) => { settled.done = true; settled.error = error; },
+  );
+  return settled;
+}
+/** Lets every pending promise callback run. */
+const flush = () => new Promise<void>((resolve) => setTimeout(resolve, 0));
+
+type Listener = Parameters<WorkerLike["addEventListener"]>[1];
+type Run = { type: "run"; id: number; request: OptimizerRequest };
+const typeOf = (message: unknown) => (message as { type?: unknown }).type;
+
+/** A WorkerLike that records what the client posts and lets the test answer or fail. */
+function fakeWorker() {
+  const posted: unknown[] = [];
+  const listeners: Record<"message" | "error", Listener[]> = { message: [], error: [] };
+  const worker = {
+    postMessage: vi.fn((message: unknown) => { posted.push(message); }),
+    addEventListener: vi.fn((type: "message" | "error", listener: Listener) => { listeners[type].push(listener); }),
+    terminate: vi.fn(),
+  } satisfies WorkerLike;
+  const run = (index: number): Run => {
+    const found = posted.filter((m): m is Run => typeOf(m) === "run")[index];
+    if (found === undefined) throw new Error(`the worker got no run ${index}`);
+    return found;
+  };
+  return {
+    worker,
+    posted,
+    run,
+    reply: (data: unknown) => { for (const listener of listeners.message) listener({ data }); },
+    fail: (event: { message?: string }) => { for (const listener of listeners.error) listener(event); },
+  };
+}
+
+afterEach(() => {
+  vi.unstubAllGlobals();
+  vi.useRealTimers();
+});
+
+describe("createWorkerClient", () => {
+  it("makes the worker at the first request, not before", () => {
+    const fake = fakeWorker();
+    const make = vi.fn(() => fake.worker);
+    const client = createWorkerClient(gameData, make);
+    expect(make).not.toHaveBeenCalled();
+    track(client.request(tormentFor("iv")));
+    track(client.request(swapsFor("midas")));
+    expect(make).toHaveBeenCalledTimes(1);
+    client.dispose();
+  });
+
+  it("sends init with the data exactly once, before the first run", async () => {
+    const fake = fakeWorker();
+    const client = createWorkerClient(gameData, () => fake.worker);
+    const torment = tormentFor("iv");
+    const swaps = swapsFor("midas");
+    track(client.request(torment));
+    track(client.request(swaps));
+    expect(fake.posted[0]).toEqual({ type: "init", data: gameData });
+    expect((fake.posted[0] as { data: unknown }).data).toBe(gameData);
+    expect(fake.posted.slice(1)).toEqual([
+      { type: "run", id: fake.run(0).id, request: torment },
+      { type: "run", id: fake.run(1).id, request: swaps },
+    ]);
+
+    // A later request goes to the same worker, without a second init.
+    fake.reply({ id: fake.run(1).id, result: swapsAnswer() });
+    await flush();
+    track(client.request(swapsFor("fatum")));
+    expect(fake.posted.filter((m) => typeOf(m) === "init")).toHaveLength(1);
+    expect(fake.posted.filter((m) => typeOf(m) === "run")).toHaveLength(3);
+    client.dispose();
+  });
+
+  it("matches the replies to the requests by id", async () => {
+    const fake = fakeWorker();
+    const client = createWorkerClient(gameData, () => fake.worker);
+    const torment = track(client.request(tormentFor("iv")));
+    const swaps = track(client.request(swapsFor("midas")));
+    expect(fake.run(0).id).not.toBe(fake.run(1).id);
+
+    const swapsResult = swapsAnswer();
+    fake.reply({ id: fake.run(1).id, result: swapsResult });
+    await flush();
+    expect(swaps.value).toBe(swapsResult);
+    expect(torment.done).toBe(false);
+
+    const tormentResult = tormentAnswer();
+    fake.reply({ id: fake.run(0).id, result: tormentResult });
+    await flush();
+    expect(torment.value).toBe(tormentResult);
+    client.dispose();
+  });
+
+  it("rejects a request the worker answers with an error", async () => {
+    const fake = fakeWorker();
+    const client = createWorkerClient(gameData, () => fake.worker);
+    const failing = track(client.request(tormentFor("iv")));
+    fake.reply({ id: fake.run(0).id, error: "Unknown Torment" });
+    await flush();
+    expect(failing.error).toEqual(new Error("Unknown Torment"));
+    client.dispose();
+  });
+
+  it("ignores replies it did not ask for", async () => {
+    const fake = fakeWorker();
+    const client = createWorkerClient(gameData, () => fake.worker);
+    const swaps = track(client.request(swapsFor("midas")));
+    const { id } = fake.run(0);
+    for (const noise of [null, "done", { result: swapsAnswer() }, { id: id + 1, result: swapsAnswer() }]) fake.reply(noise);
+    await flush();
+    expect(swaps.done).toBe(false);
+    const answer = swapsAnswer();
+    fake.reply({ id, result: answer });
+    await flush();
+    expect(swaps.value).toBe(answer);
+    client.dispose();
+  });
+
+  it("terminates the worker on dispose", () => {
+    const fake = fakeWorker();
+    const client = createWorkerClient(gameData, () => fake.worker);
+    track(client.request(swapsFor("midas")));
+    expect(fake.worker.terminate).not.toHaveBeenCalled();
+    client.dispose();
+    expect(fake.worker.terminate).toHaveBeenCalledTimes(1);
+  });
+
+  it("on a worker error rejects every pending request with its message and runs later requests inline", async () => {
+    const fake = fakeWorker();
+    const make = vi.fn(() => fake.worker);
+    const client = createWorkerClient(gameData, make);
+    const torment = track(client.request(tormentFor("iv")));
+    const swaps = track(client.request(swapsFor("midas")));
+    fake.fail({ message: "Uncaught SyntaxError: Unexpected token '<'" });
+    await flush();
+    expect(torment.error).toEqual(new Error("Uncaught SyntaxError: Unexpected token '<'"));
+    expect(swaps.error).toEqual(new Error("Uncaught SyntaxError: Unexpected token '<'"));
+    expect(fake.worker.terminate).toHaveBeenCalledTimes(1);
+
+    const postedBefore = fake.posted.length;
+    const later = swapsFor("fatum");
+    await expect(client.request(later)).resolves.toEqual(handleRequest(later, gameData));
+    expect(fake.posted).toHaveLength(postedBefore);
+    expect(make).toHaveBeenCalledTimes(1);
+    client.dispose();
+  });
+
+  it("runs a request that was waiting when the worker failed inline", async () => {
+    const fake = fakeWorker();
+    const client = createWorkerClient(gameData, () => fake.worker);
+    const running = track(client.request(swapsFor("midas")));
+    const waitingRequest = swapsFor("fatum");
+    const waiting = client.request(waitingRequest);
+    fake.fail({ message: "Worker crashed" });
+    await expect(waiting).resolves.toEqual(handleRequest(waitingRequest, gameData));
+    expect(running.error).toEqual(new Error("Worker crashed"));
+    expect(fake.posted.filter((m) => typeOf(m) === "run")).toHaveLength(1);
+    client.dispose();
+  });
+
+  it("rejects with a plain text when the error event has no message", async () => {
+    const fake = fakeWorker();
+    const client = createWorkerClient(gameData, () => fake.worker);
+    const failing = track(client.request(swapsFor("midas")));
+    fake.fail({});
+    await flush();
+    expect(failing.error).toEqual(new Error("The optimizer worker failed."));
+    client.dispose();
+  });
+
+  it("runs inline when the worker cannot be made", async () => {
+    const make = vi.fn((): WorkerLike => { throw new Error("Workers are blocked"); });
+    const client = createWorkerClient(gameData, make);
+    const first = swapsFor("midas");
+    const second = swapsFor("fatum");
+    await expect(client.request(first)).resolves.toEqual(handleRequest(first, gameData));
+    await expect(client.request(second)).resolves.toEqual(handleRequest(second, gameData));
+    expect(make).toHaveBeenCalledTimes(1);
+    client.dispose();
+  });
+});
+
+describe("createInlineClient", () => {
+  it("runs a request on a timer, so the page can show Computing first", async () => {
+    vi.useFakeTimers();
+    const client = createInlineClient(gameData);
+    const request = swapsFor("midas");
+    const answer = client.request(request);
+    const seen = track(answer);
+    expect(vi.getTimerCount()).toBe(1);
+    await Promise.resolve();
+    expect(seen.done).toBe(false);
+    await vi.runAllTimersAsync();
+    await expect(answer).resolves.toEqual(handleRequest(request, gameData));
+    client.dispose();
+  });
+
+  it("drops a run that has not started when disposed", async () => {
+    vi.useFakeTimers();
+    const client = createInlineClient(gameData);
+    const answer = client.request(swapsFor("midas"));
+    client.dispose();
+    expect(vi.getTimerCount()).toBe(0);
+    await expect(answer).resolves.toBeNull();
+  });
+});
+
+describe("createDefaultClient", () => {
+  it("runs inline where there is no Worker, as in jsdom, with handleRequest's result", async () => {
+    expect(typeof Worker).toBe("undefined");
+    const client = createDefaultClient(gameData);
+    const request = swapsFor("midas");
+    await expect(client.request(request)).resolves.toEqual(handleRequest(request, gameData));
+    client.dispose();
+  });
+
+  it("runs inline when the Worker constructor throws", async () => {
+    let attempts = 0;
+    vi.stubGlobal("Worker", class {
+      constructor() {
+        attempts += 1;
+        throw new Error("Workers are blocked");
+      }
+    });
+    const client = createDefaultClient(gameData);
+    const request = swapsFor("midas");
+    await expect(client.request(request)).resolves.toEqual(handleRequest(request, gameData));
+    expect(attempts).toBe(1);
+    client.dispose();
+  });
+
+  it("starts worker.ts as a module worker and gets handleRequest's result through it", async () => {
+    // worker.ts runs against a stand-in for its global scope. Every message crosses as a structured clone, as between
+    // a page and a worker, so the data, the request and the result must all survive the copy.
+    let toWorker: ((event: { data: unknown }) => void) | undefined;
+    let toPage: (data: unknown) => void = () => {};
+    vi.stubGlobal("self", {
+      addEventListener: (type: string, listener: (event: { data: unknown }) => void) => {
+        if (type === "message") toWorker = listener;
+      },
+      postMessage: (message: unknown) => {
+        const copy = structuredClone(message);
+        setTimeout(() => toPage(copy), 0);
+      },
+    });
+    await import("./worker");
+    expect(toWorker).toBeDefined();
+    // worker.ts keeps its stand-in scope; the page's own self comes back, which new URL(…, import.meta.url) needs here.
+    vi.unstubAllGlobals();
+
+    const made: { url: string; options: unknown }[] = [];
+    vi.stubGlobal("Worker", class implements WorkerLike {
+      private readonly listeners: Listener[] = [];
+      constructor(url: URL | string, options?: unknown) {
+        made.push({ url: String(url), options });
+        toPage = (data) => { for (const listener of this.listeners) listener({ data }); };
+      }
+      postMessage(message: unknown) {
+        const copy = structuredClone(message);
+        setTimeout(() => toWorker?.({ data: copy }), 0);
+      }
+      addEventListener(type: "message" | "error", listener: Listener) {
+        if (type === "message") this.listeners.push(listener);
+      }
+      terminate() {}
+    });
+
+    const client = createDefaultClient(gameData);
+    const first = swapsFor("midas");
+    const second = swapsFor("fatum");
+    await expect(client.request(first)).resolves.toEqual(handleRequest(first, gameData));
+    await expect(client.request(second)).resolves.toEqual(handleRequest(second, gameData));
+    expect(made).toEqual([{ url: expect.stringMatching(/worker\.ts/), options: { type: "module" } }]);
+    client.dispose();
+  });
+});

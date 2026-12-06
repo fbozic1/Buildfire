@@ -1,0 +1,59 @@
+import { useEffect, useMemo, useState } from "react";
+import type { OptimizerRequest, OptimizerResult } from "./handle";
+import { useOptimizerClient } from "./OptimizerContext";
+
+export type OptimizerStatus = "idle" | "computing" | "done" | "error";
+/** `result` is the answer when done; while computing it keeps the last done answer; idle and error give null. */
+export type OptimizerState = { status: OptimizerStatus; result: OptimizerResult | null };
+
+const IDLE: OptimizerState = { status: "idle", result: null };
+
+/** How the request with this key ended. */
+type Outcome = { key: string; status: "done" | "error"; result: OptimizerResult | null };
+type Answers = { outcome: Outcome | null; lastDone: OptimizerResult | null };
+
+/**
+ * The optimizer's answer to `request`, from the provider's client (a Web Worker where there is one). The newest
+ * request wins: an answer that comes back for an older one never changes what is shown. Idle without a request and
+ * outside an OptimizerProvider (ruling R-P2). One hook per kind of request at a time: the queue answers a request
+ * that a newer one of its kind replaced with null, and the hook that asked stays computing.
+ */
+export function useOptimizerResult(request: OptimizerRequest | null): OptimizerState {
+  const client = useOptimizerClient();
+  const key = request === null ? null : JSON.stringify(request);
+  const [answers, setAnswers] = useState<Answers>({ outcome: null, lastDone: null });
+
+  // `key` stands for `request` here: an equal request made anew at each render asks only once.
+  useEffect(() => {
+    if (request === null || key === null || client === null || client === undefined) return;
+    let current = true;
+    let asked: Promise<OptimizerResult | null>;
+    try {
+      asked = client.request(request);
+    } catch (error) {
+      asked = Promise.reject(error);
+    }
+    asked.then(
+      (result) => {
+        // null: the queue dropped this request for a newer one of its kind, whose answer is the one to wait for.
+        if (!current || result === null) return;
+        setAnswers({ outcome: { key, status: "done", result }, lastDone: result });
+      },
+      () => {
+        if (!current) return;
+        setAnswers((previous) => ({ ...previous, outcome: { key, status: "error", result: null } }));
+      },
+    );
+    return () => {
+      current = false;
+    };
+  }, [client, key]);
+
+  return useMemo((): OptimizerState => {
+    if (client === undefined || key === null) return IDLE;
+    const { outcome, lastDone } = answers;
+    if (outcome !== null && outcome.key === key) return { status: outcome.status, result: outcome.result };
+    // Asked and not answered yet, or the provider has no client yet.
+    return { status: "computing", result: lastDone };
+  }, [client, key, answers]);
+}
