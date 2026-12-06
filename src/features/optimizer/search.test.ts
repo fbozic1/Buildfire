@@ -6,7 +6,7 @@ import {
   defaultTormentSettings, toPlannerState, tormentKeys, tormentScore,
   type TormentBuild, type TormentPick, type TormentSettings, type TormentTarget,
 } from "./model";
-import { bestPickFor, defaultPools, searchTorment, type SearchPools } from "./search";
+import { bestPickFor, defaultPools, searchPick, searchTorment, type SearchPools, type SearchSpec } from "./search";
 
 const data = gameData;
 const standard = data.weapons.filter((w) => w.range !== "Demonic").map((w) => w.slug);
@@ -237,5 +237,48 @@ describe("bestPickFor on the full pools", () => {
     const found = bestPickFor(main, settings, data);
     expect(evaluatePick({ main, ...together }, settings).warnings).toEqual([]);
     expect(found.score).toBeGreaterThanOrEqual(scoreOf({ main, ...together }, settings) - 1e-9);
+  }, 30_000);
+});
+
+describe("searchPick", () => {
+  const settings: TormentSettings = { ...defaultTormentSettings("iv", gameData), target: "crowd" };
+  /** The Torment search's spec for Torment IV against a crowd. */
+  const spec: SearchSpec = {
+    data: gameData,
+    evaluate: evaluateBuild,
+    pools: defaultPools(gameData),
+    stateOf: (p) => toPlannerState(p, settings, gameData),
+    scoreOf: (r) => [tormentScore(r, tormentKeys(settings, gameData))],
+    locked: [],
+    rosarySlots: 5,
+    gearSlots: ["lightSpell", "heavySpell", "relic", "fetish", "ring"],
+  };
+  const empty = (main: string): TormentPick => ({
+    main, backup: null, demonic: null, lightSpell: null, heavySpell: null, relic: null, fetish: null, ring: null, beads: [],
+  });
+
+  it("finds on the Torment spec what bestPickFor finds", () => {
+    const found = searchPick(spec, empty("oracle"));
+    const expected = bestPickFor("oracle", settings, gameData);
+    expect(found.pick).toEqual(expected.pick);
+    expect(found.score[0]).toBeCloseTo(expected.score, 9);
+  }, 30_000);
+
+  it("never changes a gear slot the spec leaves out", () => {
+    const found = searchPick({ ...spec, gearSlots: ["lightSpell", "heavySpell", "fetish", "ring"] },
+      { ...empty("oracle"), relic: "biting-tongue" });
+    expect(found.pick.relic).toBe("biting-tongue");
+  }, 30_000);
+
+  it("moves on a tie value when the first values are equal", () => {
+    const main = (r: BuildResult) => r.main?.sustainedDps ?? 0;
+    expect(searchPick({ ...spec, scoreOf: (r) => [0, main(r)] }, empty("oracle")).pick)
+      .toEqual(searchPick({ ...spec, scoreOf: (r) => [main(r)] }, empty("oracle")).pick);
+  }, 30_000);
+
+  it("also improves from start, keeping what the pools cannot reach", () => {
+    const pools = { ...spec.pools, lightSpells: [] };
+    const found = searchPick({ ...spec, pools }, empty("oracle"), { ...empty("oracle"), lightSpell: "lightning-bolt" });
+    expect(found.pick.lightSpell).toBe("lightning-bolt");
   }, 30_000);
 });
