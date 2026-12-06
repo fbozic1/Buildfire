@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { gameData } from "../../../data";
-import type { Arcanum } from "../../../data/schema";
 import { slotItem } from "../candidates";
+import { arcanumTiers } from "../labels";
 import { usePlanner } from "../PlannerContext";
 import styles from "../Planner.module.css";
 import { Slot } from "../Slot";
@@ -10,11 +10,6 @@ import type { SlotRef } from "../state";
 /** The text of one tier: "15 %", a bare value for no unit, otherwise "<v> <unit>". */
 function tierText(value: number, unit: string): string {
   return unit === "" ? String(value) : `${value} ${unit}`;
-}
-
-/** The first effect line with several values: the tiers of the arcanum. */
-function tiersOf(arcanum: Arcanum | undefined) {
-  return arcanum?.effects.find((e) => e.values.length > 1) ?? null;
 }
 
 export function RunExtras() {
@@ -42,7 +37,7 @@ export function RunExtras() {
           {arcana.map((pick, i) => {
             const slot: SlotRef = { kind: "arcanum", index: i };
             const arcanum = gameData.arcana.find((a) => a.slug === pick.slug);
-            const tiers = tiersOf(arcanum);
+            const tiers = arcanum ? arcanumTiers(arcanum) : null;
             return (
               <div key={`${pick.slug}-${i}`} className={styles.slotBlock}>
                 <Slot slot={slot} label="Arcanum" item={slotItem(slot, state, gameData)} />

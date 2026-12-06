@@ -228,9 +228,9 @@ const FIELD_CASES: FieldCase[] = [
     fix: (s) => { s.scenario = { ...s.scenario, overrides: { "A-CROWD": 3 } }; },
     notes: [
       reset("Assumption A-CRIT had an invalid value and was reset to its default."),
-      reset("Assumption A-NOPE had an invalid value and was reset to its default."),
       reset("Assumption A-T-DMG had an invalid value and was reset to its default."),
       reset("Assumption A-WEAKSPOT had an invalid value and was reset to its default."),
+      reset("Assumptions: 1 unknown entry was removed."),
     ],
   },
 ];
@@ -268,14 +268,24 @@ const SHAPE_CASES: FieldCase[] = [
     notes: [reset("Scenario had an invalid value and was reset to the defaults.")],
   },
   {
+    name: "prophecies that are not an array", link: withBuild({ prophecies: "prophecy-of-fire" }),
+    fix: () => {},
+    notes: [reset("Prophecies had invalid values and were reset to empty.")],
+  },
+  {
+    name: "arcana that are not an array", link: withBuild({ arcana: { accelerant: 1 } }),
+    fix: (s) => { s.build.arcana = []; },
+    notes: [reset("Arcana had invalid values and were reset to empty.")],
+  },
+  {
     name: "Alpha modifiers that are not an array", link: withScenario({ torment: "alpha", alpha: "critOnly" }),
     fix: (s) => { s.scenario = { ...s.scenario, torment: "alpha" }; },
-    notes: [reset("Alpha modifiers had an invalid value and was reset to empty.")],
+    notes: [reset("Alpha modifiers had invalid values and were reset to empty.")],
   },
   {
     name: "assumptions that are not an object", link: withScenario({ overrides: [] }),
     fix: (s) => { s.scenario = { ...s.scenario, overrides: {} }; },
-    notes: [reset("Assumptions had an invalid value and was reset to the defaults.")],
+    notes: [reset("Assumptions had invalid values and were reset to the defaults.")],
   },
   {
     name: "an enemy that is not a slug", link: withScenario({ enemy: 5 }),
@@ -386,13 +396,29 @@ describe("decodeLink", () => {
   it.each([
     ["lowest", { main: ["hypnosis", 0], attributes: [0, 0, 0, 0, 0, 0], gnosis: 0, arcana: [["accelerant", 0]] },
       { distance: 1, overrides: { "A-WEAKSPOT": 0 } }],
-    ["highest", { main: ["hypnosis", 3], attributes: [100, 100, 100, 100, 100, 100], gnosis: 7, arcana: [["accelerant", 99]] },
+    ["highest", { main: ["hypnosis", 3], attributes: [100, 100, 100, 100, 100, 100], gnosis: 7, arcana: [["accelerant", 1]] },
       { distance: MAX_DISTANCE, overrides: { "A-WEAKSPOT": 1 } }],
   ])("keeps the %s value of each range", (_edge, build, scenario) => {
     const link = { ...withBuild(build), scenario: { ...example().scenario, ...scenario } };
     const { state, notes } = decode(link);
     expect(notes).toEqual([]);
     expect(JSON.parse(LZString.decompressFromEncodedURIComponent(encodeLink(state, CURRENT_GAME_VERSION)))).toEqual(link);
+  });
+
+  it("empties Backup when it holds the Main weapon", () => {
+    const { state, notes } = decode(withBuild({ main: ["midas", 0], backup: ["midas", 2] }));
+    expect(state.build.weapons).toEqual({ main: { slug: "midas", mysterium: 0 }, backup: null, demonic: "vulture" });
+    expect(notes).toEqual([reset("Backup: Midas is already the Main weapon, so the slot was emptied.")]);
+  });
+
+  it("resets an arcanum tier above the arcanum's tiers to the first one", () => {
+    // Accelerant has two tiers (0 and 1); Anti-Element has one.
+    const { state, notes } = decode(withBuild({ arcana: [["accelerant", 99], ["anti-element", 1]] }));
+    expect(state.build.arcana).toEqual([{ slug: "accelerant", tier: 0 }, { slug: "anti-element", tier: 0 }]);
+    expect(notes).toEqual([
+      reset("Arcana: Accelerant had an invalid tier and was reset to the first one."),
+      reset("Arcana: Anti-Element had an invalid tier and was reset to the first one."),
+    ]);
   });
 
   it("reads -0 as 0", () => {
@@ -445,6 +471,60 @@ describe("decodeLink", () => {
   });
 });
 
+describe("crafted links", () => {
+  /** The example link's payload made `length` characters long: lz-string ignores what follows its end mark. */
+  const padded = (length: number) => {
+    const payload = pack(example());
+    return payload + "A".repeat(length - payload.length);
+  };
+  /** The example link with an unknown field that pads its JSON text to `length` characters. */
+  const textOf = (length: number) => {
+    const base = JSON.stringify({ ...example(), pad: "" }).length;
+    return JSON.stringify({ ...example(), pad: "x".repeat(length - base) });
+  };
+
+  it("reads a payload of 4,096 characters and not one of 4,097", () => {
+    expect(decodeLink(padded(4096), gameData, OPTS)).toEqual({ state: exampleState(), notes: [] });
+    expect(padded(4097)).toHaveLength(4097);
+    expect(decodeLink(padded(4097), gameData, OPTS)).toEqual({ state: initialPlannerState(), notes: [UNREADABLE] });
+  });
+
+  it("does not read a short payload whose JSON text is over 65,536 characters", () => {
+    expect(textOf(65536)).toHaveLength(65536);
+    expect(decodeLink(LZString.compressToEncodedURIComponent(textOf(65536)), gameData, OPTS))
+      .toEqual({ state: exampleState(), notes: [] });
+    const payload = LZString.compressToEncodedURIComponent(textOf(65537));
+    expect(payload.length).toBeLessThan(4096);
+    expect(decodeLink(payload, gameData, OPTS)).toEqual({ state: initialPlannerState(), notes: [UNREADABLE] });
+  });
+
+  it.each(SLOT_CASES)("never quotes a string in $label that is not a slug of at most 64 characters", ({ label, link, read, empty }) => {
+    // A list drops an element that is not a pick; any other slot is reset.
+    const note = Array.isArray(empty) && empty.length === 0
+      ? reset(`${label}: 1 extra or repeated item was removed.`)
+      : reset(`${label} had an invalid value and was reset to empty.`);
+    for (const text of ["a".repeat(65), "<b>hi</b>"]) {
+      const { state, notes } = decode(link(text));
+      expect(read(state), text).toEqual(empty);
+      expect(notes, text).toEqual([note]);
+    }
+  });
+
+  it("quotes a slug of 64 characters", () => {
+    const slug = "a".repeat(64);
+    expect(decode(withBuild({ main: [slug, 0] })).notes)
+      .toEqual([missing(`Main: "${slug}" is no longer in the game data, so the slot is empty.`)]);
+  });
+
+  it("counts unknown assumptions in one note without their keys", () => {
+    const keys = ["<i>x</i>", "A-NOPE", "zzz"];
+    const { state, notes } = decode(withScenario({ overrides: { "A-WEAKSPOT": 0.5, [keys[0]!]: 1, [keys[1]!]: 0.5, [keys[2]!]: 2 } }));
+    expect(state.scenario.overrides).toEqual({ "A-WEAKSPOT": 0.5 });
+    expect(notes).toEqual([reset("Assumptions: 3 unknown entries were removed.")]);
+    for (const key of keys) expect(notes[0]?.text).not.toContain(key);
+  });
+});
+
 describe("links built for another game version", () => {
   const changes: VersionChange[] = [{ version: "0.9.6", changed: ["echo", "midas"] }];
   const opts = { version: "0.9.6", changes };
@@ -462,7 +542,10 @@ describe("links built for another game version", () => {
     expect(decodeLink(old({ main: ["midas", 0], backup: ["echo", 1] }), gameData, opts).notes)
       .toEqual([version("Built for game v0.9.5. 2 items changed since: Midas, Echo.")]);
     expect(decodeLink(old({ main: ["midas", 0], backup: ["midas", 1] }), gameData, opts).notes)
-      .toEqual([version("Built for game v0.9.5. 1 item changed since: Midas.")]);
+      .toEqual([
+        version("Built for game v0.9.5. 1 item changed since: Midas."),
+        reset("Backup: Midas is already the Main weapon, so the slot was emptied."),
+      ]);
   });
 
   it("counts only the changes after the link's version up to the current one", () => {

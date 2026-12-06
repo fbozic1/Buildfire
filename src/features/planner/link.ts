@@ -3,10 +3,10 @@ import { z } from "zod";
 import { DEFAULT_ATTRIBUTES, emptyBuild, maxDistanceM } from "../../engine";
 import type { ArcanumPick, Build, ItemPick, Scenario, TormentId, WeaponPick } from "../../engine";
 import {
-  AttributeSchema, COLLECTION_KEYS, TormentModifierKeySchema,
+  AttributeSchema, COLLECTION_KEYS, SlugSchema, TormentModifierKeySchema,
   type Attribute, type GameData, type TormentModifierKey, type VersionChange,
 } from "../../data/schema";
-import { slotLabel } from "./labels";
+import { arcanumTiers, slotLabel } from "./labels";
 import {
   ATTRIBUTE_MAX, MAX_ALPHA_MODIFIERS, initialPlannerState, type GearSlot, type PlannerState, type SlotRef,
 } from "./state";
@@ -58,13 +58,15 @@ export function encodeLink(state: PlannerState, gameVersion: string): string {
 // Decoding. The link schema: one zod schema per field.
 
 const GameVersionSchema = z.string().regex(/^\d+\.\d+\.\d+$/);
+/** A slug in a slot: the data's slug form, at most 64 characters. A note quotes no other slot string. */
+const LinkSlugSchema = SlugSchema.max(64);
 /** [slug, Mysterium] in Main, Backup and the spell and item slots; [slug, tier] in Arcana. */
-const PairSchema = z.tuple([z.string(), z.unknown()]);
+const PairSchema = z.tuple([LinkSlugSchema, z.unknown()]);
 const MysteriumSchema = z.literal([0, 1, 2, 3]);
 const GnosisSchema = z.literal([0, 1, 2, 3, 4, 5, 6, 7]);
 const AttributesSchema = z.array(z.unknown()).length(AttributeSchema.options.length);
 const AttributeValueSchema = z.number().int().min(0).max(ATTRIBUTE_MAX);
-/** No upper bound: the engine clamps a tier past the arcanum's highest. */
+/** No upper bound here: a tier past the arcanum's last one is reset with a note of its own. */
 const TierSchema = z.number().int().min(0);
 const TargetSchema = z.enum(["crowd", "boss", "enemy"]);
 const VariantSchema = z.enum(["normal", "elite", "ascended", "eliteAscended"]);
@@ -86,8 +88,12 @@ type LinkIndex = {
   /** Every slug of the game data: a slug a slot does not take but the data has belongs in another slot. */
   known: ReadonlySet<string>;
   torments: ReadonlyMap<string, TormentId>;
+  /** The number of tiers of each arcanum, as its tier select offers them. */
+  tiers: ReadonlyMap<string, number>;
   /** The adjustable assumptions, each with the schema of its values: a number in its range. */
   assumptions: ReadonlyMap<string, { id: string; value: z.ZodNumber }>;
+  /** Every id of the assumption registry: a note quotes no other key. */
+  assumptionIds: ReadonlySet<string>;
   maxBeads: number;
   maxProphecies: number;
   distance: z.ZodNullable<z.ZodNumber>;
@@ -113,8 +119,10 @@ function indexOf(data: GameData): LinkIndex {
     },
     known: new Set(COLLECTION_KEYS.flatMap((key) => data[key].map((i) => i.slug))),
     torments: new Map(data.torments.map((t) => [t.id, t.id])),
+    tiers: new Map(data.arcana.map((a) => [a.slug, arcanumTiers(a)?.values.length ?? 1])),
     assumptions: new Map(data.assumptions.flatMap((a) =>
       a.adjustable && a.range ? [[a.id, { id: a.id, value: z.number().min(a.range[0]).max(a.range[1]) }] as const] : [])),
+    assumptionIds: new Set(data.assumptions.map((a) => a.id)),
     maxBeads: Math.max(0, ...data.gnosis.map((g) => g.rosarySlots)),
     maxProphecies: Math.max(0, ...data.gnosis.map((g) => g.prophecySlots)),
     distance: z.number().min(1).max(maxDistanceM(data)).nullable(),
@@ -128,7 +136,10 @@ const isFields = (x: unknown): x is Fields => typeof x === "object" && x !== nul
 /** A field of parsed JSON: undefined when absent (JSON has no undefined), never an inherited property. */
 const fieldOf = (fields: Fields, key: string): unknown => (Object.hasOwn(fields, key) ? fields[key] : undefined);
 
-const slugOnly = (element: unknown) => (typeof element === "string" ? ([element, null] as const) : null);
+const slugOnly = (element: unknown) => {
+  const slug = LinkSlugSchema.safeParse(element);
+  return slug.success ? ([slug.data, null] as const) : null;
+};
 const pairOf = (element: unknown) => {
   const pair = PairSchema.safeParse(element);
   return pair.success ? pair.data : null;
@@ -148,8 +159,14 @@ class LinkReader {
 
   constructor(private readonly ix: LinkIndex) {}
 
-  private reset(label: string, to: string): void {
-    this.notes.push({ kind: "reset", text: `${label} had an invalid value and was reset to ${to}.` });
+  /** "<label> had an invalid value and was reset to <to>."; a plural label has invalid values and were reset. */
+  private reset(label: string, to: string, plural = false): void {
+    this.notes.push({
+      kind: "reset",
+      text: plural
+        ? `${label} had invalid values and were reset to ${to}.`
+        : `${label} had an invalid value and was reset to ${to}.`,
+    });
   }
 
   /** A present value the schema takes; otherwise the fallback, with a note. An absent value is the fallback. */
@@ -161,7 +178,10 @@ class LinkReader {
     return fallback;
   }
 
-  /** The slug if the slot takes it; otherwise null, with a note telling an item that is gone from one of another slot. */
+  /**
+   * The slug if the slot takes it; otherwise null, with a note telling an item that is gone from one of another slot.
+   * The slug has passed LinkSlugSchema, so the note may quote it.
+   */
   private item(slot: SlotRef, slug: string): string | null {
     if (this.ix.names[poolOf(slot)].has(slug)) return slug;
     const label = slotLabel(slot);
@@ -174,7 +194,8 @@ class LinkReader {
   /** Demonic, Melee, Incense and Enemy: a slug or null. */
   private slug(slot: SlotRef, raw: unknown): string | null {
     if (raw === undefined || raw === null) return null;
-    if (typeof raw === "string") return this.item(slot, raw);
+    const slug = LinkSlugSchema.safeParse(raw);
+    if (slug.success) return this.item(slot, slug.data);
     this.reset(slotLabel(slot), "empty");
     return null;
   }
@@ -192,6 +213,23 @@ class LinkReader {
     return { slug, mysterium: this.value(mysterium, MysteriumSchema, 0, `${slotLabel(slot)} Mysterium`, "0") };
   }
 
+  /** Backup cannot hold the Main weapon: such a Backup is emptied, with a note. */
+  private backup(main: ItemPick | null, backup: ItemPick | null): ItemPick | null {
+    if (main === null || backup === null || backup.slug !== main.slug) return backup;
+    const name = this.ix.names.standard.get(backup.slug) ?? backup.slug;
+    this.notes.push({ kind: "reset", text: `Backup: ${name} is already the Main weapon, so the slot was emptied.` });
+    return null;
+  }
+
+  /** An arcanum and its tier: a tier past the arcanum's last one goes back to the first, with a note. */
+  private arcanum(slug: string, raw: unknown): ArcanumPick {
+    const name = this.ix.names.arcanum.get(slug) ?? slug;
+    const tier = this.value(raw, TierSchema, 0, `${name} tier`, "the lowest tier");
+    if (tier < (this.ix.tiers.get(slug) ?? 1)) return { slug, tier };
+    this.notes.push({ kind: "reset", text: `Arcana: ${name} had an invalid tier and was reset to the first one.` });
+    return { slug, tier: 0 };
+  }
+
   /**
    * Rosary, Prophecies and Arcana. Elements that are not picks, repeats and those past `max` are dropped and counted
    * in one note; an item that is gone or belongs to another slot gets its own note.
@@ -202,7 +240,8 @@ class LinkReader {
   ): T[] {
     if (raw === undefined) return [];
     if (!Array.isArray(raw)) {
-      this.reset(slotLabel(slot), "empty");
+      // "Rosary" is one thing; "Prophecies" and "Arcana" are plural.
+      this.reset(slotLabel(slot), "empty", slot.kind !== "bead");
       return [];
     }
     const kept: T[] = [];
@@ -235,7 +274,7 @@ class LinkReader {
     if (raw === undefined) return attributes;
     const values = AttributesSchema.safeParse(raw);
     if (!values.success) {
-      this.notes.push({ kind: "reset", text: "Attributes had invalid values and were reset to 0." });
+      this.reset("Attributes", "0", true);
       return attributes;
     }
     AttributeSchema.options.forEach((name, i) => {
@@ -252,9 +291,10 @@ class LinkReader {
       return build;
     }
     const field = (key: string) => fieldOf(raw, key);
+    const main = this.pick(MAIN, field("main"));
     build.weapons = {
-      main: this.pick(MAIN, field("main")),
-      backup: this.pick(BACKUP, field("backup")),
+      main,
+      backup: this.backup(main, this.pick(BACKUP, field("backup"))),
       demonic: this.slug(DEMONIC, field("demonic")),
     };
     for (const slot of GEAR_SLOTS) build[slot] = this.pick({ kind: "gear", slot }, field(slot));
@@ -264,10 +304,7 @@ class LinkReader {
     build.attributes = this.attributes(field("attributes"));
     build.gnosis = this.value(field("gnosis"), GnosisSchema, 0, "Gnosis", "0");
     build.prophecies = this.list(PROPHECIES, field("prophecies"), this.ix.maxProphecies, slugOnly, (slug) => slug);
-    build.arcana = this.list(ARCANA, field("arcana"), Infinity, pairOf, (slug, tier): ArcanumPick => ({
-      slug,
-      tier: this.value(tier, TierSchema, 0, `${this.ix.names.arcanum.get(slug) ?? slug} tier`, "the lowest tier"),
-    }));
+    build.arcana = this.list(ARCANA, field("arcana"), Infinity, pairOf, (slug, tier) => this.arcanum(slug, tier));
     return build;
   }
 
@@ -312,7 +349,7 @@ class LinkReader {
   private alpha(raw: unknown, torment: TormentId | null): TormentModifierKey[] {
     if (raw === undefined) return [];
     if (!Array.isArray(raw)) {
-      this.reset("Alpha modifiers", "empty");
+      this.reset("Alpha modifiers", "empty", true);
       return [];
     }
     const keys: TormentModifierKey[] = [];
@@ -334,19 +371,32 @@ class LinkReader {
     return keys;
   }
 
-  /** Values of adjustable assumptions inside their ranges. Only registry ids become keys. */
+  /**
+   * Values of adjustable assumptions inside their ranges. Only registry ids become keys. A note names a registry id; a
+   * key outside the registry is never quoted, only counted in one note.
+   */
   private overrides(raw: unknown): Record<string, number> {
     const overrides: Record<string, number> = {};
     if (raw === undefined) return overrides;
     if (!isFields(raw)) {
-      this.reset("Assumptions", "the defaults");
+      this.reset("Assumptions", "the defaults", true);
       return overrides;
     }
+    let unknown = 0;
     for (const key of Object.keys(raw).sort()) {
       const assumption = this.ix.assumptions.get(key);
       const value = assumption?.value.safeParse(raw[key]);
       if (assumption && value?.success) overrides[assumption.id] = value.data;
-      else this.reset(`Assumption ${key}`, "its default");
+      else if (this.ix.assumptionIds.has(key)) this.reset(`Assumption ${key}`, "its default");
+      else unknown += 1;
+    }
+    if (unknown > 0) {
+      this.notes.push({
+        kind: "reset",
+        text: unknown === 1
+          ? "Assumptions: 1 unknown entry was removed."
+          : `Assumptions: ${unknown} unknown entries were removed.`,
+      });
     }
     return overrides;
   }
@@ -400,15 +450,20 @@ function versionNote(game: string, build: Build, ix: LinkIndex, opts: DecodeOpti
 }
 
 const UNREADABLE = "This link could not be read. The planner starts with an empty build.";
+/** The longest payload a link may have. A full build takes under 1,000 characters. */
+const MAX_PAYLOAD = 4096;
+/** The longest JSON text a payload may hold: lz-string can expand a short payload into a huge text. */
+const MAX_TEXT = 65536;
 
-/** The link object of a v1 payload, or null when the payload cannot be read. */
+/** The link object of a v1 payload, or null when the payload cannot be read or is too long. */
 function readPayload(payload: string): Fields | null {
+  if (payload.length > MAX_PAYLOAD) return null;
   try {
     // lz-string gives null or garbage for a damaged payload and can even throw, so both steps stay in the try.
+    const text: string | null = LZString.decompressFromEncodedURIComponent(payload);
+    if (text === null || text.length > MAX_TEXT) return null;
     // The reviver reads -0 as 0, so a hand-written -0 never shows as "-0".
-    const json: unknown = JSON.parse(
-      LZString.decompressFromEncodedURIComponent(payload), (_key, value: unknown) => (value === 0 ? 0 : value),
-    );
+    const json: unknown = JSON.parse(text, (_key, value: unknown) => (value === 0 ? 0 : value));
     return isFields(json) && fieldOf(json, "v") === LINK_FORMAT ? json : null;
   } catch {
     return null;

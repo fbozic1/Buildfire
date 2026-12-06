@@ -1,3 +1,4 @@
+import type { Arcanum, EffectLine } from "../../data/schema";
 import type { Variant } from "../../engine";
 import type { SlotRef } from "./state";
 
@@ -33,6 +34,14 @@ export function pickerTitle(slot: SlotRef): string {
 }
 
 export const MYSTERIUM_LABELS = ["0", "I", "II", "III"];
+
+/**
+ * The tiers of an arcanum, one per value: its first effect line with several values; null for an arcanum with one
+ * tier. The tier select offers them, and a link's tier past the last one is reset.
+ */
+export function arcanumTiers(arcanum: Arcanum): EffectLine | null {
+  return arcanum.effects.find((e) => e.values.length > 1) ?? null;
+}
 
 export const VARIANT_LABELS: Record<Variant, string> = {
   normal: "Normal", elite: "Elite", ascended: "Ascended", eliteAscended: "Elite + Ascended",

@@ -590,6 +590,30 @@ describe("share links", () => {
     expect(screen.getByRole("button", { name: "Main: Midas" })).toBeInTheDocument();
   });
 
+  it("lists the first 5 notes of a link and counts the rest", () => {
+    renderAt(editedLink(withMainState("midas"), (json) => {
+      json.build.main = ["midas", 9];
+      json.build.attributes = [-1, -1, -1, -1, -1, -1];
+      json.build.gnosis = 9;
+    }));
+    const status = screen.getByRole("status", { name: "About this link" });
+    expect(within(status).getAllByRole("listitem").map((li) => li.textContent)).toEqual([
+      "Main Mysterium had an invalid value and was reset to 0.",
+      ...["Flesh", "Blood", "Mind", "Witchery"].map((a) => `${a} had an invalid value and was reset to 0.`),
+    ]);
+    expect(within(status).getByText("And 3 more.")).toBeInTheDocument();
+  });
+
+  it("opens an arcanum tier above the arcanum's tiers at the first tier, with a note", () => {
+    renderAt(editedLink(withMainState("midas"), (json) => { json.build.arcana = [["accelerant", 99]]; }));
+    const status = screen.getByRole("status", { name: "About this link" });
+    expect(within(status).getAllByRole("listitem").map((li) => li.textContent))
+      .toEqual(["Arcana: Accelerant had an invalid tier and was reset to the first one."]);
+    const select = screen.getByRole("combobox", { name: "Accelerant tier" });
+    expect(select).toHaveValue("0");
+    expect(within(select).getByRole("option", { name: "15 %" })).toHaveProperty("selected", true);
+  });
+
   it("starts empty with a note when a link cannot be read (Review Focus 2)", () => {
     renderAt("/b/%25%25%25");
     const status = screen.getByRole("status", { name: "About this link" });
