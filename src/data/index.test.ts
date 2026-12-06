@@ -73,7 +73,7 @@ describe("assumption registry", () => {
     expect(byId.get("A-STACK")).toMatchObject({ display: "game stages; Freeze and Stun add up", status: "assumed" });
     expect(byId.get("A-STACK")?.rationale).toContain("G5");
     expect(byId.get("A-T1-SCOPE")?.rationale).toContain("TormentAbility_10 reads the player's weapon damage categories and is granted to the player.");
-    expect(byId.get("A-POWERFUL")).toMatchObject({ value: null, adjustable: false, display: "Miniboss and Boss types" });
+    expect(byId.get("A-POWERFUL")).toMatchObject({ value: null, adjustable: false, display: "Miniboss, Boss and Whispered types" });
     expect(byId.get("A-VARIANT")?.display).toBe("×2 each, ×3 together");
     expect(byId.get("A-RES")?.status).toBe("game-files");
     expect(["A-UPTIME-HIGH", "A-UPTIME-MEDIUM", "A-UPTIME-LOW", "A-UPTIME-RARE"].map(v)).toEqual([0.75, 0.5, 0.25, 0.1]);
