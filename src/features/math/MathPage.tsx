@@ -236,6 +236,18 @@ export function MathPage() {
         Main is measured by sustained DPS on the target you choose, Backup by sustained DPS on the other target (Crowd and Boss swap; a specific enemy is used for both), and Demonic by its damage per full load, the ammo per load formula above, with burst DPS shown beside it.
       </p>
 
+      <h2 className={styles.heading}>Best builds</h2>
+      <p className={styles.text}>
+        The Torments page and Better swaps look for the build with the highest score. The search is a heuristic checked against exhaustive search on smaller item sets, not a proof of the best possible build. It follows these rules:
+      </p>
+      <ul className={styles.list}>
+        <li>Attributes are exactly what the build's beads require, and the rest are 0. Your own attributes are not used.</li>
+        <li>Each build gets Mysterium III on weapons, spells, relic, fetish and ring, and the Gnosis of the Torment, so 5 rosary slots.</li>
+        <li>Every item that has a math hook is available, with no per-Gnosis availability. Arcana and Prophecies stay empty, as do melee and incense.</li>
+        <li>The score is Main sustained DPS. With "No ammo chests or drops", it is the geometric mean of that DPS and the damage per full ammo, and both numbers are shown.</li>
+        <li>Ties go to the build with fewer assumptions, then to the alphabetical name.</li>
+      </ul>
+
       <h2 className={styles.heading}>Not in math</h2>
       <ul className={styles.list}>
         <li>Direct spell damage</li>

@@ -19,6 +19,14 @@ describe("MathPage", () => {
     expect(screen.getByText(/Numbers come from the game's files, from the Witchfire Wiki/)).toBeInTheDocument();
   });
 
+  it("explains how the best builds are chosen in five points", () => {
+    renderPage();
+    const heading = screen.getByRole("heading", { level: 2, name: "Best builds" });
+    const list = heading.nextElementSibling?.tagName === "UL" ? heading.nextElementSibling : heading.nextElementSibling?.nextElementSibling;
+    expect(list?.tagName).toBe("UL");
+    expect(within(list as HTMLElement).getAllByRole("listitem")).toHaveLength(5);
+  });
+
   it("explains stages, crit, distance and the 18 m rule with numbers from the data", () => {
     renderPage();
     expect(screen.getByText(/so together they give/)).toHaveTextContent("×2.5");

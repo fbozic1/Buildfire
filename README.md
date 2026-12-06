@@ -32,3 +32,19 @@ The script prints a diff report against the existing snapshot of that version, o
 ## Planner and share links
 
 The planner is at `#/planner`. Every change updates the address to `#/b/<payload>`: the build and scenario as JSON with the game data version, compressed with lz-string. The address never reaches a server. An old or edited link still opens: invalid values return to their defaults, and a banner lists what changed.
+
+## Torments and the optimizer
+
+The Torments page (`#/torments`) lists Torments I to VIII and Alpha. For each one it shows the three best builds for a Crowd and for a Boss, and the planner's "Better swaps" suggests single changes to your own build. Both use the same optimizer in `src/features/optimizer/`, which scores builds with the damage engine.
+
+The rules, in short:
+
+- Attributes are exactly what the build's beads require, and the rest are 0. The player's own attributes are not used.
+- Each build has the Torment's Gnosis (5 rosary slots) and Mysterium III on weapons, spells, relic, fetish and ring. Every item with a math hook is available; there is no per-Gnosis availability data. Melee, incense, Arcana and Prophecies stay empty.
+- The score is Main sustained DPS. With "No ammo chests or drops" (Torment VII, or Alpha with that modifier) it is the geometric mean of that DPS and the damage per full ammo, and the cards show both. Ties go to the build with fewer assumptions, then to the alphabetical name.
+- The search is a heuristic, not a proof. It scores Mains, fills them greedily alongside a beam of the 3 best partial builds, then improves them with single, paired and tripled changes. The 3 best Mains then get the best Backup and Demonic. It was checked against exhaustive search on reduced item sets and on full-pool cases.
+- Better swaps suggests only spells, items (relic, fetish, ring) and beads, never weapons or Arcana. It shows the best swap for two different slots, with the whole rosary as one slot, and uses only beads whose requirements your attributes meet. Each row shows the change in Main DPS, and "Apply" puts the item in.
+
+The default builds (weak spot 40 %, no locks) are precomputed. `npm run data:torments` writes them to `src/data/<version>/torment-builds.json`, and `npm run build` runs it first. A freshness test (`src/features/optimizer/stored.test.ts`) fails with "Stored Torment builds are stale: run npm run data:torments" after an engine or data change until you run it again. The page computes live when the weak spot differs from 40 %, when a tip bead is locked, or for Alpha with 3 modifiers.
+
+Live search and Better swaps run in a Web Worker, with a fallback on the same thread when a Worker cannot be created or fails.
