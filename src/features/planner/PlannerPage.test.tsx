@@ -21,6 +21,13 @@ const withMain = (slug: string, mysterium: Mysterium = 0): Build => ({
   ...emptyBuild(), weapons: { ...emptyBuild().weapons, main: { slug, mysterium } },
 });
 
+/** Enters a value into a number field and leaves it: a value past the range is clamped when the field loses focus. */
+function enter(field: HTMLElement, value: string) {
+  fireEvent.focus(field);
+  fireEvent.change(field, { target: { value } });
+  fireEvent.blur(field);
+}
+
 async function pickMain(user: ReturnType<typeof userEvent.setup>, name: string) {
   await user.click(screen.getByRole("button", { name: "Main: empty" }));
   const dialog = screen.getByRole("dialog", { name: "Choose Main weapon" });
@@ -178,9 +185,9 @@ describe("rosary, attributes and run extras", () => {
     const faith = screen.getByRole("spinbutton", { name: "Faith" });
     expect(faith).toHaveAttribute("min", "0");
     expect(faith).toHaveAttribute("max", "100");
-    fireEvent.change(faith, { target: { value: "250" } });
+    enter(faith, "250");
     expect(faith).toHaveValue(100);
-    fireEvent.change(faith, { target: { value: "-5" } });
+    enter(faith, "-5");
     expect(faith).toHaveValue(0);
     fireEvent.change(faith, { target: { value: "40" } });
     fireEvent.change(faith, { target: { value: "abc" } });
@@ -190,6 +197,19 @@ describe("rosary, attributes and run extras", () => {
     fireEvent.change(faith, { target: { value: "0" } });
     await user.click(screen.getByRole("button", { name: "Lower Faith" }));
     expect(faith).toHaveValue(0);
+  });
+
+  it("takes an attribute typed key by key after deleting the old one", async () => {
+    const user = userEvent.setup();
+    renderPlanner();
+    await addBead(user, "Acute Ailment Bead");
+    const witchery = screen.getByRole("spinbutton", { name: "Witchery" });
+    fireEvent.change(witchery, { target: { value: "12" } });
+    await user.type(witchery, "{Backspace}{Backspace}30");
+    await user.tab();
+    expect(witchery).toHaveValue(30);
+    expect(screen.queryByText("needs Witchery 30")).not.toBeInTheDocument();
+    expect(screen.getByText("Meets all bead requirements")).toBeInTheDocument();
   });
 
   it("names the unmet bead requirement until it is met", async () => {
@@ -324,11 +344,11 @@ describe("results column", () => {
     const field = within(results()).getByRole("spinbutton", { name: "Distance in metres" });
     expect(field).toHaveAttribute("min", "1");
     expect(field).toHaveAttribute("max", "100");
-    fireEvent.change(field, { target: { value: "500" } });
+    enter(field, "500");
     expect(field).toHaveValue(100);
     fireEvent.change(field, { target: { value: "abc" } });
     expect(field).toHaveValue(100);
-    fireEvent.change(field, { target: { value: "0" } });
+    enter(field, "0");
     expect(field).toHaveValue(1);
   });
 
@@ -343,7 +363,7 @@ describe("results column", () => {
       .main!.sustainedDps;
     expect(field).toHaveValue(60);
     expect(within(results()).getAllByText(formatDps(dps)).length).toBeGreaterThan(0);
-    fireEvent.change(field, { target: { value: "150" } });
+    enter(field, "150");
     expect(field).toHaveValue(100);
     fireEvent.change(field, { target: { value: "abc" } });
     expect(field).toHaveValue(100);
@@ -513,13 +533,27 @@ describe("torment and assumptions", () => {
     expect(field).toHaveValue(40);
   });
 
+  it("steps the Torment multipliers by 0.05 and the other whole ranges by 1", async () => {
+    const user = userEvent.setup();
+    renderPlanner();
+    await pickMain(user, "Midas");
+    // From Mysterium II Midas burns, so Torment VII's Burn power multiplier counts too.
+    await user.selectOptions(screen.getByRole("combobox", { name: "Main Mysterium" }), "II");
+    await user.selectOptions(tormentSelect(), "Torment VII");
+    const list = await openAssumptions(user);
+    expect(within(list).getByRole("spinbutton", { name: "Torment health" })).toHaveAttribute("step", "0.05");
+    expect(within(list).getByRole("spinbutton", { name: "\"Greatly increased\" status power" }))
+      .toHaveAttribute("step", "0.05");
+    expect(within(list).getByRole("spinbutton", { name: "Crowd size" })).toHaveAttribute("step", "1");
+  });
+
   it("clamps a percentage to 100 and ignores text", async () => {
     const user = userEvent.setup();
     renderPlanner();
     await pickMain(user, "Midas");
     const list = await openAssumptions(user);
     const field = within(list).getByRole("spinbutton", { name: "Weak spot hits" });
-    fireEvent.change(field, { target: { value: "250" } });
+    enter(field, "250");
     expect(field).toHaveValue(100);
     fireEvent.change(field, { target: { value: "abc" } });
     expect(field).toHaveValue(100);
@@ -745,8 +779,8 @@ describe("share links", () => {
     await pickMain(user, "Midas");
     const distance = within(results()).getByRole("spinbutton", { name: "Distance in metres" });
     const weakSpot = within(results()).getByRole("spinbutton", { name: "Weak spot hits (%)" });
-    fireEvent.change(distance, { target: { value: "500" } });
-    fireEvent.change(weakSpot, { target: { value: "150" } });
+    enter(distance, "500");
+    enter(weakSpot, "150");
     expect(distance).toHaveValue(maxDistanceM(gameData));
     expect(weakSpot).toHaveValue(100);
     const state = withMainState("midas");

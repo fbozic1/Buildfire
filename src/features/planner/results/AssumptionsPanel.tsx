@@ -10,6 +10,15 @@ const STATUS_LABELS: Record<Assumption["status"], string> = {
   assumed: "assumed", "game-files": "game files", wiki: "wiki", measured: "measured",
 };
 
+/** The Torment multipliers: their spinner steps by 0.05, so it reaches values such as 1.5. */
+const MULTIPLIERS = new Set(["A-T-HEALTH", "A-T-POWER"]);
+
+/** The spinner's step: 0.05 for a multiplier, 1 for a percentage or a range of whole numbers, otherwise 0.1. */
+function stepOf(id: string, range: readonly [number, number], isPercent: boolean): number {
+  if (MULTIPLIERS.has(id)) return 0.05;
+  return isPercent || (Number.isInteger(range[0]) && Number.isInteger(range[1])) ? 1 : 0.1;
+}
+
 function AssumptionRow({ assumption }: { assumption: Assumption }) {
   const { state, dispatch } = usePlanner();
   const { id, title, explanation, display, adjustable, range } = assumption;
@@ -35,7 +44,7 @@ function AssumptionRow({ assumption }: { assumption: Assumption }) {
             placeholder={display}
             min={isPercent ? 0 : range[0]}
             max={isPercent ? 100 : range[1]}
-            step={isPercent || Number.isInteger(range[0]) && Number.isInteger(range[1]) ? 1 : 0.1}
+            step={stepOf(id, range, isPercent)}
             onCommit={set}
           />
           {isPercent && <span aria-hidden="true">%</span>}

@@ -1,3 +1,4 @@
+import { useState } from "react";
 import styles from "./Planner.module.css";
 
 type NumberFieldProps = {
@@ -12,11 +13,22 @@ type NumberFieldProps = {
   onCommit: (value: number) => void;
 };
 
+/** The number a field's text holds; null for empty or non-numeric text. */
+function numberOf(text: string): number | null {
+  if (text.trim() === "") return null;
+  const n = Number(text);
+  return Number.isFinite(n) ? n : null;
+}
+
 /**
- * A controlled number input. Empty or non-finite text is ignored; any other value is clamped to [min, max] and
- * committed. The field always shows the state's value, so a rejected edit snaps back.
+ * A number input over a value of the state (ruling F-d). While it has focus it shows the text being typed, a draft,
+ * and commits only a number inside [min, max]. When it loses focus, a number outside the range is clamped and
+ * committed; empty or non-numeric text changes nothing. Without focus it shows the state's value.
  */
 export function NumberField({ label, value, placeholder, min, max, step = 1, onCommit }: NumberFieldProps) {
+  // The text typed since the field took focus; null while it does not have focus.
+  const [draft, setDraft] = useState<string | null>(null);
+  const shown = value === null ? "" : String(value);
   return (
     <input
       type="number"
@@ -25,14 +37,19 @@ export function NumberField({ label, value, placeholder, min, max, step = 1, onC
       min={min}
       max={max}
       step={step}
-      value={value ?? ""}
+      value={draft ?? shown}
       placeholder={placeholder}
+      onFocus={() => setDraft(shown)}
       onChange={(e) => {
         const text = e.target.value;
-        if (text.trim() === "") return;
-        const n = Number(text);
-        if (!Number.isFinite(n)) return;
-        onCommit(Math.min(max, Math.max(min, n)));
+        if (draft !== null) setDraft(text);
+        const n = numberOf(text);
+        if (n !== null && n >= min && n <= max) onCommit(n);
+      }}
+      onBlur={() => {
+        const n = draft === null ? null : numberOf(draft);
+        if (n !== null && (n < min || n > max)) onCommit(Math.min(max, Math.max(min, n)));
+        setDraft(null);
       }}
     />
   );
