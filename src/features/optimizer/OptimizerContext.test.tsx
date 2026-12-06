@@ -1,6 +1,6 @@
 import { act, render, screen, waitFor } from "@testing-library/react";
 import { StrictMode } from "react";
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { gameData } from "../../data";
 import type { GameData } from "../../data/schema";
 import { initialPlannerState, withPick, type PlannerState } from "../planner/state";
@@ -50,6 +50,13 @@ beforeEach(() => {
   seen = [];
   made.length = 0;
 });
+afterEach(() => {
+  vi.restoreAllMocks();
+});
+
+/** Keeps an expected console.error out of the test output; the test asserts its calls. */
+const silenceErrors = () => vi.spyOn(console, "error").mockImplementation(() => {});
+const LOGGED = "Optimizer request failed:";
 
 function Probe({ request }: { request: OptimizerRequest | null }) {
   const value = useOptimizerResult(request);
@@ -134,21 +141,25 @@ describe("useOptimizerResult", () => {
     expect(latest()).toEqual({ status: "done", result: answerTo(second) });
   });
 
-  it("never lets a late failure of an older request change what the newer one shows", async () => {
+  it("never lets a late failure of an older request change what the newer one shows, but logs it", async () => {
+    const errors = silenceErrors();
     const { client, call } = manualClient();
     const [first, second, third] = [swapsFor("midas"), swapsFor("fatum"), swapsFor("tribunal")];
     const view = render(<OptimizerProvider client={client}><Probe request={first} /></OptimizerProvider>);
     view.rerender(<OptimizerProvider client={client}><Probe request={second} /></OptimizerProvider>);
     view.rerender(<OptimizerProvider client={client}><Probe request={third} /></OptimizerProvider>);
     // Before the newest is answered…
-    await act(async () => { call(0).reject(new Error("worker crashed")); });
+    const early = new Error("worker crashed");
+    await act(async () => { call(0).reject(early); });
     expect(latest()).toEqual({ status: "computing", result: null });
 
     await act(async () => { call(2).resolve(answerTo(third)); });
     expect(latest()).toEqual({ status: "done", result: answerTo(third) });
     // …and after.
-    await act(async () => { call(1).reject(new Error("worker crashed")); });
+    const late = new Error("worker crashed again");
+    await act(async () => { call(1).reject(late); });
     expect(latest()).toEqual({ status: "done", result: answerTo(third) });
+    expect(errors.mock.calls).toEqual([[LOGGED, early], [LOGGED, late]]);
   });
 
   it("keeps the last done result while the next request computes", async () => {
@@ -173,11 +184,28 @@ describe("useOptimizerResult", () => {
     expect(latest()).toEqual({ status: "computing", result: null });
   });
 
-  it("gives error, without throwing, when the client rejects", async () => {
-    const client: OptimizerClient = { request: () => Promise.reject(new Error("worker crashed")), dispose: () => {} };
+  it("gives error, without throwing, when the client rejects, and logs the reason", async () => {
+    const errors = silenceErrors();
+    const crash = new Error("worker crashed");
+    const client: OptimizerClient = { request: () => Promise.reject(crash), dispose: () => {} };
     render(<OptimizerProvider client={client}><Probe request={swapsFor("midas")} /></OptimizerProvider>);
     await waitFor(() => expect(screen.getByRole("status")).toHaveTextContent("error"));
     expect(latest()).toEqual({ status: "error", result: null });
+    expect(errors.mock.calls).toEqual([[LOGGED, crash]]);
+  });
+
+  it("logs the real error, stack and all, when an inline run throws", async () => {
+    const errors = silenceErrors();
+    const client = createInlineClient(gameData);
+    // A request the handler cannot answer: betterSwaps reads the state's build.
+    const broken = { kind: "swaps", state: null } as unknown as OptimizerRequest;
+    render(<OptimizerProvider client={client}><Probe request={broken} /></OptimizerProvider>);
+    await waitFor(() => expect(screen.getByRole("status")).toHaveTextContent("error"));
+    expect(latest()).toEqual({ status: "error", result: null });
+    expect(errors).toHaveBeenCalledTimes(1);
+    expect(errors).toHaveBeenCalledWith(LOGGED, expect.any(TypeError));
+    expect((errors.mock.calls[0]?.[1] as Error).stack).toContain("betterSwaps");
+    client.dispose();
   });
 
   it("asks once for equal requests made anew at each render", () => {

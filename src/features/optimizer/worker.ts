@@ -25,7 +25,9 @@ scope.addEventListener("message", (event) => {
     if (data === null) throw new Error("The optimizer worker has no game data.");
     scope.postMessage({ id, result: handleRequest(request, data) });
   } catch (error) {
-    // Also a result that cannot be posted back: the page still gets an answer for this id.
+    // Logged here, where DevTools shows the real stack; the page gets the message. This also covers a result that
+    // cannot be posted back, so the page still gets an answer for this id.
+    console.error("Optimizer request failed in the worker:", error);
     scope.postMessage({ id, error: error instanceof Error ? error.message : String(error) });
   }
 });

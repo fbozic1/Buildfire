@@ -11,9 +11,6 @@ export type WorkerLike = {
   terminate(): void;
 };
 
-/** The rejection for a worker error event that carries no message of its own (ruling R-P5). */
-const WORKER_FAILED = "The optimizer worker failed.";
-
 /** Runs requests on the page, each on a setTimeout(0) so the page can show "Computing…" first. */
 function inlineRunner(data: GameData) {
   const timers = new Set<ReturnType<typeof setTimeout>>();
@@ -42,12 +39,14 @@ export function createInlineClient(data: GameData): OptimizerClient {
   return createQueuedClient(runner.execute, runner.cancel);
 }
 
-type Pending = { resolve: (result: OptimizerResult) => void; reject: (error: unknown) => void };
+type Pending = { request: OptimizerRequest; resolve: (result: OptimizerResult) => void; reject: (error: unknown) => void };
 
 /**
  * Runs requests in the worker `makeWorker` gives. The worker is made at the first request and gets the data once, in
- * an init message before the first run. If it cannot be made, or it fires an error event, every request it still owes
- * is rejected with that error's message and from then on everything runs inline (ruling R-P5).
+ * an init message before the first run. A run the worker answers with an error (the handler threw) rejects with that
+ * message. If the worker cannot be made, or it fires an error event (almost always a load failure: a 404, CSP or
+ * file://), the reason is logged and everything runs inline from then on, the requests the worker still owed
+ * included (ruling R-P5, revised).
  */
 export function createWorkerClient(data: GameData, makeWorker: () => WorkerLike): OptimizerClient {
   const inline = inlineRunner(data);
@@ -73,9 +72,11 @@ export function createWorkerClient(data: GameData, makeWorker: () => WorkerLike)
     failed = true;
     worker?.terminate();
     worker = null;
+    console.error("Optimizer worker failed, so the optimizer now runs on the page:", message || "(no message)");
+    // Each rerun settles the job the queue is already running, so the lanes, and latest-wins, carry on unchanged.
     const owed = [...pending.values()];
     pending.clear();
-    for (const p of owed) p.reject(new Error(message || WORKER_FAILED));
+    for (const p of owed) inline.execute(p.request).then(p.resolve, p.reject);
   }
 
   /** The worker, made at the first call and sent the data; null when everything runs inline. */
@@ -88,8 +89,9 @@ export function createWorkerClient(data: GameData, makeWorker: () => WorkerLike)
       made.addEventListener("error", (event) => onError(event.message));
       made.postMessage({ type: "init", data } satisfies WorkerMessage);
       worker = made;
-    } catch {
+    } catch (error) {
       // No Worker after all (blocked, or the data could not be sent): run inline.
+      console.error("Optimizer worker could not be made, so the optimizer runs on the page:", error);
       made?.terminate();
       failed = true;
     }
@@ -101,7 +103,7 @@ export function createWorkerClient(data: GameData, makeWorker: () => WorkerLike)
     if (target === null) return inline.execute(request);
     return new Promise((resolve, reject) => {
       const id = ++lastId;
-      pending.set(id, { resolve, reject });
+      pending.set(id, { request, resolve, reject });
       try {
         target.postMessage({ type: "run", id, request } satisfies WorkerMessage);
       } catch (error) {

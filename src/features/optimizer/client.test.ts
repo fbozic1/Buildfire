@@ -54,9 +54,13 @@ function fakeWorker() {
   };
 }
 
+/** Keeps an expected console.error out of the test output; the test asserts its calls. */
+const silenceErrors = () => vi.spyOn(console, "error").mockImplementation(() => {});
+
 afterEach(() => {
   vi.unstubAllGlobals();
   vi.useRealTimers();
+  vi.restoreAllMocks();
 });
 
 describe("createWorkerClient", () => {
@@ -148,57 +152,73 @@ describe("createWorkerClient", () => {
     expect(fake.worker.terminate).toHaveBeenCalledTimes(1);
   });
 
-  it("on a worker error rejects every pending request with its message and runs later requests inline", async () => {
+  it("on a worker error logs its message, terminates it and runs every request it owed, and every later one, inline", async () => {
+    const errors = silenceErrors();
     const fake = fakeWorker();
     const make = vi.fn(() => fake.worker);
     const client = createWorkerClient(gameData, make);
-    const torment = track(client.request(tormentFor("iv")));
-    const swaps = track(client.request(swapsFor("midas")));
+    const torment = tormentFor("iv");
+    const swaps = swapsFor("midas");
+    const owedTorment = client.request(torment);
+    const owedSwaps = client.request(swaps);
     fake.fail({ message: "Uncaught SyntaxError: Unexpected token '<'" });
-    await flush();
-    expect(torment.error).toEqual(new Error("Uncaught SyntaxError: Unexpected token '<'"));
-    expect(swaps.error).toEqual(new Error("Uncaught SyntaxError: Unexpected token '<'"));
+    expect(errors.mock.calls).toEqual([
+      ["Optimizer worker failed, so the optimizer now runs on the page:", "Uncaught SyntaxError: Unexpected token '<'"],
+    ]);
     expect(fake.worker.terminate).toHaveBeenCalledTimes(1);
+    await expect(owedSwaps).resolves.toEqual(handleRequest(swaps, gameData));
+    await expect(owedTorment).resolves.toEqual(handleRequest(torment, gameData));
 
     const postedBefore = fake.posted.length;
     const later = swapsFor("fatum");
     await expect(client.request(later)).resolves.toEqual(handleRequest(later, gameData));
     expect(fake.posted).toHaveLength(postedBefore);
     expect(make).toHaveBeenCalledTimes(1);
+    expect(errors).toHaveBeenCalledTimes(1);
     client.dispose();
-  });
+  }, 30_000);
 
-  it("runs a request that was waiting when the worker failed inline", async () => {
+  it("keeps latest-wins across the switch: the owed request reruns inline and the newest waiting one runs next", async () => {
+    const errors = silenceErrors();
     const fake = fakeWorker();
     const client = createWorkerClient(gameData, () => fake.worker);
-    const running = track(client.request(swapsFor("midas")));
-    const waitingRequest = swapsFor("fatum");
-    const waiting = client.request(waitingRequest);
+    const [first, second, third] = [swapsFor("midas"), swapsFor("fatum"), swapsFor("tribunal")];
+    const owed = track(client.request(first));
+    const replaced = track(client.request(second));
     fake.fail({ message: "Worker crashed" });
-    await expect(waiting).resolves.toEqual(handleRequest(waitingRequest, gameData));
-    expect(running.error).toEqual(new Error("Worker crashed"));
+    // While the first reruns on the page, a newer request takes the waiting one's place.
+    const newest = client.request(third);
+    await expect(newest).resolves.toEqual(handleRequest(third, gameData));
+    expect(owed).toEqual({ done: true, value: handleRequest(first, gameData) });
+    expect(replaced).toEqual({ done: true, value: null });
     expect(fake.posted.filter((m) => typeOf(m) === "run")).toHaveLength(1);
+    expect(errors).toHaveBeenCalledTimes(1);
     client.dispose();
   });
 
-  it("rejects with a plain text when the error event has no message", async () => {
+  it("logs a plain text when the error event has no message, and still answers inline", async () => {
+    const errors = silenceErrors();
     const fake = fakeWorker();
     const client = createWorkerClient(gameData, () => fake.worker);
-    const failing = track(client.request(swapsFor("midas")));
+    const request = swapsFor("midas");
+    const owed = client.request(request);
     fake.fail({});
-    await flush();
-    expect(failing.error).toEqual(new Error("The optimizer worker failed."));
+    expect(errors.mock.calls).toEqual([["Optimizer worker failed, so the optimizer now runs on the page:", "(no message)"]]);
+    await expect(owed).resolves.toEqual(handleRequest(request, gameData));
     client.dispose();
   });
 
-  it("runs inline when the worker cannot be made", async () => {
-    const make = vi.fn((): WorkerLike => { throw new Error("Workers are blocked"); });
+  it("runs inline when the worker cannot be made, and logs why", async () => {
+    const errors = silenceErrors();
+    const blocked = new Error("Workers are blocked");
+    const make = vi.fn((): WorkerLike => { throw blocked; });
     const client = createWorkerClient(gameData, make);
     const first = swapsFor("midas");
     const second = swapsFor("fatum");
     await expect(client.request(first)).resolves.toEqual(handleRequest(first, gameData));
     await expect(client.request(second)).resolves.toEqual(handleRequest(second, gameData));
     expect(make).toHaveBeenCalledTimes(1);
+    expect(errors.mock.calls).toEqual([["Optimizer worker could not be made, so the optimizer runs on the page:", blocked]]);
     client.dispose();
   });
 });
@@ -237,7 +257,8 @@ describe("createDefaultClient", () => {
     client.dispose();
   });
 
-  it("runs inline when the Worker constructor throws", async () => {
+  it("runs inline when the Worker constructor throws, and logs why", async () => {
+    const errors = silenceErrors();
     let attempts = 0;
     vi.stubGlobal("Worker", class {
       constructor() {
@@ -249,45 +270,14 @@ describe("createDefaultClient", () => {
     const request = swapsFor("midas");
     await expect(client.request(request)).resolves.toEqual(handleRequest(request, gameData));
     expect(attempts).toBe(1);
+    expect(errors.mock.calls).toEqual([
+      ["Optimizer worker could not be made, so the optimizer runs on the page:", new Error("Workers are blocked")],
+    ]);
     client.dispose();
   });
 
   it("starts worker.ts as a module worker and gets handleRequest's result through it", async () => {
-    // worker.ts runs against a stand-in for its global scope. Every message crosses as a structured clone, as between
-    // a page and a worker, so the data, the request and the result must all survive the copy.
-    let toWorker: ((event: { data: unknown }) => void) | undefined;
-    let toPage: (data: unknown) => void = () => {};
-    vi.stubGlobal("self", {
-      addEventListener: (type: string, listener: (event: { data: unknown }) => void) => {
-        if (type === "message") toWorker = listener;
-      },
-      postMessage: (message: unknown) => {
-        const copy = structuredClone(message);
-        setTimeout(() => toPage(copy), 0);
-      },
-    });
-    await import("./worker");
-    expect(toWorker).toBeDefined();
-    // worker.ts keeps its stand-in scope; the page's own self comes back, which new URL(…, import.meta.url) needs here.
-    vi.unstubAllGlobals();
-
-    const made: { url: string; options: unknown }[] = [];
-    vi.stubGlobal("Worker", class implements WorkerLike {
-      private readonly listeners: Listener[] = [];
-      constructor(url: URL | string, options?: unknown) {
-        made.push({ url: String(url), options });
-        toPage = (data) => { for (const listener of this.listeners) listener({ data }); };
-      }
-      postMessage(message: unknown) {
-        const copy = structuredClone(message);
-        setTimeout(() => toWorker?.({ data: copy }), 0);
-      }
-      addEventListener(type: "message" | "error", listener: Listener) {
-        if (type === "message") this.listeners.push(listener);
-      }
-      terminate() {}
-    });
-
+    const { made } = await loopbackWorker();
     const client = createDefaultClient(gameData);
     const first = swapsFor("midas");
     const second = swapsFor("fatum");
@@ -296,4 +286,68 @@ describe("createDefaultClient", () => {
     expect(made).toEqual([{ url: expect.stringMatching(/worker\.ts/), options: { type: "module" } }]);
     client.dispose();
   });
+
+  it("rejects with the message of an error worker.ts caught, and worker.ts logs the error itself", async () => {
+    const errors = silenceErrors();
+    await loopbackWorker();
+    // A request the handler cannot answer: betterSwaps reads the state's build.
+    const broken = { kind: "swaps", state: null } as unknown as OptimizerRequest;
+    let thrown: unknown;
+    try {
+      handleRequest(broken, gameData);
+    } catch (error) {
+      thrown = error;
+    }
+    expect(thrown).toBeInstanceOf(TypeError);
+    const { message } = thrown as Error;
+
+    const client = createDefaultClient(gameData);
+    await expect(client.request(broken)).rejects.toEqual(new Error(message));
+    expect(errors).toHaveBeenCalledTimes(1);
+    expect(errors).toHaveBeenCalledWith("Optimizer request failed in the worker:", expect.any(TypeError));
+    expect((errors.mock.calls[0]?.[1] as Error).message).toBe(message);
+    client.dispose();
+  });
 });
+
+/**
+ * Loads worker.ts afresh against a stand-in for its global scope, and stubs Worker with a class that talks to it. Every
+ * message crosses as a structured clone, as between a page and a worker, so the data, the requests and the results
+ * must all survive the copy. Returns the Workers made, with their URL and options.
+ */
+async function loopbackWorker() {
+  let toWorker: ((event: { data: unknown }) => void) | undefined;
+  let toPage: (data: unknown) => void = () => {};
+  vi.stubGlobal("self", {
+    addEventListener: (type: string, listener: (event: { data: unknown }) => void) => {
+      if (type === "message") toWorker = listener;
+    },
+    postMessage: (message: unknown) => {
+      const copy = structuredClone(message);
+      setTimeout(() => toPage(copy), 0);
+    },
+  });
+  vi.resetModules();
+  await import("./worker");
+  // worker.ts keeps its stand-in scope; the page's own self comes back, which new URL(…, import.meta.url) needs here.
+  vi.unstubAllGlobals();
+  expect(toWorker).toBeDefined();
+
+  const made: { url: string; options: unknown }[] = [];
+  vi.stubGlobal("Worker", class implements WorkerLike {
+    private readonly listeners: Listener[] = [];
+    constructor(url: URL | string, options?: unknown) {
+      made.push({ url: String(url), options });
+      toPage = (data) => { for (const listener of this.listeners) listener({ data }); };
+    }
+    postMessage(message: unknown) {
+      const copy = structuredClone(message);
+      setTimeout(() => toWorker?.({ data: copy }), 0);
+    }
+    addEventListener(type: "message" | "error", listener: Listener) {
+      if (type === "message") this.listeners.push(listener);
+    }
+    terminate() {}
+  });
+  return { made };
+}

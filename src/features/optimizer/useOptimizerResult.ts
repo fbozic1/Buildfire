@@ -39,7 +39,9 @@ export function useOptimizerResult(request: OptimizerRequest | null): OptimizerS
         if (!current || result === null) return;
         setAnswers({ outcome: { key, status: "done", result }, lastDone: result });
       },
-      () => {
+      (error: unknown) => {
+        // Logged even for an older request, so every failure can be diagnosed; only the current one is shown.
+        console.error("Optimizer request failed:", error);
         if (!current) return;
         setAnswers((previous) => ({ ...previous, outcome: { key, status: "error", result: null } }));
       },
