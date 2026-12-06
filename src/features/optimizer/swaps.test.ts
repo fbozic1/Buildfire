@@ -181,7 +181,7 @@ describe("betterSwaps, one swap per slot group (owner decision O-2)", () => {
 
   it("gives one rosary row when the best swaps overall are two rosary positions", () => {
     // Without gear picks every gear slot is empty; find a state where the top two overall swaps are both beads.
-    const s = withGnosis(stateWith([MAIN, "midas"], [bead(0), "health-bead-i"]), 5);
+    const s = withGnosis(stateWith([MAIN, "midas"], [bead(0), "bead-of-cain"]), 5);
     const all = betterSwaps(s, gameData, 1000);
     expect(all.filter((w) => w.slot.kind === "bead").length).toBeLessThanOrEqual(1);
     const rows = bestPerGroup(s, [0, 1]);
