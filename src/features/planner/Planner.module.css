@@ -549,3 +549,40 @@
   gap: 8px;
   margin-top: 6px;
 }
+
+.swapList {
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.swapRow {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: center;
+  gap: 12px;
+  padding: 3px 0;
+  border-bottom: 1px dotted var(--line);
+}
+
+.swapRow:last-child {
+  border-bottom: 0;
+}
+
+.button:disabled {
+  color: var(--text-muted);
+  cursor: default;
+}
+
+.button:disabled:hover {
+  border-color: var(--line-strong);
+}
+
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

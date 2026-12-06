@@ -3,6 +3,8 @@ import { Footer } from "../components/Footer";
 import { Header } from "../components/Header";
 import { LibraryPage } from "../features/library/LibraryPage";
 import { MathPage } from "../features/math/MathPage";
+import { OptimizerProvider } from "../features/optimizer/OptimizerContext";
+import type { OptimizerClient } from "../features/optimizer/queue";
 import { PlannerProvider } from "../features/planner/PlannerContext";
 import { PlannerPage } from "../features/planner/PlannerPage";
 import { Placeholder } from "./Placeholder";
@@ -28,10 +30,11 @@ function NotFound() {
   );
 }
 
-export function AppRoutes() {
+/** `optimizerClient` is for tests; without it the provider makes its own (a Web Worker where there is one). */
+export function AppRoutes({ optimizerClient }: { optimizerClient?: OptimizerClient } = {}) {
   return (
     <Routes>
-      <Route element={<PlannerProvider><Layout /></PlannerProvider>}>
+      <Route element={<OptimizerProvider client={optimizerClient}><PlannerProvider><Layout /></PlannerProvider></OptimizerProvider>}>
         <Route index element={<PlannerPage />} />
         <Route path="planner" element={<PlannerPage />} />
         <Route path="b/:payload" element={<PlannerPage />} />
