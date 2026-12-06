@@ -95,6 +95,7 @@
   - Završni pregled na Fableu dao je ocjenu „With fixes“: 0 kritičnih i 2 važna nalaza.
   - Jedan val ispravaka (`8fe245c`, `5aec9e7`) potvrđen je ponovnim pregledom.
   - Završna provjera prošla je na `5aec9e7`.
+  - Nestabilan test ispravljen je u `1e30c2f`. Nakon toga tri puna prolaza zaredom dala su 855 od 855.
   - **Otvoreno za vlasnika prije spajanja:** treba li pretraga Torment buildova nakon pretrage zadržati atribute i isprobati zamjene beadova. To je nalaz I2, opisan u „Sljedeći koraci“, točka 3.
   - Stanje i način nastavka su u „Sljedeći koraci“, točka 3. Odluke su u „Odluke donesene tijekom faze 4“.
 
@@ -303,6 +304,11 @@
             - 20 commitova, svi s autorom „Buildfire dev“ i bez Co-Authored-By;
             - nijedna datoteka nema CR i sve su valjani UTF-8;
             - kod ne koristi localStorage, sessionStorage ni cookieje.
+         5. **Nestabilan test, ispravljen prije izbora spajanja (`1e30c2f`, R-F-T):**
+            - Jedan puni prolaz testova pao je na timeoutu testa „shows the Alpha picker with its rules and no first reward“: 5,6 s uz granicu od 5 s.
+            - Uzrok: od Taska 9 treći Alpha modifikator pokreće pravu pretragu. U jsdomu nema Workera, pa se ona vrti u istoj niti, a sam taj test trajao je 950 ms.
+            - Testovi stranice Torments sad dobivaju klijent koji nikad ne odgovori. Alpha test traje 155 ms i provjerava da se pojavi „Computing the best builds…“.
+            - Ponovni pregled to je potvrdio. Tri puna prolaza zaredom dala su 855 od 855.
        - **Sljedeće: izbor vlasnika.**
          - **I2, opcija 2:** pretraga bi nakon pretrage zadržala atribute i isprobala zamjene beadova. To je nekoliko stotina izračuna po buildu, nakon čega se JSON ponovno izračuna.
            - Tako nestaju prijedlozi za Tormente I–VI i VIII.
@@ -457,6 +463,8 @@ Faza je gotova na grani. Ovo su sve odluke iz ledgera izvedbe, uključujući one
   - tvrdnja o 1.232 slučaja potječe iz Taska 2;
   - stil hrvatskog teksta u STATUS-u.
   - Cijena ako je pogrešno: igrač bi mogao primijetiti da Better swaps predlaže izbaciti bead koji je stavio radi preživljavanja. Neka kasnija faza može takve beadove izostaviti ili označiti.
+- **R-F-T:** nestabilan test ispravljen je prije izbora spajanja, jer izbor dolazi tek nakon zelenih testova. Ispravak dira samo test: testovi stranice Torments dobivaju klijent koji nikad ne odgovori, pa ne pokreću pretragu. Ovo nije drugi val ispravaka za nalaze pregleda.
+  - Cijena ako je pogrešno: nikakva za aplikaciju; u najgorem slučaju još jedna izmjena iste testne datoteke.
 - **Kodiranje:** jedan je implementer Python skriptom upisao bajt u cp1252. Od tada svaki agent uz CR provjerava i valjani UTF-8 (`iconv`).
 
 ## Odluke donesene tijekom faze 3
@@ -775,6 +783,7 @@ Stavke iz faze 4 koje nisu blokirale spajanje (završni pregled i pregledi tasko
 - **Zaključano računalo** zaustavilo je agenta za pregled Taska 9 na sat vremena. TaskStop i nastavak iz transkripta (SendMessage) sačuvali su sve što je već pregledao.
 - **Završni pregled našao je I2 jednom sondom:** pokrenuo je Better swaps na svih 48 spremljenih buildova. Svi pregledi taskova gledali su dijelove odvojeno, pa nijedan nije spojio pretragu, kartice i planer.
   - Takva sonda vrijedi kao trajni test kad vlasnik odluči o opciji 2. Test bi provjeravao „nema pozitivne zamjene uz zadržane atribute“ ili popis dopuštenih iznimaka.
+- **Kasniji task može otežati test ranijeg taska.** Task 9 je trećem Alpha modifikatoru dodao pravu pretragu, pa je test iz Taska 8 tiho počeo računati. Pod opterećenjem punog prolaza jednom je pao na timeoutu. Kad task doda posao nekoj radnji, treba pogledati i starije testove koji tu radnju izvode.
 - **Trajanje:**
   - Opus implementer za Taskove 2 i 5: 25–37 minuta.
   - Sonnet taskovi: 1,5–6 minuta.
