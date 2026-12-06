@@ -94,7 +94,10 @@
   - Vlasnik je izabrao „A, 1“.
     - A: nalaz I2 ostaje objašnjen napomenom, a opcija B se ne radi.
     - 1: `main` je fast-forwardom došao s `a13b80e` na `a171bf5`. Na `main` prolazi 855 testova, a typecheck i build su čisti. Grana `phase-4-optimizer` je obrisana.
-  - **Sljedeće:** faza 4b, builder za odabrana oružja. Dizajn je odobren (5433737), a plan je napisan. Čeka se da vlasnik pregleda plan i izabere način izvedbe (vidi „Sljedeći koraci“, točka 3).
+- **Faza 4b (builder za odabrana oružja i izbor Prophecies) je u izvedbi** od 6. 12. 2026.
+  - Izvodi se Subagent-driven, na grani `phase-4b-builder`, odvojenoj od `main` na `cbae1ea`.
+  - Pre-flight je gotov, a nijedan task još nije pokrenut. Vlasnik je zatražio compact prije početka.
+  - **Sljedeći korak:** Task 1 na Opusu, kad vlasnik kaže „nastavi“. Detalji su u „Sljedeći koraci“, točka 3 (4b).
   - Svih 10 taskova i korak 6b gotovi su i pregledani (`a13b80e..79707ab`).
   - Završni pregled na Fableu dao je ocjenu „With fixes“: 0 kritičnih i 2 važna nalaza.
   - Jedan val ispravaka (`8fe245c`, `5aec9e7`) potvrđen je ponovnim pregledom.
@@ -359,7 +362,13 @@
        9. Prophecies na Torment karticama
        10. README, `#/math` i redak u glavnom specu
      - **Prijedlog modela:** Opus za Taskove 1, 3 i 6 i njihove preglede, Sonnet za ostalo, Fable za završni pregled.
-     - **Sljedeće:** vlasnik pregleda plan i bira način izvedbe. Grana je `phase-4b-builder`, iz `main`.
+     - **Izvedba (od 6. 12. 2026.):** vlasnik je plan odobrio i izabrao Subagent-driven („Može, Subagent-driven, nastavi“).
+       - Grana `phase-4b-builder` odvojena je od `main` na `cbae1ea`, u istom checkoutu.
+       - **Ledger izvedbe, koji se nakon compacta čita prvi:** `.superpowers/sdd/2026-12-06-buildfire-phase-4b-builder/progress.md`, izvan gita. U istoj mapi su `global-constraints.md` i `plan-context.md` za agente.
+       - **Pre-flight je gotov.** Plan je provjeren prema kodu i podacima, a slugovi iz testova postoje. Dvije odluke:
+         - R-P1: Task 6 ne dira `PlannerPage.tsx`, nego `applyBuild` tamo uvodi Task 8;
+         - R-P2: Task 9 smije prilagoditi postojeće testove kartica, jer link sada nosi i Prophecies.
+       - **Sljedeće:** Task 1 (opća pretraga) na Opusu. BASE je STATUS commit na grani.
    - **5: dorada i objava.** Vlasnik je 6. 12. 2026. dogovorio i tab **„Guide“**: upute sa slikama, plus poveznicu „New here? Read the guide“ na praznom planeru. Slike se snimaju iz prave aplikacije, kad je izgled konačan.
 
 ## Nalazi iz podataka igre (0.9.6)
