@@ -74,8 +74,10 @@
   - **Registar ima 44 pretpostavke.** Svako tumačenje je pretpostavka A-…, a njezino obrazloženje navodi datoteku, polje i test u igri G1–G22.
   - **Stranice:** `#/math` objašnjava novi model, a Library prikazuje brojke iz igre, domete i weak spotove.
   - **Vodič** [../game-data-guide.md](../game-data-guide.md) opisuje izvoz mapa `Gameplay` i `Characters` i 22 testa u igri s očekivanim brojkama.
-- **Faza 3 (planer) je gotova** na grani `phase-3-planner` (6. 12. 2026.), prema [planu faze 3](plans/2026-12-05-buildfire-phase-3-planner.md). Čeka vlasnikov izbor spajanja u `main`.
-  - Grana ima 31 commit (`758d1f6..85336f9`), plus commitove STATUS-a.
+- **Faza 3 (planer) je gotova i spojena u `main`** (6. 12. 2026.), prema [planu faze 3](plans/2026-12-05-buildfire-phase-3-planner.md).
+  - Vlasnik je izabrao „1, spoji u main“. `main` je fast-forwardan s grane `phase-3-planner` na `b3da209`, a grana je obrisana.
+  - Na `main` prolazi 714 testova, a typecheck i build su čisti.
+  - Grana je imala 31 commit koda i ispravaka (`758d1f6..85336f9`) te commitove STATUS-a.
   - **Rad:**
     - 11 taskova iz plana;
     - jedan val ispravaka nakon završnog pregleda;
@@ -193,7 +195,8 @@
      - **Variant pod Bossom:** izbornik ostaje uključen, a uz Crowd piše varijanta.
      - **Tier arcana:** popravlja se prije spajanja.
      - Nove značajke za kasnije su u točki 3.
-   - **Sljedeće:** superpowers:finishing-a-development-branch. Vlasnik bira spajanje u `main`.
+   - **Spajanje (6. 12. 2026.):** vlasnik je izabrao „1, spoji u main“. `main` je fast-forwardan na `b3da209`, a na `main` prolaze testovi (714), typecheck i build. Grana `phase-3-planner` je obrisana.
+   - **Sljedeće:** plan faze 4 (optimizer i stranica Torments), kad ga vlasnik zatraži. Vidi točku 3.
    - Ledger izvedbe obrisan je nakon završnog pregleda. Sve odluke su u „Odlukama donesenim tijekom faze 3“, a odgođene stavke u „Za sljedeće faze“.
    - **Odluke vlasnika od 4. 12. 2026.** (svaki put je izabrana preporučena opcija) ugrađene su u plan:
    - **Time to kill:** kad je meta konkretni neprijatelj, njegov red TTK-a dolazi prvi, a tri referentna neprijatelja ostaju ispod za usporedbu. `BuildResult` zato treba i red za odabranog neprijatelja.
