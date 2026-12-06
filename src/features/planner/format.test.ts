@@ -16,10 +16,10 @@ describe("formatDps", () => {
 
 describe("formatDelta", () => {
   it("shows a percentage against a positive base", () => {
-    expect(formatDelta(6.2, 100)).toBe("+6.2 %");
-    expect(formatDelta(-12, 100)).toBe("−12 %");
+    expect(formatDelta(6.2, 100)).toBe("+6.2 %");
+    expect(formatDelta(-12, 100)).toBe("−12 %");
     expect(formatDelta(0.01, 100)).toBe("—");
-    expect(formatDelta(-3.14, 100)).toBe("−3.1 %");
+    expect(formatDelta(-3.14, 100)).toBe("−3.1 %");
   });
   it("shows an absolute number without a positive base", () => {
     expect(formatDelta(54.94, 0)).toBe("+54.9");
@@ -35,13 +35,13 @@ describe("formatDelta", () => {
 
 describe("other formats", () => {
   it("formats seconds", () => {
-    expect(formatSeconds(7.44)).toBe("7.4 s");
-    expect(formatSeconds(0)).toBe("0 s");
+    expect(formatSeconds(7.44)).toBe("7.4 s");
+    expect(formatSeconds(0)).toBe("0 s");
     expect(formatSeconds(null)).toBe("—");
     expect(formatSeconds(NaN)).toBe("—");
   });
   it("formats meters and shares", () => {
-    expect(formatMeters(12.34)).toBe("12.3 m");
-    expect(formatShare(0.4)).toBe("40 %");
+    expect(formatMeters(12.34)).toBe("12.3 m");
+    expect(formatShare(0.4)).toBe("40 %");
   });
 });

@@ -1,13 +1,11 @@
 import { useState, type JSX } from "react";
-import { matchPath, useLocation } from "react-router";
+import { useLocation } from "react-router";
 import { CURRENT_GAME_VERSION } from "../../data/version";
 import { encodeLink } from "./link";
 import { useOptionalPlanner } from "./PlannerContext";
+import { isPlannerPath } from "./routes";
 import styles from "./Planner.module.css";
 import type { PlannerState } from "./state";
-
-/** The routes that show the planner. */
-const PLANNER_ROUTES = ["/", "/planner", "/b/:payload"];
 
 /** The page's own address with the build's route: under the hash router, the router's location is only the hash. */
 function shareLink(state: PlannerState): string {
@@ -20,7 +18,7 @@ export function CopyLinkButton(): JSX.Element | null {
   const { pathname } = useLocation();
   // The outcome of the last copy and the state it copied: any later change to the build hides it.
   const [copy, setCopy] = useState<{ state: PlannerState; copied: boolean } | null>(null);
-  if (planner === null || !PLANNER_ROUTES.some((route) => matchPath(route, pathname) !== null)) return null;
+  if (planner === null || !isPlannerPath(pathname)) return null;
   const { state } = planner;
   const outcome = copy?.state === state ? copy.copied : null;
 

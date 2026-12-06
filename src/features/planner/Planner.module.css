@@ -398,6 +398,18 @@
 
 .weakSpot {
   display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.weakSpotValue {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.weakSpotRow {
+  display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 8px;

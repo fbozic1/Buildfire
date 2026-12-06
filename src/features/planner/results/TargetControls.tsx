@@ -77,7 +77,8 @@ export function TargetControls() {
           Enemy
         </button>
       </div>
-      {enemy && <Slot slot={ENEMY_SLOT} label={slotLabel(ENEMY_SLOT)} item={slotItem(ENEMY_SLOT, state, gameData)} />}
+      <p className={styles.note}>Main is measured on this target, Backup on the other one. A chosen enemy counts for both.</p>
+      {enemy && scenario.target === "enemy" && <Slot slot={ENEMY_SLOT} label={slotLabel(ENEMY_SLOT)} item={slotItem(ENEMY_SLOT, state, gameData)} />}
       {list && (
         <Picker
           title={pickerTitle(ENEMY_SLOT)}
@@ -131,7 +132,8 @@ export function TargetControls() {
         </label>
         <NumberField
           label="Distance in metres"
-          value={scenario.distance ?? rule}
+          value={scenario.distance}
+          placeholder={String(rule)}
           min={1}
           max={max}
           onCommit={(v) => dispatch({ type: "setDistance", distance: v })}
@@ -139,16 +141,24 @@ export function TargetControls() {
         {farTorment && <p className={styles.note}>{farTorment} measures every weapon at {formatMeters(rule)}.</p>}
       </fieldset>
 
-      <label className={styles.weakSpot}>
-        <span className="label">Weak spot</span>
-        <NumberField
-          label="Weak spot hits (%)"
-          value={Math.round(100 * weakSpot)}
-          min={0}
-          max={100}
-          onCommit={(v) => dispatch({ type: "setOverride", id: WEAK_SPOT_ID, value: v / 100 })}
-        />
-      </label>
+      <div className={styles.weakSpot}>
+        <label className={styles.weakSpotRow}>
+          <span className="label">Weak spot hits</span>
+          <span className={styles.weakSpotValue}>
+            <NumberField
+              label="Weak spot hits (%)"
+              value={Math.round(100 * weakSpot)}
+              min={0}
+              max={100}
+              onCommit={(v) => dispatch({ type: "setOverride", id: WEAK_SPOT_ID, value: v / 100 })}
+            />
+            <span aria-hidden="true">%</span>
+          </span>
+        </label>
+        <p className={styles.note}>
+          Share of your shots that hit a weak spot, such as the head. Those hits are critical hits.
+        </p>
+      </div>
     </div>
   );
 }

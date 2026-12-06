@@ -1,6 +1,7 @@
-import { Link, NavLink } from "react-router";
+import { Link, NavLink, useLocation } from "react-router";
 import { CURRENT_GAME_VERSION } from "../data/version";
 import { CopyLinkButton } from "../features/planner/CopyLinkButton";
+import { isPlannerPath } from "../features/planner/routes";
 import styles from "./Header.module.css";
 
 const NAV_ITEMS = [
@@ -10,11 +11,22 @@ const NAV_ITEMS = [
 ];
 
 export function Header() {
+  const { pathname } = useLocation();
   return (
     <header className={styles.header}>
       <Link to="/" className={styles.brand}>Buildfire</Link>
       <nav aria-label="Main" className={styles.nav}>
-        {NAV_ITEMS.map((item) => (
+        {NAV_ITEMS.map((item) => item.to === "/planner" ? (
+          // The planner also lives on "/" and on every build link, so NavLink's own match is too narrow.
+          <Link
+            key={item.to}
+            to={item.to}
+            aria-current={isPlannerPath(pathname) ? "page" : undefined}
+            className={isPlannerPath(pathname) ? `${styles.link} ${styles.active}` : styles.link}
+          >
+            {item.label}
+          </Link>
+        ) : (
           <NavLink
             key={item.to}
             to={item.to}

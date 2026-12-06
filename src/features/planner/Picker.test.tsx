@@ -39,8 +39,8 @@ describe("Picker", () => {
     const rows = screen.getAllByRole("button").filter((b) => ["Zeal", "Midas", "Ash"].includes(b.getAttribute("aria-label") ?? ""));
     expect(rows.map((r) => r.getAttribute("aria-label"))).toEqual(["Zeal", "Midas", "Ash"]);
     expect(screen.getByRole("button", { name: "Zeal" })).toHaveAccessibleDescription(/Current/);
-    expect(screen.getByRole("button", { name: "Zeal" })).toHaveAccessibleDescription(/DPS: \+6\.2 %/);
-    expect(screen.getByRole("button", { name: "Midas" })).toHaveAccessibleDescription(/DPS: −12 %/);
+    expect(screen.getByRole("button", { name: "Zeal" })).toHaveAccessibleDescription(/DPS: \+6\.2 %/);
+    expect(screen.getByRole("button", { name: "Midas" })).toHaveAccessibleDescription(/DPS: −12 %/);
     expect(screen.getByRole("button", { name: "Ash" })).toHaveAccessibleDescription(/DPS: —/);
     expect(screen.getByRole("button", { name: "Midas" })).toHaveAccessibleDescription(/Partly in math/);
     expect(screen.getByRole("button", { name: "Zeal" })).toHaveAccessibleDescription(/Hand Cannon · Medium/);
@@ -48,7 +48,7 @@ describe("Picker", () => {
 
   it("shows only the visible number, not the metric label", () => {
     setup();
-    expect(screen.getAllByText("+6.2 %").length).toBe(1);
+    expect(screen.getAllByText((_, el) => el?.textContent === "+6.2 %" && el.children.length === 0).length).toBe(1);
   });
 
   it("filters by the search text", async () => {

@@ -1,4 +1,6 @@
 const MINUS = "\u2212";
+/** Keeps a number and its unit on one line. */
+const NBSP = " ";
 const DASH = "\u2014";
 
 const signed = (n: number, text: string) => (n < 0 ? `${MINUS}${text}` : `+${text}`);
@@ -18,7 +20,7 @@ export function formatDelta(delta: number | null, base: number): string {
     const p = (delta / base) * 100;
     if (!Number.isFinite(p) || Math.abs(p) < 0.05) return DASH;
     const text = Math.abs(p) < 10 ? Math.abs(p).toFixed(1) : String(Math.round(Math.abs(p)));
-    return `${signed(p, text)} %`;
+    return `${signed(p, text)}${NBSP}%`;
   }
   if (Math.abs(delta) < 0.005) return DASH;
   return signed(delta, formatDps(Math.abs(delta)));
@@ -26,15 +28,15 @@ export function formatDelta(delta: number | null, base: number): string {
 
 export function formatSeconds(s: number | null): string {
   if (s === null || !Number.isFinite(s)) return DASH;
-  return `${Number(s.toFixed(1))} s`;
+  return `${Number(s.toFixed(1))}${NBSP}s`;
 }
 
 export function formatMeters(m: number): string {
   if (!Number.isFinite(m)) return DASH;
-  return `${Number(m.toFixed(1))} m`;
+  return `${Number(m.toFixed(1))}${NBSP}m`;
 }
 
 export function formatShare(x: number): string {
   if (!Number.isFinite(x)) return DASH;
-  return `${Math.round(x * 100)} %`;
+  return `${Math.round(x * 100)}${NBSP}%`;
 }

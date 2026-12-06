@@ -44,6 +44,15 @@ describe("AppRoutes", () => {
       unmount();
     }
   });
+  it("marks the Planner link current on the planner's routes only", () => {
+    for (const [path, current] of [["/", true], ["/planner", true], [LINK, true], ["/library/weapons", false], ["/math", false]] as const) {
+      const { unmount } = renderAt(path);
+      const link = within(screen.getByRole("navigation", { name: "Main" })).getByRole("link", { name: "Planner" });
+      if (current) expect(link, path).toHaveAttribute("aria-current", "page");
+      else expect(link, path).not.toHaveAttribute("aria-current");
+      unmount();
+    }
+  });
   it("keeps /torments a placeholder", () => {
     renderAt("/torments");
     expect(screen.getByText("Coming in a later phase.")).toBeInTheDocument();

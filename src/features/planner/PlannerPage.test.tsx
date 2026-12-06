@@ -89,7 +89,9 @@ describe("build column", () => {
     renderPlanner();
     await pickMain(user, "Midas");
     const { hip, aimed } = resultOf(withMain("midas")).main!.rangeM;
-    expect(screen.getByText(`Full damage to ${formatMeters(hip)} · aimed ${formatMeters(aimed)}`)).toBeInTheDocument();
+    const line = `Full damage to ${formatMeters(hip)} · aimed ${formatMeters(aimed)}`;
+    // getByText normalises the no-break space in the page's text, so compare the raw text.
+    expect(screen.getByText((_, el) => el?.textContent === line && el.children.length === 0)).toBeInTheDocument();
   });
 
   it("empties the slots with Start over", async () => {
@@ -691,5 +693,55 @@ describe("share links", () => {
     const state = withMainState("midas");
     state.scenario = { ...state.scenario, distance: maxDistanceM(gameData), overrides: { "A-WEAKSPOT": 1 } };
     expect(decodeLink(payloadOf(path()), gameData, OPTS)).toEqual({ state, notes: [] });
+  });
+});
+
+describe("planner explanations and units", () => {
+  const results = () => screen.getByRole("complementary", { name: "Results" });
+  const pickInto = async (user: ReturnType<typeof userEvent.setup>, opener: string, title: string, name: string) => {
+    await user.click(screen.getByRole("button", { name: opener }));
+    await user.click(within(screen.getByRole("dialog", { name: title })).getByRole("button", { name }));
+  };
+  it("explains the weak spot field and keeps its accessible name", () => {
+    renderPlanner();
+    const field = within(results()).getByRole("spinbutton", { name: "Weak spot hits (%)" });
+    expect(within(results()).getByText("Weak spot hits")).toBeInTheDocument();
+    expect(within(results()).getByText("%")).toBeInTheDocument();
+    expect(within(results()).getByText("Share of your shots that hit a weak spot, such as the head. Those hits are critical hits."))
+      .toBeInTheDocument();
+    expect(field).toHaveValue(40);
+  });
+
+  it("explains which target Main and Backup are measured on", () => {
+    renderPlanner();
+    expect(within(results()).getByText("Main is measured on this target, Backup on the other one. A chosen enemy counts for both."))
+      .toBeInTheDocument();
+  });
+
+  it("shows the enemy card only while the target is Enemy and brings it back", async () => {
+    const user = userEvent.setup();
+    renderPlanner();
+    await pickInto(user, "Enemy", "Choose enemy", "Husk");
+    expect(screen.getByRole("button", { name: "Enemy: Husk" })).toBeInTheDocument();
+    await user.click(within(results()).getByRole("button", { name: "Boss" }));
+    expect(screen.queryByRole("button", { name: "Enemy: Husk" })).not.toBeInTheDocument();
+    await user.click(within(results()).getByRole("button", { name: "Enemy" }));
+    expect(screen.getByRole("button", { name: "Enemy: Husk" })).toBeInTheDocument();
+    expect(within(results()).getByRole("button", { name: "Enemy" })).toHaveAttribute("aria-pressed", "true");
+  });
+
+  it("leaves the distance field empty with the rule distance as placeholder until a distance is set", () => {
+    renderPlanner();
+    const field = within(results()).getByRole("spinbutton", { name: "Distance in metres" });
+    expect(field).toHaveValue(null);
+    expect(field).toHaveAttribute("placeholder", String(gameData.game.torments.rangeRuleM));
+    fireEvent.change(field, { target: { value: "25" } });
+    expect(field).toHaveValue(25);
+    expect(within(results()).getByRole("radio", { name: "All weapons at" })).toBeChecked();
+  });
+
+  it("keeps a number and its unit together with a no-break space", () => {
+    expect(formatMeters(22.8)).toBe("22.8 m");
+    expect(formatMeters(22.8)).not.toContain(" ");
   });
 });
