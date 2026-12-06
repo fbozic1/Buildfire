@@ -404,6 +404,20 @@ describe("results column", () => {
     expect(field).toHaveValue(100);
   });
 
+  it("commits a fractional weak spot as a whole percent, so the field and the numbers agree", async () => {
+    const user = userEvent.setup();
+    renderPlanner();
+    await pickMain(user, "Midas");
+    const field = within(results()).getByRole("spinbutton", { name: "Weak spot hits (%)" });
+    await user.clear(field);
+    await user.type(field, "40.5");
+    await user.tab();
+    expect(field).toHaveValue(41);
+    const dps = evaluateBuild(withMain("midas"), scenario({ overrides: { "A-WEAKSPOT": 0.41 } }), gameData)
+      .main!.sustainedDps;
+    expect(within(results()).getAllByText(formatDps(dps)).length).toBeGreaterThan(0);
+  });
+
   it("shows a Demonic row and no Main without NaN or undefined", async () => {
     const user = userEvent.setup();
     const { container } = renderPlanner();

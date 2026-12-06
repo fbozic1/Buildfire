@@ -153,7 +153,7 @@ export function TargetControls() {
               value={Math.round(100 * weakSpot)}
               min={0}
               max={100}
-              onCommit={(v) => dispatch({ type: "setOverride", id: WEAK_SPOT_ID, value: v / 100 })}
+              onCommit={(v) => dispatch({ type: "setOverride", id: WEAK_SPOT_ID, value: Math.round(v) / 100 })}
             />
             <span aria-hidden="true">%</span>
           </span>

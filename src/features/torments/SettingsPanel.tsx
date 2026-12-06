@@ -39,7 +39,7 @@ export function SettingsPanel({ torment, weakSpot, target, lockedBeads, onWeakSp
             value={Math.round(100 * weakSpot)}
             min={0}
             max={100}
-            onCommit={(v) => onWeakSpot(v / 100)}
+            onCommit={(v) => onWeakSpot(Math.round(v) / 100)}
           />
           <span aria-hidden="true">%</span>
         </span>

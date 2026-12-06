@@ -89,6 +89,22 @@ describe("TormentsPage", () => {
     expect(screen.getAllByRole("checkbox").filter((x) => (x as HTMLInputElement).checked)).toHaveLength(0);
   });
 
+  it("redirects an id in another case to the lowercase path", () => {
+    renderAt("/torments/IV");
+    expect(screen.getByTestId("path")).toHaveTextContent("/torments/iv");
+    expect(screen.getByRole("heading", { level: 1, name: "Torment IV" })).toBeInTheDocument();
+    const list = within(screen.getByRole("navigation", { name: "Torments" })).getAllByRole("link");
+    const active = list.filter((l) => l.getAttribute("aria-current") === "page");
+    expect(active).toHaveLength(1);
+    expect(active[0]).toHaveTextContent("Torment IV");
+  });
+
+  it("redirects Alpha in another case too", () => {
+    renderAt("/torments/Alpha");
+    expect(screen.getByTestId("path")).toHaveTextContent("/torments/alpha");
+    expect(screen.getByRole("heading", { level: 1, name: "Torment Alpha" })).toBeInTheDocument();
+  });
+
   it("explains an unknown Torment", () => {
     renderAt("/torments/x");
     expect(screen.getByText("Unknown Torment.")).toBeInTheDocument();

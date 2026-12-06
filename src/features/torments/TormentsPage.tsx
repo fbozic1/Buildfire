@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { Link, useParams } from "react-router";
+import { Link, Navigate, useParams } from "react-router";
 import { gameData } from "../../data";
 import type { TormentModifierKey } from "../../data/schema";
 import type { TormentId } from "../../engine";
@@ -63,6 +63,8 @@ function TormentView({ id, shared, onWeakSpot, onTarget }: {
 export function TormentsPage() {
   const { id = "" } = useParams();
   const [shared, setShared] = useState<Shared>(() => ({ weakSpot: defaultWeakSpot(gameData), target: "crowd" }));
+  // A hand-typed id in another case goes to the lowercase path; an unknown id still gets its message.
+  if (id !== id.toLowerCase()) return <Navigate to={`/torments/${id.toLowerCase()}`} replace />;
   return (
     <div className={styles.page}>
       <TormentList />
