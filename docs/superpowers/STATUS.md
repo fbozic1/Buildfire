@@ -90,9 +90,13 @@
     - Kod ne koristi localStorage, sessionStorage ni cookieje.
     - Screenshotovi su pregledani: 1400 px, 800 px, traka linka, `#/math` i laptop 1366×768.
   - **Odluke izvođenja** su u odjeljku „Odluke donesene tijekom faze 3“.
-- **Faza 4 (optimizer i Torments) je u izvedbi** od 6. 12. 2026., na grani `phase-4-optimizer`, prema [planu faze 4](plans/2026-12-06-buildfire-phase-4-optimizer.md).
-  - Svih 10 taskova i korak 6b su gotovi i pregledani (`a13b80e..79707ab`). Ostaju završni pregled cijele grane na Fableu i završna provjera; pregled se pokreće kad vlasnik potvrdi.
-  - Stanje, sljedeći koraci i način nastavka su u „Sljedeći koraci“, točka 3. Odluke su u „Odluke donesene tijekom faze 4“.
+- **Faza 4 (optimizer i Torments) je GOTOVA na grani `phase-4-optimizer` (6. 12. 2026.) i čeka vlasnikov izbor spajanja.** Izvedena je prema [planu faze 4](plans/2026-12-06-buildfire-phase-4-optimizer.md).
+  - Svih 10 taskova i korak 6b gotovi su i pregledani (`a13b80e..79707ab`).
+  - Završni pregled na Fableu dao je ocjenu „With fixes“: 0 kritičnih i 2 važna nalaza.
+  - Jedan val ispravaka (`8fe245c`, `5aec9e7`) potvrđen je ponovnim pregledom.
+  - Završna provjera prošla je na `5aec9e7`.
+  - **Otvoreno za vlasnika prije spajanja:** treba li pretraga Torment buildova nakon pretrage zadržati atribute i isprobati zamjene beadova. To je nalaz I2, opisan u „Sljedeći koraci“, točka 3.
+  - Stanje i način nastavka su u „Sljedeći koraci“, točka 3. Odluke su u „Odluke donesene tijekom faze 4“.
 
 ## Sljedeći koraci
 
@@ -235,9 +239,9 @@
        - Mysterium III vrijedi i za spellove te relic, fetish i ring.
        - Ocjena je Main DPS. Uz `noAmmoDrops` (VII ili Alpha) ocjena je `√(DPS · šteta po punjenju)`.
        - Kartica ne sprema brojke, nego ih računa iz `evaluateBuild`.
-       - Better swaps gledaju samo Main oružje, spellove, predmete i rosary, a ne Arcana, Backup ni Demonic.
+       - Better swaps gledaju samo Main oružje, spellove, predmete i rosary, a ne Arcana, Backup ni Demonic. Odluka vlasnika O-1 kasnije je izbacila i Main.
        - Izdvajanje podataka u zaseban chunk ide u fazu 5 (brzina).
-     - **Izvedba (od 6. 12. 2026., u tijeku):**
+     - **Izvedba (6. 12. 2026., gotova na grani):**
        - Nakon compacta vlasnik je rekao „nastavi“. Faza se zato izvodi Subagent-driven na grani `phase-4-optimizer`, odvojenoj od `main` na `a13b80e` u istom checkoutu.
        - **Ledger izvedbe** je `.superpowers/sdd/2026-12-06-buildfire-phase-4-optimizer/progress.md`, izvan gita. Sadrži odluke, nalaze i sitnice za završni pregled.
          - Uz ledger su datoteke za agente: `global-constraints.md` (pravila, odluke R-… i O-…), `plan-context.md` (odluke plana) te briefovi, izvještaji i paketi za preglede.
@@ -265,24 +269,53 @@
             - svi klikovi idu kroz `userEvent`;
             - link se zove „Open in planner, build #N“ (R-T9-a).
          10. **Task 10, README i odjeljak „Best builds“ na `#/math`:** `79707ab`. Tekst opisuje proširenu pretragu kao heuristiku provjerenu iscrpnom pretragom, a ne kao dokaz.
-       - **Stanje na `79707ab`:**
-         - 850 testova prolazi, a typecheck i build su čisti.
-         - Glavni JS ima 779,7 kB (nakon faze 3 bio je 740,6 kB).
-         - Chunk workera ima 149,7 kB i ne sadrži podatke.
-         - Vlastiti screenshotovi planera i stranica `#/torments/iv` i `#/torments/vii` su pregledani.
-       - **Sljedeće (kad vlasnik potvrdi):**
-         1. Završni pregled cijele grane na Fableu (`a13b80e..HEAD`). Pregled dobiva i popis sitnica iz ledgera, pa sam odlučuje koje treba ispraviti prije spajanja.
-         2. Jedan val ispravaka i jedan ponovni pregled tog vala.
-         3. Završna provjera iz plana:
-            - testovi, typecheck i build;
-            - `data:torments` dvaput zaredom, bez izmjene u gitu;
-            - screenshotovi `#/torments/iv`, `vii` i `alpha`, `iv` na 800 px i planer s „Better swaps“;
-            - nijedan commit nema Co-Authored-By, nijedna datoteka nema CR;
+       - **Završni pregled i ispravci** (6. 12. 2026., nakon compacta i vlasnikova „nastavi“):
+         1. **Završni pregled cijele grane na Fableu** (`a13b80e..ff7cd21`, oko 7,5 minuta). Ocjena je „With fixes“: 0 kritičnih, 2 važna i 8 manjih nalaza.
+            - Pregled je potvrdio da arhitektura nikad ne prikazuje zastarjeli rezultat. To su red zahtjeva, klijent workera, provider i rezultat vezan uz ključ zahtjeva.
+            - Svih pet točaka Review Focusa drži se u kodu i u testovima.
+            - Nijedna odluka iz ledgera nije pogrešna.
+            - Od sitnica iz ledgera samo je jedna podignuta na važnu (I1).
+            - **I1:** odjeljak „Best builds“ na `#/math` pripisivao je pravila Torment buildova i Better swapsu, npr. „Your own attributes are not used“. Za Better swaps to nije istina.
+            - **I2 (posljedica odluke 1):** Torment build ima točno one atribute koje traže njegovi beadovi. Planer nakon „Open in planner“ zadrži te atribute, pa Better swaps kod nekih buildova predloži zamjenu:
+              - Torment I i III, Boss, #2 Fatum: Blessed Hits Bead → Ammo Preservation Bead, +1,3 %;
+              - Torment II, V i VIII, Crowd, #3 Psychopomp: Elemental Duration Bead I → Ailment Power Bead I, +0,6 %;
+              - Torment VII: do +6,6 %, i zato što Better swaps gleda samo Main DPS, a VII rangira geometrijskom sredinom;
+              - kod zaključanog beada iz savjeta Better swaps predloži zamjenu baš tog beada.
+
+              Nijedna prikazana brojka nije pogrešna.
+         2. **Jedan val ispravaka (Sonnet)**, nakon kojeg 855 testova prolazi:
+            - `8fe245c`, I1 i I2:
+              - „Best builds“ na `#/math` vrijedi samo za stranicu Torments;
+              - novi odlomak opisuje Better swaps: jedna promjena odjednom, tvoji atributi, Gnosis i Mysterium, nikad oružja ni Arcana;
+              - napomena na stranici Torments dobila je rečenicu „In the planner, Better swaps keeps the attributes as they are and looks at Main DPS alone, so it may still suggest a change.“ (R-F-I2).
+            - `5aec9e7`, dvije sitnice:
+              - oba polja weak spota, na Tormentima i u planeru, zaokružuju upisani postotak na cijeli broj;
+              - `#/torments/IV` vodi na `#/torments/iv`.
+         3. **Ponovni pregled vala (Sonnet):** sva četiri nalaza su riješena, bez novih kvarova.
+         4. **Završna provjera na `5aec9e7`** je prošla:
+            - 60 datoteka i 855 testova, typecheck i build su čisti;
+            - `data:torments` dvaput zaredom ne mijenja ništa u gitu, a pretrage traju 620–1.081 ms;
+            - `package.json` mijenja samo skripte;
+            - glavni JS ima 781,8 kB (nakon faze 3 bio je 740,6 kB); chunk workera ima 149,7 kB i ne sadrži podatke;
+            - screenshotovi su pregledani:
+              - `#/torments/iv`, `vii` i `alpha` na 1400 px te `iv` na 800 px;
+              - planer otvoren iz linka: „Heavy spell: empty → Miasma +36 %“ i „Light spell: Fireballs → Lightning Bolt +20 %“, 271 ms nakon otvaranja;
+            - 20 commitova, svi s autorom „Buildfire dev“ i bez Co-Authored-By;
+            - nijedna datoteka nema CR i sve su valjani UTF-8;
             - kod ne koristi localStorage, sessionStorage ni cookieje.
-         4. Popis svih odluka s cijenom i izbor spajanja, koji je na vlasniku.
-       - **Modeli dosad:**
+       - **Sljedeće: izbor vlasnika.**
+         - **I2, opcija 2:** pretraga bi nakon pretrage zadržala atribute i isprobala zamjene beadova. To je nekoliko stotina izračuna po buildu, nakon čega se JSON ponovno izračuna.
+           - Tako nestaju prijedlozi za Tormente I–VI i VIII.
+           - Kod Tormenta VII prijedlozi ostaju jer se rangira drugom mjerom.
+           - Odluka 1 tada bi glasila „atributi su barem ono što beadovi traže“.
+           - To bi bio zaseban mali task s vlastitim pregledom, kao Task 12 u fazi 3.
+           - Ako vlasnik to ne želi, ostaje objašnjenje iz R-F-I2.
+         - **Spajanje:** spojiti u `main` (fast-forward, jer je `main` još na `a13b80e`), napraviti PR (remotea nema, a push je dopušten tek nakon promjene autora) ili ostaviti granu.
+         - SDD workspace i ledger obrisani su nakon završnog pregleda, kao u ranijim fazama. Ovaj zapis i git povijest ih zamjenjuju.
+       - **Modeli:**
          - Opus: Taskovi 2 i 5, njihovi pregledi, pregled Taska 9 i ponovni pregled Taska 5.
-         - Sonnet: sve ostalo.
+         - Fable: završni pregled cijele grane.
+         - Sonnet: sve ostalo, uključujući val ispravaka i njegov ponovni pregled.
          - Haiku: jedan mali ponovni pregled.
    - **4b: builder za odabrana oružja.** To je nova, zasebna značajka. Vlasnik ju je zatražio 6. 12. 2026.
      - **Što radi:**
@@ -374,7 +407,7 @@
 
 ## Odluke donesene tijekom faze 4
 
-Faza je u izvedbi, a ovo je stanje nakon svih 10 taskova, prije završnog pregleda. Puni zapis je u ledgeru (`.superpowers/sdd/2026-12-06-buildfire-phase-4-optimizer/progress.md`). Uz svaku odluku piše što košta ako je pogrešna.
+Faza je gotova na grani. Ovo su sve odluke iz ledgera izvedbe, uključujući one iz završnog pregleda. Ledger je obrisan nakon završnog pregleda, kao u ranijim fazama. Uz svaku odluku piše što košta ako je pogrešna. Završni pregled na Fableu provjerio je svaku odluku prema kodu i nijednu nije našao pogrešnom.
 
 **Odluke vlasnika tijekom izvedbe (6. 12. 2026.):**
 
@@ -407,6 +440,23 @@ Faza je u izvedbi, a ovo je stanje nakon svih 10 taskova, prije završnog pregle
   - Cijena: nikakva.
 - **R-T9-a:** link „Open in planner“ dobiva ime „Open in planner, build #N“, umjesto planskog „Open build #N in the planner“. Pravilo je WCAG 2.5.3: vidljivi tekst mora biti dio imena, kao kod P3 u fazi 3.
   - Cijena: samo tekst imena.
+
+**Odluke iz završnog pregleda:**
+
+- **R-F-I2:** odluka 1 ostaje kakva jest. Tako je odlučio vlasnik: atributi Torment builda točno su ono što traže njegovi beadovi. Posljedica je objašnjena jednom rečenicom u napomeni na stranici Torments i u novom odlomku o Better swapsu na `#/math`. Pretraga, model i JSON nisu mijenjani.
+  - Opcija 2 ide vlasniku na izbor prije spajanja: nakon pretrage zadržati atribute i isprobati zamjene beadova.
+  - Cijena ako je pogrešno: jedan mali task s vlastitim pregledom (dodatni korak u `search.ts`, ponovno izračunat JSON, nova formulacija napomene).
+- **R-F-D:** deset stvari koje je završni pregled ostavio po strani ostaju izvan opsega:
+  - kartice pokazuju samo oružja (spec §7.3, mockup);
+  - Better swaps pod Tormentom VII gleda Main DPS (spec §6.10);
+  - Better swaps smije predložiti zamjenu beada koji nije u matematici;
+  - „Open in planner“ zamjenjuje trenutni build (tekst linka to kaže, a Back radi);
+  - nema podataka koliko atributa i koji predmeti postoje po Gnosisu (odluka 3);
+  - mobiteli: spec cilja prosječan laptop;
+  - prikaz ispod 900 px pokriva screenshot na 800 px;
+  - tvrdnja o 1.232 slučaja potječe iz Taska 2;
+  - stil hrvatskog teksta u STATUS-u.
+  - Cijena ako je pogrešno: igrač bi mogao primijetiti da Better swaps predlaže izbaciti bead koji je stavio radi preživljavanja. Neka kasnija faza može takve beadove izostaviti ili označiti.
 - **Kodiranje:** jedan je implementer Python skriptom upisao bajt u cp1252. Od tada svaki agent uz CR provjerava i valjani UTF-8 (`iconv`).
 
 ## Odluke donesene tijekom faze 3
@@ -545,7 +595,7 @@ Stavke iz reviewa koje nisu blokirale spajanje:
   - `meta.json` nema revizije wiki stranica.
   - `wikiUrl` treba ograničiti na https ili na `wikiBase`, a `counts` vezati uz ključeve kolekcija. To treba prije izvora `game-files`.
   - Dobro bi došla zaštita od nepoznatih HTML entiteta.
-- **Faza 4:** podatke treba izdvojiti u lijeno učitavan chunk. JS je nakon faze 2b imao 681 kB, a nakon faze 3 ima 740,6 kB.
+- **Faza 5 (plan faze 4 to je prebacio ovamo):** podatke treba izdvojiti u lijeno učitavan chunk. Glavni JS imao je 681 kB nakon faze 2b, 740,6 kB nakon faze 3 i 781,8 kB nakon faze 4.
 - **Faza 5:**
   - error boundary
   - `npm test` u deploy poslu
@@ -564,9 +614,9 @@ Stavke iz faze 2b koje nisu blokirale spajanje (završni review i reviewi taskov
 - **Prije prvog `data:game` na novom izvozu:**
   - `NumberOfPellets` treba postati obavezan (R28).
   - Pregledaj i ostala polja oružja koja se čitaju sa zadanom vrijednošću.
-- **Faza 4:**
-  - Otvoreno pitanje: dobivaju li Ascended neprijatelji otpornost na Air (R28)? Podaci to ne pokazuju. Kandidat je za test u igri.
-  - `scenario.ignoreAttributes` (napomena u točki 1.7).
+- **Iz faze 4:**
+  - Otvoreno pitanje, ostaje i nakon faze 4: dobivaju li Ascended neprijatelji otpornost na Air (R28)? Podaci to ne pokazuju. Kandidat je za test u igri.
+  - `scenario.ignoreAttributes` (napomena u točki 1.7): riješeno odlukom 1 faze 4. Zastavica i dalje samo ukida uvjete beadova i ne dira statove.
 - **Faza 5, izgled:**
   - Oznaka `*` („razlikuje se od wikija“) pali se i kad wiki samo odreže decimale, npr. Duelist 4,17 prema 4,1.
   - Tekst „full damage to N m“ lomi se u tri retka u uskom stupcu Range.
@@ -647,7 +697,71 @@ Stavke iz faze 3 koje nisu blokirale spajanje (završni pregled, val ispravaka, 
   - **Plan:** redak 372 plana faze 3 još kaže da tier pada na 0. Vrijedi T4-e.
   - **Planner u navigaciji** je poseban slučaj unutar petlje u `Header`.
 
-## Iskustva iz izvođenja faze 4 (dosad)
+Stavke iz faze 4 koje nisu blokirale spajanje (završni pregled i pregledi taskova):
+
+- **Otvoreno za vlasnika:** opcija 2 nalaza I2 (vidi „Sljedeći koraci“, točka 3), ako se ne napravi prije spajanja.
+- **Faza 4b:** builder za odabrana oružja koristi pretragu iz `src/features/optimizer/search.ts`.
+- **Faza 5, brzina:**
+  - **Weak spot:** svaki upisani znak pokreće cijelu pretragu. „55“ znači dvije pretrage, oko 1,6 s umjesto 0,8 s. Pomoći će odgoda zahtjeva od oko 250 ms, uz dva uvjeta:
+    - dok odgoda traje, stranica mora pokazivati „Computing…“ da se ne vide zastarjele kartice;
+    - test s ručnim klijentom mora i dalje imati dva zahtjeva koji se preklapaju.
+  - **Vraćene postavke:** povratak postavki na prijašnju vrijednost dok se ona još računa baci taj odgovor i pokrene ga ponovno. Ključ ovisi i o redoslijedu modifikatora za Alphu.
+  - **Jedan worker za obje vrste zahtjeva:** zamjene mogu čekati iza pretrage Tormenta (najviše oko 1 s), a zahtjevi se ne otkazuju kad se komponenta ukloni.
+  - **Chunk workera nosi zod i sheme** jer `model.ts` čita `AttributeSchema.options`. Utječe samo na veličinu.
+  - **Budžet pretrage:** budžet od 60.000 poziva ne čuva vrijeme od 2 s. Stvarno je 14–19 tisuća poziva, pa bi granica od oko 30.000 čuvala i vrijeme.
+- **Faza 5, robusnost:**
+  - Rezerva u istoj niti (bez Workera) možda blokira stranicu prije nego što se iscrta „Computing…“. Pomoći će dvostruki `requestAnimationFrame` ili odgoda od oko 30 ms.
+  - Ništa automatski ne čuva chunk workera bez podataka: provjera je ručni grep. Test koji prolazi uvozima od `worker.ts` bi to zaključao.
+  - Poruka o grešci, na stranici Torments i u Better swapsu, nema gumb „Try again“.
+- **Faza 5, pristupačnost:**
+  - Fokus pada na `<body>` nakon „Apply“ u Better swapsu, jer gumb postane onemogućen dok se računa.
+  - `role="status"` u Better swapsu i na stranici Torments ubacuje se već popunjen i postoji samo dok se računa.
+  - Nepoznati Torment nema `<h1>`.
+  - Okvir za zaključavanje beada dvaput navodi svoje ime.
+- **Faza 5, sitnice u sučelju i tekstu:**
+  - Pri prvom računanju panel „Better swaps“ oko 0,3 s pokazuje samo naslov.
+  - `.swapRow` u planeru nije provjeren ispod 900 px.
+  - Na `#/math` „5 rosary slots“ ima običan razmak.
+  - Crtica za praznu karticu je U+2013, a `formatDps` koristi U+2014.
+  - Better swaps može predložiti zamjenu beada koji nije u matematici, npr. beada za preživljavanje (R-F-D).
+- **Testovi i sitnice u kodu iz faze 4:**
+  - **Pretraga:**
+    - nijedan test ne zaključava redoslijed izjednačenja R-P4;
+    - tolerancija 1e-9 čini usporedbu netranzitivnom (praktično nedostižno);
+    - izjednačenja cijelih buildova padaju na redoslijed pretrage;
+    - granice poteza nisu dokumentirane;
+    - cache drži cijele `BuildResult`e;
+    - pravilo slotova rosaryja kopija je iz `resolve.ts`;
+    - testovi ovise o današnjim podacima.
+  - **Better swaps:**
+    - `compareRanked` uspoređuje dobitke točno, pa tie-break Backup/Demonic (R-P1) radi samo kod bit-jednakih dobitaka;
+    - integracijski test ne zaključava tie-break po Backupu;
+    - provjera `fromSlug === null` je suvišna;
+    - nema komentara o cijeni računanja;
+    - testovi iz koraka 6b ne provjeravaju svoj preduvjet;
+    - negativan `limit` reže s kraja.
+  - **Worker i klijent:**
+    - odgovor s poznatim id-om, a bez rezultata i greške, završio bi kao „done“ bez rezultata (`worker.ts` ga nikad ne šalje);
+    - test „odgovor nakon unmounta“ ne može pasti;
+    - `handle.test.ts` dodaje dvije pune pretrage;
+    - StrictMode u dev načinu šalje prvi zahtjev dvaput.
+  - **Zadani buildovi:**
+    - `stored.ts` ima zapisanu putanju `0.9.6` (isto kao `src/data/index.ts`);
+    - test svježine uspoređuje samo ocjene;
+    - `weakSpot` u shemi nema granica.
+  - **Stranica Torments:**
+    - `partnerChosen` izvozi se iz modula komponente (bolji dom je `planner/state.ts`);
+    - Numeral za Gnosis računa se na dva mjesta;
+    - picker uvozi `Planner.module.css`;
+    - nekoliko labavih provjera u testovima kartica i Alphe;
+    - stariji test s klijentom koji čeka nikad ne dobije odgovor;
+    - `.visuallyHidden` je u `Planner.module.css`.
+  - **Model i „zašto“:**
+    - `defaultWeakSpot` bi bez A-WEAKSPOT pao na 0 (štiti ga test podataka);
+    - nepoznati slugovi u `requiredAttributes` preskaču se tiho;
+    - nekoliko slabijih testova rečenice „zašto“.
+
+## Iskustva iz izvođenja faze 4
 
 - **Pre-flight provjera** je prije Taska 1 našla pet rupa u planu. Sve su riješene odlukom u ledgeru:
   - redoslijed zamjena prema specu;
@@ -659,10 +773,15 @@ Stavke iz faze 3 koje nisu blokirale spajanje (završni pregled, val ispravaka, 
 - **Headless Edge s `--virtual-time-budget`** snimi stranicu prije nego što Web Worker odgovori, pa je „Better swaps“ na slici bio prazan. Za stvarno stanje treba CDP u stvarnom vremenu: skripta čeka da se pojave redovi, pa tek onda snima.
 - **Vlasnik je usred faze donio dvije odluke o „Better swaps“** (O-1 i O-2). Obje su došle nakon kratkog primjera s pravim brojkama, pa se mjerenje na stvarnom buildu isplatilo.
 - **Zaključano računalo** zaustavilo je agenta za pregled Taska 9 na sat vremena. TaskStop i nastavak iz transkripta (SendMessage) sačuvali su sve što je već pregledao.
+- **Završni pregled našao je I2 jednom sondom:** pokrenuo je Better swaps na svih 48 spremljenih buildova. Svi pregledi taskova gledali su dijelove odvojeno, pa nijedan nije spojio pretragu, kartice i planer.
+  - Takva sonda vrijedi kao trajni test kad vlasnik odluči o opciji 2. Test bi provjeravao „nema pozitivne zamjene uz zadržane atribute“ ili popis dopuštenih iznimaka.
 - **Trajanje:**
   - Opus implementer za Taskove 2 i 5: 25–37 minuta.
   - Sonnet taskovi: 1,5–6 minuta.
   - Opus pregledi: 6–12 minuta.
+  - Završni pregled na Fableu: oko 7,5 minuta i 237 tisuća tokena.
+  - Val ispravaka (Sonnet): oko 2 minute.
+  - Ponovni pregled vala: manje od minute.
 
 ## Iskustva iz izvođenja faze 3
 
