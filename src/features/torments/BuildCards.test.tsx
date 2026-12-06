@@ -13,6 +13,7 @@ import {
 } from "../optimizer/model";
 import type { OptimizerResult } from "../optimizer/handle";
 import type { OptimizerClient } from "../optimizer/queue";
+import { prophecyShortName, rankProphecies, withProphecies } from "../optimizer/prophecies";
 import { storedTormentBuilds } from "../optimizer/stored";
 import { whySentence } from "../optimizer/why";
 import { formatDps } from "../planner/format";
@@ -29,6 +30,8 @@ const pendingClient = (): OptimizerClient => ({ request: () => new Promise(() =>
 const rejectingClient = (): OptimizerClient => ({ request: () => Promise.reject(new Error("boom")), dispose: () => {} });
 
 const evaluate = (state: ReturnType<typeof toPlannerState>) => evaluateBuild(state.build, state.scenario, gameData);
+/** The state a card links to: the build plus the Prophecies ranked for it (design 6.10). */
+const linked = (state: ReturnType<typeof toPlannerState>) => withProphecies(state, rankProphecies(state, gameData));
 const settingsFor = (id: "iv" | "vii" | "alpha", patch: Partial<TormentSettings> = {}): TormentSettings =>
   ({ ...defaultTormentSettings(id, gameData), ...patch });
 const cardsOf = () => within(screen.getByRole("list", { name: "Best builds" })).getAllByRole("listitem");
@@ -105,12 +108,42 @@ describe("best-build cards", () => {
     const pick = storedTormentBuilds("iv", "crowd")![0]!.pick;
     const { state, notes } = decode(hrefOf(cardsOf()[0]!));
     expect(notes).toEqual([]);
-    expect(state).toEqual(toPlannerState(pick, settings, gameData));
+    expect(state).toEqual(linked(toPlannerState(pick, settings, gameData)));
     await user.click(within(cardsOf()[0]!).getByRole("link", { name: "Open in planner, build #1" }));
     expect(screen.getByTestId("path").textContent).toMatch(/^\/b\//);
     const results = screen.getByRole("complementary", { name: "Results" });
     const dps = formatDps(evaluate(toPlannerState(pick, settings, gameData)).main!.sustainedDps);
     expect(within(results).getAllByText(dps).length).toBeGreaterThan(0);
+  });
+
+  it("shows each card's Prophecies, ranked for its build", () => {
+    renderAt("/torments/iv");
+    const stored = storedTormentBuilds("iv", "crowd")!;
+    const settings = settingsFor("iv");
+    let withLine = 0;
+    cardsOf().forEach((card, i) => {
+      const state = toPlannerState(stored[i]!.pick, settings, gameData);
+      const choices = rankProphecies(state, gameData);
+      if (choices.length === 0) {
+        expect(card).not.toHaveTextContent("Prophecies:");
+        return;
+      }
+      withLine += 1;
+      expect(within(card).getByText(`Prophecies: ${choices.map((c) => prophecyShortName(c.name)).join(" · ")}`))
+        .toBeInTheDocument();
+    });
+    expect(withLine).toBeGreaterThan(0);
+  });
+
+  it("opens the planner with the card's Prophecies", () => {
+    renderAt("/torments/iv");
+    const stored = storedTormentBuilds("iv", "crowd")!;
+    const settings = settingsFor("iv");
+    cardsOf().forEach((card, i) => {
+      const expected = rankProphecies(toPlannerState(stored[i]!.pick, settings, gameData), gameData).map((c) => c.slug);
+      expect(expected.length).toBeGreaterThan(0);
+      expect(decode(hrefOf(card)).state.build.prophecies).toEqual(expected);
+    });
   });
 
   it("shows the stored Boss builds when Boss is chosen, without computing", async () => {
@@ -123,7 +156,7 @@ describe("best-build cards", () => {
     const stored = storedTormentBuilds("iv", "boss")!;
     const settings = settingsFor("iv", { target: "boss" });
     cardsOf().forEach((card, i) => {
-      expect(decode(hrefOf(card)).state).toEqual(toPlannerState(stored[i]!.pick, settings, gameData));
+      expect(decode(hrefOf(card)).state).toEqual(linked(toPlannerState(stored[i]!.pick, settings, gameData)));
     });
   });
 
@@ -191,7 +224,7 @@ describe("best-build cards", () => {
       const cards = cardsOf();
       expect(cards).toHaveLength(3);
       cards.forEach((card, i) => {
-        expect(hrefOf(card)).toBe(`/b/${encodeLink(toPlannerState(builds[i]!.pick, settings, gameData), CURRENT_GAME_VERSION)}`);
+        expect(hrefOf(card)).toBe(`/b/${encodeLink(linked(toPlannerState(builds[i]!.pick, settings, gameData)), CURRENT_GAME_VERSION)}`);
       });
     };
     const noCards = () => {

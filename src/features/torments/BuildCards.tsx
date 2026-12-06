@@ -4,6 +4,7 @@ import { CURRENT_GAME_VERSION } from "../../data/version";
 import { AttributeSchema } from "../../data/schema";
 import { evaluateBuild } from "../../engine";
 import { bareState, tormentKeys, toPlannerState, type TormentSettings } from "../optimizer/model";
+import { prophecyShortName, rankProphecies, withProphecies } from "../optimizer/prophecies";
 import { whySentence } from "../optimizer/why";
 import { formatDps } from "../planner/format";
 import { encodeLink } from "../planner/link";
@@ -24,6 +25,7 @@ export function BuildCards({ torment, settings }: { torment: Torment; settings: 
     const main = evaluateBuild(state.build, state.scenario, gameData).main;
     const bareBuild = bareState(build.pick.main, settings, gameData);
     const bare = evaluateBuild(bareBuild.build, bareBuild.scenario, gameData).main;
+    const choices = rankProphecies(state, gameData);
     const needs = AttributeSchema.options
       .filter((a) => state.build.attributes[a] > 0)
       .map((a) => `${a} ${state.build.attributes[a]}`);
@@ -34,7 +36,9 @@ export function BuildCards({ torment, settings }: { torment: Torment; settings: 
       weapons: [build.pick.main, build.pick.backup, build.pick.demonic]
         .filter((s): s is string => s !== null).map(nameOf).join(" · "),
       needs: needs.length > 0 ? `Needs ${needs.join(" · ")}` : "No attribute requirements",
-      href: `/b/${encodeLink(state, CURRENT_GAME_VERSION)}`,
+      prophecies: choices.length > 0
+        ? `Prophecies: ${choices.map((c) => prophecyShortName(c.name)).join(" · ")}` : null,
+      href: `/b/${encodeLink(withProphecies(state, choices), CURRENT_GAME_VERSION)}`,
     };
   }), [builds, settings, keys]);
 
@@ -63,6 +67,7 @@ export function BuildCards({ torment, settings }: { torment: Torment; settings: 
                 </p>
               )}
               <p className={styles.weapons}>{card.weapons}</p>
+              {card.prophecies !== null && <p className={styles.needs}>{card.prophecies}</p>}
               <p className={styles.needs}>{card.needs}</p>
               {card.why !== null && <p className={styles.why}>{card.why}</p>}
               <Link to={card.href} className={styles.open} aria-label={`Open in planner, build #${card.rank}`}>
