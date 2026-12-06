@@ -101,13 +101,13 @@ export function useLinkSync(): { startOver: () => void } {
     const route = payload ?? PLANNER;
     if (route !== s.route) {
       s.route = route;
-      s.hash = window.location.hash;
       const own = s.written.indexOf(route);
       if (own >= 0) {
         // The router has caught up with this write; the writes before it are behind it.
         s.written.splice(0, own + 1);
       } else {
-        // An address from outside replaces whatever was waiting to be written.
+        // An address from outside replaces whatever was waiting to be written, and is the address now known.
+        s.hash = window.location.hash;
         s.written = [];
         s.pending = false;
         s.startOver = false;

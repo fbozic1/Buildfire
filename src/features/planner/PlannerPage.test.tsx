@@ -876,6 +876,7 @@ describe("share links", () => {
     });
     expect(window.location.hash).toBe("#/library/weapons");
     expect(screen.queryByRole("heading", { level: 1, name: "Planner" })).not.toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 1, name: "Library" })).toBeInTheDocument();
   });
 
   it("does not write a trailing address over the page Back returns to", async () => {
