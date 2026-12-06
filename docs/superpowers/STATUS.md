@@ -94,7 +94,7 @@
   - Vlasnik je izabrao „A, 1“.
     - A: nalaz I2 ostaje objašnjen napomenom, a opcija B se ne radi.
     - 1: `main` je fast-forwardom došao s `a13b80e` na `a171bf5`. Na `main` prolazi 855 testova, a typecheck i build su čisti. Grana `phase-4-optimizer` je obrisana.
-  - **Sljedeće:** faza 4b, builder za odabrana oružja. Prvo ide kratki dizajn (vidi „Sljedeći koraci“, točka 3).
+  - **Sljedeće:** faza 4b, builder za odabrana oružja. Dizajn je odobren (5433737), a plan je napisan. Čeka se da vlasnik pregleda plan i izabere način izvedbe (vidi „Sljedeći koraci“, točka 3).
   - Svih 10 taskova i korak 6b gotovi su i pregledani (`a13b80e..79707ab`).
   - Završni pregled na Fableu dao je ocjenu „With fixes“: 0 kritičnih i 2 važna nalaza.
   - Jedan val ispravaka (`8fe245c`, `5aec9e7`) potvrđen je ponovnim pregledom.
@@ -335,10 +335,31 @@
      - **Cilj (vlasnik je izabrao A, Main na prvom mjestu):** najveći Main DPS. Pri izjednačenju odlučuje Backup DPS, a zatim šteta Demonica po punjenju.
      - **Što bira:** beadove, spellove, relic, fetish, ring i incense koji imaju math hook.
        - Poštuje atribute i Gnosis igrača.
-       - Nikad ne bira Arcana ni Prophecies.
+       - Nikad ne bira Arcana. Prophecies bira po Arcanima koja mogu donijeti (odluka vlasnika iz dizajna, vidi dolje).
        - Demonic ostaje ako ga je igrač odabrao. Ako je slot prazan, builder bira najbolji.
      - **Kako:** koristi pretragu iz faze 4. Zato dolazi nakon faze 4, a prije faze 5, pa ga Guide može opisati.
-     - **Prije plana:** kao kod 2b, prvo kratki dizajn: gdje živi (zaseban tab ili gumb u planeru), izgled i ime.
+     - **Dizajn je odobren** 6. 12. 2026. (commit 5433737): [specs/2026-12-06-buildfire-phase-4b-builder-design.md](specs/2026-12-06-buildfire-phase-4b-builder-design.md). Vlasnik je svaki put izabrao preporučenu opciju:
+       - builder je gumb u planeru, a ne zaseban tab;
+       - mijenja sve što utječe na DPS, a predmeti izvan matematike ostaju;
+       - izgled je varijanta A s mockupa `.superpowers/brainstorm/916-1796579029/content/builder-placement.html`;
+       - Prophecies da, Arcana ne. Prophecies se rangiraju po prosjeku svojih Arcana, i to i u builderu i na Torment karticama. Test G23 u vodiču (6d8d4f7) provjerit će kako igra izvlači Arcana.
+       - Moji izbori su u §8 dizajna (19 točaka). Najvažniji su:
+         - novi predmeti dobivaju Mysterium III, a igračevi zadržavaju svoj;
+         - promjena se nudi samo kad raste Main, Backup ili Demonic;
+         - Better swaps više ne predlaže zamjenu predmeta izvan matematike.
+     - **Plan je napisan** 6. 12. 2026.: [plans/2026-12-06-buildfire-phase-4b-builder.md](plans/2026-12-06-buildfire-phase-4b-builder.md). Ima 10 taskova:
+       1. opća pretraga (`SearchSpec`), uz JSON Torment buildova isti do bajta
+       2. rangiranje Prophecies
+       3. builder (`buildAround`)
+       4. zahtjev `build` u redu i workeru
+       5. Better swaps preskače predmete izvan matematike
+       6. Apply kao novi unos u povijesti (`useLinkSync`)
+       7. redovi prijedloga (`proposalView`)
+       8. gumb i prijedlog u planeru
+       9. Prophecies na Torment karticama
+       10. README, `#/math` i redak u glavnom specu
+     - **Prijedlog modela:** Opus za Taskove 1, 3 i 6 i njihove preglede, Sonnet za ostalo, Fable za završni pregled.
+     - **Sljedeće:** vlasnik pregleda plan i bira način izvedbe. Grana je `phase-4b-builder`, iz `main`.
    - **5: dorada i objava.** Vlasnik je 6. 12. 2026. dogovorio i tab **„Guide“**: upute sa slikama, plus poveznicu „New here? Read the guide“ na praznom planeru. Slike se snimaju iz prave aplikacije, kad je izgled konačan.
 
 ## Nalazi iz podataka igre (0.9.6)
