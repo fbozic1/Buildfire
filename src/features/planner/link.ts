@@ -57,7 +57,8 @@ export function encodeLink(state: PlannerState, gameVersion: string): string {
 
 // Decoding. The link schema: one zod schema per field.
 
-const GameVersionSchema = z.string().regex(/^\d+\.\d+\.\d+$/);
+/** At most 16 characters: a longer version is invalid and never quoted in a note. */
+const GameVersionSchema = z.string().max(16).regex(/^\d+\.\d+\.\d+$/);
 /** A slug in a slot: the data's slug form, at most 64 characters. A note quotes no other slot string. */
 const LinkSlugSchema = SlugSchema.max(64);
 /** [slug, Mysterium] in Main, Backup and the spell and item slots; [slug, tier] in Arcana. */

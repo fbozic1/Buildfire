@@ -424,6 +424,13 @@ describe("decodeLink", () => {
     ]);
   });
 
+  it("resets a game version longer than 16 characters without quoting it", () => {
+    const long = `1.2.${"3".repeat(20)}`;
+    const { notes } = decode({ ...example(), game: long });
+    expect(notes).toEqual([reset(`Game version had an invalid value and was reset to ${CURRENT_GAME_VERSION}.`)]);
+    expect(JSON.stringify(notes)).not.toContain(long);
+  });
+
   it("reads -0 as 0", () => {
     const text = JSON.stringify(example()).replace('"gnosis":5', '"gnosis":-0');
     const { state, notes } = decodeLink(LZString.compressToEncodedURIComponent(text), gameData, OPTS);
