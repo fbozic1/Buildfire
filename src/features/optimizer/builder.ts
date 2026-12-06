@@ -12,7 +12,8 @@ import {
 // The builder (design 6.2–6.6 and 6.10): the best build around the weapons the player chose, for the player's
 // attributes, Gnosis, Mysterium and planner settings. It runs the general search on a spec of the player's limits
 // (plan decisions 2–5):
-// - the Main, a chosen Backup and a chosen Demonic stay; an empty Backup and Demonic are filled after the gear;
+// - the Main, a chosen Backup and a chosen Demonic stay; an empty Backup and Demonic are filled after the gear, and
+//   the gear and beads are then searched once more with every weapon fixed;
 // - items outside the math stay where they are: their gear slots are left out of the search, and their beads are
 //   locked in the first rosary slots;
 // - only beads in the math whose requirements the attributes meet go in;
@@ -133,23 +134,36 @@ function withEmptyWeaponsFilled(spec: SearchSpec, pick: TormentPick): TormentPic
   return demonic?.pick ?? withBackup;
 }
 
+/**
+ * Plan decision 3: the pick with the gear and beads the search finds best for its weapons (starting from the pick
+ * too) when they score better than `now`, the pick's own values; otherwise the pick as it is.
+ */
+function withBestGear(
+  spec: SearchSpec, pick: TormentPick, now: readonly number[], attributes: Build["attributes"],
+): TormentPick {
+  // The search's base is the pick's weapons and the items in the gear slots it leaves out.
+  const base: TormentPick = { ...pick, beads: [] };
+  for (const slot of spec.gearSlots) base[slot] = null;
+  // Its start is the pick less the beads in the math whose requirements the attributes do not meet.
+  const usable = (slug: string) => !inMath(spec.data, "bead", slug) || requirementsMet(slug, attributes, spec.data);
+  const found = searchPick(spec, base, { ...pick, beads: pick.beads.filter(usable) });
+  return isBetter(now, found.score) ? found.pick : pick;
+}
+
 /** The best build around the state's weapons (design 6.2–6.6 and 6.10); null without a Main weapon. */
 export function buildAround(state: PlannerState, data: GameData, options: SearchOptions = {}): BuilderProposal | null {
   const { build } = state;
   if (build.weapons.main === null) return null;
   const spec = builderSpec(state, data, options);
-  const current = currentPick(build, build.weapons.main.slug);
-  // The search's base is the player's weapons and the items in the gear slots it leaves out.
-  const base: TormentPick = { ...current, beads: [] };
-  for (const slot of spec.gearSlots) base[slot] = null;
-  // It also improves the player's pick, less the beads in the math whose requirements the attributes do not meet.
-  const start: TormentPick = {
-    ...current,
-    beads: current.beads.filter((slug) => !inMath(data, "bead", slug) || requirementsMet(slug, build.attributes, data)),
-  };
-  const found = searchPick(spec, base, start);
-  const now = metricValues(spec.evaluate(build, state.scenario, data)).map(finiteOrZero);
-  const pick = withEmptyWeaponsFilled(spec, isBetter(now, found.score) ? found.pick : current);
+  const valuesOf = (s: PlannerState) => metricValues(spec.evaluate(s.build, s.scenario, data)).map(finiteOrZero);
+  const first = withBestGear(spec, currentPick(build, build.weapons.main.slug), valuesOf(state), build.attributes);
+  const filled = withEmptyWeaponsFilled(spec, first);
+  // Once the builder has filled a weapon, that weapon's values break ties in the score, so the gear and beads are
+  // searched once more with every weapon fixed, from the first pass's result. Without this pass, building again could
+  // still change them.
+  const pick = filled.backup === first.backup && filled.demonic === first.demonic
+    ? filled
+    : withBestGear(spec, filled, valuesOf(spec.stateOf(filled)), build.attributes);
   const proposed = spec.stateOf(pick);
   const prophecies = rankProphecies(proposed, data, spec.evaluate);
   return { state: withProphecies(proposed, prophecies), prophecies };

@@ -1,9 +1,9 @@
-import { describe, expect, it } from "vitest";
+import { beforeAll, describe, expect, it } from "vitest";
 import { gameData } from "../../data";
 import { evaluateBuild } from "../../engine";
 import { metricValues } from "../planner/candidates";
 import { initialPlannerState, type PlannerState } from "../planner/state";
-import { buildAround } from "./builder";
+import { buildAround, type BuilderProposal } from "./builder";
 import { betterSwaps } from "./swaps";
 import { stateWith } from "./testStates";
 
@@ -111,4 +111,19 @@ describe("buildAround", () => {
     const s = stateWith({ main: ["oracle", 3], gnosis: 6 });
     expect(buildAround(s, gameData)).toEqual(buildAround(s, gameData));
   }, 30_000);
+
+  describe("Angelus at Mysterium III, Gnosis V, attributes 0", () => {
+    // With the Backup empty, its DPS breaks no tie in the gear search; once filled, it does, and building again here
+    // used to add a bead and even raise the Main DPS.
+    let first: BuilderProposal;
+    beforeAll(() => {
+      first = buildAround(stateWith({ main: ["angelus", 3], gnosis: 5 }), gameData)!;
+    }, 30_000);
+
+    it("is a fixed point when it fills an empty Backup and Demonic", () => {
+      expect(first.state.build.weapons.backup).not.toBeNull();
+      expect(first.state.build.weapons.demonic).not.toBeNull();
+      expect(buildAround(first.state, gameData)!.state).toEqual(first.state);
+    }, 30_000);
+  });
 });
