@@ -78,6 +78,7 @@
   - Vlasnik je izabrao „1, spoji u main“. `main` je fast-forwardan s grane `phase-3-planner` na `b3da209`, a grana je obrisana.
   - Na `main` prolazi 714 testova, a typecheck i build su čisti.
   - Grana je imala 31 commit koda i ispravaka (`758d1f6..85336f9`) te commitove STATUS-a.
+- **Plan faze 4 (optimizer i Torments) je napisan** 6. 12. 2026. i commitan na `main`. Taskovi još nisu pokrenuti: vlasnik je prije toga zatražio compact. Vidi „Sljedeći koraci“, točka 3.
   - **Rad:**
     - 11 taskova iz plana;
     - jedan val ispravaka nakon završnog pregleda;
@@ -213,6 +214,34 @@
      - U „Review Focus“ navesti svako polje s enumom ili rasponom, a ne samo primjere.
 3. **Sljedeće faze**, svaka sa svojim planom, nakon prethodne:
    - **4: optimizer i stranica Torments**, točno kako ih opisuje spec §6.10: „Better swaps“ u planeru i tri Torment builda po Tormentu. Vlasnik je 6. 12. 2026. potvrdio da faza 4 ostaje takva.
+     - **Plan je napisan** 6. 12. 2026.: [plans/2026-12-06-buildfire-phase-4-optimizer.md](plans/2026-12-06-buildfire-phase-4-optimizer.md). Ima 10 taskova:
+       1. model Torment builda i `tipBeads`
+       2. pretraga, s iscrpnom provjerom i budžetom poziva
+       3. rečenica „zašto“
+       4. Better swaps (čista funkcija)
+       5. red, Web Worker, klijent i provider
+       6. Better swaps u planeru
+       7. zadani buildovi (`npm run data:torments`, JSON i test svježine)
+       8. stranica Torments: popis i detalji
+       9. stranica Torments: postavke i kartice
+       10. README i `#/math`
+     - **Odluke vlasnika prije plana (6. 12. 2026., obje preporučene):**
+       - Torment buildovi računaju s atributima koje traže njihovi beadovi, a ostali su 0, kao neutralni DPS u Libraryju. Kartica ih navodi, a „Open in planner“ ih prenosi, pa pokazuje istu brojku. `ignoreAttributes` ne mijenja značenje.
+       - Beadovi iz savjeta s wikija zadano su otključani, a jednim klikom se zaključaju. Tada se buildovi računaju uživo.
+     - **Važnije odluke plana** (sve su u planu, „Odluke plana“):
+       - Torment build ima Gnosis svog Tormenta (5 slotova) i sve predmete. Podataka o dostupnosti po Gnosisu nema, a sva oružja se otključaju do Gnosisa IV.
+       - Mysterium III vrijedi i za spellove te relic, fetish i ring.
+       - Ocjena je Main DPS. Uz `noAmmoDrops` (VII ili Alpha) ocjena je `√(DPS · šteta po punjenju)`.
+       - Kartica ne sprema brojke, nego ih računa iz `evaluateBuild`.
+       - Better swaps gledaju samo Main oružje, spellove, predmete i rosary, a ne Arcana, Backup ni Demonic.
+       - Izdvajanje podataka u zaseban chunk ide u fazu 5 (brzina).
+     - **Sljedeće:** vlasnik je zatražio compact prije pokretanja taskova (6. 12. 2026.).
+       - Nakon „nastavi“ vlasnik bira način izvedbe. Preporuka je Subagent-driven, kao u fazama 2, 2b i 3.
+       - Izvedba ide na grani `phase-4-optimizer` iz `main`.
+       - Prijedlog modela:
+         - Opus za Task 2 (pretraga) i Task 5 (worker, red i StrictMode), te za njihove preglede;
+         - Sonnet za ostale taskove;
+         - Fable za završni pregled.
    - **4b: builder za odabrana oružja.** To je nova, zasebna značajka. Vlasnik ju je zatražio 6. 12. 2026.
      - **Što radi:**
        - Igrač odabere Main i Backup.
