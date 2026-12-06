@@ -4,13 +4,17 @@ import { MemoryRouter, useLocation } from "react-router";
 import { describe, expect, it } from "vitest";
 import { AppRoutes } from "../../app/AppRoutes";
 import { gameData } from "../../data";
+import type { OptimizerClient } from "../optimizer/queue";
 import { HOOK_LABELS } from "../planner/labels";
 
 function Probe() {
   return <output data-testid="path">{useLocation().pathname}</output>;
 }
+// These tests are about the list, the details, the Alpha picker and the redirects, not the builds.
+// A client that never answers keeps the live search (which jsdom would run inline and slowly) from starting.
+const pendingClient = (): OptimizerClient => ({ request: () => new Promise(() => {}), dispose: () => {} });
 const renderAt = (path: string) =>
-  render(<MemoryRouter initialEntries={[path]}><AppRoutes /><Probe /></MemoryRouter>);
+  render(<MemoryRouter initialEntries={[path]}><AppRoutes optimizerClient={pendingClient()} /><Probe /></MemoryRouter>);
 
 const iv = gameData.torments.find((t) => t.id === "iv")!;
 const alpha = gameData.torments.find((t) => t.id === "alpha")!;
@@ -77,6 +81,8 @@ describe("TormentsPage", () => {
     expect(boxes.filter((x) => (x as HTMLInputElement).checked)).toHaveLength(3);
     expect(boxes.filter((x) => !(x as HTMLInputElement).checked).every((x) => (x as HTMLInputElement).disabled)).toBe(true);
     expect(alpha.firstReward).toBeNull();
+    // The third choice made the page ask for builds; the stub client never answers.
+    expect(screen.getByText("Computing the best builds…")).toHaveAttribute("role", "status");
   });
 
   it("clears the chosen Alpha modifiers when the Torment changes", async () => {
