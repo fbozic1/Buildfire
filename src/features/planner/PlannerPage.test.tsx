@@ -247,14 +247,16 @@ describe("results column", () => {
     expect(rows[0]!.textContent).toContain(first.shots === 1 ? "1 shot" : `${first.shots} shots`);
   });
 
-  it("disables the variant for a Boss and the missing variants of an enemy", async () => {
+  it("keeps the variant for a Boss and disables the missing variants of an enemy", async () => {
     const user = userEvent.setup();
     renderPlanner();
     const variant = within(results()).getByRole("combobox", { name: "Variant" });
     expect(variant).toBeEnabled();
     await user.click(within(results()).getByRole("button", { name: "Boss" }));
-    expect(variant).toBeDisabled();
-    expect(within(results()).getByText("Bosses have no variants.")).toBeInTheDocument();
+    expect(variant).toBeEnabled();
+    expect(within(results())
+      .getByText("Bosses have no variants. The variant applies to the Crowd (Backup) and the time-to-kill rows."))
+      .toBeInTheDocument();
     await pickInto(user, "Enemy", "Choose enemy", "Husk");
     expect(variant).toBeEnabled();
     expect(within(variant).getByRole("option", { name: "Elite" })).toBeEnabled();
@@ -262,6 +264,26 @@ describe("results column", () => {
     expect(within(variant).getByRole("option", { name: "Elite + Ascended" })).toBeDisabled();
     await user.selectOptions(variant, "Elite");
     expect(variant).toHaveValue("elite");
+  });
+
+  it("changes the Backup's Crowd with the variant under Boss and never names a variant for the Boss", async () => {
+    const user = userEvent.setup();
+    renderPlanner();
+    await pickMain(user, "Midas");
+    await pickInto(user, "Backup: empty", "Choose Backup weapon", "Cricket");
+    await user.click(within(results()).getByRole("button", { name: "Boss" }));
+    expect(within(results()).getByText("Backup · Cricket · Crowd")).toBeInTheDocument();
+    await user.selectOptions(within(results()).getByRole("combobox", { name: "Variant" }), "Elite");
+    expect(within(results()).getByText("Backup · Cricket · Crowd (Elite)")).toBeInTheDocument();
+    expect(within(results()).getByText("Main · Midas · Boss")).toBeInTheDocument();
+  });
+
+  it("names a Crowd variant that is not Normal in brackets", async () => {
+    const user = userEvent.setup();
+    renderPlanner();
+    await pickMain(user, "Midas");
+    await user.selectOptions(within(results()).getByRole("combobox", { name: "Variant" }), "Elite");
+    expect(within(results()).getByText("Main · Midas · Crowd (Elite)")).toBeInTheDocument();
   });
 
   it("measures every weapon at one distance", async () => {

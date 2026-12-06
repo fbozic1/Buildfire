@@ -94,7 +94,6 @@ export function TargetControls() {
         <select
           aria-label="Variant"
           value={scenario.variant}
-          disabled={scenario.target === "boss"}
           onChange={(e) => dispatch({ type: "setVariant", variant: e.target.value as Variant })}
         >
           {VARIANTS.map((v) => (
@@ -108,7 +107,11 @@ export function TargetControls() {
           ))}
         </select>
       </label>
-      {scenario.target === "boss" && <p className={styles.note}>Bosses have no variants.</p>}
+      {scenario.target === "boss" && (
+        <p className={styles.note}>
+          Bosses have no variants. The variant applies to the Crowd (Backup) and the time-to-kill rows.
+        </p>
+      )}
 
       <fieldset className={styles.distance}>
         <legend className="label">Distance</legend>

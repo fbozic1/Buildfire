@@ -12,10 +12,14 @@ const DISABLED_TEXT = "Disabled by an arcanum in this run.";
 const weaponName = (slug: string) => gameData.weapons.find((w) => w.slug === slug)?.name ?? slug;
 export const enemyName = (slug: string) => gameData.enemies.find((e) => e.slug === slug)?.name ?? slug;
 
-/** "Crowd", "Boss" or the enemy's name, with a variant that is not Normal in brackets. */
+/**
+ * "Crowd" or the enemy's name, with a variant that is not Normal in brackets, e.g. "Crowd (Elite)": the engine applies
+ * the variant to the Crowd too. "Boss" never shows one.
+ */
 export function targetName(target: string, variant: Variant): string {
-  const base = target === "crowd" ? "Crowd" : target === "boss" ? "Boss" : enemyName(target);
-  return variant === "normal" || target === "crowd" || target === "boss" ? base : `${base} (${VARIANT_LABELS[variant]})`;
+  if (target === "boss") return "Boss";
+  const base = target === "crowd" ? "Crowd" : enemyName(target);
+  return variant === "normal" ? base : `${base} (${VARIANT_LABELS[variant]})`;
 }
 
 function Note({ slug }: { slug: string }) {
