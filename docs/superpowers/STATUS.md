@@ -391,6 +391,11 @@
          - Ledger izvedbe obrisan je po pravilu SDD-a. Zapis su sada ovaj STATUS i git povijest.
        - **Spojeno u `main`** (6. 12. 2026., vlasnikov izbor „A, 1“): `main` je na `bc25f16`, a R-T3-2 se prihvaća onako kako je opisan. Sljedeća je faza 5.
    - **5: dorada i objava.** Vlasnik je 6. 12. 2026. dogovorio i tab **„Guide“**: upute sa slikama, plus poveznicu „New here? Read the guide“ na praznom planeru. Slike se snimaju iz prave aplikacije, kad je izgled konačan.
+     - **Sljedeći korak, nakon spajanja 4b:** kratki dizajn faze 5 (brainstorming), pa plan. Kreće kad vlasnik kaže.
+     - Ulaz za fazu 5:
+       - tab „Guide“;
+       - stavke iz „Za sljedeće faze“, uključujući „Faza 4b, ostaci“ (npr. izgled panela buildera prema mockupu A);
+       - testovi G1–G23 iz `docs/game-data-guide.md`, kad ih vlasnik odigra.
 
 ## Nalazi iz podataka igre (0.9.6)
 
@@ -774,7 +779,7 @@ Stavke iz faze 2b koje nisu blokirale spajanje (završni review i reviewi taskov
 
 Stavke iz faze 3 koje nisu blokirale spajanje (završni pregled, val ispravaka, Task 12 i pregledi taskova):
 
-- **Faza 4b:** builder za odabrana oružja (vidi „Sljedeći koraci“, točka 3).
+- **Faza 4b:** builder za odabrana oružja je gotov i spojen u `main` (6. 12. 2026.).
 - **Faza 5, Guide:**
   - tab „Guide“ sa slikama;
   - poveznica „New here? Read the guide“ na praznom planeru.
@@ -837,7 +842,7 @@ Stavke iz faze 3 koje nisu blokirale spajanje (završni pregled, val ispravaka, 
 
 Stavke iz faze 4 koje nisu blokirale spajanje (završni pregled i pregledi taskova):
 
-- **Faza 4b:** builder za odabrana oružja koristi pretragu iz `src/features/optimizer/search.ts`.
+- **Faza 4b (gotova, 6. 12. 2026.):** builder koristi pretragu iz `src/features/optimizer/search.ts`, preko općeg `SearchSpec`.
 - **Faza 5, brzina:**
   - **Weak spot:** svaki upisani znak pokreće cijelu pretragu. „55“ znači dvije pretrage, oko 1,6 s umjesto 0,8 s. Pomoći će odgoda zahtjeva od oko 250 ms, uz dva uvjeta:
     - dok odgoda traje, stranica mora pokazivati „Computing…“ da se ne vide zastarjele kartice;
@@ -897,6 +902,27 @@ Stavke iz faze 4 koje nisu blokirale spajanje (završni pregled i pregledi tasko
     - `defaultWeakSpot` bi bez A-WEAKSPOT pao na 0 (štiti ga test podataka);
     - nepoznati slugovi u `requiredAttributes` preskaču se tiho;
     - nekoliko slabijih testova rečenice „zašto“.
+
+## Iskustva iz izvođenja faze 4b
+
+- **Pre-flight nije uhvatio stare testove pogođene novim pravilom.** Tri testa Better swapsa, i četvrti koji bi postao trivijalan, polazila su od predmeta izvan matematike (Task 5, R-T5-1 i R-T5-2). Kad plan mijenja pravilo, pre-flight treba pretražiti postojeće testove po ulazima na koje to pravilo djeluje.
+- **Brojke iz testova u planu vrijedi provjeriti prije dispatcha.** Kratka `tsx` skripta u scratchpadu pokazala je da očekivani redovi u testu Taska 7 proturječe dizajnu 6.8 (R-T7-1). Implementer je odluku dobio unaprijed, pa nije trebao dodatni krug.
+- **Provjere izvan briefa kod pretrage su se isplatile.** Opus je u Tasku 3 prošao 100–400 stanja i usporedio pretragu s iscrpnom. Tako je našao:
+  - da builder nije stabilan kad sam popuni Backup (R-T3-1, popravljeno);
+  - dva ograničenja dizajna (R-T3-2 i R-T3-3).
+- **UI task bez RED-a:** u Tasku 8 je mutacija za svaki test zamijenila RED i uhvatila slab test (Cancel). Pregled na Opusu ipak je našao još jednu mutaciju koja preživi: stari odgovor dok se računa novi. Za UI sa zaštitama treba tražiti mutacijski dokaz za svaku zaštitu, a pregled takvog taska dati Opusu.
+- **Auto-mode klasifikator** odbio je implementerovu izmjenu postojećih testova jer je proturječila briefu. Zapisana odluka kontrolera (R-T5-1) riješila je to bez zaobilaženja.
+- **Završni pregled na Fableu** pokrenuo je nasumični sweep od 400 stanja. Našao je I1, tiho brisanje Prophecies ispod Gnosisa IV, koje nijedan test nije pokrivao.
+- **Mockup u briefu:** plan UI taska nije tražio usporedbu snimke s mockupom, pa je odstupanje od mockupa A (I2) stiglo tek na završni pregled. Ubuduće brief UI taska treba tražiti „usporedi snimku s mockupom i opiši razlike“.
+- **Spajanje bez diranja radnog stabla:** `git fetch . <grana>:main`, pa `git switch main`. Dev server na portu 5173 nije osjetio nikakvu promjenu.
+- **Trajanje:**
+  - Opus implementeri (Taskovi 1, 3 i 6): 13–17 minuta;
+  - Sonnet taskovi: 1–5 minuta;
+  - Opus pregledi: 7–12 minuta;
+  - Sonnet pregledi: ispod pola minute;
+  - završni pregled na Fableu: oko 22 minute i 181 tisuća tokena, sa sweepom;
+  - val ispravaka na Opusu: oko 18 minuta;
+  - ponovni pregled: pola minute.
 
 ## Iskustva iz izvođenja faze 4
 
