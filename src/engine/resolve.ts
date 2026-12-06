@@ -41,6 +41,16 @@ function scalarValue(
   return Math.min(v.max, v.base + v.perPoint * attr);
 }
 
+/**
+ * The number of tiers of an arcanum: the length of the longest value list among its curated effects, at least 1. The
+ * tier select and the link's tier check offer these tiers, and resolveBuild clamps a tier to them.
+ */
+export function arcanumTierCount(data: GameData, slug: string): number {
+  const lengths = (indexData(data).effects.get(`arcanum:${slug}`)?.effects ?? [])
+    .map((e) => ("value" in e && Array.isArray(e.value) ? e.value.length : 0));
+  return Math.max(1, ...lengths);
+}
+
 export function resolveBuild(
   build: Build, scenario: Scenario, data: GameData, track: AssumptionTracker, warnings: EngineWarning[],
 ): ResolvedBuild {
@@ -132,14 +142,10 @@ export function resolveBuild(
     if (seenArcana.has(pick.slug)) { warn("duplicateItem", pick.slug); continue; }
     seenArcana.add(pick.slug);
     let tier = pick.tier;
-    const lengths = (index.effects.get(`arcanum:${pick.slug}`)?.effects ?? [])
-      .map((e) => ("value" in e && Array.isArray(e.value) ? e.value.length : 0));
-    const longest = Math.max(0, ...lengths);
-    if (longest > 0) {
-      const clamped = Number.isNaN(tier) ? 0 : Math.min(longest - 1, Math.max(0, Math.floor(tier)));
-      if (clamped !== tier) warn("tierClamped", pick.slug);
-      tier = clamped;
-    }
+    const count = arcanumTierCount(data, pick.slug);
+    const clamped = Number.isNaN(tier) ? 0 : Math.min(count - 1, Math.max(0, Math.floor(tier)));
+    if (clamped !== tier) warn("tierClamped", pick.slug);
+    tier = clamped;
     addEntry("arcanum", pick.slug, 0, tier, "shared", null);
   }
 

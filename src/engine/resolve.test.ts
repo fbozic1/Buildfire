@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { gameData } from "../data";
-import { effectsFor, resolveBuild, resolveTormentKeys, type ResolvedBuild } from "./resolve";
+import { arcanumTierCount, effectsFor, resolveBuild, resolveTormentKeys, type ResolvedBuild } from "./resolve";
 import { buildWith, scenarioWith, tracker } from "./test-helpers";
 import type { Build, EngineWarning, Mysterium, Scenario } from "./types";
 
@@ -134,5 +134,18 @@ describe("resolveTormentKeys", () => {
   it("checks only the Alpha modifiers it takes", () => {
     expect(keys({ torment: "alpha", alphaModifiers: ["healthUp", "critOnly", "rangeRuleFar"] }).w).toEqual([]);
     expect(keys({ torment: "alpha", alphaModifiers: ["healthUp", "noStun", "critOnly", "healthDown"] }).w).toEqual([{ code: "tooManyAlphaModifiers" }]);
+  });
+});
+
+describe("arcanumTierCount", () => {
+  it("is the longest value list of the arcanum's effects, at least 1", () => {
+    expect(arcanumTierCount(gameData, "accelerant")).toBe(3);
+    expect(arcanumTierCount(gameData, "weakened-enemies")).toBe(2);
+    expect(arcanumTierCount(gameData, "bonus-witchfire")).toBe(1);
+    expect(arcanumTierCount(gameData, "no-such-arcanum")).toBe(1);
+  });
+  it("is the count the clamp uses: the last tier passes, the one after warns", () => {
+    expect(run({ arcana: [{ slug: "accelerant", tier: 2 }] }).warnings).toEqual([]);
+    expect(run({ arcana: [{ slug: "accelerant", tier: 3 }] }).warnings).toEqual([{ code: "tierClamped", slug: "accelerant" }]);
   });
 });

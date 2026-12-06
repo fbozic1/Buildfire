@@ -8,7 +8,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { AppRoutes } from "../../app/AppRoutes";
 import { gameData, versionChanges } from "../../data";
 import { CURRENT_GAME_VERSION } from "../../data/version";
-import { DEFAULT_SCENARIO, emptyBuild, evaluateBuild, maxDistanceM } from "../../engine";
+import { arcanumTierCount, DEFAULT_SCENARIO, emptyBuild, evaluateBuild, maxDistanceM } from "../../engine";
 import type { Build, Mysterium } from "../../engine";
 import { formatDps, formatMeters, formatSeconds } from "./format";
 import { decodeLink, encodeLink } from "./link";
@@ -224,15 +224,50 @@ describe("rosary, attributes and run extras", () => {
     expect(screen.queryByText("Acute Ailment Bead needs Witchery 30")).not.toBeInTheDocument();
   });
 
-  it("offers the Accelerant tiers and keeps the chosen one", async () => {
+  it("offers the Accelerant tiers from the engine and keeps the chosen one", async () => {
     const user = userEvent.setup();
     renderPlanner();
     await pickInto(user, "Add arcanum", "Choose arcanum", "Accelerant");
     const select = screen.getByRole("combobox", { name: "Accelerant tier" });
-    expect(within(select).getAllByRole("option").map((o) => o.textContent)).toEqual(["15 %", "25 %"]);
-    await user.selectOptions(select, "25 %");
-    expect(screen.getByRole("combobox", { name: "Accelerant tier" })).toHaveValue("1");
-    expect(screen.getByRole("option", { name: "25 %" })).toHaveProperty("selected", true);
+    const options = within(select).getAllByRole("option");
+    expect(options.map((o) => o.textContent)).toEqual(["I · +15 %", "II · +20 %", "III · +25 %"]);
+    await user.selectOptions(select, options[2]!);
+    expect(screen.getByRole("combobox", { name: "Accelerant tier" })).toHaveValue("2");
+    expect(within(select).getByRole("option", { name: /^III/ })).toHaveProperty("selected", true);
+  });
+
+  it("computes the chosen Accelerant tier with the engine", async () => {
+    const user = userEvent.setup();
+    const build = (tier: number): Build => ({
+      ...withMain("midas"), heavySpell: { slug: "burning-stake", mysterium: 0 }, arcana: [{ slug: "accelerant", tier }],
+    });
+    const state: PlannerState = { ...initialPlannerState(), build: build(0) };
+    render(<MemoryRouter initialEntries={[`/b/${encodeLink(state, CURRENT_GAME_VERSION)}`]}><AppRoutes /></MemoryRouter>);
+    const big = () => within(screen.getByRole("region", { name: "Main weapon" }))
+      .getByText("Sustained DPS").previousElementSibling?.textContent;
+    const tier1 = resultOf(build(1)).main!.sustainedDps;
+    const tier2 = resultOf(build(2)).main!.sustainedDps;
+    expect(tier2).not.toBe(tier1);
+    expect(big()).toBe(formatDps(resultOf(build(0)).main!.sustainedDps));
+    const select = screen.getByRole("combobox", { name: "Accelerant tier" });
+    await user.selectOptions(select, within(select).getAllByRole("option")[2]!);
+    expect(big()).toBe(formatDps(tier2));
+    expect(big()).not.toBe(formatDps(tier1));
+  });
+
+  it("shows a tier select only for an arcanum with several engine tiers", async () => {
+    const user = userEvent.setup();
+    renderPlanner();
+    // Bonus Witchfire has a wiki tier line but no value list in the engine: one tier.
+    expect(arcanumTierCount(gameData, "bonus-witchfire")).toBe(1);
+    await pickInto(user, "Add arcanum", "Choose arcanum", "Bonus Witchfire");
+    expect(screen.getByRole("button", { name: "Arcanum: Bonus Witchfire" })).toBeInTheDocument();
+    expect(screen.queryByRole("combobox", { name: "Bonus Witchfire tier" })).not.toBeInTheDocument();
+    // Anti-Element has three engine tiers and no wiki line.
+    expect(arcanumTierCount(gameData, "anti-element")).toBe(3);
+    await pickInto(user, "Add arcanum", "Choose arcanum", "Anti-Element");
+    const select = screen.getByRole("combobox", { name: "Anti-Element tier" });
+    expect(within(select).getAllByRole("option")).toHaveLength(3);
   });
 
   it("opens the prophecy slots at Gnosis IV", async () => {
@@ -689,13 +724,13 @@ describe("share links", () => {
   });
 
   it("opens an arcanum tier above the arcanum's tiers at the first tier, with a note", () => {
-    renderAt(editedLink(withMainState("midas"), (json) => { json.build.arcana = [["accelerant", 99]]; }));
+    renderAt(editedLink(withMainState("midas"), (json) => { json.build.arcana = [["accelerant", 3]]; }));
     const status = screen.getByRole("status", { name: "About this link" });
     expect(within(status).getAllByRole("listitem").map((li) => li.textContent))
       .toEqual(["Arcana: Accelerant had an invalid tier and was reset to the first one."]);
     const select = screen.getByRole("combobox", { name: "Accelerant tier" });
     expect(select).toHaveValue("0");
-    expect(within(select).getByRole("option", { name: "15 %" })).toHaveProperty("selected", true);
+    expect(within(select).getByRole("option", { name: /^I ·/ })).toHaveProperty("selected", true);
   });
 
   it("starts empty with a note when a link cannot be read (Review Focus 2)", () => {

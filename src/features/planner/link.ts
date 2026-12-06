@@ -1,12 +1,12 @@
 import LZString from "lz-string";
 import { z } from "zod";
-import { DEFAULT_ATTRIBUTES, emptyBuild, maxDistanceM } from "../../engine";
+import { arcanumTierCount, DEFAULT_ATTRIBUTES, emptyBuild, maxDistanceM } from "../../engine";
 import type { ArcanumPick, Build, ItemPick, Scenario, TormentId, WeaponPick } from "../../engine";
 import {
   AttributeSchema, COLLECTION_KEYS, SlugSchema, TormentModifierKeySchema,
   type Attribute, type GameData, type TormentModifierKey, type VersionChange,
 } from "../../data/schema";
-import { arcanumTiers, slotLabel } from "./labels";
+import { slotLabel } from "./labels";
 import {
   ATTRIBUTE_MAX, MAX_ALPHA_MODIFIERS, initialPlannerState, type GearSlot, type PlannerState, type SlotRef,
 } from "./state";
@@ -88,7 +88,7 @@ type LinkIndex = {
   /** Every slug of the game data: a slug a slot does not take but the data has belongs in another slot. */
   known: ReadonlySet<string>;
   torments: ReadonlyMap<string, TormentId>;
-  /** The number of tiers of each arcanum, as its tier select offers them. */
+  /** The number of tiers of each arcanum, as the engine counts them. */
   tiers: ReadonlyMap<string, number>;
   /** The adjustable assumptions, each with the schema of its values: a number in its range. */
   assumptions: ReadonlyMap<string, { id: string; value: z.ZodNumber }>;
@@ -119,7 +119,7 @@ function indexOf(data: GameData): LinkIndex {
     },
     known: new Set(COLLECTION_KEYS.flatMap((key) => data[key].map((i) => i.slug))),
     torments: new Map(data.torments.map((t) => [t.id, t.id])),
-    tiers: new Map(data.arcana.map((a) => [a.slug, arcanumTiers(a)?.values.length ?? 1])),
+    tiers: new Map(data.arcana.map((a) => [a.slug, arcanumTierCount(data, a.slug)])),
     assumptions: new Map(data.assumptions.flatMap((a) =>
       a.adjustable && a.range ? [[a.id, { id: a.id, value: z.number().min(a.range[0]).max(a.range[1]) }] as const] : [])),
     assumptionIds: new Set(data.assumptions.map((a) => a.id)),

@@ -396,7 +396,7 @@ describe("decodeLink", () => {
   it.each([
     ["lowest", { main: ["hypnosis", 0], attributes: [0, 0, 0, 0, 0, 0], gnosis: 0, arcana: [["accelerant", 0]] },
       { distance: 1, overrides: { "A-WEAKSPOT": 0 } }],
-    ["highest", { main: ["hypnosis", 3], attributes: [100, 100, 100, 100, 100, 100], gnosis: 7, arcana: [["accelerant", 1]] },
+    ["highest", { main: ["hypnosis", 3], attributes: [100, 100, 100, 100, 100, 100], gnosis: 7, arcana: [["accelerant", 2]] },
       { distance: MAX_DISTANCE, overrides: { "A-WEAKSPOT": 1 } }],
   ])("keeps the %s value of each range", (_edge, build, scenario) => {
     const link = { ...withBuild(build), scenario: { ...example().scenario, ...scenario } };
@@ -411,13 +411,16 @@ describe("decodeLink", () => {
     expect(notes).toEqual([reset("Backup: Midas is already the Main weapon, so the slot was emptied.")]);
   });
 
-  it("resets an arcanum tier above the arcanum's tiers to the first one", () => {
-    // Accelerant has two tiers (0 and 1); Anti-Element has one.
-    const { state, notes } = decode(withBuild({ arcana: [["accelerant", 99], ["anti-element", 1]] }));
-    expect(state.build.arcana).toEqual([{ slug: "accelerant", tier: 0 }, { slug: "anti-element", tier: 0 }]);
+  it("resets an arcanum tier above the arcanum's engine tiers to the first one", () => {
+    // Accelerant has three tiers (0 to 2); Anti-Element has three too; Bonus Witchfire has one.
+    const last = decode(withBuild({ arcana: [["accelerant", 2], ["anti-element", 2]] }));
+    expect(last.state.build.arcana).toEqual([{ slug: "accelerant", tier: 2 }, { slug: "anti-element", tier: 2 }]);
+    expect(last.notes).toEqual([]);
+    const { state, notes } = decode(withBuild({ arcana: [["accelerant", 3], ["bonus-witchfire", 1]] }));
+    expect(state.build.arcana).toEqual([{ slug: "accelerant", tier: 0 }, { slug: "bonus-witchfire", tier: 0 }]);
     expect(notes).toEqual([
       reset("Arcana: Accelerant had an invalid tier and was reset to the first one."),
-      reset("Arcana: Anti-Element had an invalid tier and was reset to the first one."),
+      reset("Arcana: Bonus Witchfire had an invalid tier and was reset to the first one."),
     ]);
   });
 

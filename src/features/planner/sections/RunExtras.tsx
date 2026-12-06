@@ -1,16 +1,12 @@
 import { useState } from "react";
 import { gameData } from "../../../data";
 import { slotItem } from "../candidates";
-import { arcanumTiers } from "../labels";
+import { arcanumTierCount } from "../../../engine";
+import { arcanumTierLabels } from "../labels";
 import { usePlanner } from "../PlannerContext";
 import styles from "../Planner.module.css";
 import { Slot } from "../Slot";
 import type { SlotRef } from "../state";
-
-/** The text of one tier: "15 %", a bare value for no unit, otherwise "<v> <unit>". */
-function tierText(value: number, unit: string): string {
-  return unit === "" ? String(value) : `${value} ${unit}`;
-}
 
 export function RunExtras() {
   const { state, dispatch } = usePlanner();
@@ -37,7 +33,8 @@ export function RunExtras() {
           {arcana.map((pick, i) => {
             const slot: SlotRef = { kind: "arcanum", index: i };
             const arcanum = gameData.arcana.find((a) => a.slug === pick.slug);
-            const tiers = arcanum ? arcanumTiers(arcanum) : null;
+            const several = arcanum !== undefined && arcanumTierCount(gameData, arcanum.slug) > 1;
+            const tiers = arcanum && several ? arcanumTierLabels(gameData, arcanum.slug) : null;
             return (
               <div key={`${pick.slug}-${i}`} className={styles.slotBlock}>
                 <Slot slot={slot} label="Arcanum" item={slotItem(slot, state, gameData)} />
@@ -49,7 +46,7 @@ export function RunExtras() {
                       value={pick.tier}
                       onChange={(e) => dispatch({ type: "setArcanumTier", index: i, tier: Number(e.target.value) })}
                     >
-                      {tiers.values.map((v, t) => <option key={t} value={t}>{tierText(v, tiers.unit)}</option>)}
+                      {tiers.map((text, t) => <option key={t} value={t}>{text}</option>)}
                     </select>
                   </label>
                 )}

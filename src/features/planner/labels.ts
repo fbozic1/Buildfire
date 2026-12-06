@@ -1,5 +1,5 @@
-import type { Arcanum, EffectLine } from "../../data/schema";
-import type { Variant } from "../../engine";
+import type { GameData } from "../../data/schema";
+import { arcanumTierCount, itemMathNote, type Variant } from "../../engine";
 import type { SlotRef } from "./state";
 
 const WEAPON_LABELS = { main: "Main", backup: "Backup", demonic: "Demonic" } as const;
@@ -35,12 +35,29 @@ export function pickerTitle(slot: SlotRef): string {
 
 export const MYSTERIUM_LABELS = ["0", "I", "II", "III"];
 
+const NUMERALS = ["I", "II", "III", "IV"];
+
+/** The first run of two or more numbers split by "/", with an optional sign before it and a unit after it. */
+const TIER_RUN = /([+-]?)(\d+(?:\.\d+)?(?:\s*\/\s*\d+(?:\.\d+)?)+)(?:\s*(%|s\b))?/;
+
 /**
- * The tiers of an arcanum, one per value: its first effect line with several values; null for an arcanum with one
- * tier. The tier select offers them, and a link's tier past the last one is reset.
+ * The labels of an arcanum's tiers, from its math note: "I · +15 %". The first "a / b / c" run of the note gives the
+ * values, its sign and its unit apply to each. A note without such a run, or with a run of another length than the
+ * tiers, gives the numerals alone.
  */
-export function arcanumTiers(arcanum: Arcanum): EffectLine | null {
-  return arcanum.effects.find((e) => e.values.length > 1) ?? null;
+export function tierLabelsFromNote(note: string | null, count: number): string[] {
+  const numeral = (i: number) => NUMERALS[i] ?? String(i + 1);
+  const match = note === null ? null : TIER_RUN.exec(note);
+  const values = match?.[2]?.split("/").map((v) => v.trim()) ?? [];
+  if (!match || values.length !== count) return Array.from({ length: count }, (_, i) => numeral(i));
+  const sign = match[1] ?? "";
+  const unit = match[3] ? `\u00A0${match[3]}` : "";
+  return values.map((v, i) => `${numeral(i)} \u00B7 ${sign}${v}${unit}`);
+}
+
+/** The labels of an arcanum's tier select, one per engine tier. */
+export function arcanumTierLabels(data: GameData, slug: string): string[] {
+  return tierLabelsFromNote(itemMathNote(data, "arcanum", slug), arcanumTierCount(data, slug));
 }
 
 export const VARIANT_LABELS: Record<Variant, string> = {
