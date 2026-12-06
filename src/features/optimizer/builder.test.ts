@@ -94,6 +94,13 @@ describe("buildAround", () => {
     expect(buildAround(stateWith({ main: ["fatum", 3], gnosis: 3 }), gameData)!.state.build.prophecies).toEqual([]);
   }, 30_000);
 
+  it("keeps the player's Prophecies below Gnosis IV, where it has no Prophecy slots", () => {
+    const s = stateWith({ main: ["fatum", 3], gnosis: 3, prophecies: ["prophecy-of-the-bull", "prophecy-of-fire"] });
+    const p = buildAround(s, gameData)!;
+    expect(p.state.build.prophecies).toEqual(["prophecy-of-the-bull", "prophecy-of-fire"]);
+    expect(p.prophecies).toEqual([]);
+  }, 30_000);
+
   it("keeps the Arcana the player added", () => {
     const s = stateWith({ main: ["fatum", 3], gnosis: 5, arcana: [{ slug: "accelerant", tier: 1 }] });
     expect(buildAround(s, gameData)!.state.build.arcana).toEqual([{ slug: "accelerant", tier: 1 }]);

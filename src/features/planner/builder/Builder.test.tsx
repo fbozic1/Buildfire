@@ -205,6 +205,18 @@ describe("the builder in the planner", () => {
     await client.resolve(0, answer({ state, prophecies: real.prophecies }));
     const region = await screen.findByRole("region", { name: /^Builder ·/ });
     expect(within(region).getByText("Your spells, items and beads are already the best for these weapons.")).toBeInTheDocument();
+    // A row for each Prophecy (design 6.8).
+    const view = proposalView(ownersState, { state, prophecies: real.prophecies }, gameData);
+    const rows = [...region.querySelectorAll("dl > div")].map((row) => [
+      row.querySelector("dt")?.textContent, row.querySelector("dd")?.textContent,
+    ]);
+    expect(real.prophecies.length).toBeGreaterThan(0);
+    expect(rows.map(([label]) => label)).toEqual(real.prophecies.map((p) => p.name));
+    expect(rows).toEqual(view.rows.map((row) => [row.label, row.text]));
+    // No big number and no summary line (design 6.8).
+    expect(region.querySelector("p.num")).toBeNull();
+    expect(within(region).queryByText(formatDps(view.mainAfter))).toBeNull();
+    expect(within(region).queryByText(/^Main DPS, now/)).toBeNull();
     expect(within(region).getByRole("button", { name: "Apply" })).toBeInTheDocument();
     expect(within(region).getByRole("button", { name: "Cancel" })).toBeInTheDocument();
   });

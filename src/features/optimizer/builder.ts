@@ -4,7 +4,7 @@ import type { GameData } from "../../data/schema";
 import { metricValues } from "../planner/candidates";
 import type { PlannerState } from "../planner/state";
 import type { TormentPick } from "./model";
-import { rankProphecies, withProphecies, type ProphecyChoice } from "./prophecies";
+import { prophecySlots, rankProphecies, withProphecies, type ProphecyChoice } from "./prophecies";
 import {
   bestWeapon, defaultPools, searchPick, type SearchGearSlot, type SearchOptions, type SearchSpec,
 } from "./search";
@@ -165,6 +165,9 @@ export function buildAround(state: PlannerState, data: GameData, options: Search
     ? filled
     : withBestGear(spec, filled, valuesOf(spec.stateOf(filled)), build.attributes);
   const proposed = spec.stateOf(pick);
+  // Below Gnosis IV there are no Prophecy slots, so the builder chooses no Prophecies (design 6.10) and leaves the
+  // player's as they are. From Gnosis IV on, the Prophecies it ranks replace the player's (owner choice 11).
+  if (prophecySlots(build.gnosis, data) === 0) return { state: proposed, prophecies: [] };
   const prophecies = rankProphecies(proposed, data, spec.evaluate);
   return { state: withProphecies(proposed, prophecies), prophecies };
 }

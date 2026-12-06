@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { gameData } from "../../../data";
 import { evaluateBuild } from "../../../engine";
+import { buildAround } from "../../optimizer/builder";
 import { rankProphecies } from "../../optimizer/prophecies";
 import { stateWith } from "../../optimizer/testStates";
 import { metricValues } from "../candidates";
@@ -53,6 +54,12 @@ describe("proposalView", () => {
     const to = { ...current, build: { ...current.build, prophecies: ["prophecy-of-the-bull"] } };
     expect(proposalView(current, { state: to, prophecies: rankedForTest(to) }, gameData).kind).toBe("prophecies");
   });
+  it("is best below Gnosis IV for gear that is already the best, with the player's two Prophecies", () => {
+    // The builder's own build is the best gear for these weapons; the player then adds two Prophecies at Gnosis III.
+    const best = buildAround(stateWith({ main: ["midas", 3], backup: ["cricket", 3], demonic: "vulture", gnosis: 3 }), gameData)!.state;
+    const s: PlannerState = { ...best, build: { ...best.build, prophecies: ["prophecy-of-the-bull", "prophecy-of-fire"] } };
+    expect(proposalView(s, buildAround(s, gameData)!, gameData).kind).toBe("best");
+  }, 30_000);
   it("is best when nothing differs, beads compared as a set", () => {
     const ab = stateWith({ main: ["midas", 3], beads: ["acute-ailment-bead", "bead-of-cain"], gnosis: 5 });
     const ba = stateWith({ main: ["midas", 3], beads: ["bead-of-cain", "acute-ailment-bead"], gnosis: 5 });
