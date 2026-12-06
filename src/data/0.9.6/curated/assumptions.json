@@ -12,7 +12,7 @@
     ],
     "status": "assumed",
     "usedIn": "Crit chance",
-    "rationale": "A middle value between careless and perfect aim; set your own."
+    "rationale": "A middle value between careless and perfect aim; set your own. To be checked by in-game test G1."
   },
   {
     "id": "A-CRIT",
@@ -373,7 +373,7 @@
     ],
     "status": "assumed",
     "usedIn": "Decay",
-    "rationale": "All-Seeing Eye's 30 ticks at +50 % duration fit a 4 s Decay with 5 ticks per second. The enemy's tick interval is not 1 s (the player's component overrides it); its value is in native code."
+    "rationale": "All-Seeing Eye's 30 ticks at +50 % duration fit a 4 s Decay with 5 ticks per second. The enemy's tick interval is not 1 s (the player's component overrides it); its value is in native code. To be checked by in-game test G10."
   },
   {
     "id": "A-SHOCK-BURN",
@@ -484,7 +484,7 @@
     "title": "Powerful enemies",
     "explanation": "Miniboss, Boss and Whispered enemies are powerful; Elite and Ascended variants do not change that.",
     "value": null,
-    "display": "Miniboss and Boss types",
+    "display": "Miniboss, Boss and Whispered types",
     "adjustable": false,
     "status": "assumed",
     "usedIn": "Bonuses vs powerful enemies",

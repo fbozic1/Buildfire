@@ -49,7 +49,7 @@ function weightsText(weights: Record<string, number>): string {
 function StatusCell({ a }: { a: Assumption }) {
   const cls = `${styles.status} ${a.status === "assumed" ? styles.statusAssumed : a.status === "wiki" ? styles.statusWiki : ""}`;
   return a.source ? (
-    <a href={a.source} target="_blank" rel="noreferrer noopener" className={cls}>
+    <a href={a.source} target="_blank" rel="noreferrer noopener" className={cls} aria-label={`${a.status}, wiki source for ${a.id}`}>
       {a.status}
     </a>
   ) : (

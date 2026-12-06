@@ -67,6 +67,9 @@ describe("assumption registry", () => {
       source: "https://witchfire.wiki.gg/wiki/Game_Mechanics#Critical_Hit",
     });
     expect(byId.get("A-CRIT")?.rationale).toContain("G1");
+    expect(byId.get("A-POWERFUL")?.display).toBe("Miniboss, Boss and Whispered types");
+    expect(byId.get("A-WEAKSPOT")?.rationale).toContain("To be checked by in-game test G1.");
+    expect(byId.get("A-DECAY-TICK")?.rationale).toContain("To be checked by in-game test G10.");
     expect(byId.get("A-STACK")).toMatchObject({ display: "game stages; Freeze and Stun add up", status: "assumed" });
     expect(byId.get("A-STACK")?.rationale).toContain("G5");
     expect(byId.get("A-T1-SCOPE")?.rationale).toContain("TormentAbility_10 reads the player's weapon damage categories and is granted to the player.");
