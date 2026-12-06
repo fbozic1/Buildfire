@@ -3,7 +3,7 @@
 **Zašto:** wiki nema sve brojke (koliko daje bod atributa, pad štete s udaljenošću, kako radi crit, koliko jačaju Torment modifikatori). Igra ih ima u svojim datotekama. Ovim postupkom Buildfire dobiva točne vrijednosti umjesto pretpostavki.
 
 **Kada:** prvi put kad stigneš, zatim nakon svakog većeg patcha (npr. 1.0).
-**Trajanje (procjena):** izvoz ~45 min, testovi 3–4 h (najbolje u dva termina: prvi krug G1–G10, pa drugi krug G11–G22).
+**Trajanje (procjena):** izvoz ~45 min, testovi 3–4 h (najbolje u dva termina: prvi krug G1–G10, pa drugi krug G11–G23).
 **Trebaš:** Windows PC s instaliranim Witchfireom (Steam ili Epic).
 
 > **Važno:** izvezene datoteke ne objavljuj nigdje (GitHub, Discord, forumi). Devovi su zamolili da se ne dijeli neobjavljeni sadržaj iz datoteka igre, a datoteke su vlasništvo The Astronautsa. Ostaju samo na tvom računalu, u mapi `data-raw/` koja se ne šalje na GitHub. Stranica iz njih uzima samo brojke za stvari koje su već u igri.
@@ -60,11 +60,11 @@ Kad završiš, javi mi **„izvoz gotov“** i pošalji izvještaj razlika. Osta
 
 ---
 
-## Dio 2: testovi u igri (G1–G22)
+## Dio 2: testovi u igri (G1–G23)
 
 Ako odgovor znaš iz igranja, upiši ga i preskoči test.
 
-Testovi su poredani po tome koliko mijenjaju DPS. **Prvi krug (G1–G10)** je najvažniji. **Drugi krug (G11–G22)** su pojedina oružja i neprijatelji. Uz svaki test piše što Buildfire trenutno pretpostavlja, pa je lako vidjeti potvrđuje li igra pretpostavku ili je opovrgava. Ako izmjereno odstupa, zapiši točno ono što se dogodilo u igri, ne ono što očekuješ.
+Testovi su poredani po tome koliko mijenjaju DPS. **Prvi krug (G1–G10)** je najvažniji. **Drugi krug (G11–G23)** su pojedina oružja i neprijatelji, a na kraju Prophecies. Uz svaki test piše što Buildfire trenutno pretpostavlja, pa je lako vidjeti potvrđuje li igra pretpostavku ili je opovrgava. Ako izmjereno odstupa, zapiši točno ono što se dogodilo u igri, ne ono što očekuješ.
 
 **Priprema**
 - U postavkama igre provjeri postoji li opcija za prikaz brojeva štete (*damage numbers*). Ako postoji, uključi je jer su tada testovi puno brži.
@@ -297,9 +297,27 @@ Jednostavna formula „0,6 s × broj metaka“ daje Echo 3,6 s. Ako izmjeriš to
 - Ukupna municija ostaje 490: magazin 98 i rezerva 392 (razina I, +40 %), odnosno magazin ≈ 123 i rezerva ≈ 367 (razina III, +75 %; zaokruživanje ±1).
 - Fast Reload III na Handlingu 0: 1,6 s. Uz Handling ≥ 0,5: 1,5 s (donja granica). Ako izmjeriš 1,2 s, granica ne vrijedi za Fast Reload.
 
+#### G23. Prophecies i Arcana (builder)
+*Što mjeri:* kako igra bira Arcana iz odabranih Prophecies i u kojem je redu koja Prophecy. O tome ovisi kako Buildfire rangira Prophecies za build (faza 4b). Izvor: spec §6.6 („Prophecies određuju koja se Arcana mogu pojaviti“). Veza Prophecy → Arcana dolazi iz podataka s wikija.
+1. U Prophecy Studyju zapiši u kojem je redu koja Prophecy. Redovi 1–7 otključavaju se s Gnosisom IV, V i VI.
+2. Odaberi samo jednu Prophecy, npr. Prophecy of Fire, pa igraj dok ne dobiješ nekoliko Arcana. Za svako Arcanum zapiši:
+   - koje se pojavilo;
+   - je li bilo ponuđeno na izbor ili dano bez izbora;
+   - ako je bio izbor, koliko je Arcana bilo ponuđeno odjednom.
+3. Ponovi s dvije Prophecies, npr. Fire i Firearms, na sličnom dijelu runa. Usporedi koliko je Arcana ukupno bilo s jednom, a koliko s dvije Prophecies.
+4. Ako se može, odigraj dio runa bez ijedne Prophecy i zapiši pojavljuju li se Arcana.
+
+*Očekivano (što Buildfire sada pretpostavlja):*
+- Svaka odabrana Prophecy donosi Arcana svog tipa („Grants Arcana tied to …“). Uz Prophecy of Fire to su Arcana tipa „Fire Element“. S dvije Prophecies dobiješ više Arcana nego s jednom.
+- Unutar jedne Prophecy svako je njezino Arcanum jednako vjerojatno. Zato Buildfire svaku Prophecy ocjenjuje prosjekom njezinih Arcana i rangira ih svaku za sebe. Arcana izvan matematike računa kao 0.
+- Ako dvije Prophecies ne daju više Arcana od jedne, nego samo miješaju isti broj Arcana iz većeg skupa, Buildfire mora birati najbolji skup Prophecies, pa može ostaviti slotove prazne.
+- Na Gnosisu IV i višem dostupne su sve Prophecies. Ako se redovi otključavaju postupno, zapiši ih i Buildfire će ih poštovati.
+- Ako igra nudi izbor između više Arcana, ocjena se mijenja u „najbolje od ponuđenih“.
+- Ako se pojavljuju i Arcana izvan odabranih Prophecies, zapiši koja.
+
 ---
 
-**Gdje upisati rezultate:** datoteka `data-raw/game/<verzija>/tests.csv`, jedan red po mjerenju. Stupac `test` je ID testa (G1–G22). Za testove koji mjere vrijeme upiši vrijeme u sekundama u `biljeska` (npr. `reload 7.4 s`), a `pogodak` ostavi na `-`.
+**Gdje upisati rezultate:** datoteka `data-raw/game/<verzija>/tests.csv`, jedan red po mjerenju. Stupac `test` je ID testa (G1–G23). Za testove koji mjere vrijeme upiši vrijeme u sekundama u `biljeska` (npr. `reload 7.4 s`), a `pogodak` ostavi na `-`. Za G23 u `biljeska` upiši odabrane Prophecies i Arcana koja su se pojavila, npr. `Fire; ponuđeno 3: Accelerant, …; uzeto Accelerant`.
 
 ```csv
 test,datum,verzija,gnosis,oruzje,mysterium,atributi,beadovi,neprijatelj,udaljenost_m,pogodak,pogodaka_do_smrti,prikazana_steta,video,biljeska
