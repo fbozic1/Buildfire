@@ -16,12 +16,12 @@ export function BuilderPanel() {
   if (!shown) return null;
 
   const heading = (text: string) => (
-    <h2 id={TITLE_ID} ref={title} className="label" tabIndex={-1}>{text}</h2>
+    <h2 id={TITLE_ID} ref={title} className={`label ${styles.builderTitle}`} tabIndex={-1}>{text}</h2>
   );
 
   if (status === "error" || view === null) {
     return (
-      <section className={styles.weaponBlock} aria-labelledby={TITLE_ID}>
+      <section className={styles.builderPanel} aria-labelledby={TITLE_ID}>
         {heading("Builder")}
         <p role="alert">The build could not be computed.</p>
         <div className={styles.builderActions}>
@@ -43,13 +43,13 @@ export function BuilderPanel() {
   );
   const actions = (
     <div className={styles.builderActions}>
-      <button type="button" className={styles.button} onClick={apply}>Apply</button>
+      <button type="button" className={`${styles.button} ${styles.primaryButton}`} onClick={apply}>Apply</button>
       <button type="button" className={styles.button} onClick={close}>Cancel</button>
     </div>
   );
 
   return (
-    <section className={styles.weaponBlock} aria-labelledby={TITLE_ID}>
+    <section className={styles.builderPanel} aria-labelledby={TITLE_ID}>
       {heading(view.title)}
       {view.kind === "change" && (
         <>

@@ -630,7 +630,38 @@
   margin-top: 10px;
 }
 
-.weaponBlock h2:focus-visible {
-  outline: 2px solid var(--gold);
+/* The builder's proposal (mockup A): its own panel in a gold frame, between the target controls and the Main block. */
+.builderPanel {
+  margin-top: 12px;
+  padding: 10px 12px;
+  background: var(--panel);
+  border: 1px solid var(--gold);
+  border-radius: 6px;
+  box-shadow: 0 0 0 1px var(--gold-glow);
+}
+
+.builderPanel p {
+  margin: 0;
+}
+
+/* The proposal's title: a small-caps label (with the global .label), without the browser's h2 bold and margins. */
+.builderTitle {
+  margin: 0 0 4px;
+  font-weight: 400;
+}
+
+/* Focus moves here when the proposal arrives: the global :focus-visible draws the gold ring, this gives it room. */
+.builderTitle:focus-visible {
   outline-offset: 2px;
+}
+
+/* With .button: Apply, the proposal's main action (mockup A). Cancel and Close keep the quiet .button. */
+.primaryButton {
+  color: var(--gold-bright);
+  background: var(--panel);
+  border-color: var(--gold);
+}
+
+.primaryButton:hover {
+  border-color: var(--gold-bright);
 }
