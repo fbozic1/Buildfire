@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+import { render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MemoryRouter, useLocation } from "react-router";
 import { afterEach, describe, expect, it, vi } from "vitest";
@@ -9,13 +9,14 @@ import { AttributeSchema, type TormentModifierKey } from "../../data/schema";
 import { evaluateBuild } from "../../engine";
 import { createInlineClient } from "../optimizer/client";
 import {
-  bareState, defaultTormentSettings, tormentKeys, toPlannerState, type TormentSettings,
+  bareState, defaultTormentSettings, tormentKeys, toPlannerState, type TormentBuild, type TormentSettings,
 } from "../optimizer/model";
+import type { OptimizerResult } from "../optimizer/handle";
 import type { OptimizerClient } from "../optimizer/queue";
 import { storedTormentBuilds } from "../optimizer/stored";
 import { whySentence } from "../optimizer/why";
 import { formatDps } from "../planner/format";
-import { decodeLink } from "../planner/link";
+import { decodeLink, encodeLink } from "../planner/link";
 
 function Probe() {
   return <output data-testid="path">{useLocation().pathname}</output>;
@@ -32,11 +33,33 @@ const settingsFor = (id: "iv" | "vii" | "alpha", patch: Partial<TormentSettings>
   ({ ...defaultTormentSettings(id, gameData), ...patch });
 const cardsOf = () => within(screen.getByRole("list", { name: "Best builds" })).getAllByRole("listitem");
 const hrefOf = (card: HTMLElement) =>
-  within(card).getByRole("link", { name: /Open build #\d in the planner/ }).getAttribute("href")!;
+  within(card).getByRole("link", { name: /^Open in planner, build #\d$/ }).getAttribute("href")!;
 const decode = (href: string) => decodeLink(href.slice("/b/".length), gameData, { version: CURRENT_GAME_VERSION, changes: versionChanges });
 const squash = (text: string) => text.replace(/\s+/g, " ");
 const tormentLink = (id: string) => within(screen.getByRole("navigation", { name: "Torments" }))
   .getAllByRole("link").find((l) => l.getAttribute("href") === `/torments/${id}`)!;
+/** The real inline client behind a gate: requests wait until `open()`, so a test can see "Computing…" first. */
+const gatedInline = () => {
+  let open!: () => void;
+  const gate = new Promise<void>((resolve) => { open = resolve; });
+  const inline = createInlineClient(gameData);
+  const client: OptimizerClient = { request: (r) => gate.then(() => inline.request(r)), dispose: () => inline.dispose() };
+  return { client, open };
+};
+type Answer = Extract<OptimizerResult, { kind: "torment" }>;
+/** A client whose every request waits for the test to answer it by hand, in any order. */
+const manualClient = () => {
+  const asked: { settings: TormentSettings; answer: (r: Answer | null) => void }[] = [];
+  const client: OptimizerClient = {
+    request: (request) => new Promise((resolve) => {
+      if (request.kind !== "torment") throw new Error("only torment requests expected");
+      asked.push({ settings: request.settings, answer: resolve as (r: Answer | null) => void });
+    }),
+    dispose: () => {},
+  };
+  return { client, asked };
+};
+const answerOf = (builds: TormentBuild[]): Answer => ({ kind: "torment", builds });
 const LIVE = { timeout: 15000 };
 const lockIv = () => screen.getByRole("checkbox", { name: "Lock Ailment Immunity Bead (from tips)" });
 
@@ -81,7 +104,7 @@ describe("best-build cards", () => {
     const { state, notes } = decode(hrefOf(cardsOf()[0]!));
     expect(notes).toEqual([]);
     expect(state).toEqual(toPlannerState(pick, settings, gameData));
-    await user.click(within(cardsOf()[0]!).getByRole("link", { name: "Open build #1 in the planner" }));
+    await user.click(within(cardsOf()[0]!).getByRole("link", { name: "Open in planner, build #1" }));
     expect(screen.getByTestId("path").textContent).toMatch(/^\/b\//);
     const results = screen.getByRole("complementary", { name: "Results" });
     const dps = formatDps(evaluate(toPlannerState(pick, settings, gameData)).main!.sustainedDps);
@@ -104,10 +127,12 @@ describe("best-build cards", () => {
 
   it("locks the Ailment Immunity Bead: computing first, then three cards that all have it and its attributes", async () => {
     const user = userEvent.setup();
-    renderAt("/torments/iv");
-    fireEvent.click(lockIv());
+    const { client, open } = gatedInline();
+    renderAt("/torments/iv", client);
+    await user.click(lockIv());
     expect(screen.getByText("Computing the best builds…")).toHaveAttribute("role", "status");
     expect(screen.queryByRole("list", { name: "Best builds" })).not.toBeInTheDocument();
+    open();
     await waitFor(() => expect(screen.getByRole("list", { name: "Best builds" })).toBeInTheDocument(), LIVE);
     const cards = cardsOf();
     expect(cards).toHaveLength(3);
@@ -121,13 +146,13 @@ describe("best-build cards", () => {
     }
     const pickState = decode(hrefOf(cards[0]!)).state;
     const dps = formatDps(evaluate(pickState).main!.sustainedDps);
-    await user.click(within(cards[0]!).getByRole("link", { name: "Open build #1 in the planner" }));
+    await user.click(within(cards[0]!).getByRole("link", { name: "Open in planner, build #1" }));
     const results = screen.getByRole("complementary", { name: "Results" });
     expect(within(results).getAllByText(dps).length).toBeGreaterThan(0);
     expect(screen.queryByRole("region", { name: "Warnings" })).not.toBeInTheDocument();
   }, 60000);
 
-  it("types a weak spot key by key into the links, and two quick changes end with the latest one", async () => {
+  it("types a weak spot key by key into the links", async () => {
     const user = userEvent.setup();
     renderAt("/torments/iv");
     const field = screen.getByRole("spinbutton", { name: "Weak spot hits (%)" });
@@ -138,18 +163,58 @@ describe("best-build cards", () => {
       expect(screen.getByRole("list", { name: "Best builds" })).toBeInTheDocument();
       expect(decode(hrefOf(cardsOf()[0]!)).state.scenario.overrides).toEqual({ "A-WEAKSPOT": 0.6 });
     }, LIVE);
+  }, 60000);
+
+  it("shows the answer to the newest settings, never an older one, whatever order the answers come in", async () => {
+    const user = userEvent.setup();
+    const { client, asked } = manualClient();
+    renderAt("/torments/iv", client);
+    const crowd = storedTormentBuilds("iv", "crowd")!;
+    const boss = storedTormentBuilds("iv", "boss")!;
+    const other = storedTormentBuilds("vii", "crowd")!;
+    const cardsMatch = (builds: TormentBuild[], settings: TormentSettings) => {
+      const cards = cardsOf();
+      expect(cards).toHaveLength(3);
+      cards.forEach((card, i) => {
+        expect(hrefOf(card)).toBe(`/b/${encodeLink(toPlannerState(builds[i]!.pick, settings, gameData), CURRENT_GAME_VERSION)}`);
+      });
+    };
+    const noCards = () => {
+      expect(screen.getByText("Computing the best builds…")).toHaveAttribute("role", "status");
+      expect(screen.queryByRole("list", { name: "Best builds" })).not.toBeInTheDocument();
+    };
+
+    // 1. Lock the bead and answer: cards A.
+    await user.click(lockIv());
+    expect(asked).toHaveLength(1);
+    noCards();
+    asked[0]!.answer(answerOf(crowd));
+    await waitFor(() => cardsMatch(crowd, asked[0]!.settings));
+    const locked = asked[0]!.settings;
+
+    // 2. A new weak spot: while it is pending, no cards (not even A).
+    const field = screen.getByRole("spinbutton", { name: "Weak spot hits (%)" });
     await user.clear(field);
     await user.type(field, "55");
+    expect(asked.at(-1)!.settings.weakSpot).toBe(0.55);
+    noCards();
+
+    // 3. Two more changes; answer the newest first, then the older ones.
     await user.clear(field);
     await user.type(field, "70");
-    await waitFor(() => {
-      expect(screen.queryByText(/Computing/)).not.toBeInTheDocument();
-      expect(cardsOf()).toHaveLength(3);
-    }, LIVE);
+    const newest = asked.at(-1)!;
+    expect(newest.settings).toEqual({ ...locked, weakSpot: 0.7 });
+    noCards();
+    newest.answer(answerOf(boss));
+    await waitFor(() => cardsMatch(boss, newest.settings));
+    for (const old of asked.filter((a) => a !== newest)) old.answer(answerOf(old.settings.weakSpot === 0.55 ? other : crowd));
+    // Let the older answers settle; the cards must stay those of the newest settings.
+    await new Promise((resolve) => setTimeout(resolve, 20));
+    cardsMatch(boss, newest.settings);
     for (const card of cardsOf()) {
       expect(decode(hrefOf(card)).state.scenario.overrides).toEqual({ "A-WEAKSPOT": 0.7 });
     }
-  }, 60000);
+  });
 
   it("shows no cards while newer settings compute", async () => {
     const user = userEvent.setup();
@@ -177,7 +242,8 @@ describe("best-build cards", () => {
 
   it("asks for three Alpha modifiers, then ranks like Torment VII for noAmmoDrops", async () => {
     const user = userEvent.setup();
-    renderAt("/torments/alpha");
+    const { client, open } = gatedInline();
+    renderAt("/torments/alpha", client);
     expect(screen.getByText("Choose 3 modifiers to compute the best builds.")).toBeInTheDocument();
     expect(screen.queryByRole("list", { name: "Best builds" })).not.toBeInTheDocument();
     const textOf = (key: TormentModifierKey) => {
@@ -190,9 +256,10 @@ describe("best-build cards", () => {
     await user.click(screen.getByRole("checkbox", { name: textOf("noAmmoDrops") }));
     await user.click(screen.getByRole("checkbox", { name: textOf("rangedDamageUp") }));
     expect(screen.getByText("Choose 3 modifiers to compute the best builds.")).toBeInTheDocument();
-    fireEvent.click(screen.getByRole("checkbox", { name: textOf("healthUp") }));
+    await user.click(screen.getByRole("checkbox", { name: textOf("healthUp") }));
     expect(screen.queryByText("Choose 3 modifiers to compute the best builds.")).not.toBeInTheDocument();
     expect(screen.getByText("Computing the best builds…")).toHaveAttribute("role", "status");
+    open();
     await waitFor(() => expect(screen.getByRole("list", { name: "Best builds" })).toBeInTheDocument(), LIVE);
     expect(screen.getByText("Ranked by Main DPS and damage per full ammo together.")).toBeInTheDocument();
     const cards = cardsOf();

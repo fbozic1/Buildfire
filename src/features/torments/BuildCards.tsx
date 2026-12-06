@@ -64,7 +64,7 @@ export function BuildCards({ torment, settings }: { torment: Torment; settings: 
               <p className={styles.weapons}>{card.weapons}</p>
               <p className={styles.needs}>{card.needs}</p>
               {card.why !== null && <p className={styles.why}>{card.why}</p>}
-              <Link to={card.href} className={styles.open} aria-label={`Open build #${card.rank} in the planner`}>
+              <Link to={card.href} className={styles.open} aria-label={`Open in planner, build #${card.rank}`}>
                 Open in planner
               </Link>
             </li>
