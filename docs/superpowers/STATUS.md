@@ -90,13 +90,16 @@
     - Kod ne koristi localStorage, sessionStorage ni cookieje.
     - Screenshotovi su pregledani: 1400 px, 800 px, traka linka, `#/math` i laptop 1366×768.
   - **Odluke izvođenja** su u odjeljku „Odluke donesene tijekom faze 3“.
-- **Faza 4 (optimizer i Torments) je GOTOVA na grani `phase-4-optimizer` (6. 12. 2026.) i čeka vlasnikov izbor spajanja.** Izvedena je prema [planu faze 4](plans/2026-12-06-buildfire-phase-4-optimizer.md).
+- **Faza 4 (optimizer i Torments) je GOTOVA i SPOJENA u `main` (6. 12. 2026.).** Izvedena je prema [planu faze 4](plans/2026-12-06-buildfire-phase-4-optimizer.md).
+  - Vlasnik je izabrao „A, 1“.
+    - A: nalaz I2 ostaje objašnjen napomenom, a opcija B se ne radi.
+    - 1: `main` je fast-forwardom došao s `a13b80e` na `a171bf5`. Na `main` prolazi 855 testova, a typecheck i build su čisti. Grana `phase-4-optimizer` je obrisana.
+  - **Sljedeće:** faza 4b, builder za odabrana oružja. Prvo ide kratki dizajn (vidi „Sljedeći koraci“, točka 3).
   - Svih 10 taskova i korak 6b gotovi su i pregledani (`a13b80e..79707ab`).
   - Završni pregled na Fableu dao je ocjenu „With fixes“: 0 kritičnih i 2 važna nalaza.
   - Jedan val ispravaka (`8fe245c`, `5aec9e7`) potvrđen je ponovnim pregledom.
   - Završna provjera prošla je na `5aec9e7`.
   - Nestabilan test ispravljen je u `1e30c2f`. Nakon toga tri puna prolaza zaredom dala su 855 od 855.
-  - **Otvoreno za vlasnika prije spajanja:** treba li pretraga Torment buildova nakon pretrage zadržati atribute i isprobati zamjene beadova. To je nalaz I2, opisan u „Sljedeći koraci“, točka 3.
   - Stanje i način nastavka su u „Sljedeći koraci“, točka 3. Odluke su u „Odluke donesene tijekom faze 4“.
 
 ## Sljedeći koraci
@@ -242,7 +245,7 @@
        - Kartica ne sprema brojke, nego ih računa iz `evaluateBuild`.
        - Better swaps gledaju samo Main oružje, spellove, predmete i rosary, a ne Arcana, Backup ni Demonic. Odluka vlasnika O-1 kasnije je izbacila i Main.
        - Izdvajanje podataka u zaseban chunk ide u fazu 5 (brzina).
-     - **Izvedba (6. 12. 2026., gotova na grani):**
+     - **Izvedba (6. 12. 2026., spojena u `main`):**
        - Nakon compacta vlasnik je rekao „nastavi“. Faza se zato izvodi Subagent-driven na grani `phase-4-optimizer`, odvojenoj od `main` na `a13b80e` u istom checkoutu.
        - **Ledger izvedbe** je `.superpowers/sdd/2026-12-06-buildfire-phase-4-optimizer/progress.md`, izvan gita. Sadrži odluke, nalaze i sitnice za završni pregled.
          - Uz ledger su datoteke za agente: `global-constraints.md` (pravila, odluke R-… i O-…), `plan-context.md` (odluke plana) te briefovi, izvještaji i paketi za preglede.
@@ -309,14 +312,15 @@
             - Uzrok: od Taska 9 treći Alpha modifikator pokreće pravu pretragu. U jsdomu nema Workera, pa se ona vrti u istoj niti, a sam taj test trajao je 950 ms.
             - Testovi stranice Torments sad dobivaju klijent koji nikad ne odgovori. Alpha test traje 155 ms i provjerava da se pojavi „Computing the best builds…“.
             - Ponovni pregled to je potvrdio. Tri puna prolaza zaredom dala su 855 od 855.
-       - **Sljedeće: izbor vlasnika.**
-         - **I2, opcija 2:** pretraga bi nakon pretrage zadržala atribute i isprobala zamjene beadova. To je nekoliko stotina izračuna po buildu, nakon čega se JSON ponovno izračuna.
-           - Tako nestaju prijedlozi za Tormente I–VI i VIII.
-           - Kod Tormenta VII prijedlozi ostaju jer se rangira drugom mjerom.
-           - Odluka 1 tada bi glasila „atributi su barem ono što beadovi traže“.
-           - To bi bio zaseban mali task s vlastitim pregledom, kao Task 12 u fazi 3.
-           - Ako vlasnik to ne želi, ostaje objašnjenje iz R-F-I2.
-         - **Spajanje:** spojiti u `main` (fast-forward, jer je `main` još na `a13b80e`), napraviti PR (remotea nema, a push je dopušten tek nakon promjene autora) ili ostaviti granu.
+       - **Izbor vlasnika i spajanje (6. 12. 2026.):** vlasnik je odgovorio „A, 1“.
+         - **A:** nalaz I2 ostaje objašnjen napomenom iz R-F-I2. Opcija B se ne radi.
+           - B bi značila da pretraga na kraju zadrži atribute, isproba zamjene beadova i ponovno izračuna JSON. Odluka 1 tada bi glasila „barem ono što beadovi traže“.
+           - Najbolji build za igračeve atribute posao je buildera iz faze 4b.
+         - **1, spajanje u `main`:**
+           - `main` je fast-forwardom došao s `a13b80e` na `a171bf5`.
+           - Pomaknuta je samo referenca (`git fetch . phase-4-optimizer:main`), pa vlasnikov dev server nije vidio privremenu promjenu datoteka.
+           - Na `main` prolazi 60 datoteka i 855 testova, a typecheck i build su čisti. Build daje iste chunkove i ne mijenja ništa u gitu.
+           - Grana `phase-4-optimizer` je obrisana. Remotea nema, a push dolazi tek nakon promjene autora.
          - SDD workspace i ledger obrisani su nakon završnog pregleda, kao u ranijim fazama. Ovaj zapis i git povijest ih zamjenjuju.
        - **Modeli:**
          - Opus: Taskovi 2 i 5, njihovi pregledi, pregled Taska 9 i ponovni pregled Taska 5.
@@ -413,7 +417,7 @@
 
 ## Odluke donesene tijekom faze 4
 
-Faza je gotova na grani. Ovo su sve odluke iz ledgera izvedbe, uključujući one iz završnog pregleda. Ledger je obrisan nakon završnog pregleda, kao u ranijim fazama. Uz svaku odluku piše što košta ako je pogrešna. Završni pregled na Fableu provjerio je svaku odluku prema kodu i nijednu nije našao pogrešnom.
+Faza je gotova i spojena u `main`. Ovo su sve odluke iz ledgera izvedbe, uključujući one iz završnog pregleda. Ledger je obrisan nakon završnog pregleda, kao u ranijim fazama. Uz svaku odluku piše što košta ako je pogrešna. Završni pregled na Fableu provjerio je svaku odluku prema kodu i nijednu nije našao pogrešnom.
 
 **Odluke vlasnika tijekom izvedbe (6. 12. 2026.):**
 
@@ -450,7 +454,7 @@ Faza je gotova na grani. Ovo su sve odluke iz ledgera izvedbe, uključujući one
 **Odluke iz završnog pregleda:**
 
 - **R-F-I2:** odluka 1 ostaje kakva jest. Tako je odlučio vlasnik: atributi Torment builda točno su ono što traže njegovi beadovi. Posljedica je objašnjena jednom rečenicom u napomeni na stranici Torments i u novom odlomku o Better swapsu na `#/math`. Pretraga, model i JSON nisu mijenjani.
-  - Opcija 2 ide vlasniku na izbor prije spajanja: nakon pretrage zadržati atribute i isprobati zamjene beadova.
+  - Opcija 2 išla je vlasniku na izbor prije spajanja: nakon pretrage zadržati atribute i isprobati zamjene beadova. Vlasnik je 6. 12. 2026. izabrao A, pa objašnjenje ostaje, a opcija 2 se ne radi.
   - Cijena ako je pogrešno: jedan mali task s vlastitim pregledom (dodatni korak u `search.ts`, ponovno izračunat JSON, nova formulacija napomene).
 - **R-F-D:** deset stvari koje je završni pregled ostavio po strani ostaju izvan opsega:
   - kartice pokazuju samo oružja (spec §7.3, mockup);
@@ -707,7 +711,6 @@ Stavke iz faze 3 koje nisu blokirale spajanje (završni pregled, val ispravaka, 
 
 Stavke iz faze 4 koje nisu blokirale spajanje (završni pregled i pregledi taskova):
 
-- **Otvoreno za vlasnika:** opcija 2 nalaza I2 (vidi „Sljedeći koraci“, točka 3), ako se ne napravi prije spajanja.
 - **Faza 4b:** builder za odabrana oružja koristi pretragu iz `src/features/optimizer/search.ts`.
 - **Faza 5, brzina:**
   - **Weak spot:** svaki upisani znak pokreće cijelu pretragu. „55“ znači dvije pretrage, oko 1,6 s umjesto 0,8 s. Pomoći će odgoda zahtjeva od oko 250 ms, uz dva uvjeta:
