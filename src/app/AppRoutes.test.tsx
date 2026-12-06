@@ -28,7 +28,7 @@ describe("AppRoutes", () => {
     expect(screen.getByText("game v0.9.6 · wiki + game files")).toBeInTheDocument();
   });
   it.each([
-    ["/", "Planner"], ["/planner", "Planner"], [LINK, "Planner"], ["/torments", "Torments"], ["/math", "How it's calculated"],
+    ["/", "Planner"], ["/planner", "Planner"], [LINK, "Planner"], ["/torments", "Torment I"], ["/math", "How it's calculated"],
   ])("renders the page heading at %s", (path, title) => {
     renderAt(path);
     expect(screen.getByRole("heading", { level: 1, name: title })).toBeInTheDocument();
@@ -53,9 +53,9 @@ describe("AppRoutes", () => {
       unmount();
     }
   });
-  it("keeps /torments a placeholder", () => {
+  it("redirects /torments to /torments/i", () => {
     renderAt("/torments");
-    expect(screen.getByText("Coming in a later phase.")).toBeInTheDocument();
+    expect(screen.getByTestId("path")).toHaveTextContent("/torments/i");
   });
   it("redirects /library to /library/weapons", () => {
     renderAt("/library");

@@ -1,0 +1,97 @@
+import { render, screen, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { MemoryRouter, useLocation } from "react-router";
+import { describe, expect, it } from "vitest";
+import { AppRoutes } from "../../app/AppRoutes";
+import { gameData } from "../../data";
+import { HOOK_LABELS } from "../planner/labels";
+
+function Probe() {
+  return <output data-testid="path">{useLocation().pathname}</output>;
+}
+const renderAt = (path: string) =>
+  render(<MemoryRouter initialEntries={[path]}><AppRoutes /><Probe /></MemoryRouter>);
+
+const iv = gameData.torments.find((t) => t.id === "iv")!;
+const alpha = gameData.torments.find((t) => t.id === "alpha")!;
+
+describe("TormentsPage", () => {
+  it("redirects /torments to /torments/i and marks the Torments link current", () => {
+    renderAt("/torments");
+    expect(screen.getByTestId("path")).toHaveTextContent("/torments/i");
+    expect(screen.getByRole("heading", { level: 1, name: "Torment I" })).toBeInTheDocument();
+    const main = screen.getByRole("navigation", { name: "Main" });
+    expect(within(main).getByRole("link", { name: "Torments" })).toHaveAttribute("aria-current", "page");
+  });
+
+  it("lists the nine Torments and marks the open one", () => {
+    renderAt("/torments/iv");
+    const list = within(screen.getByRole("navigation", { name: "Torments" })).getAllByRole("link");
+    expect(list).toHaveLength(9);
+    const link = list.find((l) => l.textContent?.includes("Torment IV"))!;
+    expect(link).toHaveTextContent("Gnosis V");
+    expect(link).toHaveAttribute("aria-current", "page");
+    expect(list.filter((l) => l.getAttribute("aria-current") === "page")).toHaveLength(1);
+    expect(list.at(-1)).toHaveTextContent("3 random");
+  });
+
+  it("shows the details of Torment IV", () => {
+    renderAt("/torments/iv");
+    expect(screen.getByRole("heading", { level: 1, name: "Torment IV" })).toBeInTheDocument();
+    expect(screen.getByText("Regions: Irongate Castle · Witch Mountain")).toBeInTheDocument();
+    expect(screen.getByText("First reward: Biting Tongue")).toBeInTheDocument();
+    expect(screen.getByText("Needs Gnosis V")).toBeInTheDocument();
+    const mods = screen.getByRole("heading", { name: "Modifiers" }).parentElement!;
+    const items = within(mods).getAllByRole("listitem");
+    expect(items).toHaveLength(iv.modifiers.length);
+    iv.modifiers.forEach((m, i) => {
+      expect(items[i]).toHaveTextContent(m.text);
+      expect(items[i]).toHaveTextContent(HOOK_LABELS[m.hook]);
+    });
+    const tips = screen.getByRole("heading", { name: "Tips from the Witchfire wiki" }).parentElement!;
+    expect(within(tips).getAllByRole("listitem")).toHaveLength(iv.tips.length);
+    expect(within(tips).getByRole("link", { name: "Source: Witchfire Wiki" }))
+      .toHaveAttribute("href", "https://witchfire.wiki.gg/wiki/Torments");
+  });
+
+  it("shows the Alpha picker with its rules and no first reward", async () => {
+    const user = userEvent.setup();
+    renderAt("/torments/alpha");
+    expect(screen.getByText("Three random modifiers. Choose the ones you got.")).toBeInTheDocument();
+    expect(screen.queryByText(/First reward/)).not.toBeInTheDocument();
+    const boxes = screen.getAllByRole("checkbox");
+    expect(boxes).toHaveLength(13);
+    const [a, b] = gameData.game.torments.exclusivePairs[0]!;
+    const textOf = (key: string) => {
+      for (const t of gameData.torments) {
+        const m = t.modifiers.find((x) => x.key === key);
+        if (m) return m.text;
+      }
+      return key;
+    };
+    await user.click(screen.getByRole("checkbox", { name: textOf(a) }));
+    expect(screen.getByRole("checkbox", { name: textOf(b) })).toBeDisabled();
+    const free = boxes.filter((x) => !(x as HTMLInputElement).disabled && !(x as HTMLInputElement).checked);
+    await user.click(free[0]!);
+    await user.click(boxes.filter((x) => !(x as HTMLInputElement).disabled && !(x as HTMLInputElement).checked)[0]!);
+    expect(boxes.filter((x) => (x as HTMLInputElement).checked)).toHaveLength(3);
+    expect(boxes.filter((x) => !(x as HTMLInputElement).checked).every((x) => (x as HTMLInputElement).disabled)).toBe(true);
+    expect(alpha.firstReward).toBeNull();
+  });
+
+  it("clears the chosen Alpha modifiers when the Torment changes", async () => {
+    const user = userEvent.setup();
+    renderAt("/torments/alpha");
+    await user.click(screen.getAllByRole("checkbox")[0]!);
+    const list = within(screen.getByRole("navigation", { name: "Torments" }));
+    await user.click(list.getAllByRole("link")[0]!);
+    await user.click(list.getByRole("link", { name: /Alpha/ }));
+    expect(screen.getAllByRole("checkbox").filter((x) => (x as HTMLInputElement).checked)).toHaveLength(0);
+  });
+
+  it("explains an unknown Torment", () => {
+    renderAt("/torments/x");
+    expect(screen.getByText("Unknown Torment.")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "See all Torments" })).toHaveAttribute("href", "/torments");
+  });
+});

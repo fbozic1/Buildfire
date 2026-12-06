@@ -1,0 +1,135 @@
+.page {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: 24px;
+  padding-top: 16px;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  align-self: start;
+  border: 1px solid var(--line);
+  background: var(--panel);
+}
+
+.item {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 7px 13px;
+  border-bottom: 1px solid var(--line);
+  color: var(--text);
+  text-decoration: none;
+}
+
+.item:last-child {
+  border-bottom: 0;
+}
+
+.item b {
+  font-weight: 600;
+  font-size: 1.05rem;
+}
+
+.item small {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+.item:hover {
+  background: var(--panel-2);
+}
+
+.item:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: -2px;
+}
+
+.item[aria-current="page"] {
+  background: var(--bg);
+  box-shadow: inset 3px 0 0 var(--gold);
+}
+
+.item[aria-current="page"] b {
+  color: var(--gold-bright);
+}
+
+.details {
+  min-width: 0;
+}
+
+.title {
+  margin: 0 0 4px;
+  font-size: 1.7rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold-bright);
+  text-shadow: 0 0 16px var(--gold-glow);
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  margin: 0 0 16px;
+  color: var(--text-muted);
+}
+
+.block {
+  margin-bottom: 16px;
+}
+
+.block h2,
+.tips h2 {
+  margin: 0 0 6px;
+}
+
+.mods {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mods li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 5px 0;
+  border-bottom: 1px dotted var(--line);
+}
+
+.tag {
+  align-self: center;
+  padding: 0 6px;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 3px;
+  white-space: nowrap;
+}
+
+.tips {
+  margin-bottom: 16px;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  background: var(--panel-2);
+  border-radius: 3px;
+}
+
+.tips ul {
+  margin: 0 0 6px;
+  padding-left: 18px;
+}
+
+.tips a {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+@media (max-width: 900px) {
+  .page {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

@@ -63,3 +63,5 @@ export function arcanumTierLabels(data: GameData, slug: string): string[] {
 export const VARIANT_LABELS: Record<Variant, string> = {
   normal: "Normal", elite: "Elite", ascended: "Ascended", eliteAscended: "Elite + Ascended",
 };
+
+export const HOOK_LABELS = { "in-math": "In math", assumed: "Assumed value", "not-in-math": "Not in math" } as const;

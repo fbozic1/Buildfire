@@ -650,7 +650,7 @@ describe("share links", () => {
     render(<MemoryRouter initialEntries={[path]}><AppRoutes /><LocationProbe seen={seen} />{extra}</MemoryRouter>);
   /** Renders the app in the browser's own history at `path`, after an entry of another page that Back can reach. */
   const renderInBrowser = (path: string) => {
-    window.history.pushState(null, "", "#/torments");
+    window.history.pushState(null, "", "#/math");
     window.history.pushState(null, "", `#${path}`);
     return render(<HashRouter><AppRoutes /></HashRouter>);
   };
@@ -890,7 +890,7 @@ describe("share links", () => {
       await vi.advanceTimersByTimeAsync(1);
       await vi.advanceTimersByTimeAsync(199);
     });
-    expect(window.location.hash).toBe("#/torments");
+    expect(window.location.hash).toBe("#/math");
   });
 
   it("keeps the page when the browser refuses an address write, and the address catches up after", () => {

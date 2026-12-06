@@ -7,7 +7,7 @@ import { OptimizerProvider } from "../features/optimizer/OptimizerContext";
 import type { OptimizerClient } from "../features/optimizer/queue";
 import { PlannerProvider } from "../features/planner/PlannerContext";
 import { PlannerPage } from "../features/planner/PlannerPage";
-import { Placeholder } from "./Placeholder";
+import { TormentsPage } from "../features/torments/TormentsPage";
 
 function Layout() {
   return (
@@ -38,7 +38,8 @@ export function AppRoutes({ optimizerClient }: { optimizerClient?: OptimizerClie
         <Route index element={<PlannerPage />} />
         <Route path="planner" element={<PlannerPage />} />
         <Route path="b/:payload" element={<PlannerPage />} />
-        <Route path="torments" element={<Placeholder title="Torments" />} />
+        <Route path="torments" element={<Navigate to="/torments/i" replace />} />
+        <Route path="torments/:id" element={<TormentsPage />} />
         <Route path="library" element={<Navigate to="/library/weapons" replace />} />
         <Route path="library/:category" element={<LibraryPage />} />
         <Route path="math" element={<MathPage />} />
