@@ -10,8 +10,11 @@ const swapsFor = (main: string): OptimizerRequest =>
   ({ kind: "swaps", state: withPick(initialPlannerState(), { kind: "weapon", role: "main" }, main) });
 const tormentFor = (torment: TormentId): OptimizerRequest =>
   ({ kind: "torment", settings: defaultTormentSettings(torment, gameData) });
+const buildFor = (main: string): OptimizerRequest =>
+  ({ kind: "build", state: withPick(initialPlannerState(), { kind: "weapon", role: "main" }, main) });
 // Stand-in answers: the queue passes them through untouched, so the tests compare them by identity.
 const swapsAnswer = (): OptimizerResult => ({ kind: "swaps", swaps: [] });
+const buildAnswer = (): OptimizerResult => ({ kind: "build", proposal: null });
 const tormentAnswer = (): OptimizerResult => ({ kind: "torment", builds: [] });
 
 type Run = { request: OptimizerRequest; resolve: (result: OptimizerResult) => void; reject: (error: unknown) => void };
@@ -104,6 +107,47 @@ describe("createQueuedClient", () => {
     run(3).resolve(swapsB);
     await flush();
     expect(torment2.value).toBe(tormentB);
+    expect(swaps2.value).toBe(swapsB);
+  });
+
+  it("keeps build requests in their own lane", async () => {
+    const { execute, run } = manualExecute();
+    const client = createQueuedClient(execute);
+    const swaps1 = track(client.request(swapsFor("midas")));
+    const build1 = track(client.request(buildFor("midas")));
+    // One request of each kind runs at once.
+    expect(execute).toHaveBeenCalledTimes(2);
+    const swapsRequest2 = swapsFor("fatum");
+    const buildRequest2 = buildFor("fatum");
+    const swaps2 = track(client.request(swapsRequest2));
+    const build2 = track(client.request(buildRequest2));
+    // A waiting build does not replace a waiting swaps request, nor the other way round.
+    const build3 = track(client.request(buildFor("tribunal")));
+    await flush();
+    expect(build2).toEqual({ done: true, value: null });
+    expect([swaps1, build1, swaps2, build3].some((p) => p.done)).toBe(false);
+    expect(execute).toHaveBeenCalledTimes(2);
+
+    const buildA = buildAnswer();
+    run(1).resolve(buildA);
+    await flush();
+    expect(build1.value).toBe(buildA);
+    expect(execute).toHaveBeenCalledTimes(3);
+    expect(run(2).request).toEqual(buildFor("tribunal"));
+    expect(swaps2.done).toBe(false);
+
+    const swapsA = swapsAnswer();
+    run(0).resolve(swapsA);
+    await flush();
+    expect(swaps1.value).toBe(swapsA);
+    expect(run(3).request).toBe(swapsRequest2);
+
+    const buildB = buildAnswer();
+    const swapsB = swapsAnswer();
+    run(2).resolve(buildB);
+    run(3).resolve(swapsB);
+    await flush();
+    expect(build3.value).toBe(buildB);
     expect(swaps2.value).toBe(swapsB);
   });
 

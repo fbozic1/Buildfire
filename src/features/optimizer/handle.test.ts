@@ -1,10 +1,12 @@
 import { describe, expect, it } from "vitest";
 import { gameData } from "../../data";
 import { initialPlannerState, withPick } from "../planner/state";
+import { buildAround } from "./builder";
 import { handleRequest } from "./handle";
 import { defaultTormentSettings } from "./model";
 import { searchTorment } from "./search";
 import { betterSwaps } from "./swaps";
+import { stateWith } from "./testStates";
 
 describe("handleRequest", () => {
   it("answers a swaps request with betterSwaps", () => {
@@ -12,6 +14,11 @@ describe("handleRequest", () => {
     const swaps = betterSwaps(state, gameData);
     expect(swaps.length).toBeGreaterThan(0);
     expect(handleRequest({ kind: "swaps", state }, gameData)).toEqual({ kind: "swaps", swaps });
+  });
+
+  it("answers a build request with the builder's proposal", () => {
+    const s = stateWith({ main: ["midas", 3], gnosis: 5 });
+    expect(handleRequest({ kind: "build", state: s }, gameData)).toEqual({ kind: "build", proposal: buildAround(s, gameData) });
   });
 
   it("answers a torment request with searchTorment", () => {

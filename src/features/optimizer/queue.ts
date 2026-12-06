@@ -24,6 +24,7 @@ export function createQueuedClient(
   const lanes: Record<OptimizerRequest["kind"], Lane> = {
     torment: { running: null, waiting: null },
     swaps: { running: null, waiting: null },
+    build: { running: null, waiting: null },
   };
   let disposed = false;
 
