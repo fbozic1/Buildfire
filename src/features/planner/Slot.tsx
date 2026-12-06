@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useId, useState } from "react";
 import { gameData } from "../../data";
 import type { Element } from "../../data/schema";
 import type { Mysterium } from "../../engine";
@@ -15,7 +15,7 @@ export type SlotProps = {
   label: string;
   item: { name: string; detail: string | null; elements: readonly Element[] } | null;
   variant?: "default" | "demonic" | "bead";
-  /** Shown under the name, e.g. "inactive at Gnosis I". */
+  /** Shown under the name, e.g. "inactive at Gnosis I"; it is also the button's description. */
   inactive?: string | null;
   /** For an empty list slot: the button's whole name, e.g. "Add bead". */
   addLabel?: string;
@@ -25,6 +25,7 @@ export function Slot({ slot, label, item, variant = "default", inactive = null, 
   const { state, dispatch } = usePlanner();
   // The list is computed when the picker opens, never on a plain render.
   const [list, setList] = useState<CandidateList | null>(null);
+  const statusId = useId();
   const empty = item === null;
   const name = empty && addLabel ? addLabel : `${label}: ${empty ? "empty" : item.name}`;
   const classes = [styles.slot, empty ? styles.slotEmpty : "", variant === "demonic" ? styles.demonic : "",
@@ -35,6 +36,7 @@ export function Slot({ slot, label, item, variant = "default", inactive = null, 
         type="button"
         className={classes}
         aria-label={name}
+        aria-describedby={!empty && inactive ? statusId : undefined}
         onClick={() => setList(candidatesFor(slot, state, gameData))}
       >
         {empty ? (
@@ -50,7 +52,7 @@ export function Slot({ slot, label, item, variant = "default", inactive = null, 
             {item.elements.length > 0 && (
               <span className={styles.itemElements} aria-hidden="true"><ElementList elements={item.elements} /></span>
             )}
-            {inactive && <span className={styles.inactive} aria-hidden="true">{inactive}</span>}
+            {inactive && <span id={statusId} className={styles.inactive}>{inactive}</span>}
           </>
         )}
       </button>

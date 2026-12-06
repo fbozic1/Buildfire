@@ -144,6 +144,19 @@ describe("rosary, attributes and run extras", () => {
     expect(screen.getByText("1 / 1 slots")).toBeInTheDocument();
   });
 
+  it("describes a slot with its status text and keeps the slot's name", async () => {
+    const user = userEvent.setup();
+    renderPlanner();
+    await user.click(screen.getByRole("button", { name: "II" }));
+    await addBead(user, "Bead of Cain");
+    await addBead(user, "Bead of Barachiel");
+    await user.click(screen.getByRole("button", { name: "0" }));
+    const inactive = screen.getByRole("button", { name: "Bead: Bead of Barachiel" });
+    expect(inactive).toHaveAccessibleName("Bead: Bead of Barachiel");
+    expect(inactive).toHaveAccessibleDescription("inactive at Gnosis 0");
+    expect(screen.getByRole("button", { name: "Bead: Bead of Cain" })).toHaveAccessibleDescription("");
+  });
+
   it("follows the engine when an unmet bead comes first", async () => {
     const user = userEvent.setup();
     renderPlanner();
