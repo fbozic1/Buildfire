@@ -91,7 +91,7 @@
     - Screenshotovi su pregledani: 1400 px, 800 px, traka linka, `#/math` i laptop 1366×768.
   - **Odluke izvođenja** su u odjeljku „Odluke donesene tijekom faze 3“.
 - **Faza 4 (optimizer i Torments) je u izvedbi** od 6. 12. 2026., na grani `phase-4-optimizer`, prema [planu faze 4](plans/2026-12-06-buildfire-phase-4-optimizer.md).
-  - Gotovi su i pregledani Taskovi 1–8 i korak 6b. Task 9 je napravljen, a njegov pregled traži jedan krug ispravaka testova. Ostaju Task 10 i završni pregled.
+  - Svih 10 taskova i korak 6b su gotovi i pregledani (`a13b80e..79707ab`). Ostaju završni pregled cijele grane na Fableu i završna provjera; pregled se pokreće kad vlasnik potvrdi.
   - Stanje, sljedeći koraci i način nastavka su u „Sljedeći koraci“, točka 3. Odluke su u „Odluke donesene tijekom faze 4“.
 
 ## Sljedeći koraci
@@ -260,28 +260,26 @@
             - `npm run data:torments` izračuna 16 pretraga i piše uvijek istu datoteku, do bajta.
             - `npm run build` ga pokreće prvi.
          8. **Task 8, stranica Torments (popis i detalji):** `2510500`.
-       - **Task 9, postavke i tri kartice:** `4db9c0d`.
-         - Pregled (Opus) ocijenio je kod ispravnim. Našao je 3 važna nalaza:
-           - testovi ne mogu uhvatiti zastarjeli rezultat;
-           - dva klika idu kroz `fireEvent` umjesto kroz `userEvent`;
-           - ime linka „Open in planner“ ne sadrži vidljivi tekst.
-         - Krug ispravaka 1 je sljedeći korak.
-       - **Stanje na `4db9c0d`:**
-         - 848 testova prolazi, a typecheck i build su čisti.
+         9. **Task 9, postavke i tri kartice:** `4db9c0d`. Pregled (Opus) ocijenio je kod ispravnim i našao 3 važna nalaza u testovima i imenu linka. Ispravljeni su u jednom krugu, `0eda7ce`:
+            - novi test s ručno upravljanim klijentom stvarno hvata zastarjeli rezultat; s namjerno vraćenom greškom pada;
+            - svi klikovi idu kroz `userEvent`;
+            - link se zove „Open in planner, build #N“ (R-T9-a).
+         10. **Task 10, README i odjeljak „Best builds“ na `#/math`:** `79707ab`. Tekst opisuje proširenu pretragu kao heuristiku provjerenu iscrpnom pretragom, a ne kao dokaz.
+       - **Stanje na `79707ab`:**
+         - 850 testova prolazi, a typecheck i build su čisti.
          - Glavni JS ima 779,7 kB (nakon faze 3 bio je 740,6 kB).
          - Chunk workera ima 149,7 kB i ne sadrži podatke.
          - Vlastiti screenshotovi planera i stranica `#/torments/iv` i `#/torments/vii` su pregledani.
-       - **Sljedeće:**
-         1. **Task 9, krug ispravaka 1.** Nastavlja implementer Taska 9, a zatim slijedi kratki ponovni pregled. Ispravci:
-            - kontrolirani lažni klijent, tako da testovi stvarno uhvate zastarjeli rezultat (Review Focus 1);
-            - `userEvent` umjesto `fireEvent`;
-            - ime linka „Open in planner, build #N“ (R-T9-a).
-         2. **Task 10:** README i odjeljak „Best builds“ na `#/math`. Tekst opisuje proširenu pretragu i ne tvrdi da je ona uvijek bolja od obične.
-         3. **Kraj faze:**
-            - završni pregled cijele grane na Fableu i jedan val ispravaka;
-            - završna provjera iz plana;
-            - popis svih odluka s cijenom;
-            - izbor spajanja, koji je na vlasniku.
+       - **Sljedeće (kad vlasnik potvrdi):**
+         1. Završni pregled cijele grane na Fableu (`a13b80e..HEAD`). Pregled dobiva i popis sitnica iz ledgera, pa sam odlučuje koje treba ispraviti prije spajanja.
+         2. Jedan val ispravaka i jedan ponovni pregled tog vala.
+         3. Završna provjera iz plana:
+            - testovi, typecheck i build;
+            - `data:torments` dvaput zaredom, bez izmjene u gitu;
+            - screenshotovi `#/torments/iv`, `vii` i `alpha`, `iv` na 800 px i planer s „Better swaps“;
+            - nijedan commit nema Co-Authored-By, nijedna datoteka nema CR;
+            - kod ne koristi localStorage, sessionStorage ni cookieje.
+         4. Popis svih odluka s cijenom i izbor spajanja, koji je na vlasniku.
        - **Modeli dosad:**
          - Opus: Taskovi 2 i 5, njihovi pregledi, pregled Taska 9 i ponovni pregled Taska 5.
          - Sonnet: sve ostalo.
@@ -376,7 +374,7 @@
 
 ## Odluke donesene tijekom faze 4
 
-Faza je u izvedbi, a ovo je stanje do pregleda Taska 9. Puni zapis je u ledgeru (`.superpowers/sdd/2026-12-06-buildfire-phase-4-optimizer/progress.md`). Uz svaku odluku piše što košta ako je pogrešna.
+Faza je u izvedbi, a ovo je stanje nakon svih 10 taskova, prije završnog pregleda. Puni zapis je u ledgeru (`.superpowers/sdd/2026-12-06-buildfire-phase-4-optimizer/progress.md`). Uz svaku odluku piše što košta ako je pogrešna.
 
 **Odluke vlasnika tijekom izvedbe (6. 12. 2026.):**
 
