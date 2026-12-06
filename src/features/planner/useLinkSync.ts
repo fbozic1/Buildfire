@@ -27,6 +27,8 @@ type LinkSync = {
   pending: boolean;
   /** Start over was pressed: its write of /planner is a push, so Back brings the build back. */
   startOver: boolean;
+  /** The browser's address as the hook last knew it: when the route last changed, or right after its own last write. */
+  hash: string;
   /** The router's navigate as of the effect's last run, for the write at the end of a window. */
   navigate: NavigateFunction;
 };
@@ -50,13 +52,18 @@ function write(s: LinkSync): void {
   if (s.want === latest(s)) return;
   s.timer = setTimeout(() => {
     s.timer = null;
-    if (s.pending) write(s);
+    // A navigation changes the browser's address before the router shows it: a write then would overwrite it.
+    if (s.pending) {
+      if (window.location.hash === s.hash) write(s);
+      else s.pending = false;
+    }
   }, WRITE_WINDOW_MS);
   const push = s.startOver && s.want === PLANNER;
   s.written.push(s.want);
   try {
     s.navigate(s.want === PLANNER ? "/planner" : `/b/${s.want}`, { replace: !push });
     s.startOver = false;
+    s.hash = window.location.hash;
   } catch {
     s.written.pop();
     s.pending = true;
@@ -81,7 +88,8 @@ export function useLinkSync(): { startOver: () => void } {
   const navigate = useNavigate();
   const { state, dispatch, setNotes } = usePlanner();
   const sync = useRef<LinkSync>({
-    route: PLANNER, written: [], loading: null, want: PLANNER, timer: null, pending: false, startOver: false, navigate,
+    route: PLANNER, written: [], loading: null, want: PLANNER, timer: null, pending: false, startOver: false,
+    hash: window.location.hash, navigate,
   });
 
   // A write still waiting when the planner goes is dropped, so it never lands on another page such as /library.
@@ -93,6 +101,7 @@ export function useLinkSync(): { startOver: () => void } {
     const route = payload ?? PLANNER;
     if (route !== s.route) {
       s.route = route;
+      s.hash = window.location.hash;
       const own = s.written.indexOf(route);
       if (own >= 0) {
         // The router has caught up with this write; the writes before it are behind it.

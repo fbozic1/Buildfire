@@ -864,6 +864,34 @@ describe("share links", () => {
     expect(window.location.hash).toBe("#/planner");
   });
 
+  it("does not write a trailing address over a Library page the player just opened", () => {
+    vi.useFakeTimers();
+    renderInBrowser("/planner");
+    fireEvent.click(screen.getByRole("button", { name: "Raise Faith" }));
+    fireEvent.click(screen.getByRole("button", { name: "Raise Faith" }));
+    expect(window.location.hash).toBe(`#${linkTo(withAttributes({ Faith: 1 }))}`);
+    act(() => {
+      fireEvent.click(within(screen.getByRole("navigation", { name: "Main" })).getByRole("link", { name: "Library" }));
+      vi.advanceTimersByTime(200);
+    });
+    expect(window.location.hash).toBe("#/library/weapons");
+    expect(screen.queryByRole("heading", { level: 1, name: "Planner" })).not.toBeInTheDocument();
+  });
+
+  it("does not write a trailing address over the page Back returns to", async () => {
+    vi.useFakeTimers();
+    renderInBrowser("/planner");
+    fireEvent.click(screen.getByRole("button", { name: "Raise Faith" }));
+    fireEvent.click(screen.getByRole("button", { name: "Raise Faith" }));
+    expect(window.location.hash).toBe(`#${linkTo(withAttributes({ Faith: 1 }))}`);
+    window.history.back();
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(1);
+      await vi.advanceTimersByTimeAsync(199);
+    });
+    expect(window.location.hash).toBe("#/torments");
+  });
+
   it("keeps the page when the browser refuses an address write, and the address catches up after", () => {
     vi.useFakeTimers();
     renderInBrowser("/planner");
