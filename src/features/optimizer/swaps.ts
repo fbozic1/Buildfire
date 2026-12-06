@@ -5,6 +5,8 @@ import { currentSlug, withPick, type GearSlot, type PlannerState, type SlotRef }
 
 // The planner's "Better swaps" (spec 6.10, 7.2): the single-item swaps that raise the Main DPS most. Pure.
 // Only spells, items and rosary beads (owner decision O-1): never the Main weapon, Backup, Demonic or Arcana.
+// At most one swap per slot group (owner decision O-2, ruling R-O2): Light spell, Heavy spell, Relic, Fetish, Ring
+// and Rosary, all rosary positions being one group. Each group gives its best swap; the best groups are shown.
 
 export type Swap = {
   slot: SlotRef; from: { slug: string; name: string } | null; to: { slug: string; name: string };
@@ -45,8 +47,11 @@ function positions(state: PlannerState, data: GameData): { slot: SlotRef; positi
 
 const measure = (s: PlannerState, data: GameData) => metricValues(evaluateBuild(s.build, s.scenario, data));
 
-/** The `limit` swaps that raise the Main DPS most; [] without a Main weapon. */
-export function betterSwaps(state: PlannerState, data: GameData, limit = 2): Swap[] {
+/** The group a swap's row belongs to: the slot, with every rosary position as one. */
+const groupOf = (slot: SlotRef): string => (slot.kind === "bead" ? "bead" : slot.kind === "gear" ? slot.slot : slot.kind);
+
+/** Every swap that raises the Main DPS, in the order of ruling R-P1; [] without a Main weapon. */
+export function allSwaps(state: PlannerState, data: GameData): Swap[] {
   if (state.build.weapons.main === null) return [];
   const before = measure(state, data);
   const ranked: Ranked[] = [];
@@ -71,5 +76,21 @@ export function betterSwaps(state: PlannerState, data: GameData, limit = 2): Swa
       });
     }
   }
-  return ranked.sort(compareRanked).slice(0, limit).map((r) => r.swap);
+  return ranked.sort(compareRanked).map((r) => r.swap);
+}
+
+/**
+ * The best swap of each of up to `limit` different slot groups, the one that raises the Main DPS most first; fewer
+ * when fewer groups gain. [] without a Main weapon.
+ */
+export function betterSwaps(state: PlannerState, data: GameData, limit = 2): Swap[] {
+  // In R-P1 order the first swap of a group is the group's best: keep it and skip the group's later ones.
+  const seen = new Set<string>();
+  const best = allSwaps(state, data).filter((swap) => {
+    const group = groupOf(swap.slot);
+    if (seen.has(group)) return false;
+    seen.add(group);
+    return true;
+  });
+  return best.slice(0, limit);
 }
