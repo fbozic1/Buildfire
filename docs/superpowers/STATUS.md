@@ -1,6 +1,6 @@
 # Buildfire: stanje projekta
 
-**Ažurirano:** 5. 12. 2026.
+**Ažurirano:** 6. 12. 2026.
 
 ## Gdje smo
 
@@ -74,6 +74,9 @@
   - **Registar ima 44 pretpostavke.** Svako tumačenje je pretpostavka A-…, a njezino obrazloženje navodi datoteku, polje i test u igri G1–G22.
   - **Stranice:** `#/math` objašnjava novi model, a Library prikazuje brojke iz igre, domete i weak spotove.
   - **Vodič** [../game-data-guide.md](../game-data-guide.md) opisuje izvoz mapa `Gameplay` i `Characters` i 22 testa u igri s očekivanim brojkama.
+- **Faza 3 (planer) se izvodi** na grani `phase-3-planner` od 5. 12. 2026., prema [planu faze 3](plans/2026-12-05-buildfire-phase-3-planner.md).
+  - Svih 11 taskova je gotovo, i svaki je prošao pregled (commitovi `758d1f6..00b5cc5`). Prolazi 660 testova, a typecheck i build su čisti.
+  - Slijedi završni pregled cijele grane na Fableu (vidi „Sljedeći koraci“, točka 2).
 
 ## Sljedeći koraci
 
@@ -134,11 +137,52 @@
      10. link u sučelju i „Copy link“
      11. tekstovi R25–R27 i README
    - Plan ima 15 svojih odluka, npr. da adresa prati stanje, da „Better swaps“ ide u fazu 4 i da se Mysterium prenosi pri zamjeni. Vlasnik ih može promijeniti.
-   - **Vlasnik je zatražio compact prije izvedbe. Taskovi još nisu pokrenuti.**
+   - **Izvedba** (5.–6. 12. 2026.):
+     - Vlasnik je na preporuku odgovorio „nastavi“, pa se faza izvodi Subagent-driven na grani `phase-3-planner`.
+     - Svih 11 taskova je gotovo i svaki je prošao pregled. To je 19 commitova (`758d1f6..00b5cc5`). Na kraju prolazi 660 testova, a typecheck i build su čisti.
+     - Krugovi ispravaka nakon pregleda bili su dva:
+       - Task 5: Escape i Tab u pickeru nisu radili nakon klika na naslov.
+       - Task 7: kontrast teksta neaktivnog beada.
+     - Prije pregleda vraćena su tri taska:
+       - Task 4: arcanum u svom slotu i njegova razina.
+       - Task 6: „1 rosary slot“.
+       - Task 9: test koji ništa nije provjeravao.
+     - Ledger izvedbe s odlukama i odgođenim sitnicama je `.superpowers/sdd/2026-12-05-buildfire-phase-3-planner/progress.md`, izvan gita. Nakon završnog pregleda se briše, a odluke se prepisuju u završnu poruku i ovamo.
+   - **Odluke vlasnika tijekom izvedbe (6. 12. 2026.):**
+     - Backup se i dalje mjeri na drugom cilju (odluka 9), uz rečenicu ispod gumbova cilja koja to objašnjava.
+     - Iz vlasnikovih pitanja nastali su ispravci u Tasku 11:
+       - weak spot ima labelu „Weak spot hits“, znak „%“ i kratku napomenu;
+       - kartica neprijatelja prikazuje se samo kad je cilj Enemy;
+       - polje udaljenosti je prazno, a 18 stoji kao prijedlog.
+   - **Važnije odluke kontrolera** (sve su u ledgeru):
+     - **Beadovi:** status beada u Rosaryju čita se iz upozorenja enginea. Engine preskače bead s neispunjenim uvjetom prije nego što popuni slotove, a plan je tražio pravilo po indeksu.
+     - **Spec ispred plana:** neaktivni bead zatamnjuje samo kuglicu i okvir, a tekst zadržava kontrast od 4,5:1.
+     - **Arcana:** ponovni odabir istog arcanuma čuva njegovu razinu.
+     - **Adresa i stanje** usklađuju se kroz `useLinkSync.ts`, jer react-router 8.5 izvodi navigaciju kao tranziciju, a `main.tsx` koristi StrictMode.
+     - **Link na izvor** na `#/math` ima ime poput „assumed, wiki source for A-CRIT“, jer vidljivi tekst mora biti dio imena.
+     - **Jedinice:** broj i jedinica ne lome se u novi red (no-break space).
+     - **Navigacija:** link „Planner“ aktivan je i na `/b/…`.
    - **Sljedeće:**
-     1. Vlasnik pregleda plan i bira način izvedbe. Preporuka je Subagent-driven, kao u fazama 2 i 2b.
-     2. Zatim se grana `phase-3-planner` otvara iz `main`.
-     3. Izvedba prati pravila iz točke 1.5: bez Co-Authored-By, screenshotovi na vlastitom serveru na portu 5174, a 5173 se ne dira.
+     1. Završni pregled cijele grane na Fableu. Paket je spreman (`.superpowers/sdd/2026-12-05-buildfire-phase-3-planner/review-758d1f6..00b5cc5.diff`), a reviewer dobiva i odgođene sitnice iz ledgera. Vlasnik je zatražio compact prije tog pregleda (6. 12. 2026.).
+     2. Jedan val ispravaka na Opusu i jedan ponovni pregled.
+     3. „Završna provjera faze 3“ iz plana:
+        - testovi, typecheck i build
+        - veličina JS-a
+        - screenshotovi na portu 5174
+        - nijedan commit nema Co-Authored-By, a nijedna datoteka CR
+        - nigdje nema localStorage, sessionStorage ni cookieja
+     4. Zatim superpowers:finishing-a-development-branch, gdje vlasnik bira spajanje u `main`.
+   - **Odgođene sitnice za završni pregled** (puni popis je u ledgeru):
+     - Tekst u traci iz ručno izmijenjenog linka nije ograničen: slug se ne provjerava shemom, a duljina nema granicu.
+     - Množina je u nekim porukama gramatički kriva, npr. „Prophecies … was reset“.
+     - Popisi meta i varijanti u `link.ts` kopija su tipova iz enginea.
+     - Traka linka:
+       - „Start over“ je ne briše;
+       - povratak iz Libraryja je briše;
+       - „Dismiss“ ostavlja fokus na `<body>`.
+     - Status neaktivnog beada je `aria-hidden`, pa ga čitač ekrana ne čuje.
+     - Razina arcanuma iz linka koja je veća od ponuđenih opcija prikazuje krivu opciju.
+     - `#/math` još ima obične razmake prije jedinica.
    - **Odluke vlasnika od 4. 12. 2026.** (svaki put je izabrana preporučena opcija) ugrađene su u plan:
    - **Time to kill:** kad je meta konkretni neprijatelj, njegov red TTK-a dolazi prvi, a tri referentna neprijatelja ostaju ispod za usporedbu. `BuildResult` zato treba i red za odabranog neprijatelja.
    - **Bilješke oružja** (što nije uračunato, npr. nabijeni pucnji Judgmenta) prikazuju se ispod DPS-a opremljenog oružja i kao drugi red u pickeru. Šest oružja ima takvu bilješku.
@@ -325,6 +369,27 @@ Stavke iz faze 2b koje nisu blokirale spajanje (završni review i reviewi taskov
     - Fast Reload i Large Magazine kroz cijeli ciklus paljbe
     - bilješke neprijatelja u Libraryju
     - sortiranje po brojkama iz igre
+
+## Iskustva iz izvođenja faze 3 (dosad)
+
+- **Pre-flight provjera** je prije prvog taska našla sedam rupa u planu. Primjeri:
+  - red dometa za Midas (hip 13 m, aimed 18,2 m)
+  - ime linka na `#/math`
+  - redoslijed efekata pri otvaranju linka
+
+  Prije Taska 7 našla je da pravilo po indeksu za beadove ne odgovara engineu.
+- **Vlasnik je isprobao planer usred faze** i našao zbunjujuće stvari koje testovi ne vide:
+  - nejasan weak spot
+  - Backup na drugom cilju bez objašnjenja
+  - karticu neprijatelja uz odabran Boss
+
+  Kratak pogled vlasnika na pola faze isplati se.
+- **Headless Edge ne može klikati.** Screenshot punog builda moguć je tek kad postoji link (Task 10). Raniji vizualni pregledi pokazuju samo prazan planer.
+- **react-router 8.5 svaku navigaciju izvodi kao tranziciju**, a `main.tsx` koristi StrictMode. Doslovno pravilo iz plana („dekodiraj kad se payload razlikuje od zadnjeg zapisanog“) poništavalo je brzu drugu promjenu i prolazilo kroz `/planner`.
+- **Modeli:**
+  - Sonnet je radio taskove 1, 2, 5–9 i 11, svaki za 1,5–5 minuta.
+  - Opus je radio taskove 3, 4 i 10 i njihove preglede. Svaki od ta tri taska trajao je 20–30 minuta i potrošio 250–300 tisuća tokena.
+- **DONE_WITH_CONCERNS često krije pravu stvar.** Primjeri su test koji ništa ne provjerava, kriva jednina i pravilo plana koje proturječi specu. Takve stvari vrijedi vratiti implementeru prije pregleda.
 
 ## Iskustva iz izvođenja faze 2b (za sljedeće faze)
 
