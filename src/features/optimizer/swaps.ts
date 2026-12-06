@@ -1,5 +1,5 @@
 import type { GameData } from "../../data/schema";
-import { evaluateBuild } from "../../engine";
+import { evaluateBuild, itemMathStatus } from "../../engine";
 import { candidatesFor, metricValues, slotItem } from "../planner/candidates";
 import { currentSlug, withPick, type GearSlot, type PlannerState, type SlotRef } from "../planner/state";
 
@@ -45,6 +45,10 @@ function positions(state: PlannerState, data: GameData): { slot: SlotRef; positi
   ];
 }
 
+/** The item kind itemMathStatus knows a slot's item by. */
+const mathKind = (slot: SlotRef): "spell" | "magicalItem" | "bead" =>
+  slot.kind === "bead" ? "bead" : slot.kind === "gear" && (slot.slot === "lightSpell" || slot.slot === "heavySpell") ? "spell" : "magicalItem";
+
 const measure = (s: PlannerState, data: GameData) => metricValues(evaluateBuild(s.build, s.scenario, data));
 
 /** The group a swap's row belongs to: the slot, with every rosary position as one. */
@@ -58,6 +62,8 @@ export function allSwaps(state: PlannerState, data: GameData): Swap[] {
   for (const { slot, position } of positions(state, data)) {
     const from = slotItem(slot, state, data);
     const fromSlug = currentSlug(state, slot);
+    // Plan decision 12: the builder keeps an item outside the math in place, so Better swaps never replaces it.
+    if (fromSlug !== null && itemMathStatus(data, mathKind(slot), fromSlug) === "not-in-math") continue;
     const list = candidatesFor(slot, state, data);
     for (const c of list.candidates) {
       if (c.current || c.delta === null || !(c.delta > EPSILON)) continue;

@@ -1,8 +1,10 @@
 import { describe, expect, it } from "vitest";
 import { gameData } from "../../data";
+import { itemMathStatus } from "../../engine";
 import { candidatesFor } from "../planner/candidates";
 import { initialPlannerState, plannerReducer, withPick, type GearSlot, type PlannerState, type SlotRef } from "../planner/state";
 import { allSwaps, betterSwaps, compareRanked, type Ranked } from "./swaps";
+import { stateWith as builtState } from "./testStates";
 
 const MAIN: SlotRef = { kind: "weapon", role: "main" };
 const gear = (slot: GearSlot): SlotRef => ({ kind: "gear", slot });
@@ -65,7 +67,8 @@ describe("betterSwaps", () => {
     const lightSwap = all.find((w) => w.slot.kind === "gear" && w.slot.slot === "lightSpell");
     if (lightSwap) expect(lightSwap.from).toBeNull();
     // Fill the ring slot with the weakest ring: a swap there then names it as `from`.
-    const rings = candidatesFor(gear("ring"), midas(), gameData).candidates;
+    // Only a ring inside the math can be replaced (plan decision 12).
+    const rings = candidatesFor(gear("ring"), midas(), gameData).candidates.filter((c) => itemMathStatus(gameData, "magicalItem", c.slug) !== "not-in-math");
     const weakest = rings[rings.length - 1];
     if (!weakest) throw new Error("no rings");
     const filledState = stateWith([MAIN, "midas"], [gear("ring"), weakest.slug]);
@@ -97,14 +100,14 @@ describe("betterSwaps", () => {
   });
 
   it("looks at one rosary index with Gnosis 0 and one bead", () => {
-    const s = withGnosis(stateWith([MAIN, "midas"], [bead(0), "health-bead-i"]), 0);
+    const s = withGnosis(stateWith([MAIN, "midas"], [bead(0), "bead-of-cain"]), 0);
     const beads = allSwaps(s, gameData).filter((w) => w.slot.kind === "bead");
     expect(beads.length).toBeGreaterThan(0);
     expect(beads.every((w) => w.slot.kind === "bead" && w.slot.index === 0)).toBe(true);
   });
 
   it("looks at indexes 0, 1 and the empty 2 with Gnosis V and two beads", () => {
-    const s = withGnosis(stateWith([MAIN, "midas"], [bead(0), "health-bead-i"], [bead(1), "ammo-preservation-bead"]), 5);
+    const s = withGnosis(stateWith([MAIN, "midas"], [bead(0), "bead-of-cain"], [bead(1), "ammo-preservation-bead"]), 5);
     const indexes = new Set(allSwaps(s, gameData).flatMap((w) => (w.slot.kind === "bead" ? [w.slot.index] : [])));
     const expectedIdx = new Set(expected(s, [0, 1, 2]).flatMap((e) => (e.slot.kind === "bead" ? [e.slot.index] : [])));
     expect(indexes).toEqual(expectedIdx);
@@ -211,5 +214,14 @@ describe("compareRanked", () => {
   });
   it("puts the larger Main difference first", () => {
     expect(sorted([named("small", { deltas: [1, 9, 9] }), named("big", { deltas: [2, 0, 0] })])).toEqual(["big", "small"]);
+  });
+});
+
+describe("allSwaps, items outside the math", () => {
+  it("never suggests replacing an item outside the math", () => {
+    const s = builtState({ main: ["midas", 3], gnosis: 5, beads: ["ailment-immunity-bead"], relic: ["biting-tongue", 0], ring: ["ring-of-excreta", 0] });
+    const swaps = allSwaps(s, gameData);
+    for (const slug of ["ailment-immunity-bead", "biting-tongue", "ring-of-excreta"]) expect(swaps.some((w) => w.from?.slug === slug)).toBe(false);
+    expect(swaps.some((w) => w.slot.kind === "bead" && w.from === null)).toBe(true); // the next free rosary slot is still offered
   });
 });
