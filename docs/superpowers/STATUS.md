@@ -74,9 +74,20 @@
   - **Registar ima 44 pretpostavke.** Svako tumačenje je pretpostavka A-…, a njezino obrazloženje navodi datoteku, polje i test u igri G1–G22.
   - **Stranice:** `#/math` objašnjava novi model, a Library prikazuje brojke iz igre, domete i weak spotove.
   - **Vodič** [../game-data-guide.md](../game-data-guide.md) opisuje izvoz mapa `Gameplay` i `Characters` i 22 testa u igri s očekivanim brojkama.
-- **Faza 3 (planer) se izvodi** na grani `phase-3-planner` od 5. 12. 2026., prema [planu faze 3](plans/2026-12-05-buildfire-phase-3-planner.md).
-  - Svih 11 taskova je gotovo, i svaki je prošao pregled (commitovi `758d1f6..00b5cc5`). Prolazi 660 testova, a typecheck i build su čisti.
-  - Slijedi završni pregled cijele grane na Fableu (vidi „Sljedeći koraci“, točka 2).
+- **Faza 3 (planer) je gotova** na grani `phase-3-planner` (6. 12. 2026.), prema [planu faze 3](plans/2026-12-05-buildfire-phase-3-planner.md). Čeka vlasnikov izbor spajanja u `main`.
+  - Grana ima 31 commit (`758d1f6..85336f9`), plus commitove STATUS-a.
+  - **Rad:**
+    - 11 taskova iz plana;
+    - jedan val ispravaka nakon završnog pregleda;
+    - Task 12, dodan prije spajanja: izbornik tiera arcana prati engine.
+  - **Završna provjera:**
+    - Prolazi 714 testova u 48 datoteka, a typecheck i build su čisti.
+    - JS ima 740,6 kB (gzip 188 kB).
+    - Jedini novi paket je `lz-string`.
+    - Svi commitovi imaju autora „Buildfire dev“ i nijedan nema Co-Authored-By. Nijedna datoteka nema CR.
+    - Kod ne koristi localStorage, sessionStorage ni cookieje.
+    - Screenshotovi su pregledani: 1400 px, 800 px, traka linka, `#/math` i laptop 1366×768.
+  - **Odluke izvođenja** su u odjeljku „Odluke donesene tijekom faze 3“.
 
 ## Sljedeći koraci
 
@@ -120,7 +131,7 @@
       - **R20:** test G8 koristi Husk Archera, jer wiki za Huska ima samo Elite varijantu.
       - **R21:** Judgment i Hypnosis imaju oznaku ≈ (`approximate: true`), kako traži spec §6.2: nabijeni pucnji nisu uračunati. Plan je tražio `false`.
       - **R22:** nova pretpostavka A-RAMP: Tempestova šteta raste linearno od prvog metka (spec §6.2), a provjerava se testom G15.
-      - **R25–R27:** tri sitnice u tekstu čekaju fazu 3 (vidi „Za sljedeće faze“).
+      - **R25–R27:** tri sitnice u tekstu riješene su u fazi 3 (Task 11).
       - **R28:** u ekstraktoru oružja nedostajući `NumberOfPellets` i dalje se čita kao 1. Prije prvog `data:game` na novom izvozu treba ga učiniti obaveznim, kao polja neprijatelja.
       - **Napomena za fazu 4:** `scenario.ignoreAttributes` danas samo ukida uvjete beadova i uzima vrijednosti „up to“. Statovi igrača uvijek idu iz atributa builda. Optimizer treba odlučiti smije li zastavica utjecati i na statove.
 2. **Plan faze 3 (planer) je napisan** 5. 12. 2026. i commitan na `main` (`e302ef1`): [plans/2026-12-05-buildfire-phase-3-planner.md](plans/2026-12-05-buildfire-phase-3-planner.md).
@@ -162,27 +173,28 @@
      - **Link na izvor** na `#/math` ima ime poput „assumed, wiki source for A-CRIT“, jer vidljivi tekst mora biti dio imena.
      - **Jedinice:** broj i jedinica ne lome se u novi red (no-break space).
      - **Navigacija:** link „Planner“ aktivan je i na `/b/…`.
-   - **Sljedeće:**
-     1. Završni pregled cijele grane na Fableu. Paket je spreman (`.superpowers/sdd/2026-12-05-buildfire-phase-3-planner/review-758d1f6..00b5cc5.diff`), a reviewer dobiva i odgođene sitnice iz ledgera. Vlasnik je zatražio compact prije tog pregleda (6. 12. 2026.).
-     2. Jedan val ispravaka na Opusu i jedan ponovni pregled.
-     3. „Završna provjera faze 3“ iz plana:
-        - testovi, typecheck i build
-        - veličina JS-a
-        - screenshotovi na portu 5174
-        - nijedan commit nema Co-Authored-By, a nijedna datoteka CR
-        - nigdje nema localStorage, sessionStorage ni cookieja
-     4. Zatim superpowers:finishing-a-development-branch, gdje vlasnik bira spajanje u `main`.
-   - **Odgođene sitnice za završni pregled** (puni popis je u ledgeru):
-     - Tekst u traci iz ručno izmijenjenog linka nije ograničen: slug se ne provjerava shemom, a duljina nema granicu.
-     - Množina je u nekim porukama gramatički kriva, npr. „Prophecies … was reset“.
-     - Popisi meta i varijanti u `link.ts` kopija su tipova iz enginea.
-     - Traka linka:
-       - „Start over“ je ne briše;
-       - povratak iz Libraryja je briše;
-       - „Dismiss“ ostavlja fokus na `<body>`.
-     - Status neaktivnog beada je `aria-hidden`, pa ga čitač ekrana ne čuje.
-     - Razina arcanuma iz linka koja je veća od ponuđenih opcija prikazuje krivu opciju.
-     - `#/math` još ima obične razmake prije jedinica.
+   - **Završni pregled i ispravci** (6. 12. 2026.):
+     1. **Završni pregled cijele grane na Fableu.** Ocjena je „With fixes“: 0 kritičnih, 4 važna i 10 manjih nalaza. Važni nalazi:
+        - Svaka promjena odmah je pisala adresu (`replaceState`). Safari baca grešku nakon 100 upisa u 10 s, a greška je gasila cijelu stranicu.
+        - Broj u polju nije se mogao obrisati: 40, dvaput Backspace pa 25 davalo je 100.
+        - Namjerno složen link mogao je zamrznuti karticu ili u traci ispisati izmišljen tekst.
+        - Sticky stupac rezultata bio je viši od ekrana laptopa.
+     2. **Jedan val ispravaka na Opusu**, 7 commitova `5af32e0..b978456`.
+        - Ispravio je sva 4 važna nalaza i manje nalaze M1–M7.
+        - Ponovni pregled (Opus) potvrdio je sve ispravke. Našao je jedan novi rijedak „race“: odgođeni upis adrese može pasti na stranicu na koju je igrač upravo prešao.
+     3. **Task 12, dodan prije spajanja** (vlasnik: „1, popravi prije spajanja“). Opus je tijekom ispravaka primijetio da izbornik tiera arcana čita wiki, a engine računa s vrijednostima iz datoteka igre.
+        - Zbog toga je kod 21 arcane izbornik pokazivao jednu brojku, a izračun koristio drugu. Na primjer, „25 %“ se računao kao 20 %.
+        - Sada izbornik prati engine, s natpisima poput „I · +15 %“.
+        - U isti task ušli su i ispravak tog „racea“ te granica od 16 znakova za verziju igre u linku.
+        - Pregled (Opus) je odobrio task, a jedan krug ispravka zatvorio je dva mala odstupanja. Commitovi su `b978456..85336f9`.
+     4. **„Završna provjera faze 3“** iz plana prolazi (vidi „Gdje smo“).
+   - **Odluke vlasnika tijekom završnog pregleda (6. 12. 2026.):**
+     - **„Start over“:** može se poništiti tipkom Back, bez dijaloga za potvrdu.
+     - **Variant pod Bossom:** izbornik ostaje uključen, a uz Crowd piše varijanta.
+     - **Tier arcana:** popravlja se prije spajanja.
+     - Nove značajke za kasnije su u točki 3.
+   - **Sljedeće:** superpowers:finishing-a-development-branch. Vlasnik bira spajanje u `main`.
+   - Ledger izvedbe obrisan je nakon završnog pregleda. Sve odluke su u „Odlukama donesenim tijekom faze 3“, a odgođene stavke u „Za sljedeće faze“.
    - **Odluke vlasnika od 4. 12. 2026.** (svaki put je izabrana preporučena opcija) ugrađene su u plan:
    - **Time to kill:** kad je meta konkretni neprijatelj, njegov red TTK-a dolazi prvi, a tri referentna neprijatelja ostaju ispod za usporedbu. `BuildResult` zato treba i red za odabranog neprijatelja.
    - **Bilješke oružja** (što nije uračunato, npr. nabijeni pucnji Judgmenta) prikazuju se ispod DPS-a opremljenog oružja i kao drugi red u pickeru. Šest oružja ima takvu bilješku.
@@ -196,9 +208,21 @@
    - **Pri pisanju plana:**
      - Proći svaki relevantni odjeljak speca (§6.10, §7.2, §7.5, §9).
      - U „Review Focus“ navesti svako polje s enumom ili rasponom, a ne samo primjere.
-3. Faze 4 i 5 idu svaka sa svojim planom, nakon prethodne:
-   - 4: optimizer i stranica Torments
-   - 5: dorada i objava
+3. **Sljedeće faze**, svaka sa svojim planom, nakon prethodne:
+   - **4: optimizer i stranica Torments**, točno kako ih opisuje spec §6.10: „Better swaps“ u planeru i tri Torment builda po Tormentu. Vlasnik je 6. 12. 2026. potvrdio da faza 4 ostaje takva.
+   - **4b: builder za odabrana oružja.** To je nova, zasebna značajka. Vlasnik ju je zatražio 6. 12. 2026.
+     - **Što radi:**
+       - Igrač odabere Main i Backup.
+       - Unese Mysterium svakog oružja, Gnosis i atribute, a po želji i Torment, cilj i weak spot.
+       - Stranica zatim složi najbolji build za ta dva oružja.
+     - **Cilj (vlasnik je izabrao A, Main na prvom mjestu):** najveći Main DPS. Pri izjednačenju odlučuje Backup DPS, a zatim šteta Demonica po punjenju.
+     - **Što bira:** beadove, spellove, relic, fetish, ring i incense koji imaju math hook.
+       - Poštuje atribute i Gnosis igrača.
+       - Nikad ne bira Arcana ni Prophecies.
+       - Demonic ostaje ako ga je igrač odabrao. Ako je slot prazan, builder bira najbolji.
+     - **Kako:** koristi pretragu iz faze 4. Zato dolazi nakon faze 4, a prije faze 5, pa ga Guide može opisati.
+     - **Prije plana:** kao kod 2b, prvo kratki dizajn: gdje živi (zaseban tab ili gumb u planeru), izgled i ime.
+   - **5: dorada i objava.** Vlasnik je 6. 12. 2026. dogovorio i tab **„Guide“**: upute sa slikama, plus poveznicu „New here? Read the guide“ na praznom planeru. Slike se snimaju iz prave aplikacije, kad je izgled konačan.
 
 ## Nalazi iz podataka igre (0.9.6)
 
@@ -274,6 +298,87 @@
   - **Reload** je `ReloadTime`: montaža se ubrzava ✓ (`GetReloadPlayRate`). Shell reload iz praznog vjerojatno traje dulje (Echo ≈ 7,4 s umjesto 3,6 s). Koschei se iz praznog puni ≈ 4,2 s.
 - **Otvoreno (kod igre, testovi u igri):** Decay tick na neprijatelju (nije 1 s), pad Shock lanca (polje ne postoji), Burn od 25 % i kombinacije s Burnom (nisu 0).
 
+## Odluke donesene tijekom faze 3
+
+Ove odluke donio je kontroler tijekom izvođenja, umjesto vlasnika, i sve su bile u ledgeru. Uz svaku piše što košta ako je pogrešna. Redoslijed je onaj kojim su donesene.
+
+**Pre-flight (prije prvog taska):**
+- **P1:** `distance.ts` zadržava svoj `clamp01`, a zajednički dijele samo `evaluate.ts` i `hit.ts`, inače bi nastao kružni import. *Cijena:* jedan duplicirani redak.
+- **P2:** test reda dometa očekuje cijeli red „Full damage to 13 m · aimed 18.2 m“, s obje vrijednosti iz `evaluateBuild`. *Cijena:* nema.
+- **P3:** link na izvor na `#/math` ima ime `<status>, wiki source for <id>` (WCAG 2.5.3). *Cijena:* jedan regex u testu.
+- **P4:** upozorenje bez sluga glasi „No enemy is chosen, so the Crowd is measured.“ *Cijena:* jedan tekst.
+- **P5:** dekompresija i `JSON.parse` su u istom `try`. *Cijena:* nema.
+- **P6:** otvaranje linka ne smije se utrkivati s praćenjem adrese. *Cijena:* nema.
+- **P7:** izbornik varijante prati pravilo enginea: Elite i Ascended nude se samo ako ih neprijatelj ima. *Cijena:* nema.
+
+**Taskovi 2–4:**
+- **T2-a:** Mysterium na praznom slotu ništa ne mijenja. *Cijena:* nema.
+- **T2-b:** tier se zaokružuje, a negativan ili nekonačan tier postaje 0. Gornju granicu za linkove kasnije su preuzeli F-c i F-k. *Cijena:* nema.
+- **T2-c:** akcija koja ništa ne mijenja vraća isto stanje. *Cijena:* nema.
+- **T2-d:** za neprijatelja je trenutni slug zapamćeni neprijatelj, bez obzira na cilj. *Cijena:* nema.
+- **T3-a:** napomena za atribute je u množini: „Attributes had invalid values and were reset to 0.“ *Cijena:* jedan tekst.
+- **T3-b:** za 1 se koristi jednina, npr. „Rosary: 1 extra or repeated item was removed.“ *Cijena:* dva teksta.
+- **T3-c:** napomene linka idu redom polja. *Cijena:* nema.
+- **T3-d:** polje krivog oblika vraća se na prazno uz napomenu. *Cijena:* nekoliko tekstova.
+- **T3-e:** polje kojeg nema dobiva zadanu vrijednost bez napomene. *Cijena:* ručno uređen link može tiho izgubiti polje.
+- **T3-f:** neispravni elementi popisa broje se u napomeni „extra or repeated“. *Cijena:* labava formulacija za takve elemente.
+- **T3-g:** svaki slug traži se kroz `Map`, nikad kao `object[slug]`, što štiti od ključeva poput `__proto__`. *Cijena:* nema.
+- **T4-a:** test sortiranja koristi build samo s Main oružjem, a poseban test pokriva izjednačenje preko Backupa. *Cijena:* nema.
+- **T4-b:** opis u drugom retku je prazan za arcana, melee, incense i prophecies. *Cijena:* nema.
+- **T10-a:** test provjerava da krajnje vrijednosti iz sučelja daju link bez napomena. *Cijena:* jedan test.
+- **T5-a:** Tab kruži unutar pickera, pa fokus ne izlazi iz njega. *Cijena:* nekoliko redaka.
+- **T5-b:** picker koristi oznake iz Libraryja (izvezen `MATH_LABELS`). *Cijena:* nema.
+- **T4-c:** popisi arcana i prophecies skrivaju samo predmete s drugih mjesta, a vlastiti predmet ostaje označen. *Cijena:* redak po slučaju i test.
+- **T4-d:** slotovi bez metrike nemaju razliku u DPS-u. *Cijena:* nema.
+- **T4-e:** ponovni odabir istog arcanuma čuva njegov tier. *Cijena:* pravilo u `state.ts` i testovi.
+
+**Taskovi 6–11:**
+- **T6-a:** podaci o predmetu u slotu dolaze iz jednog pomoćnika (`slotItem`) i istog popisa kao u pickeru. *Cijena:* mali izvoz. Završni pregled našao je posljedicu M1, koju je ispravio F-g.
+- **T7-a:** status beada čita se iz upozorenja enginea, a ne po indeksu. *Cijena:* jedan test više.
+- **T7-b:** natpisi tierova poput „15 %“. Zamijenio ih je F-k. *Cijena:* nema.
+- **T7-c:** testovi upisuju u brojčana polja s `fireEvent.change`. *Cijena:* nema, ali se pokazalo da je to sakrilo nalaz I2.
+- **T7-d:** `NumberField` uvijek prikazuje vrijednost iz stanja. Zamijenio ga je F-d. *Cijena:* jedna mala datoteka.
+- **T8-a:** radio gumbi udaljenosti prate stanje, a „All weapons at“ postavlja 18 m. *Cijena:* početna vrijednost je izbor.
+- **T8-b:** napomena „Torment IV measures every weapon at 18 m.“ imenuje Torment. *Cijena:* nema.
+- **T8-c:** jedan pogodak piše se u jednini, „1 shot“. *Cijena:* nema.
+- **T7-e:** spec ima prednost pred planom: neaktivni bead zatamnjuje samo kuglicu i okvir, a tekst zadržava kontrast 4,5:1. *Cijena:* CSS i provjera kontrasta.
+- **T8-d:** snimke punog builda sele se u Task 10, jer headless Edge ne može klikati. *Cijena:* pun stupac rezultata prvi put se vidio u Tasku 10.
+- **T9-a:** `NumberField` prima `null` i placeholder. *Cijena:* mala izmjena.
+- **T9-b:** polje pretpostavke prikazuje override ili vrijednost iz registra, redom kojim ih engine koristi. *Cijena:* nema.
+- **T9-c:** upis udaljenosti prebacuje na „All weapons at“. *Cijena:* jedan redak i test.
+- **T10-b:** „Copy link“ gradi adresu iz `origin + pathname`. *Cijena:* nema.
+- **T10-c:** čitanje linka i praćenje adrese jedan su uređen korak (`useLinkSync`). *Cijena:* nema.
+- **T10-d:** snimke punog builda rade se iz linka složenog u nodeu s lz-stringom. *Cijena:* nema.
+- **T11-a:** weak spot ima natpis „Weak spot hits“, znak „%“ i napomenu. *Cijena:* mala izmjena i test.
+- **T11-b:** rečenica ispod gumbova cilja objašnjava cilj Maina i Backupa. *Cijena:* tekst i test.
+- **T11-c:** kartica neprijatelja prikazuje se samo kad je cilj Enemy. *Cijena:* uvjet i test.
+- **T11-d:** polje udaljenosti je prazno, a 18 stoji kao prijedlog. *Cijena:* nema.
+- **T11-e:** link „Planner“ aktivan je i na `/b/…`. *Cijena:* mala izmjena i test.
+- **T11-f:** broj i jedinica ne lome se u novi red (no-break space). *Cijena:* testovi formata.
+
+**Završni pregled, val ispravaka i Task 12:**
+- **F-a:** „Start over“ se piše kao push, pa Back vraća build. Dijaloga za potvrdu nema. *Cijena:* jedan unos više u povijesti preglednika; odstupa od odluke plana 2.
+- **F-b:** izbornik varijante ostaje uključen pod Bossom, a Crowd prikazuje varijantu. *Cijena:* odstupa od odluke plana 14.
+- **F-c:** tier arcanuma iz linka koji je iznad zadnjeg vraća se na prvi, uz napomenu. *Cijena:* ručno uređen link gubi viši tier.
+- **F-d:** `NumberField` čuva upisani tekst dok je polje u fokusu, a vrijednost svodi u raspon kad polje izgubi fokus. Ovo poništava T7-d. *Cijena:* malo lokalnog stanja.
+- **F-e:** adresa se piše najviše jednom u 200 ms: prva promjena odmah, a zadnja na kraju prozora. Svaka greška pri upisu je uhvaćena. *Cijena:* zadnji korak niza promjena gubi se ako igrač napusti planer unutar 200 ms.
+- **F-f:** granice linka:
+  - payload do 4.096 znakova;
+  - dekomprimirani tekst do 65.536 znakova;
+  - slug do 64 znaka;
+  - nepoznate pretpostavke se samo prebroje;
+  - traka prikazuje najviše 5 napomena.
+
+  *Cijena:* budući build dulji od 4.096 znakova ne bi se otvorio.
+- **F-g:** Backup jednak Mainu prazni se uz napomenu. *Cijena:* nema.
+- **F-h:** opseg vala ispravaka. Ostalo ide u fazu 5 (vidi „Za sljedeće faze“). *Cijena:* odgođene sitnice ostaju do faze 5.
+- **F-i:** stavke koje recenzent nije ocjenjivao pokrivene su ispravcima ili prihvaćene takve kakve jesu. *Cijena:* nijedna ne blokira spajanje.
+- **F-j:** neispravan tekst u popisu broji se u napomeni tog popisa. *Cijena:* nema.
+- **F-k:** dizajn Taska 12. Jedan broj tierova iz enginea (`arcanumTierCount`) koriste izračun, izbornik i link, a natpisi se čitaju iz bilješke. *Cijena:* 32 arcane bez tierova u engineu gube izbornik, a stari link s takvim tierom dobiva napomenu.
+- **F-l:** odgođeni upis adrese odbacuje se ako je preglednik već na drugoj adresi. *Cijena:* u tom rijetkom slučaju zadnji korak niza promjena ne upiše se.
+- **F-m:** verzija igre u linku ima najviše 16 znakova. *Cijena:* nema za prave verzije.
+- **Parkirano (Task 12):** rijedak slučaj pravila F-l, kad stigne odjek vlastitog upisa, nema svoj test, jer ga jsdom ne može pouzdano složiti. *Cijena:* kasnija izmjena te logike mogla bi neopaženo vratiti uski „race“.
+
 ## Odluke donesene tijekom faze 2
 
 Vlasnik je prihvatio plan kakav jest, uključujući 15 „Odluka plana“. Tijekom izvođenja donesene su još ove odluke; vlasnik ih može promijeniti.
@@ -307,11 +412,11 @@ Vlasnik je prihvatio plan kakav jest, uključujući 15 „Odluka plana“. Tijek
 
 Stavke iz reviewa koje nisu blokirale spajanje:
 
-- **Faza 3:**
-  - Odluke iz „Sljedeći koraci“, točka 2.
-  - Boss ignorira varijantu, pa je sučelje treba onemogućiti za Boss.
-  - Linkovi na izvore na `#/math` svi se zovu „wiki“. Svrha je jasna iz reda tablice, ali pristupačnije je ime poput „wiki source for A-CRIT“.
-  - `clamp01` i izračun šansi za crit ponavljaju se u `evaluate.ts` i `hit.ts`. Treba ih spojiti na početku faze 3.
+- **Faza 3:** sve je riješeno u fazi 3.
+  - Odluke iz „Sljedeći koraci“, točka 2, ugrađene su u plan i izvedene.
+  - Izbornik varijante pod Bossom ostaje uključen, jer varijanta djeluje na Crowd i na time to kill (F-b).
+  - Linkovi na izvore na `#/math` imaju ime poput „assumed, wiki source for A-CRIT“ (P3).
+  - `clamp01` i provjeru crita sada dijele `evaluate.ts` i `hit.ts` (Task 1, P1).
 - **Testovi koje vrijedi dodati:**
   - okidač uptimea na `status` i `reloadFree` bez uptimea
   - valjani bead nakon neispunjenog dobiva slot
@@ -329,7 +434,7 @@ Stavke iz reviewa koje nisu blokirale spajanje:
   - `meta.json` nema revizije wiki stranica.
   - `wikiUrl` treba ograničiti na https ili na `wikiBase`, a `counts` vezati uz ključeve kolekcija. To treba prije izvora `game-files`.
   - Dobro bi došla zaštita od nepoznatih HTML entiteta.
-- **Faza 4:** podatke treba izdvojiti u lijeno učitavan chunk (JS je nakon faze 2b 681 kB).
+- **Faza 4:** podatke treba izdvojiti u lijeno učitavan chunk. JS je nakon faze 2b imao 681 kB, a nakon faze 3 ima 740,6 kB.
 - **Faza 5:**
   - error boundary
   - `npm test` u deploy poslu
@@ -338,15 +443,13 @@ Stavke iz reviewa koje nisu blokirale spajanje:
 
 Stavke iz faze 2b koje nisu blokirale spajanje (završni review i reviewi taskova):
 
-- **Faza 3, prolaz kroz tekstove:**
-  - **R25:** A-POWERFUL u stupcu „Default“ još piše „Miniboss and Boss types“, a objašnjenje u istom retku i engine broje i Whispered. Tekst je prikovan testom iz plana, pa treba promijeniti oboje.
-  - **R26:** README, korak „New game version“, kaže da se nedostajuće polje popravlja u manifestu. Imena polja neprijatelja i oružja zapravo su u ekstraktorima. Greška ionako navodi datoteku i polje.
-  - **R27:** obrazloženja A-WEAKSPOT i A-DECAY-TICK nemaju broj testa (G1, G10).
+- **Faza 3, prolaz kroz tekstove:** riješeno u Tasku 11 (R25 prikaz A-POWERFUL, R26 README, R27 brojevi testova G1 i G10).
 - **Faza 3, planer:**
-  - Unos udaljenosti treba ograničiti na granicu od 100 m. Iza nje sada pada samo izravni pogodak, a Decay, pogoci po Crowdu i Whisperovih 50 i dalje se računaju.
-  - A-ADS-RANGE treba navesti i kad se domet nišanjenja samo prikazuje.
-  - Whisper pod Tormentom IV nanosi 0 štete, jer ne može critati. Planer treba reći zašto, npr. upozorenjem.
-  - Prikaz staggera iz podataka igre mora prazne pragove tretirati kao imunitet (R11).
+  - **Riješeno u fazi 3:**
+    - Udaljenost je ograničena na 100 m (`maxDistanceM`).
+    - A-ADS-RANGE se bilježi za svako oružje s padom štete.
+    - Whisper pod Tormentom IV dobiva upozorenje `critOnlyNoCrit`.
+  - **Ostaje:** prikaz staggera iz podataka igre mora prazne pragove tretirati kao imunitet (R11). Planer stagger zasad ne prikazuje.
 - **Prije prvog `data:game` na novom izvozu:**
   - `NumberOfPellets` treba postati obavezan (R28).
   - Pregledaj i ostala polja oružja koja se čitaju sa zadanom vrijednošću.
@@ -370,7 +473,70 @@ Stavke iz faze 2b koje nisu blokirale spajanje (završni review i reviewi taskov
     - bilješke neprijatelja u Libraryju
     - sortiranje po brojkama iz igre
 
-## Iskustva iz izvođenja faze 3 (dosad)
+Stavke iz faze 3 koje nisu blokirale spajanje (završni pregled, val ispravaka, Task 12 i pregledi taskova):
+
+- **Faza 4b:** builder za odabrana oružja (vidi „Sljedeći koraci“, točka 3).
+- **Faza 5, Guide:**
+  - tab „Guide“ sa slikama;
+  - poveznica „New here? Read the guide“ na praznom planeru.
+- **Faza 5, robusnost:**
+  - **Error boundary oko ruta.** Neočekivana greška danas ostavlja praznu stranicu, a trebala bi pokazati poruku i link „Back to planner“.
+  - **Prolaz u pravom pregledniku, i u Safariju ako se može**, na prozoru visokom 768 px:
+    - držati strelicu u polju atributa;
+    - obrisati broj i upisati novi;
+    - otvoriti link, otići u Library i pritisnuti Back.
+  - **Rijedak slučaj pravila F-l bez svog testa** (parkirano u Tasku 12).
+  - **„Start over“ i povijest preglednika:**
+    - Start over unutar 200 ms od promjene koja čeka upis preskače taj upis, pa Back vraća build jedan korak stariji.
+    - Forward nakon Backa ne ponavlja Start over.
+- **Faza 5, pristupačnost:**
+  - Fokus pada na `<body>` nakon „Remove“ u popisu, nakon zadnjeg beada i nakon „Dismiss“. Treba ga vratiti na stabilan element, npr. naslov odjeljka.
+  - `role="status"` trake ubacuje se već popunjen, pa ga neki čitači preskoče.
+  - Promjena rezultata ne najavljuje se čitaču.
+  - Picker ne zaključava pomicanje stranice iza sebe i ne čini je inertnom.
+  - Polje udaljenosti nema vidljivu labelu.
+- **Faza 5, sitnice u sučelju i tekstu:**
+  - **Picker:** povlačenje odabira teksta koje završi na pozadini zatvara picker. Treba ga zatvoriti samo ako je i pritisak počeo na pozadini.
+  - **Rubni brojevi:**
+    - `formatDps(99.96)` daje „100.0“;
+    - razlika od 9,96 % daje „+10.0 %“;
+    - sitna razlika daje „+0.0“.
+  - **`#/math`:** broj i jedinica u tekstu još su odvojeni običnim razmakom, pa se npr. „9.9“ i „m“ lome u dva retka.
+  - **Napomene linka:**
+    - Negativan ili necijeli tier arcanuma ima stariju napomenu, „…was reset to the lowest tier.“, a prevelik tier ima onu iz F-c. Tekst treba ujednačiti.
+    - Backup jednak Mainu uz nevaljan Mysterium daje dvije napomene.
+  - **README:** ne spominje granicu od 4.096 znakova, najviše 5 napomena u traci ni da se „Start over“ poništava Backom.
+  - **Ostalo:**
+    - „Add bead“ se skriva kad je bead neispunjen;
+    - prazan slot „Add bead“ ima kuglicu;
+    - okvir `.beadOff` prekriva boju pri prelasku mišem;
+    - polje za neuspjelo kopiranje može se nakon povratka iz Libraryja ponovno otvoriti s autofokusom;
+    - otvoreni link može na jedan frame pokazati prazan build (`useLayoutEffect`).
+- **Testovi i sitnice u kodu iz faze 3:**
+  - Testovi koje vrijedi dodati:
+    - upozorenje `tierClamped` za arcanum s jednim tierom;
+    - natpisi za fast-reload i chaos-flame iz `gameData`, umjesto ručno prepisanih bilješki;
+    - TTK s odabranim neprijateljem kojeg nema i s isključenim Mainom;
+    - redoslijed Backup i Demonic te samo Demonic u kandidatima;
+    - povratak iz Libraryja i ponovni odabir pretpostavke;
+    - jednina „1 assumption“.
+  - `RunExtras` dvaput računa broj tierova, a uvoz enginea stoji između srodnih uvoza.
+  - U testu `PlannerPage.test.tsx` očekivani natpisi sadrže nevidljiv U+00A0 umjesto imenovane konstante.
+  - `TargetSchema` i `VariantSchema` u `link.ts` kopija su tipova iz enginea, bez provjere jednakosti tipova.
+  - **`slotItem`:** gradi popis kandidata pri svakom renderu.
+  - **Stanje:**
+    - `isInitialState` i `encodeLink` nisu memoizirani;
+    - akcija s jednakom vrijednošću vraća novi objekt;
+    - `MYSTERIUM_LABELS` nije `readonly`.
+  - **Picker:**
+    - `onCloseRef` se postavlja u renderu;
+    - koristi sintetički `stopPropagation`;
+    - uvozi iz `ItemCard`.
+  - **Usporedba imena:** jednaka imena kandidata padaju na redoslijed podataka, bez završne usporedbe po slugu.
+  - **Plan:** redak 372 plana faze 3 još kaže da tier pada na 0. Vrijedi T4-e.
+  - **Planner u navigaciji** je poseban slučaj unutar petlje u `Header`.
+
+## Iskustva iz izvođenja faze 3
 
 - **Pre-flight provjera** je prije prvog taska našla sedam rupa u planu. Primjeri:
   - red dometa za Midas (hip 13 m, aimed 18,2 m)
@@ -390,6 +556,26 @@ Stavke iz faze 2b koje nisu blokirale spajanje (završni review i reviewi taskov
   - Sonnet je radio taskove 1, 2, 5–9 i 11, svaki za 1,5–5 minuta.
   - Opus je radio taskove 3, 4 i 10 i njihove preglede. Svaki od ta tri taska trajao je 20–30 minuta i potrošio 250–300 tisuća tokena.
 - **DONE_WITH_CONCERNS često krije pravu stvar.** Primjeri su test koji ništa ne provjerava, kriva jednina i pravilo plana koje proturječi specu. Takve stvari vrijedi vratiti implementeru prije pregleda.
+- **Završni pregled na Fableu našao je ono što pregledi taskova nisu.** Sva četiri važna nalaza vidljiva su tek u pravom pregledniku ili uz neprijateljski unos:
+  - ograničenje broja upisa u povijest preglednika;
+  - stvarno tipkanje u brojčano polje;
+  - neograničen link;
+  - visina ekrana.
+
+  Za iduće planove vrijedi:
+  - u „Review Focus“ navesti i ponašanje u pravom pregledniku;
+  - polja testirati tipkanjem (`userEvent`), a ne s `fireEvent.change`, jer je upravo to sakrilo grešku s brisanjem broja.
+- **Jedan izvor za svaku brojku.** Izbornik tiera čitao je wiki, a engine je računao s vrijednostima iz igre. To nije uhvatio nijedan pregled, a primijetio ga je implementer vala ispravaka.
+  - Sve što sučelje prikazuje kao brojku treba dolaziti iz enginea.
+  - Podatkovni test treba vezati opcije sučelja uz vrijednosti enginea.
+- **Val ispravaka je unio novi rijedak „race“**, odgođeni upis adrese. Ponovni pregled ga je uhvatio, a ispravak je ušao u Task 12. Ponovni pregled vala vrijedi i kad je val velik.
+- **Vlasnik je tijekom završnog pregleda dodao dvije nove značajke:** tab Guide i builder za odabrana oružja. Obje su odmah zapisane u memoriju, a na kraju faze i ovdje.
+- **Trajanje:**
+  - završni pregled na Fableu: oko 12 minuta i 237 tisuća tokena;
+  - val ispravaka na Opusu: oko 40 minuta i 442 tisuće tokena;
+  - ponovni pregled vala: oko 18 minuta;
+  - Task 12 na Sonnetu: oko 5 minuta;
+  - pregled Taska 12 na Opusu: oko 17 minuta.
 
 ## Iskustva iz izvođenja faze 2b (za sljedeće faze)
 
