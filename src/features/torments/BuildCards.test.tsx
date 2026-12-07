@@ -440,6 +440,8 @@ describe("best-build cards", () => {
     await user.click(lockIv());
     expect(await screen.findByRole("alert")).toHaveTextContent("The best builds could not be computed.");
     await user.click(screen.getByRole("button", { name: "Try again" }));
+    // Try again leaves the page as the builds are computed again: focus goes to the section's title.
+    expect(screen.getByRole("heading", { level: 2, name: /^Best builds for/ })).toHaveFocus();
     await waitFor(() => expect(screen.getByRole("list", { name: "Best builds" })).toBeInTheDocument(), LIVE);
     expect(screen.queryByRole("alert")).not.toBeInTheDocument();
     expect(asked).toBe(2);

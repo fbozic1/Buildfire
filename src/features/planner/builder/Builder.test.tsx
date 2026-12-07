@@ -302,9 +302,12 @@ describe("the builder in the planner", () => {
     await user.click(screen.getByRole("button", { name: "Try again" }));
     expect(client.requests).toHaveLength(2);
     expect(screen.queryByRole("alert")).toBeNull();
+    // Try again leaves the page as the build is computed again: the panel stays and holds focus meanwhile.
+    expect(panel()).toHaveFocus();
     await client.resolve(1, answer(aProposalFor(client.requests[1]!)));
     expect(await screen.findByRole("button", { name: "Apply" })).toBeInTheDocument();
     expect(screen.queryByRole("alert")).toBeNull();
+    expect(within(panel()!).getByRole("heading", { level: 2 })).toHaveFocus();
   });
 
   it("Cancel closes and keeps the build", async () => {

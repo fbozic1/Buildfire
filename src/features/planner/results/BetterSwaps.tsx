@@ -26,6 +26,11 @@ export function BetterSwaps() {
     // The Apply button is about to be disabled while the list is recomputed: keep focus on the section.
     section.current?.focus();
   };
+  const tryAgain = () => {
+    retry();
+    // Try again leaves the page while the list is computed again: keep focus on the section.
+    section.current?.focus();
+  };
 
   return (
     <section ref={section} tabIndex={-1} className={styles.weaponBlock} aria-label="Better swaps" aria-busy={busy}>
@@ -36,7 +41,7 @@ export function BetterSwaps() {
       {status === "error" && (
         <>
           <p role="alert">Better swaps could not be computed.</p>
-          <button type="button" className={styles.button} onClick={retry}>Try again</button>
+          <button type="button" className={styles.button} onClick={tryAgain}>Try again</button>
         </>
       )}
       {status !== "error" && swaps.length === 0 && !busy && <p>No swap raises the Main DPS.</p>}

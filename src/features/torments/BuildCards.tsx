@@ -1,4 +1,4 @@
-import { useMemo } from "react";
+import { useMemo, useRef } from "react";
 import { gameData } from "../../data";
 import { CURRENT_GAME_VERSION } from "../../data/version";
 import { AttributeSchema } from "../../data/schema";
@@ -24,6 +24,12 @@ export function BuildCards({ torment, settings, waiting }: {
 }) {
   const tormentBuilds = useTormentBuilds(settings);
   const { builds, retry } = tormentBuilds;
+  const title = useRef<HTMLHeadingElement | null>(null);
+  const tryAgain = () => {
+    retry();
+    // Try again leaves the page while the builds are computed again: focus goes to the section's title.
+    title.current?.focus();
+  };
   // A weak spot changes nothing while three Alpha modifiers are still missing, so that message stays.
   const status = waiting && tormentBuilds.status !== "needsModifiers" ? "computing" : tormentBuilds.status;
   const keys = useMemo(() => tormentKeys(settings, gameData), [settings]);
@@ -52,7 +58,7 @@ export function BuildCards({ torment, settings, waiting }: {
 
   return (
     <section className={styles.builds}>
-      <h2 className={styles.buildsTitle}>Best builds for {torment.name}</h2>
+      <h2 ref={title} tabIndex={-1} className={styles.buildsTitle}>Best builds for {torment.name}</h2>
       <p className={styles.note}>
         Computed with Mysterium III, the attributes each build&apos;s beads need, and every item.{" "}
         In the planner, Better swaps keeps the attributes as they are and looks at Main DPS alone, so it may still suggest a change.
@@ -63,7 +69,7 @@ export function BuildCards({ torment, settings, waiting }: {
       {status === "error" && (
         <>
           <p role="alert">The best builds could not be computed.</p>
-          <button type="button" onClick={retry}>Try again</button>
+          <button type="button" className={styles.button} onClick={tryAgain}>Try again</button>
         </>
       )}
       {status === "done" && (

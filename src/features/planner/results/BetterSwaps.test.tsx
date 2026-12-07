@@ -120,6 +120,8 @@ describe("Better swaps", () => {
     await pickMidas(user);
     expect(await within(panel()).findByRole("alert")).toHaveTextContent("Better swaps could not be computed.");
     await user.click(within(panel()).getByRole("button", { name: "Try again" }));
+    // Try again leaves the page as the list is computed again: focus stays in Better swaps.
+    expect(panel()).toHaveFocus();
     expect(await within(panel()).findByText(rowText(swaps[0] as Swap))).toBeInTheDocument();
     expect(within(panel()).queryByRole("alert")).not.toBeInTheDocument();
     expect(calls).toBe(2);
