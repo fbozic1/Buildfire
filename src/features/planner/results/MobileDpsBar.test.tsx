@@ -38,8 +38,12 @@ describe("mobile Main DPS bar", () => {
 
   it("hides while the number is on the screen or above it", () => {
     renderAt(at(s));
+    act(() => io!.trigger({ isIntersecting: false, top: 2000 }));
+    expect(screen.getByTestId("mobile-dps-bar")).toBeVisible();
     act(() => io!.trigger({ isIntersecting: true, top: 300 }));
     expect(screen.getByTestId("mobile-dps-bar")).not.toBeVisible();
+    act(() => io!.trigger({ isIntersecting: false, top: 2000 }));
+    expect(screen.getByTestId("mobile-dps-bar")).toBeVisible();
     act(() => io!.trigger({ isIntersecting: false, top: -50 }));
     expect(screen.getByTestId("mobile-dps-bar")).not.toBeVisible();
   });
