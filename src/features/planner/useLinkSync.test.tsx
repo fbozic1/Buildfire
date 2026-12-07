@@ -1,13 +1,14 @@
 import { act, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { StrictMode } from "react";
-import { MemoryRouter, Route, Routes, useLocation, useNavigate } from "react-router";
+import { StrictMode, type ReactNode } from "react";
+import { flushSync } from "react-dom";
+import { HashRouter, MemoryRouter, Route, Routes, useLocation, useNavigate } from "react-router";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { CURRENT_GAME_VERSION } from "../../data/version";
 import { stateWith } from "../optimizer/testStates";
 import { encodeLink } from "./link";
 import { PlannerProvider, usePlanner } from "./PlannerContext";
-import type { PlannerState } from "./state";
+import type { PlannerAction, PlannerState } from "./state";
 import { useLinkSync } from "./useLinkSync";
 
 /** The build the planner shows and the build Apply loads. */
@@ -54,6 +55,23 @@ function renderHarness(path: string, applied: PlannerState, { strict = false } =
     </MemoryRouter>
   );
   return render(strict ? <StrictMode>{app}</StrictMode> : app);
+}
+
+/** The harness in the browser's own history at /planner, with `probe` inside the planner's provider. */
+function renderInBrowserAtPlanner(probe: ReactNode) {
+  window.history.pushState(null, "", "#/planner");
+  return render(
+    <HashRouter>
+      <PlannerProvider>
+        {probe}
+        <Routes>
+          <Route path="/planner" element={<Harness applied={B} />} />
+          <Route path="/b/:payload" element={<Harness applied={B} />} />
+        </Routes>
+      </PlannerProvider>
+      <LocationProbe />
+    </HashRouter>,
+  );
 }
 
 describe("useLinkSync", () => {
@@ -125,5 +143,35 @@ describe("useLinkSync", () => {
     await user.click(screen.getByRole("button", { name: "apply" }));
     await waitFor(() => expect(screen.getByTestId("path")).toHaveTextContent(at(B)));
     expect(screen.getByTestId("notes")).toHaveTextContent("0");
+  });
+
+  // Ruling F-l's rare case: the router shows the hook's own write only after the browser has moved to another address.
+  // Each change goes through flushSync, so it renders and writes before the router's transition lands.
+  it("drops a waiting write when the router shows the hook's own write after the browser has moved on", () => {
+    vi.useFakeTimers();
+    let dispatch!: (action: PlannerAction) => void;
+    // Hands the test the planner's dispatch: a change inside flushSync, where userEvent cannot run, renders at once.
+    function Probe() {
+      dispatch = usePlanner().dispatch;
+      return null;
+    }
+    renderInBrowserAtPlanner(<Probe />);
+    const faith = (value: number) => {
+      flushSync(() => { dispatch({ type: "setAttribute", attribute: "Faith", value }); });
+    };
+    const written = at(stateWith({ attributes: { Faith: 1 } }));
+    act(() => {
+      // Faith 1 is written at once and opens a write window; Faith 2 waits for the window's end.
+      faith(1);
+      faith(2);
+      expect(window.location.hash).toBe(`#${written}`);
+      expect(screen.getByTestId("path")).toHaveTextContent("/planner");
+      // The browser moves on, as after Back or a pasted link, before the router has shown the write.
+      window.history.pushState(null, "", "#/library/weapons");
+    });
+    // The router now shows its echo of the write: the address the hook knows is still its own write's.
+    expect(screen.getByTestId("path")).toHaveTextContent(written);
+    act(() => { vi.advanceTimersByTime(200); });
+    expect(window.location.hash).toBe("#/library/weapons");
   });
 });

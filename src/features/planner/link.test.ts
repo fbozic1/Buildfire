@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { gameData } from "../../data";
 import type { VersionChange } from "../../data/schema";
 import { CURRENT_GAME_VERSION } from "../../data/version";
-import { maxDistanceM } from "../../engine";
+import { arcanumTierCount, maxDistanceM } from "../../engine";
 import { compareVersions, decodeLink, encodeLink, type LinkNote } from "./link";
 import { initialPlannerState, type PlannerState } from "./state";
 
@@ -177,7 +177,7 @@ const FIELD_CASES: FieldCase[] = [
   {
     name: "arcanum tier below 0", link: withBuild({ arcana: [["accelerant", -1]] }),
     fix: (s) => { s.build.arcana = [{ slug: "accelerant", tier: 0 }]; },
-    notes: [reset("Accelerant tier had an invalid value and was reset to the lowest tier.")],
+    notes: [reset("Arcana: Accelerant had an invalid tier and was reset to the lowest tier.")],
   },
   {
     name: "unknown target", link: withScenario({ target: "everyone" }),
@@ -411,7 +411,16 @@ describe("decodeLink", () => {
     expect(notes).toEqual([reset("Backup: Midas is already the Main weapon, so the slot was emptied.")]);
   });
 
-  it("resets an arcanum tier above the arcanum's engine tiers to the first one", () => {
+  it("gives one note for a Backup equal to the Main with an invalid Mysterium", () => {
+    const note = reset("Backup: Midas is already the Main weapon, so the slot was emptied.");
+    for (const mysterium of [9, -1, 1.5, "III"]) {
+      const { state, notes } = decode(withBuild({ main: ["midas", 0], backup: ["midas", mysterium] }));
+      expect(state.build.weapons.backup, String(mysterium)).toBeNull();
+      expect(notes, String(mysterium)).toEqual([note]);
+    }
+  });
+
+  it("resets an arcanum tier above the arcanum's engine tiers to the lowest tier", () => {
     // Accelerant has three tiers (0 to 2); Anti-Element has three too; Bonus Witchfire has one.
     const last = decode(withBuild({ arcana: [["accelerant", 2], ["anti-element", 2]] }));
     expect(last.state.build.arcana).toEqual([{ slug: "accelerant", tier: 2 }, { slug: "anti-element", tier: 2 }]);
@@ -419,9 +428,19 @@ describe("decodeLink", () => {
     const { state, notes } = decode(withBuild({ arcana: [["accelerant", 3], ["bonus-witchfire", 1]] }));
     expect(state.build.arcana).toEqual([{ slug: "accelerant", tier: 0 }, { slug: "bonus-witchfire", tier: 0 }]);
     expect(notes).toEqual([
-      reset("Arcana: Accelerant had an invalid tier and was reset to the first one."),
-      reset("Arcana: Bonus Witchfire had an invalid tier and was reset to the first one."),
+      reset("Arcana: Accelerant had an invalid tier and was reset to the lowest tier."),
+      reset("Arcana: Bonus Witchfire had an invalid tier and was reset to the lowest tier."),
     ]);
+  });
+
+  it("words every invalid arcanum tier the same way", () => {
+    const note = reset("Arcana: Accelerant had an invalid tier and was reset to the lowest tier.");
+    // Below 0, not a whole number, and the first tier past the arcanum's engine tiers.
+    for (const tier of [-1, 1.5, arcanumTierCount(gameData, "accelerant")]) {
+      const { state, notes } = decode(withBuild({ arcana: [["accelerant", tier]] }));
+      expect(state.build.arcana, String(tier)).toEqual([{ slug: "accelerant", tier: 0 }]);
+      expect(notes, String(tier)).toEqual([note]);
+    }
   });
 
   it("resets a game version longer than 16 characters without quoting it", () => {

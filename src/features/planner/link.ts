@@ -67,7 +67,7 @@ const MysteriumSchema = z.literal([0, 1, 2, 3]);
 const GnosisSchema = z.literal([0, 1, 2, 3, 4, 5, 6, 7]);
 const AttributesSchema = z.array(z.unknown()).length(AttributeSchema.options.length);
 const AttributeValueSchema = z.number().int().min(0).max(ATTRIBUTE_MAX);
-/** No upper bound here: a tier past the arcanum's last one is reset with a note of its own. */
+/** No upper bound here: each arcanum has its own number of tiers, which LinkReader.arcanum checks. */
 const TierSchema = z.number().int().min(0);
 const TargetSchema = z.enum(["crowd", "boss", "enemy"]);
 const VariantSchema = z.enum(["normal", "elite", "ascended", "eliteAscended"]);
@@ -214,20 +214,27 @@ class LinkReader {
     return { slug, mysterium: this.value(mysterium, MysteriumSchema, 0, `${slotLabel(slot)} Mysterium`, "0") };
   }
 
-  /** Backup cannot hold the Main weapon: such a Backup is emptied, with a note. */
-  private backup(main: ItemPick | null, backup: ItemPick | null): ItemPick | null {
-    if (main === null || backup === null || backup.slug !== main.slug) return backup;
-    const name = this.ix.names.standard.get(backup.slug) ?? backup.slug;
+  /**
+   * Backup: a pick as `pick` reads it, but it cannot hold the Main weapon. Such a Backup is emptied with one note,
+   * before its Mysterium is read, so an invalid Mysterium adds no second note.
+   */
+  private backup(main: ItemPick | null, raw: unknown): ItemPick | null {
+    const pair = PairSchema.safeParse(raw);
+    if (main === null || !pair.success || pair.data[0] !== main.slug) return this.pick(BACKUP, raw);
+    const name = this.ix.names.standard.get(main.slug) ?? main.slug;
     this.notes.push({ kind: "reset", text: `Backup: ${name} is already the Main weapon, so the slot was emptied.` });
     return null;
   }
 
-  /** An arcanum and its tier: a tier past the arcanum's last one goes back to the first, with a note. */
+  /**
+   * An arcanum and its tier. A tier that is not one of the arcanum's engine tiers (below 0, not a whole number, past
+   * the last one or not a number) goes back to the lowest, with one wording for all of them.
+   */
   private arcanum(slug: string, raw: unknown): ArcanumPick {
+    const tier = TierSchema.safeParse(raw);
+    if (tier.success && tier.data < (this.ix.tiers.get(slug) ?? 1)) return { slug, tier: tier.data };
     const name = this.ix.names.arcanum.get(slug) ?? slug;
-    const tier = this.value(raw, TierSchema, 0, `${name} tier`, "the lowest tier");
-    if (tier < (this.ix.tiers.get(slug) ?? 1)) return { slug, tier };
-    this.notes.push({ kind: "reset", text: `Arcana: ${name} had an invalid tier and was reset to the first one.` });
+    this.notes.push({ kind: "reset", text: `Arcana: ${name} had an invalid tier and was reset to the lowest tier.` });
     return { slug, tier: 0 };
   }
 
@@ -295,7 +302,7 @@ class LinkReader {
     const main = this.pick(MAIN, field("main"));
     build.weapons = {
       main,
-      backup: this.backup(main, this.pick(BACKUP, field("backup"))),
+      backup: this.backup(main, field("backup")),
       demonic: this.slug(DEMONIC, field("demonic")),
     };
     for (const slot of GEAR_SLOTS) build[slot] = this.pick({ kind: "gear", slot }, field(slot));

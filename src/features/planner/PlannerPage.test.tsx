@@ -687,11 +687,24 @@ describe("share links", () => {
     window.history.pushState(null, "", `#${path}`);
     return render(<HashRouter><AppRoutes /></HashRouter>);
   };
-  /** The browser's Back, with every render and effect it causes: jsdom moves through its history after a tick. */
-  const goBack = () => act(async () => {
-    window.history.back();
-    await new Promise((resolve) => { setTimeout(resolve, 0); });
+  /**
+   * The browser's Back or Forward, with every render and effect it causes. jsdom moves two tasks later, so the wait is
+   * for its popstate rather than for a tick: a tick can end act before the move when the test runs in a setImmediate.
+   */
+  const traverse = (move: () => void) => act(async () => {
+    const moved = new Promise((resolve) => { window.addEventListener("popstate", resolve, { once: true }); });
+    move();
+    await moved;
   });
+  const goBack = () => traverse(() => window.history.back());
+  const goForward = () => traverse(() => window.history.forward());
+  /** Fake timers, and a userEvent that advances them: the write window lasts 200 ms of them. */
+  const userWithFakeTimers = () => {
+    vi.useFakeTimers();
+    // Testing Library ends each userEvent call on a setTimeout(0) that it advances only for Jest's fake timers.
+    vi.stubGlobal("jest", { advanceTimersByTime: (ms: number) => vi.advanceTimersByTime(ms) });
+    return userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
+  };
   const withAttributes = (patch: Partial<Build["attributes"]>): PlannerState => ({
     ...initialPlannerState(), build: { ...emptyBuild(), attributes: { ...emptyBuild().attributes, ...patch } },
   });
@@ -699,6 +712,7 @@ describe("share links", () => {
   afterEach(() => {
     vi.useRealTimers();
     vi.restoreAllMocks();
+    vi.unstubAllGlobals();
   });
 
   it("opens a shared build", () => {
@@ -774,7 +788,7 @@ describe("share links", () => {
     renderAt(editedLink(withMainState("midas"), (json) => { json.build.arcana = [["accelerant", 3]]; }));
     const status = screen.getByRole("status", { name: "About this link" });
     expect(within(status).getAllByRole("listitem").map((li) => li.textContent))
-      .toEqual(["Arcana: Accelerant had an invalid tier and was reset to the first one."]);
+      .toEqual(["Arcana: Accelerant had an invalid tier and was reset to the lowest tier."]);
     const select = screen.getByRole("combobox", { name: "Accelerant tier" });
     expect(select).toHaveValue("0");
     expect(within(select).getByRole("option", { name: /^I ·/ })).toHaveProperty("selected", true);
@@ -857,6 +871,53 @@ describe("share links", () => {
     expect(screen.getByRole("button", { name: "Main: Midas" })).toBeInTheDocument();
     expect(window.location.hash).toBe(`#${to}`);
     expect(banner()).not.toBeInTheDocument();
+  });
+
+  it("keeps the latest change when Start over follows it inside the 200 ms window", async () => {
+    const user = userWithFakeTimers();
+    renderInBrowser(linkTo(withMainState("midas")));
+    // "1" is written at once and opens the write window; "12" waits for the window's end.
+    await user.type(screen.getByRole("spinbutton", { name: "Faith" }), "{Backspace}12");
+    await user.click(screen.getByRole("button", { name: "Start over" }));
+    expect(window.location.hash).toBe("#/planner");
+    window.history.back();
+    await act(async () => { await vi.advanceTimersByTimeAsync(1); });
+    expect(screen.getByRole("button", { name: "Main: Midas" })).toBeInTheDocument();
+    expect(screen.getByRole("spinbutton", { name: "Faith" })).toHaveValue(12);
+  });
+
+  it("empties the build again when Forward returns to Start over's /planner", async () => {
+    const user = userEvent.setup();
+    renderInBrowser(linkTo(withMainState("midas")));
+    await user.click(screen.getByRole("button", { name: "Start over" }));
+    await goBack();
+    expect(screen.getByRole("button", { name: "Main: Midas" })).toBeInTheDocument();
+    await goForward();
+    expect(window.location.hash).toBe("#/planner");
+    expect(screen.getByRole("button", { name: "Main: empty" })).toBeInTheDocument();
+  });
+
+  it("empties the build and its banner when Back returns to /planner", async () => {
+    window.history.pushState(null, "", "#/planner");
+    window.history.pushState(null, "", `#${editedLink(withMainState("midas"), (json) => { json.build.gnosis = 9; })}`);
+    render(<HashRouter><AppRoutes /></HashRouter>);
+    expect(banner()).toBeInTheDocument();
+    await goBack();
+    expect(window.location.hash).toBe("#/planner");
+    expect(screen.getByRole("button", { name: "Main: empty" })).toBeInTheDocument();
+    expect(banner()).not.toBeInTheDocument();
+  });
+
+  it("keeps the build when the Planner link is clicked from the Library", async () => {
+    const user = userEvent.setup();
+    const to = linkTo(withMainState("midas"));
+    renderInBrowser(to);
+    const nav = () => within(screen.getByRole("navigation", { name: "Main" }));
+    await user.click(nav().getByRole("link", { name: "Library" }));
+    expect(window.location.hash).toBe("#/library/weapons");
+    await user.click(nav().getByRole("link", { name: "Planner" }));
+    expect(screen.getByRole("button", { name: "Main: Midas" })).toBeInTheDocument();
+    expect(window.location.hash).toBe(`#${to}`);
   });
 
   it("keeps an undismissed banner and the build after Library and the browser's Back", async () => {
@@ -979,6 +1040,18 @@ describe("share links", () => {
     expect(field).toHaveAttribute("readonly");
     expect(screen.getByText("Copy this link:")).toBeInTheDocument();
     expect(screen.queryByText("Link copied")).not.toBeInTheDocument();
+  });
+
+  it("does not show the share field again after the Library and back", async () => {
+    const user = userEvent.setup();
+    vi.spyOn(navigator.clipboard, "writeText").mockRejectedValue(new Error("denied"));
+    renderInBrowser(linkTo(withMainState("midas")));
+    await user.click(screen.getByRole("button", { name: "Copy link" }));
+    expect(await screen.findByRole("textbox", { name: "Share link" })).toHaveFocus();
+    await user.click(within(screen.getByRole("navigation", { name: "Main" })).getByRole("link", { name: "Library" }));
+    await goBack();
+    expect(screen.getByRole("button", { name: "Main: Midas" })).toBeInTheDocument();
+    expect(screen.queryByRole("textbox", { name: "Share link" })).toBeNull();
   });
 
   it("opens a copied link with the same build and big number (smoke test, spec §9)", async () => {
