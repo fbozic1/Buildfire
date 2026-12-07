@@ -116,7 +116,9 @@
 - **Faza 5 (dorada i objava) podijeljena je na tri dijela** (7. 12. 2026., vlasnik: „Može A, nastavi“). Dijelovi idu ovim redom: 5a dorada, 5b Guide, 5c objava.
   - **Dizajn 5a je odobren** i commitan na `main` kao `b7bfec5`: [dizajn faze 5a](specs/2026-12-07-buildfire-phase-5a-polish-design.md).
   - **Plan 5a je napisan i odobren:** [plan faze 5a](plans/2026-12-07-buildfire-phase-5a-polish.md), s 11 taskova. Vlasnik je izabrao Subagent-driven.
-  - **Izvedba je u tijeku** na grani `phase-5a-polish`, od 7. 12. 2026.
+  - **Svih 11 taskova faze 5a je gotovo i pregledano** (7. 12. 2026.), na grani `phase-5a-polish` (`e65a443..a51e2b7`).
+    - Prolazi 991 test, a typecheck i build su čisti. Najveći chunk ima 389 kB.
+    - Sljedeći je završni pregled cijele grane na Fableu. Pokreće se kad vlasnik to kaže.
   - Stanje i način nastavka su u „Sljedeći koraci“, točka 5.
 
 ## Sljedeći koraci
@@ -453,7 +455,55 @@
          - **R-P4:** stranica ne dobiva donji razmak (odluka plana 3). Traka se nikad ne vidi dok je footer na ekranu.
          - **R-P5:** pri mjerenju vremena do prikaza planera dopušta se 10 % šuma. Veći rast se prijavljuje.
          - **R-P6:** `queue.ts` smije primiti `AbortSignal`. To nije DOM, vrijeme, slučajnost ni I/O, pa je optimizer i dalje čist.
-       - Ovaj commit STATUS-a na grani je BASE Taska 1.
+       - Commit STATUS-a `e65a443` na grani je BASE Taska 1.
+       - **Svih 11 taskova je gotovo i svaki je prošao pregled** (7. 12. 2026.). Commitovi:
+         1. Font B (`ab582b3`).
+         2. Tablice u vlastitom okviru (`156f2ac`). Stranica je sada široka 390 px na svih 10 kategorija Libraryja i na `#/math`. Tablica oružja prije je bila široka 1.055 px.
+         3. Picker kroz portal, s `inert` pozadinom i fokusom na imenovanom mjestu (`8c810e8`). U pravom pregledniku je provjereno da Escape i Remove vraćaju fokus na gumb, odnosno na naslov Rosaryja.
+         4. Traka s Main DPS-om na mobitelu (`ba3b1b6`, ispravak `96194ca`).
+         5. Error boundary i „Try again“ (`904b8a8`).
+         6. Fokus, trajna područja stanja i najava rezultata (`0eba977`).
+         7. Zahtjevi optimizera (`f92a44a`).
+            - Odgoda weak spota je 250 ms.
+            - Zahtjevi istog ključa dijele jedan posao, a zahtjev koji čeka može se otkazati.
+            - Alpha modifikatori se sortiraju.
+            - Budžet u testu je 30.000.
+            - `isBetter` je zamijenjen s `gains`.
+            - Torment JSON je isti do bajta.
+         8. Podaci i biblioteke u zasebnim chunkovima (`d635859`).
+            - Veličine chunkova: data 389 kB, vendor 261 kB, worker 154 kB bez podataka igre, a aplikacija 151 kB (prije 801 kB).
+            - Vrijeme do prikaza planera uz 4× usporen CPU, medijan od 6 mjerenja: 606 ms prije i 577 ms poslije.
+            - `GameDataSchema.parse` traje 2,8 ms, a uz 4× usporen CPU 11,3 ms. To je ispod granice od 100 ms, pa za kasnije ne ostaje ništa.
+         9. Povijest preglednika, link i polje za kopiranje (`f30c9f7`). Slučaj F-l sada ima deterministički test i više nije parkiran.
+         10. Brojevi, tekstovi i sitnice (`b0bb42a`, ispravak `02ad511`).
+         11. Panel buildera prema mockupu A i ostaci 4b (`a51e2b7`).
+       - **Odluke izvođenja** (uz R-P1 … R-P6 iz pre-flighta):
+         - **R-T4-1:** test skrivanja trake prvo pokaže traku. Verzija iz plana prolazila je i za traku koja se nikad ne pokaže.
+         - **R-T9-1:** Back ili Forward na `/planner` učitava prazan build i briše napomene samo ako build već nije prazan.
+           - Pravilo postoji da ponovi Start over.
+           - Iz faze 3 ostaje pravilo „link, Library, Back vraća build i traku“. Vrijedi i za nečitljiv link, čija je adresa `/planner`.
+       - **Krugovi ispravaka:**
+         - **Task 4:** test skrivanja nije mogao pasti.
+         - **Task 10:** regexu u testu za `#/math` falila je obrnuta kosa crta. Popravljeni test otkrio je stvarne parove broja i jedinice iz podataka igre. Popravlja ih novi pomoćnik `keepUnits()`.
+       - **Proces:** preview iz Taska 2 ostao je raditi na portu 5174.
+         - Ugašen je po PID-u. Port 5173 nije diran.
+         - Pravila za agente sada opisuju pouzdano gašenje previewa.
+       - **Sitnice za trijažu u završnom pregledu** (puni popis je u ledgeru). Najvažnije su:
+         - živa regija trake linka ima `display: contents`, pa je Safari možda ne najavi;
+         - Apply ispušta upis adrese koji čeka, isto kao što je Start over radio prije Taska 9;
+         - odluka R-T9-1 nema test;
+         - error boundary kod prve greške vjerojatno dvaput zapiše „Page failed:“;
+         - stranica Torments pokreće pretragu i dok weak spot čeka.
+       - **Sljedeće:** završni pregled cijele grane (`b24460b..HEAD`) na Fableu, ali tek kad vlasnik kaže. Nakon toga slijede:
+         1. jedan val ispravaka i njegov kratki pregled;
+         2. završna provjera:
+            - CDP prolaz na 1366 × 768 i 390 × 844;
+            - `scrollWidth` 390 na svim stranicama;
+            - tri koraka iz STATUS-a;
+            - pokvaren link `#/b/garbage`;
+            - snimke;
+         3. STATUS;
+         4. spajanje u `main`, po vlasnikovu izboru.
      - Ulaz za fazu 5:
        - tab „Guide“;
        - stavke iz „Za sljedeće faze“, uključujući „Faza 4b, ostaci“ (npr. izgled panela buildera prema mockupu A);
