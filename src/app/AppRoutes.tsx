@@ -8,6 +8,7 @@ import type { OptimizerClient } from "../features/optimizer/queue";
 import { PlannerProvider } from "../features/planner/PlannerContext";
 import { PlannerPage } from "../features/planner/PlannerPage";
 import { TormentsPage } from "../features/torments/TormentsPage";
+import { AppErrorBoundary } from "./AppErrorBoundary";
 import { RouteErrorBoundary } from "./RouteErrorBoundary";
 
 function Layout() {
@@ -34,21 +35,27 @@ function NotFound() {
   );
 }
 
-/** `optimizerClient` is for tests; without it the provider makes its own (a Web Worker where there is one). */
+/**
+ * `optimizerClient` is for tests; without it the provider makes its own (a Web Worker where there is one). The app's
+ * boundary sits above the providers, so it also catches what they throw, such as the engine in PlannerProvider; the
+ * route's boundary, inside the layout, keeps the header and footer for an error in a page.
+ */
 export function AppRoutes({ optimizerClient }: { optimizerClient?: OptimizerClient } = {}) {
   return (
-    <Routes>
-      <Route element={<OptimizerProvider client={optimizerClient}><PlannerProvider><Layout /></PlannerProvider></OptimizerProvider>}>
-        <Route index element={<PlannerPage />} />
-        <Route path="planner" element={<PlannerPage />} />
-        <Route path="b/:payload" element={<PlannerPage />} />
-        <Route path="torments" element={<Navigate to="/torments/i" replace />} />
-        <Route path="torments/:id" element={<TormentsPage />} />
-        <Route path="library" element={<Navigate to="/library/weapons" replace />} />
-        <Route path="library/:category" element={<LibraryPage />} />
-        <Route path="math" element={<MathPage />} />
-        <Route path="*" element={<NotFound />} />
-      </Route>
-    </Routes>
+    <AppErrorBoundary>
+      <Routes>
+        <Route element={<OptimizerProvider client={optimizerClient}><PlannerProvider><Layout /></PlannerProvider></OptimizerProvider>}>
+          <Route index element={<PlannerPage />} />
+          <Route path="planner" element={<PlannerPage />} />
+          <Route path="b/:payload" element={<PlannerPage />} />
+          <Route path="torments" element={<Navigate to="/torments/i" replace />} />
+          <Route path="torments/:id" element={<TormentsPage />} />
+          <Route path="library" element={<Navigate to="/library/weapons" replace />} />
+          <Route path="library/:category" element={<LibraryPage />} />
+          <Route path="math" element={<MathPage />} />
+          <Route path="*" element={<NotFound />} />
+        </Route>
+      </Routes>
+    </AppErrorBoundary>
   );
 }
