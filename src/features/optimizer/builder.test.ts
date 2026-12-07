@@ -1,6 +1,6 @@
 import { beforeAll, describe, expect, it } from "vitest";
 import { gameData } from "../../data";
-import { evaluateBuild } from "../../engine";
+import { evaluateBuild, itemMathStatus } from "../../engine";
 import { metricValues } from "../planner/candidates";
 import { initialPlannerState, type PlannerState } from "../planner/state";
 import { buildAround, type BuilderProposal } from "./builder";
@@ -40,7 +40,8 @@ describe("buildAround", () => {
 
   it("keeps items outside the math where they are", () => {
     const s = stateWith({
-      main: ["oracle", 3], gnosis: 5, beads: ["ailment-immunity-bead"],
+      // Flesh and Witchery 30 meet the bead's requirement, so it holds a slot; without it the engine gives the bead none (4b N-c).
+      main: ["oracle", 3], gnosis: 5, beads: ["ailment-immunity-bead"], attributes: { Flesh: 30, Witchery: 30 },
       relic: ["biting-tongue", 0], ring: ["ring-of-excreta", 1],
     });
     const b = buildAround(s, gameData)!.state.build;
@@ -80,6 +81,29 @@ describe("buildAround", () => {
       stateWith({ main: ["midas", 3], backup: ["cricket", 3], demonic: "vulture", gnosis: 5 }), gameData,
     )!;
     expect(buildAround(first.state, gameData)!.state).toEqual(first.state);
+  }, 30_000);
+
+  it("does not let a bead outside the math that has no slot push out the builder's beads (4b N-c)", () => {
+    // Gnosis 0 has one rosary slot. The weak bead takes it, so the bead outside the math has none.
+    const base = stateWith({ main: ["midas", 3], gnosis: 0 });
+    const nonMath = gameData.beads
+      .find((b) => itemMathStatus(gameData, "bead", b.slug) === "not-in-math" && requirementsMet(b.slug, base))?.slug;
+    if (nonMath === undefined) throw new Error("no bead outside the math that attributes 0 meet");
+    const mainWith = (slug: string) => {
+      const s = stateWith({ main: ["midas", 3], gnosis: 0, beads: [slug] });
+      return metrics(s)[0] ?? 0;
+    };
+    const usable = gameData.beads
+      .filter((b) => itemMathStatus(gameData, "bead", b.slug) !== "not-in-math" && requirementsMet(b.slug, base));
+    const weak = usable.reduce((low, b) => (mainWith(b.slug) < mainWith(low.slug) ? b : low)).slug;
+    const s = stateWith({ main: ["midas", 3], gnosis: 0, beads: [weak, nonMath] });
+    const proposed = buildAround(s, gameData)!.state;
+    expect(metrics(proposed)[0]).toBeGreaterThan(metrics(s)[0] ?? 0);
+    expect(proposed.build.beads).toHaveLength(2);
+    expect(proposed.build.beads.at(-1)).toBe(nonMath);
+    expect(proposed.build.beads).not.toContain(weak);
+    // The builder's bead holds the one slot, so it is a bead in the math.
+    expect(itemMathStatus(gameData, "bead", proposed.build.beads[0] ?? "")).not.toBe("not-in-math");
   }, 30_000);
 
   it("never offers a weaker build", () => {

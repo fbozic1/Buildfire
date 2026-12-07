@@ -4,6 +4,15 @@ import styles from "../Planner.module.css";
 import { useBuilder } from "./BuilderContext";
 
 const TITLE_ID = "builder-title";
+const ARROW = " → ";
+
+/** A row's text with its new item set apart in gold: the part after the first arrow, or the whole of a "+ " row. */
+function rowText(text: string) {
+  if (text.startsWith("+ ")) return <span className={styles.builderTo}>{text}</span>;
+  const arrow = text.indexOf(ARROW);
+  if (arrow < 0) return text;
+  return <>{text.slice(0, arrow + ARROW.length)}<span className={styles.builderTo}>{text.slice(arrow + ARROW.length)}</span></>;
+}
 
 /** The proposal, or the notice that there is none, in the results column. Focus goes to its title when it arrives. */
 export function BuilderPanel() {
@@ -47,7 +56,7 @@ function Proposal() {
       {view.rows.map((row, i) => (
         <div key={`${row.label}:${i}`} className={styles.builderRow}>
           <dt>{row.label}</dt>
-          <dd className="num">{row.text}</dd>
+          <dd className="num">{rowText(row.text)}</dd>
         </div>
       ))}
     </dl>
@@ -64,11 +73,14 @@ function Proposal() {
       {heading(view.title)}
       {view.kind === "change" && (
         <>
-          <p className={`${styles.bigNumber} num`}>{formatDps(view.mainAfter)}</p>
-          {view.summary && <p>{view.summary}</p>}
+          <div className={styles.builderHead}>
+            <p className={`${styles.builderNumber} num`}>{formatDps(view.mainAfter)}</p>
+            {view.summary && <p className={styles.builderSummary}>{view.summary}</p>}
+          </div>
           {rows}
-          {view.kept && <p className={styles.note}>{view.kept}</p>}
-          <p className={styles.note}>New weapons, spells and items at Mysterium III.</p>
+          <p className={styles.builderNote}>
+            {view.kept && `${view.kept} `}New weapons, spells and items at Mysterium III.
+          </p>
           {actions}
         </>
       )}

@@ -652,25 +652,60 @@
   text-align: center;
 }
 
+/* The proposal's head (mockup A): the new Main DPS at 30 px, the summary on its baseline. */
+.builderHead {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.builderNumber {
+  margin: 0;
+  font-size: 30px;
+  line-height: 1.1;
+  color: var(--gold-bright);
+}
+
+.builderSummary {
+  margin: 0;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+/* The rows: the label in 88 px, the change beside it. .builderRow only groups a dt and its dd, so the grid sees them. */
 .builderRows {
-  margin: 8px 0 0;
+  display: grid;
+  grid-template-columns: 88px 1fr;
+  gap: 3px 10px;
+  margin: 8px 0;
+  font-size: 14px;
 }
 
 .builderRow {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 3px 0;
-  border-bottom: 1px dotted var(--line);
+  display: contents;
 }
 
-.builderRow dt,
+.builderRow dt {
+  margin: 0;
+  color: var(--text-muted);
+}
+
 .builderRow dd {
   margin: 0;
+  color: var(--text);
 }
 
-.builderRow dd {
-  text-align: right;
+/* The new item of a row, and a bead or item added. */
+.builderTo {
+  color: var(--gold-bright);
+}
+
+/* Under .builderPanel p, which zeroes the margins, so it needs the panel in its selector. */
+.builderPanel .builderNote {
+  margin: 6px 0 8px;
+  font-size: 13px;
+  color: var(--text-muted);
 }
 
 .builderActions {

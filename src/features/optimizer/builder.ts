@@ -36,6 +36,32 @@ function requirementsMet(slug: string, attributes: Build["attributes"], data: Ga
   return bead !== undefined && bead.requirements.every((r) => finiteOrZero(attributes[r.attribute]) >= r.value);
 }
 
+/**
+ * The player's beads outside the math, split by whether they hold a rosary slot now. The slots go as the engine gives
+ * them (src/engine/resolve.ts, "Beads"): a bead counts when it is known, not a duplicate, and its requirements are met
+ * by the attributes (unless the scenario ignores them); the first `rosarySlots` such beads hold the slots and the rest
+ * get "tooManyBeads". Only a bead outside the math that holds a slot is locked; one that does not stays on the list
+ * after the builder's beads (plan decision 12).
+ */
+function beadsOutsideMath(state: PlannerState, data: GameData, rosarySlots: number): { locked: string[]; unslotted: string[] } {
+  const { build, scenario } = state;
+  const locked: string[] = [];
+  const unslotted: string[] = [];
+  const seen = new Set<string>();
+  let counted = 0;
+  for (const slug of build.beads) {
+    if (seen.has(slug)) continue;
+    seen.add(slug);
+    const outside = !inMath(data, "bead", slug);
+    const known = data.beads.some((b) => b.slug === slug);
+    if (known && (scenario.ignoreAttributes || requirementsMet(slug, build.attributes, data))) {
+      if (counted++ < rosarySlots) { if (outside) locked.push(slug); continue; }
+    }
+    if (outside) unslotted.push(slug);
+  }
+  return { locked, unslotted };
+}
+
 /** Plan decision 2: the player's item in this slot keeps its Mysterium; any other item gets Mysterium III. */
 function withMysterium(players: ItemPick | null, slug: string | null): ItemPick | null {
   if (slug === null) return null;
@@ -55,9 +81,11 @@ function currentPick(build: Build, main: string): TormentPick {
 /**
  * The player's state with the pick in it, by the Mysterium rule; the rest (scenario, attributes, Gnosis, melee,
  * incense, Arcana and Prophecies) as it is. The gear slots outside the search keep the player's items, and the beads
- * are exactly the pick's.
+ * are the pick's, then the player's beads outside the math that have no slot.
  */
-function stateFor(state: PlannerState, gearSlots: readonly SearchGearSlot[], pick: TormentPick): PlannerState {
+function stateFor(
+  state: PlannerState, gearSlots: readonly SearchGearSlot[], unslotted: readonly string[], pick: TormentPick,
+): PlannerState {
   const { build } = state;
   const gear = (slot: SearchGearSlot) =>
     (gearSlots.includes(slot) ? withMysterium(build[slot], pick[slot]) : build[slot]);
@@ -72,14 +100,14 @@ function stateFor(state: PlannerState, gearSlots: readonly SearchGearSlot[], pic
       },
       lightSpell: gear("lightSpell"), heavySpell: gear("heavySpell"),
       relic: gear("relic"), fetish: gear("fetish"), ring: gear("ring"),
-      beads: [...pick.beads],
+      beads: [...pick.beads, ...unslotted.filter((slug) => !pick.beads.includes(slug))],
     },
   };
 }
 
 /**
  * The builder's spec (plan decisions 2, 4 and 5): scored by `metricValues`; the rosary of the player's Gnosis; the
- * player's beads outside the math locked, in their order; the gear slots that are empty or hold an item in the math;
+ * player's beads outside the math that hold a slot locked, in their order; the gear slots that are empty or hold an item in the math;
  * the beads in the math whose requirements the player's attributes meet.
  */
 function builderSpec(state: PlannerState, data: GameData, options: SearchOptions): SearchSpec {
@@ -89,14 +117,16 @@ function builderSpec(state: PlannerState, data: GameData, options: SearchOptions
     return item === null || inMath(data, GEAR_KINDS[slot], item.slug);
   });
   const pools = options.pools ?? defaultPools(data);
+  const rosarySlots = data.gnosis.find((g) => g.level === build.gnosis)?.rosarySlots ?? 1;
+  const { locked, unslotted } = beadsOutsideMath(state, data, rosarySlots);
   return {
     data,
     evaluate: options.evaluate ?? evaluateBuild,
     pools: { ...pools, beads: pools.beads.filter((slug) => requirementsMet(slug, build.attributes, data)) },
-    stateOf: (pick) => stateFor(state, gearSlots, pick),
+    stateOf: (pick) => stateFor(state, gearSlots, unslotted, pick),
     scoreOf: metricValues,
-    locked: [...new Set(build.beads.filter((slug) => !inMath(data, "bead", slug)))],
-    rosarySlots: data.gnosis.find((g) => g.level === build.gnosis)?.rosarySlots ?? 1,
+    locked,
+    rosarySlots,
     gearSlots,
   };
 }
@@ -129,7 +159,10 @@ function withBestGear(
   const base: TormentPick = { ...pick, beads: [] };
   for (const slot of spec.gearSlots) base[slot] = null;
   // Its start is the pick less the beads in the math whose requirements the attributes do not meet.
-  const usable = (slug: string) => !inMath(spec.data, "bead", slug) || requirementsMet(slug, attributes, spec.data);
+  // A bead outside the math that is not locked has no slot; stateFor puts it back after the builder's beads.
+  const usable = (slug: string) => inMath(spec.data, "bead", slug)
+    ? requirementsMet(slug, attributes, spec.data)
+    : spec.locked.includes(slug);
   const found = searchPick(spec, base, { ...pick, beads: pick.beads.filter(usable) });
   return gains(now, found.score) ? found.pick : pick;
 }

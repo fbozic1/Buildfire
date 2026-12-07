@@ -284,7 +284,8 @@ export function MathPage() {
         <li>Direct spell damage</li>
         <li>Melee</li>
         <li>Incense</li>
-        <li>Prophecies and omens</li>
+        <li>Omens</li>
+        <li>Prophecies: the builder picks them by the Arcana they can bring, but they never change the DPS</li>
         <li>The explosion when Burn and Freeze meet, and Freeze blocking Stun</li>
         <li>Effects that depend on kills, lightning bolts, maximum health, misses or your own health</li>
       </ul>

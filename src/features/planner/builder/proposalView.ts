@@ -3,7 +3,7 @@ import { evaluateBuild, itemMathStatus } from "../../../engine";
 import type { ItemPick } from "../../../engine";
 import type { BuilderProposal } from "../../optimizer/builder";
 import { metricValues } from "../candidates";
-import { formatDelta, formatDps } from "../format";
+import { DASH, formatDelta, formatDps } from "../format";
 import { MYSTERIUM_LABELS, slotLabel } from "../labels";
 import type { GearSlot, PlannerState } from "../state";
 
@@ -25,7 +25,6 @@ export type ProposalView = {
 
 /** A change of a DPS-like value smaller than this is none. */
 const EPSILON = 1e-9;
-const DASH = "\u2014";
 const GEAR_SLOTS: readonly GearSlot[] = ["lightSpell", "heavySpell", "relic", "fetish", "ring"];
 const GEAR_KINDS = {
   lightSpell: "spell", heavySpell: "spell", relic: "magicalItem", fetish: "magicalItem", ring: "magicalItem",
@@ -44,6 +43,12 @@ function gearName(data: GameData, slot: GearSlot, slug: string): string {
 }
 function beadName(data: GameData, slug: string): string {
   return data.beads.find((b) => b.slug === slug)?.name ?? slug;
+}
+
+/** The summary line: the change of the Main DPS, or that it stays when the change is too small to show (4b N-a). */
+function mainSummary(before: number, after: number): string {
+  const change = formatDelta(after - before, before);
+  return change === DASH ? `Main DPS stays at ${formatDps(after)}` : `Main DPS, now ${formatDps(before)} · ${change}`;
 }
 
 export function proposalView(current: PlannerState, proposal: BuilderProposal, data: GameData): ProposalView {
@@ -113,8 +118,12 @@ export function proposalView(current: PlannerState, proposal: BuilderProposal, d
 
   if (propheciesDiffer) {
     for (const p of proposal.prophecies) {
-      const average = `${formatDelta(p.average, mainAfter)} on average`;
-      rows.push({ label: p.name, text: p.best ? `${average} \u00B7 best: ${p.best.name} ${formatDelta(p.best.gain, mainAfter)}` : average });
+      // A gain too small to show reads "under +0.1 %" (with formatDelta's non-breaking space); one that is not a number is left out.
+      const averageText = formatDelta(p.average, mainAfter);
+      const parts: string[] = [];
+      if (Number.isFinite(p.average)) parts.push(`${averageText === DASH ? "under +0.1\u00A0%" : averageText} on average`);
+      if (p.best) parts.push(`best: ${p.best.name} ${formatDelta(p.best.gain, mainAfter)}`);
+      rows.push({ label: p.name, text: parts.length > 0 ? parts.join(" \u00B7 ") : DASH });
     }
   }
 
@@ -135,9 +144,7 @@ export function proposalView(current: PlannerState, proposal: BuilderProposal, d
     title: backupName === null ? `Builder \u00B7 ${mainName ?? "empty"}` : `Builder \u00B7 ${mainName ?? "empty"} + ${backupName}`,
     mainBefore,
     mainAfter,
-    summary: kind === "change"
-      ? `Main DPS, now ${formatDps(mainBefore)} \u00B7 ${formatDelta(mainAfter - mainBefore, mainBefore)}`
-      : null,
+    summary: kind === "change" ? mainSummary(mainBefore, mainAfter) : null,
     rows,
     kept: keptNames.length > 0 ? `Kept: ${keptNames.join(", ")} (not in math).` : null,
   };

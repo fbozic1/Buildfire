@@ -5,7 +5,7 @@ import { buildAround } from "../../optimizer/builder";
 import { rankProphecies } from "../../optimizer/prophecies";
 import { stateWith } from "../../optimizer/testStates";
 import { metricValues } from "../candidates";
-import { formatDelta, formatDps } from "../format";
+import { DASH, formatDelta, formatDps } from "../format";
 import type { PlannerState } from "../state";
 import { proposalView } from "./proposalView";
 
@@ -89,6 +89,32 @@ describe("proposalView", () => {
     expect(view.rows).toEqual([
       { label: "Prophecy A", text: `${formatDelta(5, after)} on average · best: Arcanum X ${formatDelta(9, after)}` },
       { label: "Prophecy B", text: `${formatDelta(3, after)} on average` },
+    ]);
+  });
+  it("says the Main DPS stays when only the Backup or the Demonic changes (4b N-a)", () => {
+    const from = stateWith({ main: ["midas", 3], gnosis: 5 });
+    const to = stateWith({ main: ["midas", 3], backup: ["cricket", 3], demonic: "vulture", gnosis: 5 });
+    const view = proposalView(from, { state: to, prophecies: [] }, gameData);
+    expect(view.kind).toBe("change");
+    expect(mainDps(to)).toBe(mainDps(from));
+    expect(view.summary).toBe(`Main DPS stays at ${formatDps(view.mainAfter)}`);
+  });
+  it("says under +0.1 % for a Prophecy gain too small to show (4b N-b)", () => {
+    const to = { ...current, build: { ...current.build, prophecies: ["prophecy-of-the-bull"] } };
+    const after = mainDps(to);
+    expect(formatDelta(after * 1e-6, after)).toBe(DASH);
+    const view = proposalView(current, {
+      state: to,
+      prophecies: [
+        { slug: "a", name: "Prophecy A", average: after * 1e-6, best: { slug: "x", name: "Arcanum X", gain: 9 } },
+        { slug: "b", name: "Prophecy B", average: after * 1e-6, best: null },
+        { slug: "c", name: "Prophecy C", average: Number.NaN, best: { slug: "x", name: "Arcanum X", gain: 9 } },
+      ],
+    }, gameData);
+    expect(view.rows).toEqual([
+      { label: "Prophecy A", text: `under +0.1 % on average · best: Arcanum X ${formatDelta(9, after)}` },
+      { label: "Prophecy B", text: "under +0.1 % on average" },
+      { label: "Prophecy C", text: `best: Arcanum X ${formatDelta(9, after)}` },
     ]);
   });
 });

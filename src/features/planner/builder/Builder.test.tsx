@@ -110,9 +110,39 @@ describe("the builder in the planner", () => {
     expect(rows).toEqual(view.rows.map((row) => [row.label, row.text]));
     expect(view.kind).toBe("change");
     expect(within(region).getByText((_, el) => el?.tagName === "P" && el.textContent === view.summary)).toBeInTheDocument();
-    expect(within(region).getByText("New weapons, spells and items at Mysterium III.")).toBeInTheDocument();
+    const note = within(region).getByText(/New weapons, spells and items at Mysterium III.$/);
+    expect(note).toHaveTextContent(view.kept ? `${view.kept} New weapons` : "New weapons");
     expect(within(region).getByRole("button", { name: "Apply" })).toBeInTheDocument();
     expect(within(region).getByRole("button", { name: "Cancel" })).toBeInTheDocument();
+  }, 20000);
+
+  it("puts the new Main DPS and the summary on one line, as in mockup A", async () => {
+    const user = userEvent.setup();
+    renderPlanner(ownersLink);
+    await user.click(screen.getByRole("button", BUILD));
+    const region = await screen.findByRole("region", { name: "Builder · Midas + Cricket" }, { timeout: 15000 });
+    const view = proposalView(ownersState, buildAround(ownersState, gameData)!, gameData);
+    const summary = within(region).getByText(/^Main DPS, now /);
+    expect(summary.parentElement).not.toBe(region);
+    expect(summary.parentElement).toContainElement(within(region).getByText(formatDps(view.mainAfter)));
+  }, 20000);
+
+  it("sets the new item of a row apart", async () => {
+    const user = userEvent.setup();
+    renderPlanner(ownersLink);
+    await user.click(screen.getByRole("button", BUILD));
+    const region = await screen.findByRole("region", { name: "Builder · Midas + Cricket" }, { timeout: 15000 });
+    const view = proposalView(ownersState, buildAround(ownersState, gameData)!, gameData);
+    const rows = [...region.querySelectorAll("dl > div")];
+    const arrowRows = view.rows.map((row, i) => [row, rows[i]] as const).filter(([row]) => row.text.includes(" → "));
+    expect(arrowRows.length).toBeGreaterThan(0);
+    for (const [row, element] of arrowRows) {
+      const to = element?.querySelector("dd > span");
+      expect(to?.textContent).toBe(row.text.slice(row.text.indexOf(" → ") + 3));
+    }
+    const added = view.rows.findIndex((row) => row.text.startsWith("+ "));
+    expect(added).toBeGreaterThanOrEqual(0);
+    expect(rows[added]?.querySelector("dd > span")?.textContent).toBe(view.rows[added]?.text);
   }, 20000);
 
   it("applies the proposal: the planner shows its numbers and Back returns the build before it", async () => {

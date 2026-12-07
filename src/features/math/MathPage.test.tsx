@@ -7,6 +7,15 @@ import { MathPage } from "./MathPage";
 const renderPage = () => render(<MemoryRouter><MathPage /></MemoryRouter>);
 
 describe("MathPage", () => {
+  it("lists Prophecies apart from omens under Not in math", () => {
+    renderPage();
+    const list = screen.getByRole("heading", { name: "Not in math" }).nextElementSibling as HTMLElement;
+    const items = within(list).getAllByRole("listitem").map((li) => li.textContent ?? "");
+    expect(items).toContain("Omens");
+    expect(items.some((text) => text.includes("they never change the DPS"))).toBe(true);
+    expect(items).not.toContain("Prophecies and omens");
+  });
+
   it("shows the formulas and the section headings", () => {
     renderPage();
     expect(screen.getByRole("heading", { level: 1, name: "How it's calculated" })).toBeInTheDocument();
