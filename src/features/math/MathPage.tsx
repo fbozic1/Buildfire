@@ -1,3 +1,4 @@
+import { TableScroll } from "../../components/TableScroll";
 import { gameData } from "../../data";
 import { STANDARD_WEAK_SPOT, sectionMultiplier } from "../../engine";
 import type { Assumption } from "../../data/schema";
@@ -118,7 +119,7 @@ export function MathPage() {
       <p className={styles.text}>
         Each stat is a weighted sum of your attributes, run through the game's curve (A-ATTR-INPUT). Blessed Aim chance runs from 0 to {pct(blessedMax)}.
       </p>
-      <div className={styles.tableWrap}>
+      <TableScroll className={styles.tableWrap} label="Attribute stats">
         <table aria-label="Attribute stats" className={styles.table}>
           <thead>
             <tr>
@@ -137,7 +138,7 @@ export function MathPage() {
             ))}
           </tbody>
         </table>
-      </div>
+      </TableScroll>
 
       <h2 className={styles.heading}>Distance</h2>
       <p className={styles.text}>
@@ -171,7 +172,7 @@ export function MathPage() {
       <p className={styles.text}>
         How long a status lasts depends on the enemy's rank. A dash means the game files have no duration for that rank, so rank makes no difference there (A-DURATION).
       </p>
-      <div className={styles.tableWrap}>
+      <TableScroll className={styles.tableWrap} label="Status durations by rank">
         <table aria-label="Status durations by rank" className={styles.table}>
           <thead>
             <tr>
@@ -191,7 +192,7 @@ export function MathPage() {
             ))}
           </tbody>
         </table>
-      </div>
+      </TableScroll>
       <Formula>uptime = 1 − (1 − u)^d</Formula>
       <Formula>status = (1 + Burn) × (1 + Freeze + Stun)</Formula>
       <Formula>{`Decay tick with Burn = tick × (1 + Burn) × ${fmt(combos.decayBurn)}`}</Formula>
@@ -285,7 +286,7 @@ export function MathPage() {
       </ul>
 
       <h2 id="assumptions-heading" className={styles.heading}>Assumptions</h2>
-      <div className={styles.tableWrap}>
+      <TableScroll className={styles.tableWrap} labelledBy="assumptions-heading">
         <table aria-labelledby="assumptions-heading" className={styles.table}>
           <thead>
             <tr>
@@ -312,7 +313,7 @@ export function MathPage() {
             ))}
           </tbody>
         </table>
-      </div>
+      </TableScroll>
     </section>
   );
 }

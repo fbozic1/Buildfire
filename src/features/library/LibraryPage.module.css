@@ -71,10 +71,22 @@
 }
 
 .tableWrap {
+  position: relative;
   overflow-x: auto;
   border: 1px solid var(--line);
   border-radius: 3px;
+  background:
+    linear-gradient(var(--panel), var(--panel)) right / 12px 100% no-repeat local,
+    linear-gradient(to left, rgb(0 0 0 / 0.45), transparent) right / 12px 100% no-repeat scroll,
+    var(--panel);
+}
+
+.tableWrap :is(th, td):first-child {
+  position: sticky;
+  left: 0;
+  z-index: 1;
   background: var(--panel);
+  box-shadow: inset -1px 0 0 var(--line-strong);
 }
 
 .table {

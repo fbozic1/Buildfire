@@ -1,5 +1,6 @@
-import { useMemo, useState } from "react";
+import { useId, useMemo, useState } from "react";
 import { Link } from "react-router";
+import { TableScroll } from "../../components/TableScroll";
 import { gameData } from "../../data";
 import type { Weapon } from "../../data/schema";
 import { STANDARD_WEAK_SPOT, isApproximate, neutralSustainedDps, neutralWeaponStats, sectionMultiplier } from "../../engine";
@@ -64,14 +65,16 @@ export function WeaponTable({ weapons }: { weapons: readonly Weapon[] }) {
       ),
     [weapons],
   );
+  const captionId = useId();
   const rows = sortWeapons(weapons, sort.key, sort.dir, dps, game);
   const toggle = (key: WeaponSortKey) =>
     setSort((s) => (s.key === key ? { key, dir: s.dir === "asc" ? "desc" : "asc" } : { key, dir: "asc" }));
 
   return (
     <>
-      <div className={styles.tableWrap}>
+      <TableScroll className={styles.tableWrap} labelledBy={captionId}>
         <table className={styles.table}>
+          <caption id={captionId} className={styles.visuallyHidden}>Weapons</caption>
           <thead>
             <tr>
               {COLUMNS.map((col) => {
@@ -111,7 +114,7 @@ export function WeaponTable({ weapons }: { weapons: readonly Weapon[] }) {
                 <td>
                   {w.range}
                   {game.has(w.slug) && (
-                    <span className={styles.subLine}>
+                    <span className={`${styles.subLine} ${styles.noWrap}`}>
                       full damage to <span className="num">{trim2(round1(neutralWeaponStats(gameData, w.slug)!.rangeM.hip * 10) / 10)}</span> m
                     </span>
                   )}
@@ -165,7 +168,7 @@ export function WeaponTable({ weapons }: { weapons: readonly Weapon[] }) {
             ))}
           </tbody>
         </table>
-      </div>
+      </TableScroll>
       <p className={styles.note}>Values from the game's files at Mysterium 0; * marks a value that differs from the wiki.</p>
       <p className={styles.note}>
         DPS: sustained damage per second at Mysterium 0 with no beads, spells or items, attributes at 0 and 40 % weak spot hits,

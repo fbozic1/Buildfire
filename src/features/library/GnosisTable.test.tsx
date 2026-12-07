@@ -21,6 +21,11 @@ describe("GnosisTable", () => {
     }
     expect(screen.getByText(note)).toHaveTextContent(`† ${note}`);
   });
+  it("puts the Gnosis table in a named region", () => {
+    render(<GnosisTable levels={[level(0, "0")]} />);
+    const region = screen.getByRole("region", { name: "Gnosis levels" });
+    expect(within(region).getByRole("table", { name: "Gnosis levels" })).toBeInTheDocument();
+  });
   it("shows no marker without notes", () => {
     render(<GnosisTable levels={[level(0, "0")]} />);
     expect(screen.queryByText("†")).not.toBeInTheDocument();

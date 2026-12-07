@@ -19,6 +19,13 @@ describe("MathPage", () => {
     expect(screen.getByText(/Numbers come from the game's files, from the Witchfire Wiki/)).toBeInTheDocument();
   });
 
+  it("puts each table in a named region", () => {
+    renderPage();
+    for (const name of ["Assumptions", "Attribute stats", "Status durations by rank"]) {
+      expect(within(screen.getByRole("region", { name })).getByRole("table")).toBeInTheDocument();
+    }
+  });
+
   it("explains how the best builds are chosen in five points", () => {
     renderPage();
     const heading = screen.getByRole("heading", { level: 2, name: "Best builds" });

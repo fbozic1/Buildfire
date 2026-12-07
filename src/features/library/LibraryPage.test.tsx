@@ -17,6 +17,12 @@ describe("LibraryPage", () => {
     const top = [...gameData.weapons].sort((a, b) => b.damage - a.damage || a.name.localeCompare(b.name))[0]!;
     expect(bodyRows()[0]).toHaveTextContent(top.name);
   });
+  it("puts the weapons table in a named region that the keyboard can reach and that scrolls on its own", () => {
+    renderAt("/library/weapons");
+    const region = screen.getByRole("region", { name: "Weapons" });
+    expect(region).toHaveAttribute("tabindex", "0");
+    expect(within(region).getByRole("table", { name: "Weapons" })).toBeInTheDocument();
+  });
   it("filters weapons by search and range", async () => {
     renderAt("/library/weapons");
     await userEvent.selectOptions(screen.getByRole("combobox", { name: "Range" }), "Demonic");
