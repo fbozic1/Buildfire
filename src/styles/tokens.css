@@ -8,6 +8,9 @@
   --text-muted: #9b907f;
   --text-dim: #6d645a; /* non-text and decorative use only: below 4.5:1 as text */
   --font-serif: "EB Garamond", Garamond, "Times New Roman", serif;
+  --font-display: "IM Fell DW Pica", var(--font-serif);
+  --font-label: "IM Fell DW Pica SC", var(--font-serif);
+  --font-logo: "Ballet", var(--font-serif);
   --gold: #c8a464;
   --gold-bright: #e3c68b;
   --gold-glow: rgba(200, 164, 100, 0.32);

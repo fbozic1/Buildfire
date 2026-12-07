@@ -14,10 +14,20 @@ body {
   font-variant-numeric: lining-nums tabular-nums;
 }
 
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-synthesis: none;
+}
+
 .label {
-  text-transform: uppercase;
-  letter-spacing: 0.22em;
-  font-size: 12px;
+  font-family: var(--font-label);
+  text-transform: none;
+  letter-spacing: 0.08em;
+  font-size: 15px;
   color: var(--text-muted);
 }
 

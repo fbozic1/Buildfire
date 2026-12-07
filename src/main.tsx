@@ -6,6 +6,7 @@ import "@fontsource/eb-garamond/500.css";
 import "@fontsource/eb-garamond/600.css";
 import "@fontsource/eb-garamond/700.css";
 import "@fontsource/eb-garamond/400-italic.css";
+import "./styles/fonts.css";
 import "./styles/tokens.css";
 import "./styles/global.css";
 

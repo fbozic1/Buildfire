@@ -62,7 +62,7 @@
 .title {
   margin: 0 0 4px;
   font-size: 1.7rem;
-  font-weight: 600;
+  font-weight: 400;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--gold-bright);
@@ -213,7 +213,7 @@
 .buildsTitle {
   margin: 0 0 4px;
   font-size: 1.2rem;
-  font-weight: 600;
+  font-weight: 400;
   color: var(--gold-bright);
 }
 
