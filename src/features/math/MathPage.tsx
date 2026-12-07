@@ -5,7 +5,7 @@ import type { Assumption } from "../../data/schema";
 import styles from "./MathPage.module.css";
 
 /** Keeps a number and its unit on one line. */
-const NBSP = " ";
+const NBSP = "\u00A0";
 /** Joins a number and its unit ("m", "s" or "%") in a text from the data with a no-break space. */
 const keepUnits = (text: string) => text.replace(/(\d) (m|s|%)(?![A-Za-z])/g, `$1${NBSP}$2`);
 const fmt = (n: number) => String(n);

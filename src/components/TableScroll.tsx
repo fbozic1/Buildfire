@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-/** A table's own scroll box: a named region that the keyboard can reach (dizajn §5.1). */
+/** A table's own scroll box: a named region that the keyboard can reach (design §5.1). */
 export function TableScroll({ className, labelledBy, label, children }: {
   className: string | undefined;
   labelledBy?: string;

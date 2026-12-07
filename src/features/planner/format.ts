@@ -1,6 +1,6 @@
 const MINUS = "\u2212";
 /** Keeps a number and its unit on one line. */
-const NBSP = " ";
+const NBSP = "\u00A0";
 export const DASH = "\u2014";
 
 const signed = (n: number, text: string) => (n < 0 ? `${MINUS}${text}` : `+${text}`);

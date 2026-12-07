@@ -13,7 +13,7 @@ const NAMES: readonly (readonly [RegExp, string])[] = [
 /** Up to 2 decimals, no trailing zeros. */
 export const trimNum = (n: number) => String(Number(n.toFixed(2)));
 
-/** A section's plain part name, without side or index (odluka plana 10). */
+/** A section's plain part name, without side or index (plan decision 10). */
 export function sectionBase(raw: string): string {
   for (const [pattern, name] of NAMES) if (pattern.test(raw)) return name;
   const spaced = raw.replace(/_/g, " ").replace(/([a-z\d])([A-Z])/g, "$1 $2").trim().toLowerCase();
