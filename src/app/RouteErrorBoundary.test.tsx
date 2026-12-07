@@ -69,7 +69,7 @@ describe("RouteErrorBoundary", () => {
     const error = vi.spyOn(console, "error").mockImplementation(() => {});
     renderAt("/boom");
     expect(screen.getByRole("heading", { level: 1, name: "Something went wrong" })).toBeInTheDocument();
-    expect(screen.getByText("This page hit an unexpected error.")).toBeInTheDocument();
+    expect(screen.getByRole("alert")).toHaveTextContent("This page hit an unexpected error.");
     expect(error).toHaveBeenCalledWith("Page failed:", expect.objectContaining({ message: "page broke" }));
   });
 

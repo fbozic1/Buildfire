@@ -54,7 +54,7 @@ describe("the app's error boundary", () => {
     window.history.pushState(null, "", `#${BROKEN}`);
     render(<HashRouter><AppRoutes optimizerClient={pendingClient()} /></HashRouter>);
     expect(screen.getByRole("heading", { level: 1, name: "Something went wrong" })).toBeInTheDocument();
-    expect(screen.getByText("This page hit an unexpected error.")).toBeInTheDocument();
+    expect(screen.getByRole("alert")).toHaveTextContent("This page hit an unexpected error.");
     expect(error).toHaveBeenCalledWith("Page failed:", expect.objectContaining({ message: "engine broke" }));
     const back = screen.getByRole("link", { name: "Back to planner" });
     expect(back).toHaveAttribute("href", "#/planner");

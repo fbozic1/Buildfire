@@ -7,7 +7,7 @@ function Fallback() {
   return (
     <section>
       <h1>Something went wrong</h1>
-      <p>This page hit an unexpected error.</p>
+      <p role="alert">This page hit an unexpected error.</p>
       <p><Link to="/planner" onClick={() => dispatch({ type: "reset" })}>Back to planner</Link></p>
     </section>
   );

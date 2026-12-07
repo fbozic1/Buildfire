@@ -7,7 +7,7 @@ function Fallback() {
     <main>
       <section>
         <h1>Something went wrong</h1>
-        <p>This page hit an unexpected error.</p>
+        <p role="alert">This page hit an unexpected error.</p>
         <p><a href="#/planner">Back to planner</a></p>
       </section>
     </main>
