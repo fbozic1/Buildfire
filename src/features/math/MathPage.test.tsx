@@ -21,7 +21,7 @@ describe("MathPage", () => {
 
   it("keeps every number with its unit", () => {
     renderPage();
-    expect(document.body.textContent).not.toMatch(/d (m|s|%)(?![A-Za-z])/);
+    expect(document.body.textContent).not.toMatch(/\d (m|s|%)(?![A-Za-z])/);
     expect(document.body.textContent).toContain("5 rosary slots");
   });
 

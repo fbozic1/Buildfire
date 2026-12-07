@@ -6,6 +6,8 @@ import styles from "./MathPage.module.css";
 
 /** Keeps a number and its unit on one line. */
 const NBSP = " ";
+/** Joins a number and its unit ("m", "s" or "%") in a text from the data with a no-break space. */
+const keepUnits = (text: string) => text.replace(/(\d) (m|s|%)(?![A-Za-z])/g, `$1${NBSP}$2`);
 const fmt = (n: number) => String(n);
 const round2 = (n: number) => fmt(Math.round(n * 100) / 100);
 const pct = (n: number) => `${fmt(Math.round(n * 1000) / 10)}${NBSP}%`;
@@ -304,11 +306,11 @@ export function MathPage() {
               <tr key={a.id}>
                 <td className={styles.noWrap}>{a.id}</td>
                 <td>
-                  {a.title}
-                  <span className={styles.subLine}>{a.explanation}</span>
-                  <span className={styles.subLine}>{a.rationale}</span>
+                  {keepUnits(a.title)}
+                  <span className={styles.subLine}>{keepUnits(a.explanation)}</span>
+                  <span className={styles.subLine}>{keepUnits(a.rationale)}</span>
                 </td>
-                <td className={`num ${styles.noWrap}`}>{a.display}</td>
+                <td className={`num ${styles.noWrap}`}>{keepUnits(a.display)}</td>
                 <td><StatusCell a={a} /></td>
                 <td>{a.usedIn}</td>
               </tr>
