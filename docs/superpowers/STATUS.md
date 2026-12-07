@@ -1,6 +1,6 @@
 # Buildfire: stanje projekta
 
-**Ažurirano:** 6. 12. 2026.
+**Ažurirano:** 7. 12. 2026.
 
 ## Gdje smo
 
@@ -113,6 +113,10 @@
     - Torment JSON je isti do bajta, a najsporiji Torment traje 1.573 ms;
     - worker je bez podataka.
   - Odluke izvođenja, poznata ograničenja i rezultati su u „Odluke donesene tijekom faze 4b“.
+- **Faza 5 (dorada i objava) podijeljena je na tri dijela** (7. 12. 2026., vlasnik: „Može A, nastavi“). Dijelovi idu ovim redom: 5a dorada, 5b Guide, 5c objava.
+  - **Dizajn 5a je odobren** i commitan na `main` kao `b7bfec5`: [dizajn faze 5a](specs/2026-12-07-buildfire-phase-5a-polish-design.md).
+  - **Plan 5a je napisan:** [plan faze 5a](plans/2026-12-07-buildfire-phase-5a-polish.md), s 11 taskova.
+  - Stanje i način nastavka su u „Sljedeći koraci“, točka 5.
 
 ## Sljedeći koraci
 
@@ -391,7 +395,44 @@
          - Ledger izvedbe obrisan je po pravilu SDD-a. Zapis su sada ovaj STATUS i git povijest.
        - **Spojeno u `main`** (6. 12. 2026., vlasnikov izbor „A, 1“): `main` je na `bc25f16`, a R-T3-2 se prihvaća onako kako je opisan. Sljedeća je faza 5.
    - **5: dorada i objava.** Vlasnik je 6. 12. 2026. dogovorio i tab **„Guide“**: upute sa slikama, plus poveznicu „New here? Read the guide“ na praznom planeru. Slike se snimaju iz prave aplikacije, kad je izgled konačan.
-     - **Sljedeći korak, nakon spajanja 4b:** kratki dizajn faze 5 (brainstorming), pa plan. Kreće kad vlasnik kaže.
+     - **Podjela (7. 12. 2026., vlasnik: „Može A, nastavi“):** tri dijela ovim redom, svaki s vlastitim dizajnom, planom i spajanjem:
+       1. **5a dorada:** mobitel, font, pristupačnost, brzina, robusnost, sitnice i ostaci 4b.
+       2. **5b Guide:** snima se tek kad je izgled konačan.
+       3. **5c objava:** hosting, licenca koda, pravo ime autora u commitovima i deploy s testovima.
+          - Prije nje dolazi osvježavanje podataka za Witchfire 1.0, ako 1.0 izađe. Izlazak se očekuje „krajem Q4 2026“, bez datuma.
+          - Uz osvježavanje idu i stavke skripte za podatke.
+     - **5a, odluke vlasnika (7. 12. 2026.):**
+       - **Opseg i Claudeove odluke** (dizajn §5.8 i §6): „Može, sve štima“. Sitnice u kodu rade se samo tamo gdje task ionako dira taj kod.
+       - **Traka i tablice:** „A, A“, prema skici `.superpowers/brainstorm/237-1796659042/content/mobile.html`.
+         - Main DPS stoji u traci na dnu ekrana dok je brojka ispod ekrana.
+         - Tablica klizi u vlastitom okviru, a prvi stupac ostaje na mjestu.
+       - **Font B** (`font.html`):
+         - IM Fell DW Pica za naslove;
+         - IM Fell DW Pica SC za oznake;
+         - Ballet za logo;
+         - EB Garamond za tekst, imena predmeta i sve znamenke.
+     - **Dizajn 5a je odobren** („Može, odobreno, nastavi“) i commitan kao `b7bfec5`.
+       - Provjera dizajna dala je tri pitanja. Claude ih je riješio prema vlasnikovim odlukama, a odgovori su u dizajnu §9.
+     - **Plan 5a je napisan:** [plan faze 5a](plans/2026-12-07-buildfire-phase-5a-polish.md).
+       - Ima 11 taskova:
+         1. font;
+         2. tablice;
+         3. picker i imena polja;
+         4. traka na mobitelu;
+         5. error boundary i „Try again“;
+         6. fokus i najave;
+         7. zahtjevi optimizera;
+         8. chunkovi;
+         9. povijest i link;
+         10. brojevi i tekstovi;
+         11. panel buildera i ostaci 4b.
+       - Plan ima i 14 odluka plana te Review Focus od 5 stavki.
+       - **Nalazi iz pripreme plana:**
+         - Tablicu širi 19 skrivenih tekstova za čitač ekrana s `position: absolute`. Rješenje je `position: relative` na omotu, izmjereno u pregledniku: s 1.110 px na 390 px.
+         - Vite 8 razrješava put `url("@fontsource/…")` u CSS-u.
+         - Budžet od 60.000 poziva postoji samo kao granica u testu.
+     - **Prijedlog modela:** Opus za Taskove 7 i 9 i njihove preglede, Sonnet za ostale, a Fable za završni pregled.
+     - **Sljedeći korak:** vlasnik pregleda plan i bira način izvođenja.
      - Ulaz za fazu 5:
        - tab „Guide“;
        - stavke iz „Za sljedeće faze“, uključujući „Faza 4b, ostaci“ (npr. izgled panela buildera prema mockupu A);
