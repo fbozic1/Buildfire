@@ -118,7 +118,14 @@
   - **Plan 5a je napisan i odobren:** [plan faze 5a](plans/2026-12-07-buildfire-phase-5a-polish.md), s 11 taskova. Vlasnik je izabrao Subagent-driven.
   - **Svih 11 taskova faze 5a je gotovo i pregledano** (7. 12. 2026.), na grani `phase-5a-polish` (`e65a443..a51e2b7`).
     - Prolazi 991 test, a typecheck i build su čisti. Najveći chunk ima 389 kB.
-    - Sljedeći je završni pregled cijele grane na Fableu. Pokreće se kad vlasnik to kaže.
+    - **Završni pregled na Fableu je gotov.** Ocjena je „With fixes“: 0 Critical, 3 Important i 9 Minor. Sve odluke drže.
+    - **Jedan val ispravaka na Opusu je gotov:** `d2b500f..e6c7fe2`, 10 commitova. Prolazi 997 testova.
+    - **Sljedeće, kad vlasnik kaže „nastavi“:**
+      1. kratki pregled vala ispravaka;
+      2. završna provjera u pravom pregledniku;
+      3. STATUS;
+      4. spajanje u `main`, po vlasnikovu izboru.
+    - Detalji su u „Sljedeći koraci“, točka 5.
   - Stanje i način nastavka su u „Sljedeći koraci“, točka 5.
 
 ## Sljedeći koraci
@@ -494,16 +501,63 @@
          - odluka R-T9-1 nema test;
          - error boundary kod prve greške vjerojatno dvaput zapiše „Page failed:“;
          - stranica Torments pokreće pretragu i dok weak spot čeka.
-       - **Sljedeće:** završni pregled cijele grane (`b24460b..HEAD`) na Fableu, ali tek kad vlasnik kaže. Nakon toga slijede:
-         1. jedan val ispravaka i njegov kratki pregled;
-         2. završna provjera:
-            - CDP prolaz na 1366 × 768 i 390 × 844;
-            - `scrollWidth` 390 na svim stranicama;
-            - tri koraka iz STATUS-a;
-            - pokvaren link `#/b/garbage`;
-            - snimke;
-         3. STATUS;
-         4. spajanje u `main`, po vlasnikovu izboru.
+       - **Završni pregled cijele grane** (`b24460b..d2b500f`) na Fableu pokrenut je na vlasnikovu riječ („Može, pokreni Fable pregled“).
+         - **Ocjena:** „With fixes“, uz 0 Critical, 3 Important i 9 Minor nalaza. Sve odluke (R-P1 … R-P6, R-T4-1 i R-T9-1) drže.
+         - **I-1:** greška u engineu i dalje je davala praznu stranicu. Engine računa u `PlannerProvider`, a taj stoji iznad boundaryja za rute.
+         - **I-2:** „Try again“ je na sva tri mjesta ispuštao fokus na `<body>`.
+         - **I-3:** traka na mobitelu nije se mijenjala kad brojka u jednom koraku skoči ispod ekrana ili iznad njega.
+         - **Trijaža odgođenih sitnica:**
+           - prije spajanja moraju se riješiti čuvar workera, koji nije vidio JSON importe, i test za R-T9-1;
+           - ostalo može čekati.
+       - **Jedan val ispravaka na Opusu** (`d2b500f..e6c7fe2`, 10 commitova):
+         - **Ispravci iz pregleda:**
+           1. Vanjski boundary hvata greške iznad boundaryja za rute (`f12f634`).
+           2. Nakon „Try again“ fokus ostaje na imenovanom mjestu, a gumb na Torments dobio je klasu (`5ad9845`).
+           3. Traka koristi `rootMargin` (`49ed96f`). U pejzažu 844 × 390 stara verzija zapinjala je u oba smjera, a nova ne.
+           4. Čuvar workera vidi JSON importe (`36952f2`).
+           5. Test za R-T9-1 (`ea5816f`).
+           6. Bočni razmak za notch (`bc7f92a`).
+           7. `role="alert"` u obje poruke o grešci (`ff86409`).
+           8. Neprelomivi razmak pisan je kao escape, a komentari su na engleskom (`0616841`).
+           9. `scrollbar-gutter` dok je picker otvoren (`7f5193b`). Na 1366 px zaglavlje se više ne pomiče.
+           10. Apply prvo zapiše promjenu koja čeka (`e6c7fe2`).
+         - **Stanje nakon vala:**
+           - prolazi 997 testova;
+           - typecheck i build su čisti;
+           - Torment JSON je isti do bajta, a engine je netaknut;
+           - nijedan commit nema atribuciju.
+         - **Napomene iz vala:**
+           - Vanjski boundary vraća se po putanji, upitu i ključu adrese. Zalijepljen link i prvi unos imaju isti ključ, „default“.
+           - Na ekranu višem od planera picker dodaje prazan prostor od 15 px.
+           - Ostalo je još nekoliko doslovnih neprelomivih razmaka.
+       - **Za „Za sljedeće faze“, kad se faza zatvara:**
+         - **Iz završnog pregleda:**
+           - M-5: regija stanja u Better swapsu ne postoji prije prvog Maina;
+           - M-6: najava se jednom javi pri otvaranju linka.
+         - **Iz vala ispravaka:**
+           - boundary za rute i dalje se vraća samo po ključu adrese;
+           - prazan prostor od 15 px na visokim ekranima;
+           - preostali doslovni NBSP-ovi.
+         - **Iz pregleda po taskovima:** sitnice označene kao „can wait“, s popisom u ledgeru.
+         - **Za 5c:**
+           - ručna provjera u Firefoxu i Safariju te sa stvarnim čitačem ekrana (picker, traka s napomenama linka, poruka o grešci);
+           - možda gumb Close u pickeru.
+       - **Sljedeće, kad vlasnik kaže „nastavi“:**
+         1. Kratki pregled vala ispravaka. Paket `review-d2b500f..e6c7fe2.diff` je već spreman u mapi ledgera.
+         2. Završna provjera prema planu („Završna provjera faze 5a“) i 15 dodatnih provjera koje je predložio završni pregled. Najvažnije su:
+            - skokovi skrolanja na mobitelu;
+            - picker na 390 i 1366 px;
+            - fokus nakon „Try again“;
+            - `#/b/garbage`;
+            - povijest u pravom Edgeu;
+            - blokirani fontovi;
+            - `scrollWidth` u četiri dodatna stanja;
+            - stablo pristupačnosti za traku s napomenama linka.
+         3. STATUS:
+            - stavke 5a u „Za sljedeće faze“ označiti kao riješene;
+            - dodati odgođene stavke.
+         4. Izbornik za spajanje u `main`. Odluka je vlasnikova.
+         5. Nakon spajanja briše se radna mapa ledgera.
      - Ulaz za fazu 5:
        - tab „Guide“;
        - stavke iz „Za sljedeće faze“, uključujući „Faza 4b, ostaci“ (npr. izgled panela buildera prema mockupu A);
