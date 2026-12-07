@@ -17,6 +17,8 @@ import { initialPlannerState, type PlannerState } from "./state";
 const renderPlanner = () =>
   render(<MemoryRouter initialEntries={["/planner"]}><AppRoutes /></MemoryRouter>);
 const resultOf = (build: Build) => evaluateBuild(build, DEFAULT_SCENARIO, gameData);
+/** The mobile bar repeats the Main number, so a lookup of "the big number" leaves the bar's copy out. */
+const withoutBar = (found: HTMLElement[]) => found.filter((el) => !el.closest("[data-testid='mobile-dps-bar']"));
 const withMain = (slug: string, mysterium: Mysterium = 0): Build => ({
   ...emptyBuild(), weapons: { ...emptyBuild().weapons, main: { slug, mysterium } },
 });
@@ -44,7 +46,7 @@ describe("build column", () => {
     const dps = resultOf(withMain("midas")).main!.sustainedDps;
     const results = screen.getByRole("complementary", { name: "Results" });
     expect(within(results).getByText("Sustained DPS")).toBeInTheDocument();
-    expect(within(results).getByText(formatDps(dps))).toBeInTheDocument();
+    expect(withoutBar(within(results).getAllByText(formatDps(dps)))).toHaveLength(1);
   });
 
   it("changes the Mysterium", async () => {
@@ -53,7 +55,7 @@ describe("build column", () => {
     await pickMain(user, "Midas");
     await user.selectOptions(screen.getByRole("combobox", { name: "Main Mysterium" }), "III");
     const dps = resultOf(withMain("midas", 3)).main!.sustainedDps;
-    expect(within(screen.getByRole("complementary", { name: "Results" })).getByText(formatDps(dps))).toBeInTheDocument();
+    expect(withoutBar(within(screen.getByRole("complementary", { name: "Results" })).getAllByText(formatDps(dps)))).toHaveLength(1);
   });
 
   it("swaps Main and Backup", async () => {
@@ -117,7 +119,7 @@ describe("build column", () => {
 
 describe("rosary, attributes and run extras", () => {
   const bigNumber = (dps: number) =>
-    within(screen.getByRole("complementary", { name: "Results" })).getByText(formatDps(dps));
+    withoutBar(within(screen.getByRole("complementary", { name: "Results" })).getAllByText(formatDps(dps)))[0]!;
   const pickInto = async (user: ReturnType<typeof userEvent.setup>, opener: string, title: string, name: string) => {
     await user.click(screen.getByRole("button", { name: opener }));
     await user.click(within(screen.getByRole("dialog", { name: title })).getByRole("button", { name }));

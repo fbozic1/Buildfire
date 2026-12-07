@@ -125,7 +125,9 @@ describe("the builder in the planner", () => {
     expect(panel()).toBeNull();
     expect(screen.getByRole("button", BUILD)).toHaveFocus();
     const main = within(results()).getByRole("region", { name: "Main weapon" });
-    expect(within(main).getByText(formatDps(view.mainAfter))).toHaveClass("num");
+    const shown = within(main).getAllByText(formatDps(view.mainAfter)).filter((el) => !el.closest("[data-testid='mobile-dps-bar']"));
+    expect(shown).toHaveLength(1);
+    expect(shown[0]).toHaveClass("num");
     await waitFor(() => expect(window.location.hash).toBe(`#/b/${encodeLink(proposal.state, CURRENT_GAME_VERSION)}`));
     expect(decodeLink(window.location.hash.slice("#/b/".length), gameData, OPTS).state).toEqual(proposal.state);
 

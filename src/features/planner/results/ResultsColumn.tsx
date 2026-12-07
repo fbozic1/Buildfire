@@ -22,7 +22,7 @@ export function ResultsColumn() {
   });
 
   return (
-    <aside className={styles.results} aria-label="Results">
+    <aside id="planner-results" tabIndex={-1} className={styles.results} aria-label="Results">
       <TargetControls />
       <BuilderPanel />
       <WeaponRows />

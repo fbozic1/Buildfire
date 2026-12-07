@@ -1,3 +1,4 @@
+import { useRef } from "react";
 import { gameData } from "../../../data";
 import { weaponNote } from "../../../engine";
 import type { Variant, WeaponResult } from "../../../engine";
@@ -5,6 +6,7 @@ import { formatDps } from "../format";
 import { VARIANT_LABELS } from "../labels";
 import { usePlanner } from "../PlannerContext";
 import styles from "../Planner.module.css";
+import { MobileDpsBar } from "./MobileDpsBar";
 
 const ROLE_LABELS = { main: "Main", backup: "Backup", demonic: "Demonic" } as const;
 const DISABLED_TEXT = "Disabled by an arcanum in this run.";
@@ -42,6 +44,8 @@ export function WeaponRows() {
   const label = (w: WeaponResult, withTarget: boolean) =>
     `${ROLE_LABELS[w.role]} · ${weaponName(w.slug)}${withTarget ? ` · ${targetName(w.target, variant)}` : ""}`;
   const { main, backup, demonic } = result;
+  const bigNumber = useRef<HTMLParagraphElement>(null);
+  const mainValue = main ? `${main.approximate ? "≈ " : ""}${formatDps(main.sustainedDps)}` : "";
 
   return (
     <>
@@ -51,8 +55,9 @@ export function WeaponRows() {
             <p className="label">{label(main, true)}</p>
             {main.disabled ? <p className={styles.note}>{DISABLED_TEXT}</p> : (
               <>
-                <p className={`${styles.bigNumber} num`}>{main.approximate ? "≈ " : ""}{formatDps(main.sustainedDps)}</p>
+                <p ref={bigNumber} className={`${styles.bigNumber} num`}>{mainValue}</p>
                 <p className="label">Sustained DPS</p>
+                <MobileDpsBar target={bigNumber} label={`Main DPS · ${targetName(main.target, variant)}`} value={mainValue} />
                 <Row name="Burst" value={formatDps(main.burstDps)} />
                 {main.chainDps > 0 && <Row name="Shock chains" value={`+${formatDps(main.chainDps)}`} />}
                 {main.dotDps > 0 && <Row name="Decay" value={`+${formatDps(main.dotDps)}`} />}
