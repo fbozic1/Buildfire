@@ -402,6 +402,11 @@
        3. **5c objava:** hosting, licenca koda, pravo ime autora u commitovima i deploy s testovima.
           - Prije nje dolazi osvježavanje podataka za Witchfire 1.0, ako 1.0 izađe. Izlazak se očekuje „krajem Q4 2026“, bez datuma.
           - Uz osvježavanje idu i stavke skripte za podatke.
+          - **Odgovori vlasnika za 5c (7. 12. 2026.):** „Stranica se hosta na github pages, ne znam licencu, ime neka bude Bam2bus, email je sa gita“.
+            - **Hosting:** GitHub Pages.
+            - **Licenca koda:** nije odabrana. U dizajnu 5c Claude predlaže dvije ili tri opcije s preporukom. Licenca pokriva samo kod; podaci i imena iz igre nisu naši.
+            - **Ime autora** u commitovima: „Bam2bus“.
+            - **E-mail:** s GitHuba. Točna adresa potvrđuje se u 5c. Prijedlog je GitHubova noreply adresa (`…@users.noreply.github.com`), da prava adresa ne bude javna u commitovima.
      - **5a, odluke vlasnika (7. 12. 2026.):**
        - **Opseg i Claudeove odluke** (dizajn §5.8 i §6): „Može, sve štima“. Sitnice u kodu rade se samo tamo gdje task ionako dira taj kod.
        - **Traka i tablice:** „A, A“, prema skici `.superpowers/brainstorm/237-1796659042/content/mobile.html`.
@@ -1149,8 +1154,8 @@ Puni popis je u dizajnu, §5 (odluke iz razgovora) i §13 (prijedlozi koji se mo
   - **Analiza je gotova** (4. 12. 2026.); sažetak je u „Nalazi iz podataka igre“, a izvještaji su u `.superpowers/game-data/0.9.6/`, izvan gita.
   - Slijedi faza 2b (vidi „Sljedeći koraci“). U njoj pretpostavke prelaze u status `game-files` ili `measured`.
   - **Fontovi igre** (mapa `Gameplay/UI/Fonts`, prema vlasniku): Ballet, CrimsonPro, IMFellDWPica i NotoSerif. Stranica sada koristi EB Garamond, odobren u dizajnu. Svi navedeni fontovi postoje i kao besplatni Google Fonts pod licencom OFL, pa vlasnik može odlučiti želi li stranicu bliže igri.
-- **Faza 5:** odluka o hostingu (GitHub Pages ili Cloudflare Pages) i licenci koda.
-- **Git autor prije objave:** commitovi zasad idu s privremenim autorom `Buildfire dev <buildfire-dev@localhost>` (lokalna postavka repozitorija, po izboru vlasnika). Prije prvog pusha na GitHub treba postaviti pravo ime i email te prepisati autora u svim commitovima, npr. `git rebase --root --rebase-merges --exec "git commit --amend --no-edit --reset-author"`.
+- **Faza 5c:** hosting je GitHub Pages (vlasnik, 7. 12. 2026.). Licenca koda još nije odabrana.
+- **Git autor prije objave:** commitovi zasad idu s privremenim autorom `Buildfire dev <buildfire-dev@localhost>` (lokalna postavka repozitorija, po izboru vlasnika). Prije prvog pusha na GitHub treba postaviti pravo ime i email te prepisati autora u svim commitovima, npr. `git rebase --root --rebase-merges --exec "git commit --amend --no-edit --reset-author"`. Vlasnik je 7. 12. 2026. odredio ime „Bam2bus“ i e-mail s GitHuba; točna adresa potvrđuje se u 5c.
 
 ## Okruženje i reference
 
