@@ -5,6 +5,7 @@ import { gameData } from "../../data";
 import type { Weapon } from "../../data/schema";
 import { STANDARD_WEAK_SPOT, isApproximate, neutralSustainedDps, neutralWeaponStats, sectionMultiplier } from "../../engine";
 import { ElementList } from "./ItemCard";
+import { differsFromWiki } from "./wikiMark";
 import { sortWeapons, type WeaponSortKey } from "./search";
 import styles from "./LibraryPage.module.css";
 
@@ -28,7 +29,6 @@ const COLUMNS: readonly Column[] = [
 
 /** Up to 2 decimals, no trailing zeros. */
 const trim2 = (n: number) => String(Number(n.toFixed(2)));
-const round1 = (n: number) => Math.round(n * 10) / 10;
 
 /** The number, with a mark when the game's value differs from the wiki's. */
 function Value({ text, differs, wiki }: { text: string; differs: boolean; wiki: number }) {
@@ -115,7 +115,7 @@ export function WeaponTable({ weapons }: { weapons: readonly Weapon[] }) {
                   {w.range}
                   {game.has(w.slug) && (
                     <span className={`${styles.subLine} ${styles.noWrap}`}>
-                      full damage to <span className="num">{trim2(round1(neutralWeaponStats(gameData, w.slug)!.rangeM.hip * 10) / 10)}</span> m
+                      full damage to <span className="num">{trim2(Math.round(neutralWeaponStats(gameData, w.slug)!.rangeM.hip * 100) / 100)}</span> m
                     </span>
                   )}
                 </td>
@@ -141,12 +141,12 @@ export function WeaponTable({ weapons }: { weapons: readonly Weapon[] }) {
                   const damage = trim2(g.damage);
                   return (
                     <>
-                      {cell(damage, Number(damage) !== w.damage, w.damage)}
-                      {cell(String(g.critDamagePct), g.critDamagePct !== w.critDamagePct, w.critDamagePct)}
-                      {cell(trim2(g.rateOfFire), round1(g.rateOfFire) !== w.rateOfFire, w.rateOfFire)}
-                      {cell(g.reloadSpeed.toFixed(2), round1(g.reloadSpeed) !== w.reloadSpeed, w.reloadSpeed, g.reloadNote)}
-                      {cell(String(g.magSize), g.magSize !== w.magSize, w.magSize)}
-                      {cell(String(g.ammoReserves), g.ammoReserves !== w.ammoReserves, w.ammoReserves)}
+                      {cell(damage, differsFromWiki(g.damage, w.damage), w.damage)}
+                      {cell(String(g.critDamagePct), differsFromWiki(g.critDamagePct, w.critDamagePct), w.critDamagePct)}
+                      {cell(trim2(g.rateOfFire), differsFromWiki(g.rateOfFire, w.rateOfFire), w.rateOfFire)}
+                      {cell(g.reloadSpeed.toFixed(2), differsFromWiki(g.reloadSpeed, w.reloadSpeed), w.reloadSpeed, g.reloadNote)}
+                      {cell(String(g.magSize), differsFromWiki(g.magSize, w.magSize), w.magSize)}
+                      {cell(String(g.ammoReserves), differsFromWiki(g.ammoReserves, w.ammoReserves), w.ammoReserves)}
                     </>
                   );
                 })()}

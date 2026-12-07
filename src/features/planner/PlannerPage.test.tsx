@@ -14,6 +14,8 @@ import { formatDps, formatMeters, formatSeconds } from "./format";
 import { decodeLink, encodeLink } from "./link";
 import { initialPlannerState, type PlannerState } from "./state";
 
+/** A number and its unit are joined by a no-break space. */
+const NBSP = "\u00A0";
 const renderPlanner = () =>
   render(<MemoryRouter initialEntries={["/planner"]}><AppRoutes /></MemoryRouter>);
 const resultOf = (build: Build) => evaluateBuild(build, DEFAULT_SCENARIO, gameData);
@@ -249,10 +251,20 @@ describe("rosary, attributes and run extras", () => {
     await pickInto(user, "Add arcanum", "Choose arcanum", "Accelerant");
     const select = screen.getByRole("combobox", { name: "Accelerant tier" });
     const options = within(select).getAllByRole("option");
-    expect(options.map((o) => o.textContent)).toEqual(["I · +15 %", "II · +20 %", "III · +25 %"]);
+    expect(options.map((o) => o.textContent)).toEqual([`I · +15${NBSP}%`, `II · +20${NBSP}%`, `III · +25${NBSP}%`]);
     await user.selectOptions(select, options[2]!);
     expect(screen.getByRole("combobox", { name: "Accelerant tier" })).toHaveValue("2");
     expect(within(select).getByRole("option", { name: /^III/ })).toHaveProperty("selected", true);
+  });
+
+  it("offers another bead when a bead's requirements are not met", () => {
+    // Gnosis 0 has one slot; a bead whose requirements the zero attributes do not meet takes no slot.
+    const bead = gameData.beads.find((b) => b.requirements.some((r) => r.value > 0))!;
+    const build: Build = { ...emptyBuild(), gnosis: 0, beads: [bead.slug] };
+    expect(resultOf(build).warnings.some((w) => w.code === "beadRequirementsUnmet" && w.slug === bead.slug)).toBe(true);
+    const state: PlannerState = { ...initialPlannerState(), build };
+    render(<MemoryRouter initialEntries={[`/b/${encodeLink(state, CURRENT_GAME_VERSION)}`]}><AppRoutes /></MemoryRouter>);
+    expect(screen.getByRole("button", { name: "Add bead" })).toBeInTheDocument();
   });
 
   it("computes the chosen Accelerant tier with the engine", async () => {
@@ -1130,7 +1142,7 @@ describe("planner explanations and units", () => {
   });
 
   it("keeps a number and its unit together with a no-break space", () => {
-    expect(formatMeters(22.8)).toBe("22.8 m");
+    expect(formatMeters(22.8)).toBe(`22.8${NBSP}m`);
     expect(formatMeters(22.8)).not.toContain(" ");
   });
 });

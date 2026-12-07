@@ -4,9 +4,11 @@ import { STANDARD_WEAK_SPOT, sectionMultiplier } from "../../engine";
 import type { Assumption } from "../../data/schema";
 import styles from "./MathPage.module.css";
 
+/** Keeps a number and its unit on one line. */
+const NBSP = " ";
 const fmt = (n: number) => String(n);
 const round2 = (n: number) => fmt(Math.round(n * 100) / 100);
-const pct = (n: number) => `${fmt(Math.round(n * 1000) / 10)} %`;
+const pct = (n: number) => `${fmt(Math.round(n * 1000) / 10)}${NBSP}%`;
 
 function Formula({ children }: { children: string }) {
   return (
@@ -149,8 +151,8 @@ export function MathPage() {
         The aimed range is the hip-fire range × the weapon's optics multiplier (A-ADS-RANGE). Nothing lands beyond the cut-off range.
       </p>
       <p className={styles.text}>
-        Torment III and IV judge range at {fmt(torments.rangeRuleM)} m. With no distance set, Torment IV evaluates every weapon at {fmt(torments.rangeRuleM)} m, so close-range weapons are on their falloff floor there
-        {echo ? ` (Echo: aimed range ${fmt(echoAimed)} m, floor ${echoFloor})` : ""}.
+        Torment III and IV judge range at {fmt(torments.rangeRuleM)}{NBSP}m. With no distance set, Torment IV evaluates every weapon at {fmt(torments.rangeRuleM)}{NBSP}m, so close-range weapons are on their falloff floor there
+        {echo ? ` (Echo: aimed range ${fmt(echoAimed)}${NBSP}m, floor ${echoFloor})` : ""}.
       </p>
 
       <h2 className={styles.heading}>Fire cycle</h2>
@@ -186,7 +188,7 @@ export function MathPage() {
                 <td>{label}</td>
                 {RANKS.map(([rank]) => {
                   const d = durations[rank][key];
-                  return <td key={rank} className="num">{d === null ? "—" : `${fmt(d)} s`}</td>;
+                  return <td key={rank} className="num">{d === null ? "—" : `${fmt(d)}${NBSP}s`}</td>;
                 })}
               </tr>
             ))}
@@ -243,7 +245,7 @@ export function MathPage() {
       </p>
       <ul className={styles.list}>
         <li>Attributes are exactly what the build's beads require, and the rest are 0. Your own attributes are not used.</li>
-        <li>Each build gets Mysterium III on weapons, spells, relic, fetish and ring, and the Gnosis of the Torment, so 5 rosary slots.</li>
+        <li>Each build gets Mysterium III on weapons, spells, relic, fetish and ring, and the Gnosis of the Torment, so 5 rosary slots.</li>
         <li>Every item that has a math hook is available, with no per-Gnosis availability. Arcana stay empty, as do melee and incense. Prophecies are filled by the rule under The builder.</li>
         <li>The score is Main sustained DPS. With "No ammo chests or drops", it is the geometric mean of that DPS and the damage per full ammo, and both numbers are shown.</li>
         <li>Ties go to the build with fewer assumptions, then to the alphabetical name.</li>

@@ -257,9 +257,18 @@
   transform: translateY(-50%);
 }
 
+/* An empty "Add bead" slot has no orb. */
+.bead.slotEmpty::before {
+  content: none;
+}
+
 /* An inactive slot dims its orb and border only; its text keeps full contrast. */
 .beadOff .slot {
   border-color: var(--line);
+}
+
+.beadOff .slot:hover {
+  border-color: var(--gold);
 }
 
 .beadOff .bead::before {

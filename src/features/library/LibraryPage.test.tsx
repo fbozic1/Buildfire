@@ -139,6 +139,12 @@ describe("LibraryPage", () => {
     expect(card("Holy Sister")).toHaveTextContent("Weak spots: Head ×1.5 · Tail ×2");
     expect(card("Anointer")).toHaveTextContent("Weak spot: Head ×");
   });
+  it("lists the Concelebrant's weak spots by part, without raw section names", () => {
+    renderAt("/library/enemies");
+    const text = screen.getByRole("article", { name: "Concelebrant" }).textContent ?? "";
+    expect(text).toContain("Skull (4 spots) ×");
+    expect(text).not.toContain("_");
+  });
   it("says (game files) when a hook takes values from the game", () => {
     renderAt("/library/arcana");
     expect(screen.getByRole("article", { name: "Firepower Boost" })).toHaveTextContent("In math (game files)");

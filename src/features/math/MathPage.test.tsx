@@ -19,6 +19,12 @@ describe("MathPage", () => {
     expect(screen.getByText(/Numbers come from the game's files, from the Witchfire Wiki/)).toBeInTheDocument();
   });
 
+  it("keeps every number with its unit", () => {
+    renderPage();
+    expect(document.body.textContent).not.toMatch(/d (m|s|%)(?![A-Za-z])/);
+    expect(document.body.textContent).toContain("5 rosary slots");
+  });
+
   it("puts each table in a named region", () => {
     renderPage();
     for (const name of ["Assumptions", "Attribute stats", "Status durations by rank"]) {
@@ -81,9 +87,9 @@ describe("MathPage", () => {
     expect(screen.getByText(/Blessed Aim chance runs from 0 to 35 %/)).toBeInTheDocument();
     const dur = screen.getByRole("table", { name: "Status durations by rank" });
     const freeze = within(dur).getAllByRole("row").find((r) => within(r).queryByText("Freeze"))!;
-    expect(within(freeze).getAllByRole("cell").map((c) => c.textContent)).toEqual(["Freeze", "8 s", "3 s", "2 s"]);
+    expect(within(freeze).getAllByRole("cell").map((c) => c.textContent)).toEqual(["Freeze", "8 s", "3 s", "2 s"]);
     const burn = within(dur).getAllByRole("row").find((r) => within(r).queryByText("Burn"))!;
-    expect(within(burn).getAllByRole("cell").map((c) => c.textContent)).toEqual(["Burn", "—", "7 s", "—"]);
+    expect(within(burn).getAllByRole("cell").map((c) => c.textContent)).toEqual(["Burn", "—", "7 s", "—"]);
   });
 
   it("describes torments from the data", () => {

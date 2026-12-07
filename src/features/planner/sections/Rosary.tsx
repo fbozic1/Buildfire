@@ -13,6 +13,8 @@ export function Rosary() {
   const { beads, gnosis, attributes } = state.build;
   const level = gameData.gnosis.find((g) => g.level === gnosis);
   const slots = level?.rosarySlots ?? 1;
+  // The link can hold as many beads as the highest Gnosis has slots.
+  const maxBeads = Math.max(0, ...gameData.gnosis.map((g) => g.rosarySlots));
   const numeral = level?.numeral ?? "0";
 
   // The engine decides which beads count; read its verdict for each slug.
@@ -48,7 +50,7 @@ export function Rosary() {
             </div>
           );
         })}
-        {beads.length < slots && (
+        {active < slots && beads.length < maxBeads && (
           <div className={styles.slotBlock}>
             <Slot
               slot={{ kind: "bead", index: beads.length }} label="Bead" variant="bead" item={null} addLabel="Add bead"

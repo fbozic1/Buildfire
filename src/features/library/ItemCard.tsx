@@ -3,6 +3,7 @@ import { isPowerful, itemMathNote, itemMathSource, itemMathStatus, sectionMultip
 import type { GameSection, Arcanum, Bead, Element, Enemy, Incense, MagicalItem, MeleeWeapon, Prophecy, Resistances, Spell } from "../../data/schema";
 import styles from "./LibraryPage.module.css";
 import { MATH_LABELS } from "./mathLabels";
+import { sectionBase, weakSpotItems } from "./sections";
 
 /** Omen effects by omen name, shown on the prophecy cards. */
 const OMEN_EFFECTS = new Map(gameData.omens.map((omen) => [omen.name, omen.description]));
@@ -23,19 +24,17 @@ export function ElementList({ elements }: { elements: readonly Element[] }) {
   );
 }
 
-const capitalize = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
-const trimNum = (n: number) => String(Number(n.toFixed(2)));
 
 /** The weak-spot line and the notes derived from an enemy's sections. */
 function weakSpotLines(sections: readonly GameSection[]): string[] {
-  const crits = sections.flatMap((s) => (s.critical ? [{ name: capitalize(s.name), c: s.critical }] : []));
+  const crits = sections.flatMap((s) => (s.critical ? [{ name: s.name, c: s.critical }] : []));
   const lines: string[] = [];
   const bonus = crits.filter((x) => x.c.crit > 1);
   if (bonus.length > 0) {
-    const text = bonus.map((x) => `${x.name} ×${trimNum(sectionMultiplier(x.c, 1))}`).join(" · ");
-    lines.push(`${bonus.length > 1 ? "Weak spots" : "Weak spot"}: ${text}`);
+    const items = weakSpotItems(bonus.map((x) => ({ name: x.name, multiplier: sectionMultiplier(x.c, 1) })));
+    lines.push(`${items.length > 1 ? "Weak spots" : "Weak spot"}: ${items.join(" · ")}`);
   } else if (crits.length > 0) {
-    lines.push(`Weak spot: ${crits.map((x) => x.name).join(", ")}, no bonus`);
+    lines.push(`Weak spot: ${[...new Set(crits.map((x) => sectionBase(x.name)))].join(", ")}, no bonus`);
   }
   if (crits.some((x) => !x.c.enabled)) lines.push("The weak spot changes during the fight.");
   if (sections.some((s) => s.critical && s.hitPoints > 0)) lines.push("Breakable weak spots stop counting once broken.");

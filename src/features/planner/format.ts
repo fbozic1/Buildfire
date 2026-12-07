@@ -1,7 +1,7 @@
 const MINUS = "\u2212";
 /** Keeps a number and its unit on one line. */
 const NBSP = " ";
-const DASH = "\u2014";
+export const DASH = "\u2014";
 
 const signed = (n: number, text: string) => (n < 0 ? `${MINUS}${text}` : `+${text}`);
 
@@ -9,7 +9,8 @@ const signed = (n: number, text: string) => (n < 0 ? `${MINUS}${text}` : `+${tex
 export function formatDps(n: number): string {
   if (!Number.isFinite(n)) return DASH;
   if (n === 0) return "0";
-  const text = Math.abs(n) >= 100 ? String(Math.round(Math.abs(n))) : Math.abs(n).toFixed(1);
+  const one = Math.abs(n).toFixed(1);
+  const text = Number(one) >= 100 ? String(Math.round(Math.abs(n))) : one;
   return n < 0 ? `${MINUS}${text}` : text;
 }
 
@@ -19,10 +20,11 @@ export function formatDelta(delta: number | null, base: number): string {
   if (base > 0) {
     const p = (delta / base) * 100;
     if (!Number.isFinite(p) || Math.abs(p) < 0.05) return DASH;
-    const text = Math.abs(p) < 10 ? Math.abs(p).toFixed(1) : String(Math.round(Math.abs(p)));
+    const one = Math.abs(p).toFixed(1);
+    const text = Number(one) >= 10 ? String(Math.round(Math.abs(p))) : one;
     return `${signed(p, text)}${NBSP}%`;
   }
-  if (Math.abs(delta) < 0.005) return DASH;
+  if (Math.abs(delta) < 0.05) return DASH;
   return signed(delta, formatDps(Math.abs(delta)));
 }
 

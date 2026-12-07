@@ -31,7 +31,7 @@ The script prints a diff report against the existing snapshot of that version, o
 
 ## Planner and share links
 
-The planner is at `#/planner`. Every change updates the address to `#/b/<payload>`: the build and scenario as JSON with the game data version, compressed with lz-string. The address never reaches a server. An old or edited link still opens: invalid values return to their defaults, and a banner lists what changed.
+The planner is at `#/planner`. Every change updates the address to `#/b/<payload>`: the build and scenario as JSON with the game data version, compressed with lz-string. The address never reaches a server. An old or edited link still opens: invalid values return to their defaults, and a banner lists what changed. A share link holds at most 4,096 characters. The bar above a link lists at most 5 notes and counts the rest. Start over is a new history entry, so the browser's Back brings the build back.
 
 ## Torments and the optimizer
 

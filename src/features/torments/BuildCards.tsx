@@ -6,7 +6,7 @@ import { evaluateBuild } from "../../engine";
 import { bareState, tormentKeys, toPlannerState, type TormentSettings } from "../optimizer/model";
 import { prophecyShortName, rankProphecies, withProphecies } from "../optimizer/prophecies";
 import { whySentence } from "../optimizer/why";
-import { formatDps } from "../planner/format";
+import { DASH, formatDps } from "../planner/format";
 import { encodeLink } from "../planner/link";
 import { Link } from "react-router";
 import { useTormentBuilds } from "./useTormentBuilds";
@@ -72,7 +72,7 @@ export function BuildCards({ torment, settings, waiting }: {
             <li key={card.rank} className={styles.card}>
               <p className="label">#{card.rank}</p>
               <p className="label">Main DPS</p>
-              <p className={`num ${styles.bigNumber}`}>{card.main ? formatDps(card.main.sustainedDps) : "–"}</p>
+              <p className={`num ${styles.bigNumber}`}>{card.main ? formatDps(card.main.sustainedDps) : DASH}</p>
               {showsAmmo && card.main && (
                 <p className={styles.ammoRow}>
                   <span className="label">Damage per full ammo</span>
