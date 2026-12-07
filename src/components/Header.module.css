@@ -4,6 +4,9 @@
   align-items: center;
   gap: 16px 32px;
   padding: 16px 32px;
+  /* Clear of a phone's notch in landscape: the page reaches the screen's edges (viewport-fit=cover). */
+  padding-left: max(32px, env(safe-area-inset-left));
+  padding-right: max(32px, env(safe-area-inset-right));
   background: var(--panel);
   border-bottom: 1px solid var(--line);
 }
