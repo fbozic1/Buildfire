@@ -945,6 +945,21 @@ describe("share links", () => {
     expect(window.location.hash).toBe(`#${linkTo(withMainState("midas"))}`);
   });
 
+  // Ruling R-T9-1: Back onto /planner empties the build only when it is not already empty.
+  it("keeps the note of a link that could not be read after Library and the browser's Back", async () => {
+    const user = userEvent.setup();
+    renderInBrowser("/b/%25%25%25");
+    const note = "This link could not be read. The planner starts with an empty build.";
+    expect(window.location.hash).toBe("#/planner");
+    expect(within(screen.getByRole("status", { name: "About this link" })).getByText(note)).toBeInTheDocument();
+    await user.click(within(screen.getByRole("navigation", { name: "Main" })).getByRole("link", { name: "Library" }));
+    expect(window.location.hash).toBe("#/library/weapons");
+    await goBack();
+    expect(window.location.hash).toBe("#/planner");
+    expect(screen.getByRole("button", { name: "Main: empty" })).toBeInTheDocument();
+    expect(within(screen.getByRole("status", { name: "About this link" })).getByText(note)).toBeInTheDocument();
+  });
+
   it("writes 150 changes made inside one 200 ms window at most twice and ends on the last one", () => {
     vi.useFakeTimers();
     renderInBrowser("/planner");
