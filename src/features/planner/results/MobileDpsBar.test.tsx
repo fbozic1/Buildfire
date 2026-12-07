@@ -48,6 +48,17 @@ describe("mobile Main DPS bar", () => {
     expect(screen.getByTestId("mobile-dps-bar")).not.toBeVisible();
   });
 
+  it("counts the screen and everything above it as one state, so a jump past the screen in one frame still updates", () => {
+    renderAt(at(s));
+    // A real observer calls back only when isIntersecting changes. Its root reaches far above the screen, so a jump
+    // from below the screen to above it, or back, changes isIntersecting; the root's bottom is still the screen's.
+    expect(io!.options.map((o) => o?.rootMargin)).toEqual(["100000px 0px 0px 0px"]);
+    act(() => io!.trigger({ isIntersecting: false, top: 2000 }));
+    expect(screen.getByTestId("mobile-dps-bar")).toBeVisible();
+    act(() => io!.trigger({ isIntersecting: true, top: -3000 }));
+    expect(screen.getByTestId("mobile-dps-bar")).not.toBeVisible();
+  });
+
   it("is not there without a Main weapon", () => {
     renderAt("/planner");
     expect(screen.queryByTestId("mobile-dps-bar")).toBeNull();

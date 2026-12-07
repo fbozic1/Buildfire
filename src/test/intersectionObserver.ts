@@ -1,15 +1,24 @@
 export type FakeEntry = { isIntersecting: boolean; top: number; bottom?: number };
 
-/** Replaces IntersectionObserver with a fake whose observers fire only on trigger(); restore() puts the old one back. */
-export function installIntersectionObserver(): { trigger(entry: FakeEntry): void; restore(): void } {
+/**
+ * Replaces IntersectionObserver with a fake whose observers fire only on trigger(); restore() puts the old one back.
+ * `options` holds the options each observer was made with, in order.
+ */
+export function installIntersectionObserver(): {
+  trigger(entry: FakeEntry): void;
+  options: (IntersectionObserverInit | undefined)[];
+  restore(): void;
+} {
   const original = (globalThis as { IntersectionObserver?: unknown }).IntersectionObserver;
   const live = new Set<{ callback: IntersectionObserverCallback; targets: Set<Element> }>();
+  const options: (IntersectionObserverInit | undefined)[] = [];
 
   class FakeIntersectionObserver {
     private readonly record: { callback: IntersectionObserverCallback; targets: Set<Element> };
-    constructor(callback: IntersectionObserverCallback) {
+    constructor(callback: IntersectionObserverCallback, init?: IntersectionObserverInit) {
       this.record = { callback, targets: new Set() };
       live.add(this.record);
+      options.push(init);
     }
     observe(target: Element) { this.record.targets.add(target); }
     unobserve(target: Element) { this.record.targets.delete(target); }
@@ -32,6 +41,7 @@ export function installIntersectionObserver(): { trigger(entry: FakeEntry): void
         }
       }
     },
+    options,
     restore() {
       if (original === undefined) delete (globalThis as { IntersectionObserver?: unknown }).IntersectionObserver;
       else (globalThis as { IntersectionObserver?: unknown }).IntersectionObserver = original;
