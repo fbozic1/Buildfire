@@ -88,6 +88,50 @@ describe("Picker", () => {
     expect(onClose).toHaveBeenCalledTimes(2);
   });
 
+  it("stays open when a press starts in the panel and ends on the backdrop", async () => {
+    const { user, onClose } = setup();
+    await user.pointer([
+      { keys: "[MouseLeft>]", target: screen.getByRole("searchbox", { name: "Search" }) },
+      { keys: "[/MouseLeft]", target: screen.getByTestId("picker-backdrop") },
+    ]);
+    expect(onClose).not.toHaveBeenCalled();
+  });
+
+  it("renders into the document body, outside the container it was rendered in", () => {
+    const { view } = setup();
+    expect(view.container).not.toContainElement(screen.getByRole("dialog"));
+    expect(document.body).toContainElement(screen.getByRole("dialog"));
+  });
+
+  it("makes the page behind it inert and still while it is open, and undoes both when it closes", () => {
+    const root = document.body.appendChild(Object.assign(document.createElement("div"), { id: "root" }));
+    try {
+      const { unmount } = render(<Picker title="T" list={LIST} canRemove={false} onPick={vi.fn()} onClose={vi.fn()} />, { container: root });
+      expect(root).toHaveAttribute("inert");
+      expect(document.documentElement).toHaveClass("modal-open");
+      unmount();
+      expect(root).not.toHaveAttribute("inert");
+      expect(document.documentElement).not.toHaveClass("modal-open");
+    } finally {
+      root.remove();
+    }
+  });
+
+  it("moves focus to the fallback when the opener has left the page", () => {
+    const section = document.createElement("section");
+    const heading = Object.assign(document.createElement("h2"), { tabIndex: -1 });
+    const opener = document.createElement("button");
+    section.append(heading, opener);
+    document.body.append(section);
+    opener.focus();
+    const { view } = setup();
+    opener.remove();
+    // The opener is detached, but the section it was in is still found through the fallback taken on mount.
+    view.unmount();
+    expect(heading).toHaveFocus();
+    section.remove();
+  });
+
   it("does not close when clicking inside the panel", async () => {
     const { user, onClose } = setup();
     await user.click(screen.getByRole("dialog"));

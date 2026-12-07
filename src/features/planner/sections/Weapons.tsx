@@ -21,7 +21,7 @@ export function Weapons() {
   ];
   return (
     <section className={styles.section} aria-labelledby="planner-firearms">
-      <h2 id="planner-firearms" className={styles.heading}>Firearms</h2>
+      <h2 id="planner-firearms" tabIndex={-1} className={styles.heading}>Firearms</h2>
       <p className={styles.note}>2 standard + 1 demonic</p>
       <div className={styles.slots}>
         {standard.map(({ slot, key, pick, res }) => {
@@ -61,7 +61,7 @@ export function Spells() {
   const { state } = usePlanner();
   return (
     <section className={styles.section} aria-labelledby="planner-spells">
-      <h2 id="planner-spells" className={styles.heading}>Spells</h2>
+      <h2 id="planner-spells" tabIndex={-1} className={styles.heading}>Spells</h2>
       <div className={styles.slots}>
         {SPELLS.map((g) => {
           const slot: SlotRef = { kind: "gear", slot: g };

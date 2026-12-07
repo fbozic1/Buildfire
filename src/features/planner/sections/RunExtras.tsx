@@ -28,7 +28,7 @@ export function RunExtras() {
     <details className={styles.extras} open={open} onToggle={(e) => setOpen(e.currentTarget.open)}>
       <summary className={styles.summary}>Arcana and prophecies found in this run</summary>
       <section className={styles.section} aria-labelledby="planner-arcana">
-        <h2 id="planner-arcana" className={styles.heading}>Arcana</h2>
+        <h2 id="planner-arcana" tabIndex={-1} className={styles.heading}>Arcana</h2>
         <div className={styles.slots}>
           {arcana.map((pick, i) => {
             const slot: SlotRef = { kind: "arcanum", index: i };
@@ -59,7 +59,7 @@ export function RunExtras() {
         </div>
       </section>
       <section className={styles.section} aria-labelledby="planner-prophecies">
-        <h2 id="planner-prophecies" className={styles.heading}>Prophecies</h2>
+        <h2 id="planner-prophecies" tabIndex={-1} className={styles.heading}>Prophecies</h2>
         {slots === 0 && <p className={styles.note}>Prophecy slots open at Gnosis IV.</p>}
         <div className={styles.slots}>
           {prophecies.map((slug, i) => {

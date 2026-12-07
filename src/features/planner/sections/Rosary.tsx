@@ -35,7 +35,7 @@ export function Rosary() {
 
   return (
     <section className={styles.section} aria-labelledby="planner-rosary">
-      <h2 id="planner-rosary" className={styles.heading}>Rosary</h2>
+      <h2 id="planner-rosary" tabIndex={-1} className={styles.heading}>Rosary</h2>
       <p className={styles.note}>{`${active} / ${slots} slots`}</p>
       <div className={styles.slots}>
         {beads.map((slug, i) => {

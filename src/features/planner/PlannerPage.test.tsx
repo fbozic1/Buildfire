@@ -125,6 +125,23 @@ describe("rosary, attributes and run extras", () => {
   const addBead = (user: ReturnType<typeof userEvent.setup>, name: string) =>
     pickInto(user, "Add bead", "Choose bead", name);
 
+  it("puts focus on the Rosary heading after the last bead is removed", async () => {
+    const user = userEvent.setup();
+    renderPlanner();
+    await pickMain(user, "Midas");
+    await addBead(user, "Bead of Cain");
+    await user.click(screen.getByRole("button", { name: "Bead: Bead of Cain" }));
+    await user.click(within(screen.getByRole("dialog", { name: "Choose bead" })).getByRole("button", { name: "Remove" }));
+    expect(screen.queryByRole("button", { name: "Bead: Bead of Cain" })).not.toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Rosary" })).toHaveFocus();
+  });
+
+  it("labels the distance field with visible text", () => {
+    renderPlanner();
+    expect(screen.getByText("Metres")).toBeVisible();
+    expect(screen.getByRole("spinbutton", { name: "Distance in metres" })).toBeInTheDocument();
+  });
+
   it("adds a bead and the big number follows the engine", async () => {
     const user = userEvent.setup();
     renderPlanner();

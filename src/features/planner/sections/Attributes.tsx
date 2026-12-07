@@ -24,7 +24,7 @@ export function Attributes() {
 
   return (
     <section className={styles.section} aria-labelledby="planner-attributes">
-      <h2 id="planner-attributes" className={styles.heading}>Attributes</h2>
+      <h2 id="planner-attributes" tabIndex={-1} className={styles.heading}>Attributes</h2>
       <p className={styles.note}>{unmet ?? "Meets all bead requirements"}</p>
       <div className={styles.attributes}>
         {ATTRIBUTES.map((attr) => {

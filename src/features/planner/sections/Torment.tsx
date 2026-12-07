@@ -13,7 +13,7 @@ export function Torment() {
 
   return (
     <section className={styles.section} aria-labelledby="planner-torment">
-      <h2 id="planner-torment" className={styles.heading}>Torment</h2>
+      <h2 id="planner-torment" tabIndex={-1} className={styles.heading}>Torment</h2>
       <label className={styles.mysterium}>
         <span className="label">Torment</span>
         <select

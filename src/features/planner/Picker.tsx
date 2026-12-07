@@ -1,5 +1,7 @@
 import { useEffect, useId, useRef, useState } from "react";
-import { MATH_LABELS } from "../library/ItemCard";
+import { createPortal } from "react-dom";
+import { useModalLock } from "../../components/useModalLock";
+import { MATH_LABELS } from "../library/mathLabels";
 import { matchesQuery } from "../library/search";
 import type { CandidateList } from "./candidates";
 import { formatDelta } from "./format";
@@ -22,20 +24,29 @@ export function Picker({ title, list, canRemove, onPick, onClose }: PickerProps)
   const searchRef = useRef<HTMLInputElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
 
+  const pressStartedOnBackdrop = useRef(false);
+  useModalLock();
+
   const onCloseRef = useRef(onClose);
-  onCloseRef.current = onClose;
+  useEffect(() => {
+    onCloseRef.current = onClose;
+  });
 
   useEffect(() => {
     const opener = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    // If the opener is gone by then (a removed slot), focus goes to its section's heading.
+    const fallback = opener?.closest("section")?.querySelector<HTMLElement>("h2[tabindex='-1']") ?? null;
     searchRef.current?.focus();
-    return () => opener?.focus();
+    return () => {
+      if (opener?.isConnected) opener.focus();
+      else fallback?.focus();
+    };
   }, []);
 
   // On the document, so Escape and the Tab trap work even when a click left focus on the page body.
   useEffect(() => {
     function onKeyDown(e: KeyboardEvent) {
       if (e.key === "Escape") {
-        e.stopPropagation();
         onCloseRef.current();
         return;
       }
@@ -61,12 +72,16 @@ export function Picker({ title, list, canRemove, onPick, onClose }: PickerProps)
     matchesQuery({ name: c.name, description: `${c.summary} ${c.detail ?? ""}` }, query),
   );
 
-  return (
+  return createPortal(
     <div
       className={styles.backdrop}
       data-testid="picker-backdrop"
+      onPointerDown={(e) => {
+        pressStartedOnBackdrop.current = e.target === e.currentTarget;
+      }}
       onClick={(e) => {
-        if (e.target === e.currentTarget) onClose();
+        if (e.target === e.currentTarget && pressStartedOnBackdrop.current) onClose();
+        pressStartedOnBackdrop.current = false;
       }}
     >
       <div ref={panelRef} className={styles.panel} role="dialog" aria-modal="true" aria-labelledby={titleId}>
@@ -134,6 +149,7 @@ export function Picker({ title, list, canRemove, onPick, onClose }: PickerProps)
           </ul>
         )}
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }

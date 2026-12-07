@@ -14,7 +14,7 @@ export function Gear() {
   const { state } = usePlanner();
   return (
     <section className={styles.section} aria-labelledby="planner-gear">
-      <h2 id="planner-gear" className={styles.heading}>Gear</h2>
+      <h2 id="planner-gear" tabIndex={-1} className={styles.heading}>Gear</h2>
       <div className={styles.slots}>
         <div className={styles.slotBlock}>
           <Slot slot={MELEE} label={slotLabel(MELEE)} item={slotItem(MELEE, state, gameData)} />

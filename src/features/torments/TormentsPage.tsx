@@ -35,7 +35,7 @@ function TormentView({ id, shared, onWeakSpot, onTarget }: {
   if (!torment) {
     return (
       <div className={styles.details}>
-        <p>Unknown Torment.</p>
+        <h1>Unknown Torment</h1>
         <Link to="/torments">See all Torments</Link>
       </div>
     );

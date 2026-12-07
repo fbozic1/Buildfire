@@ -135,6 +135,7 @@ export function TargetControls() {
         </label>
         <NumberField
           label="Distance in metres"
+          visibleLabel="Metres"
           value={scenario.distance}
           placeholder={String(rule)}
           min={1}

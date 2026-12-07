@@ -12,7 +12,7 @@ export function Gnosis() {
     : "";
   return (
     <section className={styles.section} aria-labelledby="planner-gnosis">
-      <h2 id="planner-gnosis" className={styles.heading}>Gnosis</h2>
+      <h2 id="planner-gnosis" tabIndex={-1} className={styles.heading}>Gnosis</h2>
       <p className={styles.note}>{note}</p>
       <div className={styles.gnosisRow}>
         {gameData.gnosis.map((g) => (

@@ -2,6 +2,7 @@ import { gameData } from "../../data";
 import { isPowerful, itemMathNote, itemMathSource, itemMathStatus, sectionMultiplier, type ItemKind } from "../../engine";
 import type { GameSection, Arcanum, Bead, Element, Enemy, Incense, MagicalItem, MeleeWeapon, Prophecy, Resistances, Spell } from "../../data/schema";
 import styles from "./LibraryPage.module.css";
+import { MATH_LABELS } from "./mathLabels";
 
 /** Omen effects by omen name, shown on the prophecy cards. */
 const OMEN_EFFECTS = new Map(gameData.omens.map((omen) => [omen.name, omen.description]));
@@ -150,8 +151,6 @@ const MATH_KIND: Partial<Record<CardProps["category"], ItemKind>> = {
   incense: "incense",
   prophecies: "prophecy",
 };
-
-export const MATH_LABELS = { "in-math": "In math", partial: "Partly in math", "not-in-math": "Not in math" } as const;
 
 function MathLine({ kind, slug }: { kind: ItemKind; slug: string }) {
   const note = itemMathNote(gameData, kind, slug);

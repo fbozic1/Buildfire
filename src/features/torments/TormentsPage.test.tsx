@@ -111,9 +111,14 @@ describe("TormentsPage", () => {
     expect(screen.getByRole("heading", { level: 1, name: "Torment Alpha" })).toBeInTheDocument();
   });
 
+  it("titles an unknown Torment", () => {
+    renderAt("/torments/nope");
+    expect(screen.getByRole("heading", { level: 1, name: "Unknown Torment" })).toBeInTheDocument();
+  });
+
   it("explains an unknown Torment", () => {
     renderAt("/torments/x");
-    expect(screen.getByText("Unknown Torment.")).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Unknown Torment" })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "See all Torments" })).toHaveAttribute("href", "/torments");
   });
 });
