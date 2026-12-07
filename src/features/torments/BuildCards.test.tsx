@@ -325,6 +325,24 @@ describe("best-build cards", () => {
     expect(spy).toHaveBeenCalled();
   });
 
+  it("shows the cards after Try again", async () => {
+    const user = userEvent.setup();
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    const inline = createInlineClient(gameData);
+    let asked = 0;
+    const client: OptimizerClient = {
+      request: (request) => (++asked === 1 ? Promise.reject(new Error("boom")) : inline.request(request)),
+      dispose: () => inline.dispose(),
+    };
+    renderAt("/torments/iv", client);
+    await user.click(lockIv());
+    expect(await screen.findByRole("alert")).toHaveTextContent("The best builds could not be computed.");
+    await user.click(screen.getByRole("button", { name: "Try again" }));
+    await waitFor(() => expect(screen.getByRole("list", { name: "Best builds" })).toBeInTheDocument(), LIVE);
+    expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+    expect(asked).toBe(2);
+  }, 60000);
+
   it("keeps the target and the weak spot when the Torment changes, and clears the locked beads", async () => {
     const user = userEvent.setup();
     renderAt("/torments/iv", pendingClient());

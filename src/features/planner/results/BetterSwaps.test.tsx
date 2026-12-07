@@ -82,6 +82,20 @@ describe("Better swaps", () => {
     error.mockRestore();
   });
 
+  it("computes the better swaps again after Try again", async () => {
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    const swaps = betterSwaps(midasState(), gameData);
+    let calls = 0;
+    const client = fakeClient(() => (++calls === 1 ? Promise.reject(new Error("boom")) : Promise.resolve(swapsOf(swaps))));
+    const user = await renderPlanner(client);
+    await pickMidas(user);
+    expect(await within(panel()).findByRole("alert")).toHaveTextContent("Better swaps could not be computed.");
+    await user.click(within(panel()).getByRole("button", { name: "Try again" }));
+    expect(await within(panel()).findByText(rowText(swaps[0] as Swap))).toBeInTheDocument();
+    expect(within(panel()).queryByRole("alert")).not.toBeInTheDocument();
+    expect(calls).toBe(2);
+  });
+
   it("keeps the old rows, disables Apply and is busy while a new answer is awaited", async () => {
     const swaps = betterSwaps(midasState(), gameData);
     let calls = 0;

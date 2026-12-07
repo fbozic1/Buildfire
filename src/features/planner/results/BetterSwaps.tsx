@@ -12,7 +12,7 @@ import { currentSlug } from "../state";
  */
 export function BetterSwaps() {
   const { state, dispatch } = usePlanner();
-  const { status, result } = useOptimizerResult(state.build.weapons.main === null ? null : { kind: "swaps", state });
+  const { status, result, retry } = useOptimizerResult(state.build.weapons.main === null ? null : { kind: "swaps", state });
   if (status === "idle") return null;
 
   const swaps: Swap[] = result?.kind === "swaps" ? result.swaps : [];
@@ -27,7 +27,12 @@ export function BetterSwaps() {
     <section className={styles.weaponBlock} aria-label="Better swaps" aria-busy={busy}>
       <p className="label">Better swaps</p>
       {busy && <p role="status" className={styles.visuallyHidden}>Calculating better swaps</p>}
-      {status === "error" && <p role="status">Better swaps could not be computed.</p>}
+      {status === "error" && (
+        <>
+          <p role="alert">Better swaps could not be computed.</p>
+          <button type="button" className={styles.button} onClick={retry}>Try again</button>
+        </>
+      )}
       {status !== "error" && swaps.length === 0 && !busy && <p>No swap raises the Main DPS.</p>}
       {swaps.length > 0 && (
         <ul className={styles.swapList}>

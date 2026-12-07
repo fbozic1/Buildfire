@@ -7,7 +7,7 @@ const TITLE_ID = "builder-title";
 
 /** The proposal, or the notice that there is none, in the results column. Focus goes to its title when it arrives. */
 export function BuilderPanel() {
-  const { status, view, close, apply } = useBuilder();
+  const { status, view, close, retry, apply } = useBuilder();
   const title = useRef<HTMLHeadingElement | null>(null);
   const shown = status === "done" || status === "error";
   useEffect(() => {
@@ -25,6 +25,7 @@ export function BuilderPanel() {
         {heading("Builder")}
         <p role="alert">The build could not be computed.</p>
         <div className={styles.builderActions}>
+          <button type="button" className={styles.button} onClick={retry}>Try again</button>
           <button type="button" className={styles.button} onClick={close}>Close</button>
         </div>
       </section>

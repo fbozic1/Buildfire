@@ -1,4 +1,4 @@
-import { Link, Navigate, Outlet, Route, Routes } from "react-router";
+import { Link, Navigate, Outlet, Route, Routes, useLocation } from "react-router";
 import { Footer } from "../components/Footer";
 import { Header } from "../components/Header";
 import { LibraryPage } from "../features/library/LibraryPage";
@@ -8,13 +8,17 @@ import type { OptimizerClient } from "../features/optimizer/queue";
 import { PlannerProvider } from "../features/planner/PlannerContext";
 import { PlannerPage } from "../features/planner/PlannerPage";
 import { TormentsPage } from "../features/torments/TormentsPage";
+import { RouteErrorBoundary } from "./RouteErrorBoundary";
 
 function Layout() {
+  const location = useLocation();
   return (
     <>
       <Header />
       <main>
-        <Outlet />
+        <RouteErrorBoundary resetKey={location.key}>
+          <Outlet />
+        </RouteErrorBoundary>
       </main>
       <Footer />
     </>

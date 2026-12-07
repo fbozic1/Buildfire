@@ -14,6 +14,8 @@ export type Builder = {
   view: ProposalView | null;
   start: () => void;
   close: () => void;
+  /** Asks again for the same proposal, after an error. */
+  retry: () => void;
   apply: () => void;
   buttonRef: RefObject<HTMLButtonElement | null>;
 };
@@ -36,7 +38,7 @@ export function BuilderProvider({ apply, children }: { apply: (state: PlannerSta
     if (started !== null && !open) setStarted(null);
   }, [started, open]);
 
-  const { status: asked, result } = useOptimizerResult(open ? { kind: "build", state: started } : null);
+  const { status: asked, result, retry } = useOptimizerResult(open ? { kind: "build", state: started } : null);
   const proposal = open && asked === "done" && result?.kind === "build" ? result.proposal : null;
   const status: BuilderStatus = !open || asked === "idle" ? "closed"
     : asked === "computing" ? "computing"
@@ -58,8 +60,8 @@ export function BuilderProvider({ apply, children }: { apply: (state: PlannerSta
   }, [apply, proposal]);
 
   const value = useMemo<Builder>(
-    () => ({ status, view, start, close, apply: applyProposal, buttonRef }),
-    [status, view, start, close, applyProposal],
+    () => ({ status, view, start, close, retry, apply: applyProposal, buttonRef }),
+    [status, view, start, close, retry, applyProposal],
   );
   return <BuilderContext.Provider value={value}>{children}</BuilderContext.Provider>;
 }

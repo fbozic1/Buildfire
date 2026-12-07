@@ -17,7 +17,7 @@ type Torment = (typeof gameData.torments)[number];
 const nameOf = (slug: string) => gameData.weapons.find((w) => w.slug === slug)?.name ?? slug;
 
 export function BuildCards({ torment, settings }: { torment: Torment; settings: TormentSettings }) {
-  const { status, builds } = useTormentBuilds(settings);
+  const { status, builds, retry } = useTormentBuilds(settings);
   const keys = useMemo(() => tormentKeys(settings, gameData), [settings]);
   const showsAmmo = keys.has("noAmmoDrops");
   const cards = useMemo(() => builds.map((build, i) => {
@@ -52,7 +52,12 @@ export function BuildCards({ torment, settings }: { torment: Torment; settings: 
       {showsAmmo && <p className={styles.note}>Ranked by Main DPS and damage per full ammo together.</p>}
       {status === "needsModifiers" && <p>Choose 3 modifiers to compute the best builds.</p>}
       {status === "computing" && <p role="status">Computing the best builds…</p>}
-      {status === "error" && <p role="alert">The best builds could not be computed.</p>}
+      {status === "error" && (
+        <>
+          <p role="alert">The best builds could not be computed.</p>
+          <button type="button" onClick={retry}>Try again</button>
+        </>
+      )}
       {status === "done" && (
         <ol className={styles.cards} aria-label="Best builds">
           {cards.map((card) => (

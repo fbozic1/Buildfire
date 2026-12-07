@@ -10,6 +10,8 @@ export type TormentBuildsState = {
   status: "computing" | "done" | "error" | "needsModifiers";
   /** Empty unless done. While computing it is never the answer to an older request. */
   builds: TormentBuild[];
+  /** Asks the optimizer again; it does something only for builds that are computed live. */
+  retry: () => void;
 };
 
 const NONE: TormentBuild[] = [];
@@ -25,11 +27,12 @@ export function useTormentBuilds(settings: TormentSettings): TormentBuildsState 
   const request = useMemo((): OptimizerRequest | null => (live ? { kind: "torment", settings } : null), [live, settings]);
   const optimized = useOptimizerResult(request);
 
-  if (needsModifiers) return { status: "needsModifiers", builds: NONE };
-  if (stored !== null) return { status: "done", builds: stored };
-  if (optimized.status === "error") return { status: "error", builds: NONE };
+  const { retry } = optimized;
+  if (needsModifiers) return { status: "needsModifiers", builds: NONE, retry };
+  if (stored !== null) return { status: "done", builds: stored, retry };
+  if (optimized.status === "error") return { status: "error", builds: NONE, retry };
   if (optimized.status === "done" && optimized.result?.kind === "torment") {
-    return { status: "done", builds: optimized.result.builds };
+    return { status: "done", builds: optimized.result.builds, retry };
   }
-  return { status: "computing", builds: NONE };
+  return { status: "computing", builds: NONE, retry };
 }

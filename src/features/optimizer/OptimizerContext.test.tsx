@@ -59,9 +59,9 @@ const silenceErrors = () => vi.spyOn(console, "error").mockImplementation(() => 
 const LOGGED = "Optimizer request failed:";
 
 function Probe({ request }: { request: OptimizerRequest | null }) {
-  const value = useOptimizerResult(request);
-  seen.push(value);
-  return <p role="status">{value.status}</p>;
+  const { status, result } = useOptimizerResult(request);
+  seen.push({ status, result });
+  return <p role="status">{status}</p>;
 }
 
 type Call = { request: OptimizerRequest; resolve: (result: OptimizerResult | null) => void; reject: (error: unknown) => void };
@@ -206,6 +206,33 @@ describe("useOptimizerResult", () => {
     expect(errors).toHaveBeenCalledWith(LOGGED, expect.any(TypeError));
     expect((errors.mock.calls[0]?.[1] as Error).stack).toContain("betterSwaps");
     client.dispose();
+  });
+
+  it("asks again after retry, even for the same request", async () => {
+    const errors = silenceErrors();
+    const request = swapsFor("midas");
+    const ask = vi.fn()
+      .mockRejectedValueOnce(new Error("worker crashed"))
+      .mockResolvedValue(answerTo(request));
+    const client: OptimizerClient = { request: ask, dispose: () => {} };
+    let retry: () => void = () => {};
+    function RetryProbe() {
+      const value = useOptimizerResult(request);
+      retry = value.retry;
+      seen.push({ status: value.status, result: value.result });
+      return <p role="status">{value.status}</p>;
+    }
+    render(<OptimizerProvider client={client}><RetryProbe /></OptimizerProvider>);
+    await waitFor(() => expect(screen.getByRole("status")).toHaveTextContent("error"));
+    expect(ask).toHaveBeenCalledTimes(1);
+
+    act(() => retry());
+    // The cached error is not shown again: the retry is computing at once.
+    expect(screen.getByRole("status")).toHaveTextContent("computing");
+    await waitFor(() => expect(screen.getByRole("status")).toHaveTextContent("done"));
+    expect(ask).toHaveBeenCalledTimes(2);
+    expect(latest()).toEqual({ status: "done", result: answerTo(request) });
+    expect(errors).toHaveBeenCalledTimes(1);
   });
 
   it("asks once for equal requests made anew at each render", () => {

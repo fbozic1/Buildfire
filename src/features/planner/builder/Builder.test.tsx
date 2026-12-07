@@ -253,6 +253,24 @@ describe("the builder in the planner", () => {
     expect(screen.getByRole("button", BUILD)).toHaveFocus();
   });
 
+  it("computes the build again after Try again", async () => {
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    const client = manualClient();
+    const user = userEvent.setup();
+    renderPlanner(ownersLink, client.client);
+    await user.click(screen.getByRole("button", BUILD));
+    await client.reject(0);
+    const alert = await screen.findByRole("alert");
+    const names = within(alert.closest("section")!).getAllByRole("button").map((b) => b.textContent);
+    expect(names).toEqual(["Try again", "Close"]);
+    await user.click(screen.getByRole("button", { name: "Try again" }));
+    expect(client.requests).toHaveLength(2);
+    expect(screen.queryByRole("alert")).toBeNull();
+    await client.resolve(1, answer(aProposalFor(client.requests[1]!)));
+    expect(await screen.findByRole("button", { name: "Apply" })).toBeInTheDocument();
+    expect(screen.queryByRole("alert")).toBeNull();
+  });
+
   it("Cancel closes and keeps the build", async () => {
     const client = manualClient();
     const user = userEvent.setup();
