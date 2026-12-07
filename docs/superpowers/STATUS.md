@@ -115,7 +115,8 @@
   - Odluke izvođenja, poznata ograničenja i rezultati su u „Odluke donesene tijekom faze 4b“.
 - **Faza 5 (dorada i objava) podijeljena je na tri dijela** (7. 12. 2026., vlasnik: „Može A, nastavi“). Dijelovi idu ovim redom: 5a dorada, 5b Guide, 5c objava.
   - **Dizajn 5a je odobren** i commitan na `main` kao `b7bfec5`: [dizajn faze 5a](specs/2026-12-07-buildfire-phase-5a-polish-design.md).
-  - **Plan 5a je napisan i odobren:** [plan faze 5a](plans/2026-12-07-buildfire-phase-5a-polish.md), s 11 taskova. Vlasnik je izabrao Subagent-driven, a izvedba kreće nakon compacta.
+  - **Plan 5a je napisan i odobren:** [plan faze 5a](plans/2026-12-07-buildfire-phase-5a-polish.md), s 11 taskova. Vlasnik je izabrao Subagent-driven.
+  - **Izvedba je u tijeku** na grani `phase-5a-polish`, od 7. 12. 2026.
   - Stanje i način nastavka su u „Sljedeći koraci“, točka 5.
 
 ## Sljedeći koraci
@@ -433,12 +434,21 @@
          - Budžet od 60.000 poziva postoji samo kao granica u testu.
      - **Prijedlog modela:** Opus za Taskove 7 i 9 i njihove preglede, Sonnet za ostale, a Fable za završni pregled.
      - **Vlasnik je odobrio plan i izabrao Subagent-driven** (7. 12. 2026.: „Može, Subagent-driven, ide compact“). Prijedlog modela vrijedi.
-     - **Sljedeći korak, nakon compacta, kad vlasnik kaže „nastavi“:**
-       1. Odvojiti granu `phase-5a-polish` od `main`, u istom checkoutu, kao u fazi 4b.
-       2. Pokrenuti skill `superpowers:subagent-driven-development` s planom faze 5a. Skripta `sdd-workspace` daje mapu za ledger, a u nju idu `global-constraints.md` i `plan-context.md` za agente.
-       3. Napraviti pre-flight. Odluke iz njega idu u ledger.
-       4. Početi s Taskom 1.
-       - Commit STATUS-a na grani je BASE Taska 1.
+     - **Izvedba (od 7. 12. 2026.):** nakon compacta vlasnik je rekao „Učitaj memoriju i sesiju i skillove, pa nastavi“.
+       - Grana `phase-5a-polish` je odvojena od `main` na `b24460b`, u istom checkoutu.
+       - **Ledger:** `.superpowers/sdd/2026-12-07-buildfire-phase-5a-polish/progress.md`, izvan gita. Nakon compacta čita se prvi.
+         - U istoj mapi su i datoteke za agente: `global-constraints.md` i `plan-context.md`.
+       - **Pre-flight je gotov.** Odluke:
+         - **R-P1:** error boundary se ne ključa s `location.key`.
+           - Link sync piše adresu kroz replace otprilike svakih 200 ms, i svaki put nastane novi ključ. Planer bi se zato ponovno montirao pri svakom upisu.
+           - Umjesto toga boundary dobiva prop `resetKey` i vraća se samo dok pokazuje grešku.
+           - Test provjerava da se zdrava stranica ne montira ponovno.
+         - **R-P2:** Task 9 smije mijenjati i `PlannerContext.tsx`, jer ga navodi tablica datoteka.
+         - **R-P3:** testovi pišu U+00A0 između broja i jedinice, kao `format.ts`. Isto vrijedi za tekst „under +0.1 % on average“.
+         - **R-P4:** stranica ne dobiva donji razmak (odluka plana 3). Traka se nikad ne vidi dok je footer na ekranu.
+         - **R-P5:** pri mjerenju vremena do prikaza planera dopušta se 10 % šuma. Veći rast se prijavljuje.
+         - **R-P6:** `queue.ts` smije primiti `AbortSignal`. To nije DOM, vrijeme, slučajnost ni I/O, pa je optimizer i dalje čist.
+       - Ovaj commit STATUS-a na grani je BASE Taska 1.
      - Ulaz za fazu 5:
        - tab „Guide“;
        - stavke iz „Za sljedeće faze“, uključujući „Faza 4b, ostaci“ (npr. izgled panela buildera prema mockupu A);
