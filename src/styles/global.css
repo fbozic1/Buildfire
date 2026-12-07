@@ -46,6 +46,8 @@ main {
   padding-right: max(32px, env(safe-area-inset-right));
 }
 
+/* While a picker is open the page does not scroll. Its scrollbar's gutter stays, so the page does not shift sideways. */
 html.modal-open {
   overflow: hidden;
+  scrollbar-gutter: stable;
 }
