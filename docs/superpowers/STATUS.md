@@ -115,7 +115,7 @@
   - Odluke izvođenja, poznata ograničenja i rezultati su u „Odluke donesene tijekom faze 4b“.
 - **Faza 5 (dorada i objava) podijeljena je na tri dijela** (7. 12. 2026., vlasnik: „Može A, nastavi“). Dijelovi idu ovim redom: 5a dorada, 5b Guide, 5c objava.
   - **Dizajn 5a je odobren** i commitan na `main` kao `b7bfec5`: [dizajn faze 5a](specs/2026-12-07-buildfire-phase-5a-polish-design.md).
-  - **Plan 5a je napisan:** [plan faze 5a](plans/2026-12-07-buildfire-phase-5a-polish.md), s 11 taskova.
+  - **Plan 5a je napisan i odobren:** [plan faze 5a](plans/2026-12-07-buildfire-phase-5a-polish.md), s 11 taskova. Vlasnik je izabrao Subagent-driven, a izvedba kreće nakon compacta.
   - Stanje i način nastavka su u „Sljedeći koraci“, točka 5.
 
 ## Sljedeći koraci
@@ -432,7 +432,13 @@
          - Vite 8 razrješava put `url("@fontsource/…")` u CSS-u.
          - Budžet od 60.000 poziva postoji samo kao granica u testu.
      - **Prijedlog modela:** Opus za Taskove 7 i 9 i njihove preglede, Sonnet za ostale, a Fable za završni pregled.
-     - **Sljedeći korak:** vlasnik pregleda plan i bira način izvođenja.
+     - **Vlasnik je odobrio plan i izabrao Subagent-driven** (7. 12. 2026.: „Može, Subagent-driven, ide compact“). Prijedlog modela vrijedi.
+     - **Sljedeći korak, nakon compacta, kad vlasnik kaže „nastavi“:**
+       1. Odvojiti granu `phase-5a-polish` od `main`, u istom checkoutu, kao u fazi 4b.
+       2. Pokrenuti skill `superpowers:subagent-driven-development` s planom faze 5a. Skripta `sdd-workspace` daje mapu za ledger, a u nju idu `global-constraints.md` i `plan-context.md` za agente.
+       3. Napraviti pre-flight. Odluke iz njega idu u ledger.
+       4. Početi s Taskom 1.
+       - Commit STATUS-a na grani je BASE Taska 1.
      - Ulaz za fazu 5:
        - tab „Guide“;
        - stavke iz „Za sljedeće faze“, uključujući „Faza 4b, ostaci“ (npr. izgled panela buildera prema mockupu A);
