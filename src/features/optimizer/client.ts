@@ -3,7 +3,7 @@ import { handleRequest, type OptimizerRequest, type OptimizerResult, type Worker
 import { createQueuedClient, type OptimizerClient } from "./queue";
 
 // Where the optimizer runs: in a Web Worker (worker.ts) when the browser can make one, else on the page, each request
-// on its own setTimeout(0). Both sit behind the latest-wins queue (queue.ts).
+// once the page has painted. Both sit behind the latest-wins queue (queue.ts), which also takes the requests' signals.
 
 export type WorkerLike = {
   postMessage(message: unknown): void;
@@ -11,25 +11,40 @@ export type WorkerLike = {
   terminate(): void;
 };
 
-/** Runs requests on the page, each on a setTimeout(0) so the page can show "Computing…" first. */
+/**
+ * Calls `callback` once the page has painted: in the second animation frame, as the first comes before the paint;
+ * 30 ms later where there are no animation frames. Returns what cancels the call.
+ */
+function afterPaint(callback: () => void): () => void {
+  if (typeof requestAnimationFrame !== "function") {
+    const timer = setTimeout(callback, 30);
+    return () => clearTimeout(timer);
+  }
+  let frame = requestAnimationFrame(() => {
+    frame = requestAnimationFrame(callback);
+  });
+  return () => cancelAnimationFrame(frame);
+}
+
+/** Runs requests on the page, each after a paint, so the page shows "Computing…" before the search blocks it. */
 function inlineRunner(data: GameData) {
-  const timers = new Set<ReturnType<typeof setTimeout>>();
+  const waits = new Set<() => void>();
   return {
     execute: (request: OptimizerRequest) => new Promise<OptimizerResult>((resolve, reject) => {
-      const timer = setTimeout(() => {
-        timers.delete(timer);
+      const cancel = afterPaint(() => {
+        waits.delete(cancel);
         try {
           resolve(handleRequest(request, data));
         } catch (error) {
           reject(error);
         }
-      }, 0);
-      timers.add(timer);
+      });
+      waits.add(cancel);
     }),
     /** Drops the runs that have not started. */
     cancel: () => {
-      for (const timer of timers) clearTimeout(timer);
-      timers.clear();
+      for (const cancel of waits) cancel();
+      waits.clear();
     },
   };
 }

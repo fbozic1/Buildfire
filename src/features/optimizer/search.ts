@@ -45,7 +45,7 @@ export type SearchSpec = {
 export type Found = { pick: TormentPick; score: readonly number[]; assumptions: number };
 
 /** A gain must be larger than this; values closer than this are a tie. */
-const EPSILON = 1e-9;
+export const EPSILON = 1e-9;
 /** The most rounds of the local search. */
 const LOCAL_ROUNDS = 10;
 /** Partial builds kept at each step of the fill. */
@@ -61,11 +61,12 @@ const nameOrder = new Intl.Collator("en");
 
 type NameKind = "weapon" | "spell" | "magicalItem" | "bead";
 /** The gear slots in their tie order; the rosary slots come after them. */
-const GEAR_SLOTS: readonly SearchGearSlot[] = ["lightSpell", "heavySpell", "relic", "fetish", "ring"];
+export const GEAR_SLOTS: readonly SearchGearSlot[] = ["lightSpell", "heavySpell", "relic", "fetish", "ring"];
 const GEAR_POOLS = {
   lightSpell: "lightSpells", heavySpell: "heavySpells", relic: "relics", fetish: "fetishes", ring: "rings",
 } as const satisfies Record<SearchGearSlot, keyof SearchPools>;
-const GEAR_KINDS = {
+/** The kind of item each gear slot holds. */
+export const GEAR_KINDS = {
   lightSpell: "spell", heavySpell: "spell", relic: "magicalItem", fetish: "magicalItem", ring: "magicalItem",
 } as const satisfies Record<SearchGearSlot, NameKind>;
 
@@ -118,7 +119,8 @@ function emptyPick(main: string): TormentPick {
 
 type Scored = Found & { result: BuildResult };
 
-function finiteOrZero(value: number): number {
+/** The value, or 0 for a non-finite one. */
+export function finiteOrZero(value: number): number {
   return Number.isFinite(value) ? value : 0;
 }
 
@@ -145,7 +147,7 @@ function compareValues(a: readonly number[], b: readonly number[]): number {
 }
 
 /** Whether `to` scores better than `from`: the first value that differs by more than EPSILON is higher. */
-function gains(from: readonly number[], to: readonly number[]): boolean {
+export function gains(from: readonly number[], to: readonly number[]): boolean {
   return compareValues(from, to) > 0;
 }
 

@@ -6,7 +6,8 @@ import type { PlannerState } from "../planner/state";
 import type { TormentPick } from "./model";
 import { prophecySlots, rankProphecies, withProphecies, type ProphecyChoice } from "./prophecies";
 import {
-  bestWeapon, defaultPools, searchPick, type SearchGearSlot, type SearchOptions, type SearchSpec,
+  bestWeapon, defaultPools, finiteOrZero, gains, GEAR_KINDS, GEAR_SLOTS, searchPick,
+  type SearchGearSlot, type SearchOptions, type SearchSpec,
 } from "./search";
 
 // The builder (design 6.2–6.6 and 6.10): the best build around the weapons the player chose, for the player's
@@ -24,32 +25,15 @@ import {
 
 export type BuilderProposal = { state: PlannerState; prophecies: ProphecyChoice[] };
 
-/** A gain must be larger than this; values closer than this are a tie. */
-const EPSILON = 1e-9;
 const MYSTERIUM_III: Mysterium = 3;
-const GEAR_SLOTS: readonly SearchGearSlot[] = ["lightSpell", "heavySpell", "relic", "fetish", "ring"];
-const GEAR_KINDS = {
-  lightSpell: "spell", heavySpell: "spell", relic: "magicalItem", fetish: "magicalItem", ring: "magicalItem",
-} as const satisfies Record<SearchGearSlot, "spell" | "magicalItem">;
 
 const inMath = (data: GameData, kind: "bead" | "spell" | "magicalItem", slug: string) =>
   itemMathStatus(data, kind, slug) !== "not-in-math";
-
-const finiteOrZero = (value: number) => (Number.isFinite(value) ? value : 0);
 
 /** Whether the attributes meet every requirement of the bead, as the engine counts them (a non-finite one as 0). */
 function requirementsMet(slug: string, attributes: Build["attributes"], data: GameData): boolean {
   const bead = data.beads.find((b) => b.slug === slug);
   return bead !== undefined && bead.requirements.every((r) => finiteOrZero(attributes[r.attribute]) >= r.value);
-}
-
-/** Plan decision 3: `to` is better than `from` when its first value that differs by more than EPSILON is higher. */
-function isBetter(from: readonly number[], to: readonly number[]): boolean {
-  for (let i = 0; i < Math.max(from.length, to.length); i += 1) {
-    const difference = (to[i] ?? 0) - (from[i] ?? 0);
-    if (Math.abs(difference) > EPSILON) return difference > 0;
-  }
-  return false;
 }
 
 /** Plan decision 2: the player's item in this slot keeps its Mysterium; any other item gets Mysterium III. */
@@ -147,7 +131,7 @@ function withBestGear(
   // Its start is the pick less the beads in the math whose requirements the attributes do not meet.
   const usable = (slug: string) => !inMath(spec.data, "bead", slug) || requirementsMet(slug, attributes, spec.data);
   const found = searchPick(spec, base, { ...pick, beads: pick.beads.filter(usable) });
-  return isBetter(now, found.score) ? found.pick : pick;
+  return gains(now, found.score) ? found.pick : pick;
 }
 
 /** The best build around the state's weapons (design 6.2–6.6 and 6.10); null without a Main weapon. */

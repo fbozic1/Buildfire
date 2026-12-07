@@ -9,9 +9,16 @@ import styles from "./Torments.module.css";
 
 type Torment = (typeof gameData.torments)[number];
 
-export function TormentDetails({ torment, settings, onToggleAlpha, onWeakSpot, onTarget, onToggleBead }: {
+export function TormentDetails({
+  torment, settings, typedWeakSpot, waiting, onToggleAlpha, onWeakSpot, onTarget, onToggleBead,
+}: {
   torment: Torment;
+  /** What the builds are for; its weak spot is the typed one once that has stayed for a moment. */
   settings: TormentSettings;
+  /** The weak spot the field shows, as typed. */
+  typedWeakSpot: number;
+  /** The typed weak spot has not reached `settings` yet. */
+  waiting: boolean;
   onToggleAlpha: (key: TormentModifierKey) => void;
   onWeakSpot: (weakSpot: number) => void;
   onTarget: (target: TormentTarget) => void;
@@ -55,14 +62,14 @@ export function TormentDetails({ torment, settings, onToggleAlpha, onWeakSpot, o
       )}
       <SettingsPanel
         torment={torment}
-        weakSpot={settings.weakSpot}
+        weakSpot={typedWeakSpot}
         target={settings.target}
         lockedBeads={settings.lockedBeads}
         onWeakSpot={onWeakSpot}
         onTarget={onTarget}
         onToggleBead={onToggleBead}
       />
-      <BuildCards torment={torment} settings={settings} />
+      <BuildCards torment={torment} settings={settings} waiting={waiting} />
     </div>
   );
 }

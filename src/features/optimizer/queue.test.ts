@@ -45,6 +45,18 @@ function track<T>(promise: Promise<T>): Settled<T> {
 /** Lets every pending promise callback run. */
 const flush = () => new Promise<void>((resolve) => setTimeout(resolve, 0));
 
+/** The signal, with the number of listeners added to it and not yet removed. */
+function listenersOn(signal: AbortSignal) {
+  const added = vi.spyOn(signal, "addEventListener");
+  const removed = vi.spyOn(signal, "removeEventListener");
+  const count = () => {
+    const live = new Set(added.mock.calls.map((call) => call[1]));
+    for (const call of removed.mock.calls) live.delete(call[1]);
+    return live.size;
+  };
+  return { signal, count };
+}
+
 describe("createQueuedClient", () => {
   it("runs the first of three rapid requests, answers the second with null and runs the third after the first", async () => {
     const { execute, run } = manualExecute();
@@ -184,6 +196,114 @@ describe("createQueuedClient", () => {
     await flush();
     expect(failing.error).toBe(error);
     expect(next.value).toBe(answer);
+  });
+
+  it("answers a request equal to the running one with that job's answer, and drops the one waiting", async () => {
+    const { execute, run } = manualExecute();
+    const client = createQueuedClient(execute);
+    const first = track(client.request(swapsFor("midas")));
+    const waiting = track(client.request(swapsFor("fatum")));
+    // Equal to the running request, though a different object.
+    const again = track(client.request(swapsFor("midas")));
+    expect(execute).toHaveBeenCalledTimes(1);
+    await flush();
+    expect(waiting).toEqual({ done: true, value: null });
+    expect(again.done).toBe(false);
+
+    const answer = swapsAnswer();
+    run(0).resolve(answer);
+    await flush();
+    expect(first.value).toBe(answer);
+    expect(again.value).toBe(answer);
+    expect(execute).toHaveBeenCalledTimes(1);
+  });
+
+  it("drops a waiting request whose signal aborts, and resolves it null", async () => {
+    const { execute, run } = manualExecute();
+    const client = createQueuedClient(execute);
+    const first = track(client.request(swapsFor("midas")));
+    const controller = new AbortController();
+    const waiting = track(client.request(swapsFor("fatum"), controller.signal));
+    controller.abort();
+    await flush();
+    expect(waiting).toEqual({ done: true, value: null });
+
+    const answer = swapsAnswer();
+    run(0).resolve(answer);
+    await flush();
+    expect(first.value).toBe(answer);
+    expect(execute).toHaveBeenCalledTimes(1);
+  });
+
+  it("resolves a request whose signal has already aborted null, without running it or dropping the one waiting", async () => {
+    const { execute, run } = manualExecute();
+    const client = createQueuedClient(execute);
+    const aborted = AbortSignal.abort();
+    const idle = track(client.request(buildFor("midas"), aborted));
+    expect(execute).not.toHaveBeenCalled();
+    track(client.request(swapsFor("midas")));
+    const waitingRequest = swapsFor("fatum");
+    const waiting = track(client.request(waitingRequest));
+    const busy = track(client.request(swapsFor("tribunal"), aborted));
+    await flush();
+    expect(idle).toEqual({ done: true, value: null });
+    expect(busy).toEqual({ done: true, value: null });
+    expect(waiting.done).toBe(false);
+
+    run(0).resolve(swapsAnswer());
+    await flush();
+    expect(execute).toHaveBeenCalledTimes(2);
+    expect(run(1).request).toBe(waitingRequest);
+  });
+
+  it("ignores the abort of a running request, also one that waited first", async () => {
+    const { execute, run } = manualExecute();
+    const client = createQueuedClient(execute);
+    const [firstController, secondController] = [new AbortController(), new AbortController()];
+    const first = track(client.request(swapsFor("midas"), firstController.signal));
+    const second = track(client.request(swapsFor("fatum"), secondController.signal));
+    firstController.abort();
+    const answerA = swapsAnswer();
+    run(0).resolve(answerA);
+    await flush();
+    expect(first.value).toBe(answerA);
+    expect(execute).toHaveBeenCalledTimes(2);
+
+    secondController.abort();
+    const answerB = swapsAnswer();
+    run(1).resolve(answerB);
+    await flush();
+    expect(second.value).toBe(answerB);
+  });
+
+  it("stops listening to a request's signal once the request leaves the queue", async () => {
+    const { execute, run } = manualExecute();
+    const client = createQueuedClient(execute);
+    track(client.request(swapsFor("midas")));
+    // Waits, then runs.
+    const started = listenersOn(new AbortController().signal);
+    track(client.request(swapsFor("fatum"), started.signal));
+    expect(started.count()).toBe(1);
+    run(0).resolve(swapsAnswer());
+    await flush();
+    expect(execute).toHaveBeenCalledTimes(2);
+    expect(started.count()).toBe(0);
+    // Waits, then a newer request takes its place.
+    const replaced = listenersOn(new AbortController().signal);
+    track(client.request(swapsFor("tribunal"), replaced.signal));
+    const dropped = listenersOn(new AbortController().signal);
+    track(client.request(swapsFor("midas"), dropped.signal));
+    expect(replaced.count()).toBe(0);
+    expect(dropped.count()).toBe(1);
+    // Waits, then a request equal to the running one drops it.
+    track(client.request(swapsFor("fatum")));
+    expect(dropped.count()).toBe(0);
+    // Waits, then dispose answers it.
+    const disposed = listenersOn(new AbortController().signal);
+    track(client.request(swapsFor("tribunal"), disposed.signal));
+    expect(disposed.count()).toBe(1);
+    client.dispose();
+    expect(disposed.count()).toBe(0);
   });
 
   it("dispose calls onDispose once, answers the running and waiting requests with null and refuses new ones", async () => {

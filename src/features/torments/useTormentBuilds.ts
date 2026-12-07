@@ -24,7 +24,11 @@ export function useTormentBuilds(settings: TormentSettings): TormentBuildsState 
     ? storedTormentBuilds(settings.torment, settings.target)
     : null;
   const live = !needsModifiers && stored === null;
-  const request = useMemo((): OptimizerRequest | null => (live ? { kind: "torment", settings } : null), [live, settings]);
+  // The engine reads the Alpha modifiers as a set, so they go sorted: the same three in another order are the same
+  // request, and the queue gives it the answer of the search that is already running.
+  const request = useMemo((): OptimizerRequest | null => (live
+    ? { kind: "torment", settings: { ...settings, alphaModifiers: [...settings.alphaModifiers].sort() } }
+    : null), [live, settings]);
   const optimized = useOptimizerResult(request);
 
   const { retry } = optimized;

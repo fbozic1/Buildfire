@@ -19,7 +19,8 @@ type Answers = { outcome: Outcome | null; lastDone: OptimizerResult | null };
  * request wins: an answer that comes back for an older one never changes what is shown. Idle without a request and
  * outside an OptimizerProvider (ruling R-P2). One hook per kind of request at a time: the queue answers a request
  * that a newer one of its kind replaced with null, and the hook that asked stays computing. `retry` asks again, even
- * for an equal request: a stored outcome counts only for the same key and the same attempt.
+ * for an equal request: a stored outcome counts only for the same key and the same attempt. A request the hook no
+ * longer needs (a newer one, or the component went away) is aborted, so the queue drops it if it still waits.
  */
 export function useOptimizerResult(request: OptimizerRequest | null): OptimizerResultState {
   const client = useOptimizerClient();
@@ -32,9 +33,10 @@ export function useOptimizerResult(request: OptimizerRequest | null): OptimizerR
   useEffect(() => {
     if (request === null || key === null || client === null || client === undefined) return;
     let current = true;
+    const controller = new AbortController();
     let asked: Promise<OptimizerResult | null>;
     try {
-      asked = client.request(request);
+      asked = client.request(request, controller.signal);
     } catch (error) {
       asked = Promise.reject(error);
     }
@@ -53,6 +55,7 @@ export function useOptimizerResult(request: OptimizerRequest | null): OptimizerR
     );
     return () => {
       current = false;
+      controller.abort();
     };
   }, [client, key, attempt]);
 

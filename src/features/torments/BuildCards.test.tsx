@@ -1,4 +1,4 @@
-import { render, screen, waitFor, within } from "@testing-library/react";
+import { act, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MemoryRouter, useLocation } from "react-router";
 import { afterEach, describe, expect, it, vi } from "vitest";
@@ -11,8 +11,8 @@ import { createInlineClient } from "../optimizer/client";
 import {
   bareState, defaultTormentSettings, tormentKeys, toPlannerState, type TormentBuild, type TormentSettings,
 } from "../optimizer/model";
-import type { OptimizerResult } from "../optimizer/handle";
-import type { OptimizerClient } from "../optimizer/queue";
+import type { OptimizerRequest, OptimizerResult } from "../optimizer/handle";
+import { createQueuedClient, type OptimizerClient } from "../optimizer/queue";
 import { prophecyShortName, rankProphecies, withProphecies } from "../optimizer/prophecies";
 import { storedTormentBuilds } from "../optimizer/stored";
 import { whySentence } from "../optimizer/why";
@@ -65,8 +65,27 @@ const manualClient = () => {
 const answerOf = (builds: TormentBuild[]): Answer => ({ kind: "torment", builds });
 const LIVE = { timeout: 15000 };
 const lockIv = () => screen.getByRole("checkbox", { name: "Lock Ailment Immunity Bead (from tips)" });
+/** The text of the first modifier with the key, as the Alpha picker shows it. */
+const modifierText = (key: TormentModifierKey) => {
+  for (const t of gameData.torments) {
+    const m = t.modifiers.find((x) => x.key === key);
+    if (m) return m.text;
+  }
+  return key;
+};
+/** Fake timers, and a userEvent that advances them; the weak spot waits 250 ms of them. */
+const userWithFakeTimers = () => {
+  vi.useFakeTimers();
+  // Testing Library ends each userEvent call on a setTimeout(0) that it advances only for Jest's fake timers.
+  vi.stubGlobal("jest", { advanceTimersByTime: (ms: number) => vi.advanceTimersByTime(ms) });
+  return userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
+};
 
-afterEach(() => vi.restoreAllMocks());
+afterEach(() => {
+  vi.restoreAllMocks();
+  vi.useRealTimers();
+  vi.unstubAllGlobals();
+});
 
 describe("best-build cards", () => {
   it("shows the stored builds of Torment IV in order, with numbers from evaluateBuild and no computing", () => {
@@ -230,7 +249,7 @@ describe("best-build cards", () => {
   });
 
   it("shows the answer to the newest settings, never an older one, whatever order the answers come in", async () => {
-    const user = userEvent.setup();
+    const user = userWithFakeTimers();
     const { client, asked } = manualClient();
     renderAt("/torments/iv", client);
     const crowd = storedTormentBuilds("iv", "crowd")!;
@@ -256,16 +275,20 @@ describe("best-build cards", () => {
     await waitFor(() => cardsMatch(crowd, asked[0]!.settings));
     const locked = asked[0]!.settings;
 
-    // 2. A new weak spot: while it is pending, no cards (not even A).
+    // 2. A new weak spot: while it waits and while it is pending, no cards (not even A).
     const field = screen.getByRole("spinbutton", { name: "Weak spot hits (%)" });
     await user.clear(field);
     await user.type(field, "55");
+    noCards();
+    act(() => { vi.advanceTimersByTime(250); });
     expect(asked.at(-1)!.settings.weakSpot).toBe(0.55);
     noCards();
 
-    // 3. Two more changes; answer the newest first, then the older ones.
+    // 3. Another weak spot while 0.55 is still pending; answer the newest first, then the older ones.
     await user.clear(field);
     await user.type(field, "70");
+    act(() => { vi.advanceTimersByTime(250); });
+    expect(asked.map((a) => a.settings.weakSpot)).toEqual([locked.weakSpot, 0.55, 0.7]);
     const newest = asked.at(-1)!;
     expect(newest.settings).toEqual({ ...locked, weakSpot: 0.7 });
     noCards();
@@ -273,11 +296,68 @@ describe("best-build cards", () => {
     await waitFor(() => cardsMatch(boss, newest.settings));
     for (const old of asked.filter((a) => a !== newest)) old.answer(answerOf(old.settings.weakSpot === 0.55 ? other : crowd));
     // Let the older answers settle; the cards must stay those of the newest settings.
-    await new Promise((resolve) => setTimeout(resolve, 20));
+    await act(async () => { await vi.advanceTimersByTimeAsync(20); });
     cardsMatch(boss, newest.settings);
     for (const card of cardsOf()) {
       expect(decode(hrefOf(card)).state.scenario.overrides).toEqual({ "A-WEAKSPOT": 0.7 });
     }
+  });
+
+  it("asks 250 ms after the last weak-spot keystroke and shows Computing meanwhile, never the old cards", async () => {
+    const user = userWithFakeTimers();
+    const { client, asked } = manualClient();
+    renderAt("/torments/iv", client);
+    // The stored cards of the default weak spot, shown without asking.
+    expect(cardsOf()).toHaveLength(3);
+    const field = screen.getByRole("spinbutton", { name: "Weak spot hits (%)" });
+    const before = asked.length;
+    await user.clear(field);
+    await user.type(field, "5");
+    await user.type(field, "5");
+    expect(asked.length).toBe(before);
+    expect(screen.getByText("Computing the best builds…")).toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: /Open in planner/ })).toBeNull();
+    act(() => { vi.advanceTimersByTime(250); });
+    expect(asked.length).toBe(before + 1);
+    expect(asked.at(-1)!.settings).toMatchObject({ torment: "iv", weakSpot: 0.55 });
+  });
+
+  it("keeps asking for three Alpha modifiers while a typed weak spot waits", async () => {
+    const user = userWithFakeTimers();
+    renderAt("/torments/alpha", pendingClient());
+    const field = screen.getByRole("spinbutton", { name: "Weak spot hits (%)" });
+    await user.clear(field);
+    await user.type(field, "55");
+    expect(screen.getByText("Choose 3 modifiers to compute the best builds.")).toBeInTheDocument();
+    expect(screen.queryByText("Computing the best builds…")).not.toBeInTheDocument();
+  });
+
+  it("asks once for the same three Alpha modifiers chosen in another order", async () => {
+    const user = userEvent.setup();
+    // The page's requests, and the searches the queue behind them runs.
+    const asked: OptimizerRequest[] = [];
+    const runs: ((result: OptimizerResult) => void)[] = [];
+    const queued = createQueuedClient(() => new Promise<OptimizerResult>((resolve) => { runs.push(resolve); }));
+    const client: OptimizerClient = {
+      request: (request, signal) => {
+        asked.push(request);
+        return queued.request(request, signal);
+      },
+      dispose: () => queued.dispose(),
+    };
+    renderAt("/torments/alpha", client);
+    const box = (key: TormentModifierKey) => screen.getByRole("checkbox", { name: modifierText(key) });
+    const [a, b, c] = ["noAmmoDrops", "rangedDamageUp", "healthUp"] as const;
+    for (const key of [a, b, c]) await user.click(box(key));
+    // Clear them, then choose them again in another order while the first search runs.
+    for (const key of [a, b, c]) await user.click(box(key));
+    for (const key of [c, a, b]) await user.click(box(key));
+    expect(asked).toHaveLength(2);
+    expect(asked[1]).toEqual(asked[0]);
+    // The second request gets the running search's answer: one search for both.
+    runs[0]!(answerOf(storedTormentBuilds("vii", "crowd")!));
+    await waitFor(() => expect(screen.getByRole("list", { name: "Best builds" })).toBeInTheDocument());
+    expect(runs).toHaveLength(1);
   });
 
   it("shows no cards while newer settings compute", async () => {
@@ -310,17 +390,10 @@ describe("best-build cards", () => {
     renderAt("/torments/alpha", client);
     expect(screen.getByText("Choose 3 modifiers to compute the best builds.")).toBeInTheDocument();
     expect(screen.queryByRole("list", { name: "Best builds" })).not.toBeInTheDocument();
-    const textOf = (key: TormentModifierKey) => {
-      for (const t of gameData.torments) {
-        const m = t.modifiers.find((x) => x.key === key);
-        if (m) return m.text;
-      }
-      return key;
-    };
-    await user.click(screen.getByRole("checkbox", { name: textOf("noAmmoDrops") }));
-    await user.click(screen.getByRole("checkbox", { name: textOf("rangedDamageUp") }));
+    await user.click(screen.getByRole("checkbox", { name: modifierText("noAmmoDrops") }));
+    await user.click(screen.getByRole("checkbox", { name: modifierText("rangedDamageUp") }));
     expect(screen.getByText("Choose 3 modifiers to compute the best builds.")).toBeInTheDocument();
-    await user.click(screen.getByRole("checkbox", { name: textOf("healthUp") }));
+    await user.click(screen.getByRole("checkbox", { name: modifierText("healthUp") }));
     expect(screen.queryByText("Choose 3 modifiers to compute the best builds.")).not.toBeInTheDocument();
     expect(screen.getByText("Computing the best builds…")).toHaveAttribute("role", "status");
     open();
@@ -330,6 +403,19 @@ describe("best-build cards", () => {
     expect(cards).toHaveLength(3);
     for (const card of cards) expect(within(card).getByText("Damage per full ammo")).toBeInTheDocument();
   }, 60000);
+
+  it("scores three Alpha modifiers alike in any order, so the page may send them sorted", () => {
+    const pick = storedTormentBuilds("iv", "crowd")![0]!.pick;
+    const resultFor = (alphaModifiers: TormentModifierKey[]) =>
+      evaluate(toPlannerState(pick, settingsFor("alpha", { alphaModifiers }), gameData));
+    const [a, b, c] = ["noAmmoDrops", "rangedDamageUp", "healthUp"] as const;
+    const first = resultFor([a, b, c]);
+    // The modifiers change the result, so the comparison means something.
+    expect(first).not.toEqual(resultFor([]));
+    for (const order of [[a, c, b], [b, a, c], [b, c, a], [c, a, b], [c, b, a]]) {
+      expect(resultFor(order)).toEqual(first);
+    }
+  });
 
   it("says so when the best builds could not be computed", async () => {
     const user = userEvent.setup();

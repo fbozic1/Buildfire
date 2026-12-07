@@ -16,8 +16,16 @@ type Torment = (typeof gameData.torments)[number];
 
 const nameOf = (slug: string) => gameData.weapons.find((w) => w.slug === slug)?.name ?? slug;
 
-export function BuildCards({ torment, settings }: { torment: Torment; settings: TormentSettings }) {
-  const { status, builds, retry } = useTormentBuilds(settings);
+export function BuildCards({ torment, settings, waiting }: {
+  torment: Torment;
+  settings: TormentSettings;
+  /** A newer weak spot waits to reach `settings`: computing, and never the builds or the error of the older one. */
+  waiting: boolean;
+}) {
+  const tormentBuilds = useTormentBuilds(settings);
+  const { builds, retry } = tormentBuilds;
+  // A weak spot changes nothing while three Alpha modifiers are still missing, so that message stays.
+  const status = waiting && tormentBuilds.status !== "needsModifiers" ? "computing" : tormentBuilds.status;
   const keys = useMemo(() => tormentKeys(settings, gameData), [settings]);
   const showsAmmo = keys.has("noAmmoDrops");
   const cards = useMemo(() => builds.map((build, i) => {

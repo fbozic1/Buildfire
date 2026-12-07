@@ -223,28 +223,61 @@ describe("createWorkerClient", () => {
   });
 });
 
+// jsdom has requestAnimationFrame, and Vitest's fake timers fake it too: a frame comes every 16 ms of fake time.
 describe("createInlineClient", () => {
-  it("runs a request on a timer, so the page can show Computing first", async () => {
+  it("waits for a paint before it runs a request in the page, so Computing shows first", async () => {
     vi.useFakeTimers();
     const client = createInlineClient(gameData);
     const request = swapsFor("midas");
     const answer = client.request(request);
     const seen = track(answer);
-    expect(vi.getTimerCount()).toBe(1);
+    expect(seen.done).toBe(false);
     await Promise.resolve();
     expect(seen.done).toBe(false);
-    await vi.runAllTimersAsync();
-    await expect(answer).resolves.toEqual(handleRequest(request, gameData));
+    // The first frame comes before the paint, so the run waits for the second.
+    await vi.advanceTimersByTimeAsync(16);
+    expect(seen.done).toBe(false);
+    await vi.advanceTimersByTimeAsync(44);
+    expect(seen).toEqual({ done: true, value: handleRequest(request, gameData) });
     client.dispose();
   });
 
-  it("drops a run that has not started when disposed", async () => {
+  it("waits 30 ms instead where the page has no animation frames", async () => {
     vi.useFakeTimers();
+    vi.stubGlobal("requestAnimationFrame", undefined);
     const client = createInlineClient(gameData);
-    const answer = client.request(swapsFor("midas"));
+    const request = swapsFor("midas");
+    const seen = track(client.request(request));
+    await vi.advanceTimersByTimeAsync(29);
+    expect(seen.done).toBe(false);
+    await vi.advanceTimersByTimeAsync(1);
+    expect(seen).toEqual({ done: true, value: handleRequest(request, gameData) });
     client.dispose();
+  });
+
+  it("drops a run that has not started when disposed, whether it waits for a frame or a timer", async () => {
+    vi.useFakeTimers();
+    const beforeFrames = createInlineClient(gameData);
+    const first = beforeFrames.request(swapsFor("midas"));
+    beforeFrames.dispose();
     expect(vi.getTimerCount()).toBe(0);
-    await expect(answer).resolves.toBeNull();
+    await expect(first).resolves.toBeNull();
+
+    const betweenFrames = createInlineClient(gameData);
+    const second = betweenFrames.request(swapsFor("midas"));
+    await vi.advanceTimersByTimeAsync(16);
+    expect(vi.getTimerCount()).toBe(1);
+    betweenFrames.dispose();
+    expect(vi.getTimerCount()).toBe(0);
+    await expect(second).resolves.toBeNull();
+
+    vi.stubGlobal("requestAnimationFrame", undefined);
+    const onTimer = createInlineClient(gameData);
+    const third = onTimer.request(swapsFor("midas"));
+    expect(vi.getTimerCount()).toBe(1);
+    onTimer.dispose();
+    expect(vi.getTimerCount()).toBe(0);
+    await expect(third).resolves.toBeNull();
   });
 });
 

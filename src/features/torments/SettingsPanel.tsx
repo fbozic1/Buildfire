@@ -7,7 +7,7 @@ type Torment = (typeof gameData.torments)[number];
 
 export function SettingsPanel({ torment, weakSpot, target, lockedBeads, onWeakSpot, onTarget, onToggleBead }: {
   torment: Torment;
-  /** 0-1. */
+  /** 0-1, as typed: the builds follow it once it has stayed for a moment. */
   weakSpot: number;
   target: TormentTarget;
   lockedBeads: readonly string[];

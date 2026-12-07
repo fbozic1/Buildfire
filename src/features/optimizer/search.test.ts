@@ -114,7 +114,7 @@ describe("searchTorment", () => {
 
   it("stays within the engine-call budget", () => {
     expect(calls).toBeGreaterThan(0);
-    expect(calls).toBeLessThanOrEqual(60_000);
+    expect(calls).toBeLessThanOrEqual(30_000);
   });
 
   it("keeps a locked bead in every pick and meets its requirements", () => {

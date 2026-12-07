@@ -24,10 +24,10 @@ vi.mock("./client", async (importOriginal) => {
       const record: Made = { disposed: false, requests: 0, requestsAfterDispose: 0 };
       made.push(record);
       return {
-        request: (request) => {
+        request: (request, signal) => {
           record.requests += 1;
           if (record.disposed) record.requestsAfterDispose += 1;
-          return inner.request(request);
+          return inner.request(request, signal);
         },
         dispose: () => {
           record.disposed = true;
@@ -64,14 +64,19 @@ function Probe({ request }: { request: OptimizerRequest | null }) {
   return <p role="status">{status}</p>;
 }
 
-type Call = { request: OptimizerRequest; resolve: (result: OptimizerResult | null) => void; reject: (error: unknown) => void };
+type Call = {
+  request: OptimizerRequest;
+  signal: AbortSignal | undefined;
+  resolve: (result: OptimizerResult | null) => void;
+  reject: (error: unknown) => void;
+};
 
 /** A client whose every request waits until the test settles it; it does not queue. */
 function manualClient() {
   const calls: Call[] = [];
   const client = {
-    request: vi.fn((request: OptimizerRequest) =>
-      new Promise<OptimizerResult | null>((resolve, reject) => { calls.push({ request, resolve, reject }); })),
+    request: vi.fn((request: OptimizerRequest, signal?: AbortSignal) =>
+      new Promise<OptimizerResult | null>((resolve, reject) => { calls.push({ request, signal, resolve, reject }); })),
     dispose: vi.fn(),
   } satisfies OptimizerClient;
   const call = (index: number): Call => {
@@ -240,6 +245,15 @@ describe("useOptimizerResult", () => {
     const view = render(<OptimizerProvider client={client}><Probe request={swapsFor("midas")} /></OptimizerProvider>);
     view.rerender(<OptimizerProvider client={client}><Probe request={swapsFor("midas")} /></OptimizerProvider>);
     expect(client.request).toHaveBeenCalledTimes(1);
+  });
+
+  it("aborts its waiting request when the component goes away", () => {
+    const { client, call } = manualClient();
+    const view = render(<OptimizerProvider client={client}><Probe request={swapsFor("midas")} /></OptimizerProvider>);
+    const { signal } = call(0);
+    expect(signal?.aborted).toBe(false);
+    view.unmount();
+    expect(signal?.aborted).toBe(true);
   });
 
   it("ignores an answer that arrives after unmount", async () => {

@@ -8,17 +8,25 @@ import { partnerChosen } from "../planner/AlphaModifierPicker";
 import { MAX_ALPHA_MODIFIERS } from "../planner/state";
 import { TormentDetails } from "./TormentDetails";
 import { TormentList } from "./TormentList";
+import { useDebouncedValue } from "./useDebouncedValue";
 import styles from "./Torments.module.css";
 
+/** The weak spot as typed in the field, and the target. */
 type Shared = { weakSpot: number; target: TormentTarget };
+/** How long a typed weak spot must stay before the builds are asked for it. */
+const WEAK_SPOT_WAIT_MS = 250;
 
 /**
  * Holds the state that goes with one Torment (Alpha modifiers, locked beads); it is keyed by Torment id, so changing
- * the Torment clears it. The weak spot and the target come from the page above and stay.
+ * the Torment clears it. The weak spot and the target come from the page above and stay; the builds are for
+ * `settledWeakSpot`, the typed weak spot once it has stayed for WEAK_SPOT_WAIT_MS.
  */
-function TormentView({ id, shared, onWeakSpot, onTarget }: {
+function TormentView({ id, shared, settledWeakSpot, waiting, onWeakSpot, onTarget }: {
   id: string;
   shared: Shared;
+  settledWeakSpot: number;
+  /** The typed weak spot has not become `settledWeakSpot` yet. */
+  waiting: boolean;
   onWeakSpot: (weakSpot: number) => void;
   onTarget: (target: TormentTarget) => void;
 }) {
@@ -29,9 +37,9 @@ function TormentView({ id, shared, onWeakSpot, onTarget }: {
     torment: id as TormentId,
     alphaModifiers: alphaChosen,
     target: shared.target,
-    weakSpot: shared.weakSpot,
+    weakSpot: settledWeakSpot,
     lockedBeads,
-  }), [id, alphaChosen, shared.target, shared.weakSpot, lockedBeads]);
+  }), [id, alphaChosen, shared.target, settledWeakSpot, lockedBeads]);
   if (!torment) {
     return (
       <div className={styles.details}>
@@ -52,6 +60,8 @@ function TormentView({ id, shared, onWeakSpot, onTarget }: {
     <TormentDetails
       torment={torment}
       settings={settings}
+      typedWeakSpot={shared.weakSpot}
+      waiting={waiting}
       onToggleAlpha={toggle}
       onWeakSpot={onWeakSpot}
       onTarget={onTarget}
@@ -63,6 +73,7 @@ function TormentView({ id, shared, onWeakSpot, onTarget }: {
 export function TormentsPage() {
   const { id = "" } = useParams();
   const [shared, setShared] = useState<Shared>(() => ({ weakSpot: defaultWeakSpot(gameData), target: "crowd" }));
+  const settled = useDebouncedValue(shared.weakSpot, WEAK_SPOT_WAIT_MS);
   // A hand-typed id in another case goes to the lowercase path; an unknown id still gets its message.
   if (id !== id.toLowerCase()) return <Navigate to={`/torments/${id.toLowerCase()}`} replace />;
   return (
@@ -72,6 +83,8 @@ export function TormentsPage() {
         key={id}
         id={id}
         shared={shared}
+        settledWeakSpot={settled.value}
+        waiting={settled.pending}
         onWeakSpot={(weakSpot) => setShared((s) => ({ ...s, weakSpot }))}
         onTarget={(target) => setShared((s) => ({ ...s, target }))}
       />
