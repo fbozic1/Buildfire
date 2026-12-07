@@ -120,7 +120,7 @@ function write(s: LinkSync): void {
  * The router applies each navigation later, as a transition, so the route can still show an older address after the
  * state has changed again. The route reaching an address the planner wrote is therefore its own echo, never a link.
  * Returns Start over (the empty build) and Apply (the build it is given). Each loads its build without a banner, as a
- * new history entry, so Back brings back the build before it. Start over first writes a change still waiting for the
+ * new history entry, so Back brings back the build before it. Each first writes a change still waiting for the
  * window's end, so Back brings back the latest build.
  */
 export function useLinkSync(): { startOver: () => void; applyBuild: (state: PlannerState) => void } {
@@ -170,7 +170,7 @@ export function useLinkSync(): { startOver: () => void; applyBuild: (state: Plan
       s.pending = false;
       s.pushFor = null;
     } else if (s.want === s.pushFor) {
-      // A push goes out at once, in place of a write waiting for the window.
+      // A push goes out at once, even inside a write window.
       closeWindow(s);
       write(s);
     } else if (s.timer === null) {
@@ -189,6 +189,8 @@ export function useLinkSync(): { startOver: () => void; applyBuild: (state: Plan
   }, [dispatch, setNotes]);
 
   const applyBuild = useCallback((applied: PlannerState) => {
+    // The change still waiting for the window's end goes out first, as a replace: Apply's push follows it.
+    endWindow(sync.current);
     sync.current.pushFor = addressOf(applied);
     dispatch({ type: "load", state: applied });
     setNotes([]);

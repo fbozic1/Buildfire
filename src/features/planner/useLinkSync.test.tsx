@@ -109,7 +109,7 @@ describe("useLinkSync", () => {
     await waitFor(() => expect(screen.getByTestId("path")).toHaveTextContent(at(A)));
   });
 
-  it("writes an applied build at once, in place of a write that waits for the window", async () => {
+  it("writes a change that waits for the window first, then the applied build at once", async () => {
     vi.useFakeTimers();
     // Testing Library ends each userEvent call on a setTimeout(0) that it advances only for Jest's fake timers.
     vi.stubGlobal("jest", { advanceTimersByTime: (ms: number) => vi.advanceTimersByTime(ms) });
@@ -121,9 +121,12 @@ describe("useLinkSync", () => {
     expect(screen.getByTestId("path")).toHaveTextContent("/planner");
     await user.click(screen.getByRole("button", { name: "apply" }));
     expect(screen.getByTestId("path")).toHaveTextContent(at(B));
-    // The waiting write is dropped: the end of the window never writes over the applied build.
+    // The end of the window never writes over the applied build.
     act(() => { vi.advanceTimersByTime(200); });
     expect(screen.getByTestId("path")).toHaveTextContent(at(B));
+    // The waiting change went out before Apply's push, as a replace: Back brings back the latest build.
+    await user.click(screen.getByRole("button", { name: "back" }));
+    expect(screen.getByTestId("path")).toHaveTextContent(at(stateWith({ attributes: { Faith: 20 } })));
   });
 
   it("writes an applied build as one history entry under StrictMode, which runs each effect twice", async () => {
