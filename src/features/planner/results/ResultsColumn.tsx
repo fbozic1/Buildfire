@@ -6,6 +6,7 @@ import { warningText } from "../warnings";
 import { gameData } from "../../../data";
 import { AssumptionsPanel } from "./AssumptionsPanel";
 import { BetterSwaps } from "./BetterSwaps";
+import { ResultsAnnouncer } from "./ResultsAnnouncer";
 import { TargetControls } from "./TargetControls";
 import { enemyName, WeaponRows } from "./WeaponRows";
 import { VARIANT_LABELS } from "../labels";
@@ -57,6 +58,7 @@ export function ResultsColumn() {
       )}
 
       <BetterSwaps />
+      <ResultsAnnouncer text={main ? `Main DPS ${formatDps(main.sustainedDps)}` : ""} />
 
       {warnings.length > 0 && (
         <section className={styles.warnings} aria-label="Warnings">

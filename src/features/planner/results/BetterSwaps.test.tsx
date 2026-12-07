@@ -66,6 +66,35 @@ describe("Better swaps", () => {
     expect(screen.getByRole("button", { name: slotButton(first) })).toBeInTheDocument();
   });
 
+  it("keeps focus in Better swaps after Apply", async () => {
+    const first = betterSwaps(midasState(), gameData)[0] as Swap;
+    const user = await renderPlanner(createInlineClient(gameData));
+    await pickMidas(user);
+    await user.click(await screen.findByRole("button", { name: applyName(first) }));
+    expect(panel()).toHaveFocus();
+  });
+
+  it("keeps one status region: visible while there is no list, hidden while an old list stays, empty otherwise", async () => {
+    const swaps = betterSwaps(midasState(), gameData);
+    let calls = 0;
+    let answerFirst!: () => void;
+    const first = new Promise<OptimizerResult>((resolve) => { answerFirst = () => resolve(swapsOf(swaps)); });
+    const user = await renderPlanner(fakeClient(() => (++calls === 1 ? first : new Promise(() => {}))));
+    await user.click(screen.getByRole("button", { name: "Main: empty" }));
+    await user.click(within(screen.getByRole("dialog", { name: "Choose Main weapon" })).getByRole("button", { name: "Midas" }));
+    const status = within(panel()).getByRole("status");
+    expect(status).toHaveTextContent("Computing better swaps…");
+    expect(status.className).not.toMatch(/visuallyHidden/);
+    answerFirst();
+    await within(panel()).findByText(rowText(swaps[0] as Swap));
+    expect(within(panel()).getByRole("status")).toBe(status);
+    expect(status).toBeEmptyDOMElement();
+    await user.click(screen.getByRole("button", { name: applyName(swaps[0] as Swap) }));
+    await waitFor(() => expect(status).toHaveTextContent("Computing better swaps…"));
+    expect(status.className).toMatch(/visuallyHidden/);
+    expect(within(panel()).getAllByRole("status")).toHaveLength(1);
+  });
+
   it("says so when no swap raises the Main DPS", async () => {
     const user = await renderPlanner(fakeClient(() => Promise.resolve(swapsOf([]))));
     await pickMidas(user);

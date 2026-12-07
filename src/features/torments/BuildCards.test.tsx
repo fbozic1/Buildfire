@@ -213,6 +213,22 @@ describe("best-build cards", () => {
     expect(decode(hrefOf(cardsOf()[0]!)).state.scenario.overrides).toEqual({});
   });
 
+  it("keeps one status region on the page before, during and after computing", async () => {
+    const user = userEvent.setup();
+    const { client, asked } = manualClient();
+    renderAt("/torments/iv", client);
+    const statusRegion = () => document.querySelector("section p[role='status']");
+    const region = statusRegion()!;
+    expect(region).toBeInTheDocument();
+    expect(region).toBeEmptyDOMElement();
+    await user.click(lockIv());
+    expect(region).toHaveTextContent("Computing the best builds…");
+    asked[0]!.answer(answerOf(storedTormentBuilds("iv", "crowd")!));
+    await waitFor(() => expect(screen.getByRole("list", { name: "Best builds" })).toBeInTheDocument());
+    expect(region).toBeEmptyDOMElement();
+    expect(statusRegion()).toBe(region);
+  });
+
   it("shows the answer to the newest settings, never an older one, whatever order the answers come in", async () => {
     const user = userEvent.setup();
     const { client, asked } = manualClient();

@@ -51,7 +51,7 @@ export function BuildCards({ torment, settings }: { torment: Torment; settings: 
       </p>
       {showsAmmo && <p className={styles.note}>Ranked by Main DPS and damage per full ammo together.</p>}
       {status === "needsModifiers" && <p>Choose 3 modifiers to compute the best builds.</p>}
-      {status === "computing" && <p role="status">Computing the best builds…</p>}
+      <p role="status">{status === "computing" ? "Computing the best builds…" : ""}</p>
       {status === "error" && (
         <>
           <p role="alert">The best builds could not be computed.</p>

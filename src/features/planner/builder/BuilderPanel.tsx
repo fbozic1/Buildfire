@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useLayoutEffect, useRef } from "react";
 import { formatDps } from "../format";
 import styles from "../Planner.module.css";
 import { useBuilder } from "./BuilderContext";
@@ -7,13 +7,23 @@ const TITLE_ID = "builder-title";
 
 /** The proposal, or the notice that there is none, in the results column. Focus goes to its title when it arrives. */
 export function BuilderPanel() {
-  const { status, view, close, retry, apply } = useBuilder();
+  const { status } = useBuilder();
+  return status === "done" || status === "error" ? <Proposal /> : null;
+}
+
+function Proposal() {
+  const { status, view, close, retry, apply, buttonRef } = useBuilder();
   const title = useRef<HTMLHeadingElement | null>(null);
-  const shown = status === "done" || status === "error";
+  const panel = useRef<HTMLElement | null>(null);
   useEffect(() => {
-    if (shown) title.current?.focus();
-  }, [shown]);
-  if (!shown) return null;
+    title.current?.focus();
+  }, []);
+  // A change of state closes the panel while focus may still be inside it. This cleanup runs before the panel leaves
+  // the page, so it can still see that, and hands focus to the builder button. Cancel and Apply have already moved
+  // focus there by then, so it is not moved twice.
+  useLayoutEffect(() => () => {
+    if (panel.current?.contains(document.activeElement)) buttonRef.current?.focus();
+  }, [buttonRef]);
 
   const heading = (text: string) => (
     <h2 id={TITLE_ID} ref={title} className={`label ${styles.builderTitle}`} tabIndex={-1}>{text}</h2>
@@ -21,7 +31,7 @@ export function BuilderPanel() {
 
   if (status === "error" || view === null) {
     return (
-      <section className={styles.builderPanel} aria-labelledby={TITLE_ID}>
+      <section ref={panel} className={styles.builderPanel} aria-labelledby={TITLE_ID}>
         {heading("Builder")}
         <p role="alert">The build could not be computed.</p>
         <div className={styles.builderActions}>
@@ -50,7 +60,7 @@ export function BuilderPanel() {
   );
 
   return (
-    <section className={styles.builderPanel} aria-labelledby={TITLE_ID}>
+    <section ref={panel} className={styles.builderPanel} aria-labelledby={TITLE_ID}>
       {heading(view.title)}
       {view.kind === "change" && (
         <>

@@ -75,6 +75,11 @@
   border-color: var(--gold);
 }
 
+/* The banner's status region takes no room of its own: only the banner inside it is a grid item. */
+.bannerRegion {
+  display: contents;
+}
+
 /* The link banner spans both columns, above them. */
 .banner {
   grid-column: 1 / -1;

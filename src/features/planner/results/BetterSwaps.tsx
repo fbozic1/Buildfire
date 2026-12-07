@@ -1,3 +1,4 @@
+import { useRef } from "react";
 import { useOptimizerResult } from "../../optimizer/useOptimizerResult";
 import type { Swap } from "../../optimizer/swaps";
 import { formatDelta } from "../format";
@@ -12,6 +13,7 @@ import { currentSlug } from "../state";
  */
 export function BetterSwaps() {
   const { state, dispatch } = usePlanner();
+  const section = useRef<HTMLElement | null>(null);
   const { status, result, retry } = useOptimizerResult(state.build.weapons.main === null ? null : { kind: "swaps", state });
   if (status === "idle") return null;
 
@@ -21,12 +23,16 @@ export function BetterSwaps() {
     // The build may have changed since the swap was computed: do nothing when the slot no longer holds `from`.
     if (currentSlug(state, swap.slot) !== (swap.from?.slug ?? null)) return;
     dispatch({ type: "pick", slot: swap.slot, slug: swap.to.slug });
+    // The Apply button is about to be disabled while the list is recomputed: keep focus on the section.
+    section.current?.focus();
   };
 
   return (
-    <section className={styles.weaponBlock} aria-label="Better swaps" aria-busy={busy}>
+    <section ref={section} tabIndex={-1} className={styles.weaponBlock} aria-label="Better swaps" aria-busy={busy}>
       <p className="label">Better swaps</p>
-      {busy && <p role="status" className={styles.visuallyHidden}>Calculating better swaps</p>}
+      <p role="status" className={swaps.length > 0 ? styles.visuallyHidden : undefined}>
+        {busy ? "Computing better swaps…" : ""}
+      </p>
       {status === "error" && (
         <>
           <p role="alert">Better swaps could not be computed.</p>

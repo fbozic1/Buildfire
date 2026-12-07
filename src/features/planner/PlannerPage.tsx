@@ -15,7 +15,7 @@ export function PlannerPage() {
   const { startOver, applyBuild } = useLinkSync();
   return (
     <div className={styles.page}>
-      <h1 className={styles.srOnly}>Planner</h1>
+      <h1 id="planner-title" tabIndex={-1} className={styles.srOnly}>Planner</h1>
       <LinkBanner />
       <BuilderProvider apply={applyBuild}>
         <section className={styles.build} aria-label="Build">

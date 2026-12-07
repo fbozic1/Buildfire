@@ -21,7 +21,7 @@ export function BuilderButton() {
       </button>
       {noMain && <p id="builder-needs-main" className={styles.note}>Choose a Main weapon first.</p>}
       <p id="builder-note" className={styles.note}>Picks spells, items, beads and Prophecies for your attributes and Gnosis.</p>
-      {computing && <p role="status" className={styles.note}>Computing the build…</p>}
+      <p role="status" className={styles.note}>{computing ? "Computing the build…" : ""}</p>
     </div>
   );
 }

@@ -13,6 +13,12 @@ import { stateWith } from "../../optimizer/testStates";
 import { formatDps } from "../format";
 import { decodeLink, encodeLink } from "../link";
 import type { PlannerState } from "../state";
+import { OptimizerProvider } from "../../optimizer/OptimizerContext";
+import { PlannerProvider, usePlanner } from "../PlannerContext";
+import type { PlannerAction } from "../state";
+import { BuilderButton } from "./BuilderButton";
+import { BuilderProvider } from "./BuilderContext";
+import { BuilderPanel } from "./BuilderPanel";
 import { proposalView } from "./proposalView";
 
 const BUILD = { name: "Build the rest around these weapons" };
@@ -285,5 +291,49 @@ describe("the builder in the planner", () => {
     // Nothing the proposal holds was applied.
     expect(screen.getByRole("button", { name: "Light spell: Fireballs" })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Heavy spell: empty" })).toBeInTheDocument();
+  });
+});
+
+describe("focus when a change closes the proposal", () => {
+  it("returns focus to the builder button when a change closes an open proposal", async () => {
+    const client = manualClient();
+    let dispatch!: (action: PlannerAction) => void;
+    function Probe() {
+      dispatch = usePlanner().dispatch;
+      return null;
+    }
+    const user = userEvent.setup();
+    render(
+      <OptimizerProvider client={client.client}>
+        <PlannerProvider>
+          <BuilderProvider apply={() => {}}>
+            <Probe />
+            <BuilderButton />
+            <BuilderPanel />
+          </BuilderProvider>
+        </PlannerProvider>
+      </OptimizerProvider>,
+    );
+    act(() => dispatch({ type: "pick", slot: { kind: "weapon", role: "main" }, slug: "midas" }));
+    await user.click(screen.getByRole("button", BUILD));
+    await client.resolve(0, answer(aProposalFor(client.requests[0]!)));
+    const heading = within(await screen.findByRole("region", { name: /^Builder/ })).getByRole("heading", { level: 2 });
+    expect(heading).toHaveFocus();
+
+    act(() => dispatch({ type: "setTarget", target: "boss" }));
+    expect(panel()).toBeNull();
+    expect(screen.getByRole("button", BUILD)).toHaveFocus();
+  });
+
+  it("leaves focus alone when a change closes the proposal while focus is elsewhere", async () => {
+    const client = manualClient();
+    const user = userEvent.setup();
+    renderPlanner(ownersLink, client.client);
+    await user.click(screen.getByRole("button", BUILD));
+    await client.resolve(0, answer(aProposalFor(client.requests[0]!)));
+    await screen.findByRole("region", { name: /^Builder ·/ });
+    await user.click(screen.getByRole("button", { name: "Boss" }));
+    expect(panel()).toBeNull();
+    expect(screen.getByRole("button", { name: "Boss" })).toHaveFocus();
   });
 });

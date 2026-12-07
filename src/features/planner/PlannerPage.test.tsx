@@ -742,6 +742,20 @@ describe("share links", () => {
     expect(screen.getByRole("button", { name: "Main: Midas" })).toBeInTheDocument();
   });
 
+  it("puts focus on the page title after Dismiss", async () => {
+    const user = userEvent.setup();
+    renderAt(editedLink(withMainState("midas"), (json) => { json.build.gnosis = 9; }));
+    await user.click(within(screen.getByRole("status", { name: "About this link" })).getByRole("button", { name: "Dismiss" }));
+    expect(screen.getByRole("heading", { level: 1, name: "Planner" })).toHaveFocus();
+  });
+
+  it("has the link's status region before any note arrives", () => {
+    renderAt("/planner");
+    const region = screen.getByRole("heading", { level: 1, name: "Planner" }).nextElementSibling;
+    expect(region).toHaveAttribute("role", "status");
+    expect(region).toBeEmptyDOMElement();
+  });
+
   it("lists the first 5 notes of a link and counts the rest", () => {
     renderAt(editedLink(withMainState("midas"), (json) => {
       json.build.main = ["midas", 9];
