@@ -129,7 +129,7 @@
       - `main` je pomaknut fast-forwardom s `b24460b` na `d86b176`, bez promjene radnog stabla.
       - Na `main` prolazi 997 testova, a typecheck i build su čisti.
       - Grana `phase-5a-polish` je obrisana. Ledger izvedbe obrisan je po pravilu SDD-a, a zapis su sada ovaj STATUS i git povijest.
-    - **Faza 5b, Guide:** dizajn je odobren (8. 12. 2026., „Može, odobreno, nastavi“): [dizajn faze 5b](specs/2026-12-08-buildfire-phase-5b-guide-design.md). Plan je napisan, s 4 taska: [plan faze 5b](plans/2026-12-08-buildfire-phase-5b-guide.md). Plan je odobren, a izvedba (Subagent-driven) je počela na grani `phase-5b-guide`.
+    - **Faza 5b, Guide:** dizajn je odobren (8. 12. 2026., „Može, odobreno, nastavi“): [dizajn faze 5b](specs/2026-12-08-buildfire-phase-5b-guide-design.md). Plan je napisan, s 4 taska: [plan faze 5b](plans/2026-12-08-buildfire-phase-5b-guide.md). Plan je odobren, a izvedba (Subagent-driven) teče na grani `phase-5b-guide`. Sva 4 taska su gotova i pregledana, a slijedi završni pregled. Vlasnik je unaprijed odobrio spajanje u `main` („Da spoji u main“).
     - Detalji su u „Sljedeći koraci“, točka 5.
   - Stanje i način nastavka su u „Sljedeći koraci“, točka 5.
 
@@ -596,11 +596,26 @@
                    - Pregled je čist, a moduli se učitavaju pod `tsx`-om.
                    - Prolazi 1026 testova.
               - **Pauza na vlasnikovu riječ** („Pričekaj sad sa ostalim taskovima, mora ići compact…“). HEAD je `bb90b2e`, a stablo je čisto.
-              - **Sljedeće, kad vlasnik kaže „nastavi“:**
-                1. Task 3, skripta `npm run guide:shots` i snimke, na Opusu. Sadržaj dispatcha pripremljen je u radnoj mapi ledgera (`task-3-dispatch-notes.md`).
-                2. Task 4, slike s brojevima u Guideu.
-                3. Završni pregled na Fableu, jedan val ispravaka i kratki ponovni pregled.
-                4. Završna provjera, STATUS i izbor spajanja u `main`.
+              - **Nastavak nakon compacta** (8. 12. 2026., „nastavi“):
+                3. **Task 3** (`9ef67e3`, popravak `2568a2a`): skripta `npm run guide:shots`, 21 snimka i `shots.json`. Snimke ukupno imaju 813.546 B, a najveća 105.708 B.
+                   - U prvom krugu brojevi su prekrivali tekst. Claude je odredio pravila R-T3-1..5:
+                     - broj ne prekriva tekst ni znakove i stoji uz sadržaj;
+                     - svaka dva broja razmaknuta su barem 36 px, a to provjerava skripta;
+                     - dodana su sidra „after“ i „before“ te mjerenje teksta.
+                   - Pregled (Opus) je čist. Odgođene sitnice su u ledgeru. Na primjer, broj 2 u builderu pokazuje na „Backup DPS“ umjesto na prvi slot, a broj 3 stoji između Apply i Cancel.
+                   - Prolazi 1035 testova.
+                4. **Task 4** (`0b80bb1`, popravak `27f29c0`): `GuideFigure` crta snimke s brojevima i popisom ispod, na stranici Guidea.
+                   - Odluka R-T4-1: broj ima 28 px kad je slika u punoj veličini, a smanjuje se sa slikom, na primjer na prozorima od 901 do 1130 px.
+                   - Popravak C-T4-1: snimke imaju okvir kao u mockupu B. Claudeova uputa „bez obruba“ bila je pogrešna.
+                   - Pregled (Sonnet) je čist, a popravak je potvrđen.
+                   - U pravom pregledniku brojevi stoje na mjestu, do 0,02 px, na 1366, 1000 i 390 px.
+                   - Prolazi 1042 testa.
+              - **Vlasnik je unaprijed odobrio spajanje** (8. 12. 2026., „Da spoji u main“, pa „Dobro, nastavi“).
+                - Claude spaja bez ponovnog pitanja kad prođu završni pregled, val ispravaka, završna provjera i testovi na spojenom stanju.
+                - Ako nešto ne prođe ili iskrsne odluka koja je vlasnikova, Claude staje i pita.
+              - **Sljedeće:**
+                1. Završni pregled na Fableu (`210f9fe..HEAD`), s popisom odgođenih sitnica u `final-review-notes.md` u radnoj mapi ledgera. Zatim jedan val ispravaka i kratki ponovni pregled.
+                2. Završna provjera iz plana, STATUS i spajanje u `main`. Zatim popis Claudeovih odluka vlasniku i brisanje radne mape.
             - Način buildera „oba oružja zajedno“ i stil igre zapisani su kao „možda kasnije“, pod „Kasnije“.
             - Ako se ikad rade, najbolje je prije 5b, jer Guide snima builder.
      - Ulaz za fazu 5:
