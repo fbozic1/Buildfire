@@ -681,6 +681,11 @@
                  - deploy ide preko GitHub Actions s testovima, a push tek na vlasnikovu riječ;
                  - tu su i stavke „Za 5c“ iz „Za sljedeće faze“: favicon, ručna provjera u Firefoxu i Safariju te možda gumb Close u pickeru.
             - Ako 1.0 kasni do sredine siječnja 2027., testovi G1–G23 igraju se na 0.9.6 (vlasnikova odluka od 8. 12. 2026.).
+            - **Do 1.0 nema novog posla** (8. 12. 2026., vlasnik: „C, javim se kad izađe 1.0“).
+              - Vlasnik koristi Buildfire u igri i bilježi sve čudno ili nejasno. To je ulaz za doradu za 1.0.
+              - Sitnice iz pregleda 5a i 5b idu u doradu za 1.0: gumb Close u pickeru, favicon, Arial na „Remove“, preljev duge napomene i panel 18 px ispod prozora.
+              - Builder za oba oružja i stil igre čekaju da se vidi što 1.0 mijenja.
+              - Vlasnik se javlja kad 1.0 izađe.
             - Način buildera „oba oružja zajedno“ i stil igre zapisani su kao „možda kasnije“, pod „Kasnije“.
             - Ako se ikad rade, najbolje je prije 5b, jer Guide snima builder.
      - Ulaz za fazu 5:
