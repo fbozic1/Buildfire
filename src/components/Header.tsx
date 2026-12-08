@@ -8,6 +8,7 @@ const NAV_ITEMS = [
   { to: "/planner", label: "Planner" },
   { to: "/torments", label: "Torments" },
   { to: "/library", label: "Library" },
+  { to: "/guide", label: "Guide" },
 ];
 
 export function Header() {

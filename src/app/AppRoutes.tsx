@@ -1,6 +1,7 @@
 import { Link, Navigate, Outlet, Route, Routes, useLocation } from "react-router";
 import { Footer } from "../components/Footer";
 import { Header } from "../components/Header";
+import { GuidePage } from "../features/guide/GuidePage";
 import { LibraryPage } from "../features/library/LibraryPage";
 import { MathPage } from "../features/math/MathPage";
 import { OptimizerProvider } from "../features/optimizer/OptimizerContext";
@@ -52,6 +53,7 @@ export function AppRoutes({ optimizerClient }: { optimizerClient?: OptimizerClie
           <Route path="torments/:id" element={<TormentsPage />} />
           <Route path="library" element={<Navigate to="/library/weapons" replace />} />
           <Route path="library/:category" element={<LibraryPage />} />
+          <Route path="guide" element={<GuidePage />} />
           <Route path="math" element={<MathPage />} />
           <Route path="*" element={<NotFound />} />
         </Route>

@@ -1,4 +1,5 @@
 import { render, screen, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { MemoryRouter, useLocation } from "react-router";
 import { describe, expect, it } from "vitest";
 import { CURRENT_GAME_VERSION } from "../data/version";
@@ -22,13 +23,13 @@ describe("AppRoutes", () => {
     renderAt("/planner");
     expect(screen.getByRole("link", { name: "Buildfire" })).toBeInTheDocument();
     const nav = screen.getByRole("navigation", { name: "Main" });
-    for (const name of ["Planner", "Torments", "Library"]) {
+    for (const name of ["Planner", "Torments", "Library", "Guide"]) {
       expect(within(nav).getByRole("link", { name })).toBeInTheDocument();
     }
     expect(screen.getByText("game v0.9.6 · wiki + game files")).toBeInTheDocument();
   });
   it.each([
-    ["/", "Planner"], ["/planner", "Planner"], [LINK, "Planner"], ["/torments", "Torment I"], ["/math", "How it's calculated"],
+    ["/", "Planner"], ["/planner", "Planner"], [LINK, "Planner"], ["/torments", "Torment I"], ["/math", "How it's calculated"], ["/guide", "Guide"],
   ])("renders the page heading at %s", (path, title) => {
     renderAt(path);
     expect(screen.getByRole("heading", { level: 1, name: title })).toBeInTheDocument();
@@ -52,6 +53,28 @@ describe("AppRoutes", () => {
       else expect(link, path).not.toHaveAttribute("aria-current");
       unmount();
     }
+  });
+  it("marks the Guide tab current on /guide", () => {
+    renderAt("/guide");
+    const link = within(screen.getByRole("navigation", { name: "Main" })).getByRole("link", { name: "Guide" });
+    expect(link).toHaveAttribute("aria-current", "page");
+  });
+  it("shows the guide link on the planner only while there is no Main weapon", () => {
+    const cases: [string, boolean][] = [["/", true], ["/planner", true], ["/b/%25%25%25", true], [LINK, false]];
+    for (const [path, shown] of cases) {
+      const { unmount } = renderAt(path);
+      const links = screen.queryAllByRole("link", { name: "New here? Read the guide" });
+      expect(links, path).toHaveLength(shown ? 1 : 0);
+      if (shown) expect(links[0]).toHaveAttribute("href", "/guide");
+      unmount();
+    }
+  });
+  it("brings the guide link back after Start over", async () => {
+    const user = userEvent.setup();
+    renderAt(LINK);
+    expect(screen.queryByRole("link", { name: "New here? Read the guide" })).toBeNull();
+    await user.click(screen.getByRole("button", { name: "Start over" }));
+    expect(screen.getByRole("link", { name: "New here? Read the guide" })).toBeInTheDocument();
   });
   it("redirects /torments to /torments/i", () => {
     renderAt("/torments");

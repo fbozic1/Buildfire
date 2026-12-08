@@ -1,0 +1,38 @@
+.page {
+  padding-top: 8px;
+  max-width: 1100px;
+}
+
+.title {
+  margin: 24px 0 16px;
+  font-size: 32px;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  color: var(--gold-bright);
+}
+
+.lead {
+  margin: 0 0 8px;
+  max-width: 75ch;
+  color: var(--text);
+}
+
+.heading {
+  margin: 32px 0 12px;
+  font-size: 22px;
+  font-weight: 400;
+  color: var(--gold-bright);
+}
+
+.step {
+  margin: 24px 0 8px;
+  font-size: 18px;
+  font-weight: 400;
+  color: var(--gold);
+}
+
+.text {
+  margin: 8px 0;
+  max-width: 75ch;
+  color: var(--text);
+}
