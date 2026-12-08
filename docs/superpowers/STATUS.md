@@ -120,11 +120,11 @@
     - Prolazi 991 test, a typecheck i build su čisti. Najveći chunk ima 389 kB.
     - **Završni pregled na Fableu je gotov.** Ocjena je „With fixes“: 0 Critical, 3 Important i 9 Minor. Sve odluke drže.
     - **Jedan val ispravaka na Opusu je gotov:** `d2b500f..e6c7fe2`, 10 commitova. Prolazi 997 testova.
-    - **Sljedeće, kad vlasnik kaže „nastavi“:**
-      1. kratki pregled vala ispravaka;
-      2. završna provjera u pravom pregledniku;
-      3. STATUS;
-      4. spajanje u `main`, po vlasnikovu izboru.
+    - **Nakon „nastavi“ (8. 12. 2026.):**
+      - kratki pregled vala ispravaka: svih 11 nalaza je riješeno, bez novih ozbiljnih grešaka;
+      - završna provjera je prošla, a u pravom Edgeu 20 od 21 točke. R14, razmak od 4 px, samo je izgled i odložen je;
+      - STATUS je ažuriran.
+    - **Sljedeće: vlasnikov izbor spajanja u `main`.** Nakon spajanja briše se radna mapa ledgera.
     - Detalji su u „Sljedeći koraci“, točka 5.
   - Stanje i način nastavka su u „Sljedeći koraci“, točka 5.
 
@@ -530,34 +530,30 @@
            - Vanjski boundary vraća se po putanji, upitu i ključu adrese. Zalijepljen link i prvi unos imaju isti ključ, „default“.
            - Na ekranu višem od planera picker dodaje prazan prostor od 15 px.
            - Ostalo je još nekoliko doslovnih neprelomivih razmaka.
-       - **Za „Za sljedeće faze“, kad se faza zatvara:**
-         - **Iz završnog pregleda:**
-           - M-5: regija stanja u Better swapsu ne postoji prije prvog Maina;
-           - M-6: najava se jednom javi pri otvaranju linka.
-         - **Iz vala ispravaka:**
-           - boundary za rute i dalje se vraća samo po ključu adrese;
-           - prazan prostor od 15 px na visokim ekranima;
-           - preostali doslovni NBSP-ovi.
-         - **Iz pregleda po taskovima:** sitnice označene kao „can wait“, s popisom u ledgeru.
-         - **Za 5c:**
-           - ručna provjera u Firefoxu i Safariju te sa stvarnim čitačem ekrana (picker, traka s napomenama linka, poruka o grešci);
-           - možda gumb Close u pickeru.
-       - **Sljedeće, kad vlasnik kaže „nastavi“:**
-         1. Kratki pregled vala ispravaka. Paket `review-d2b500f..e6c7fe2.diff` je već spreman u mapi ledgera.
-         2. Završna provjera prema planu („Završna provjera faze 5a“) i 15 dodatnih provjera koje je predložio završni pregled. Najvažnije su:
-            - skokovi skrolanja na mobitelu;
-            - picker na 390 i 1366 px;
-            - fokus nakon „Try again“;
-            - `#/b/garbage`;
-            - povijest u pravom Edgeu;
-            - blokirani fontovi;
-            - `scrollWidth` u četiri dodatna stanja;
-            - stablo pristupačnosti za traku s napomenama linka.
-         3. STATUS:
-            - stavke 5a u „Za sljedeće faze“ označiti kao riješene;
-            - dodati odgođene stavke.
-         4. Izbornik za spajanje u `main`. Odluka je vlasnikova.
-         5. Nakon spajanja briše se radna mapa ledgera.
+       - **Odgođene stavke** upisane su u „Za sljedeće faze“, pod „Stavke iz faze 5a koje nisu blokirale spajanje“.
+       - **Nakon compacta vlasnik je rekao „Nastavi“ (8. 12. 2026.):**
+         1. **Kratki pregled vala ispravaka** (Sonnet): svih 11 nalaza je riješeno, bez novih Critical ili Important grešaka.
+            - Ključ vanjskog boundaryja prihvaćen je kao opravdan (R-F-2).
+            - Tri sitnice idu u „Za sljedeće faze“ (R-F-3).
+         2. **Završna provjera na `43be74d`:**
+            - prolazi 997 testova u 74 datoteke, a typecheck i build su čisti;
+            - chunkovi: data 388,9 kB, vendor 261,0 kB, aplikacija 154,2 kB i worker 154,3 kB. Nijedan nije veći od 500 kB, a worker nema podataka igre;
+            - `data:torments` dvaput zaredom ne mijenja ništa u gitu. Najsporija pretraga traje 1.826 ms, a sve su ispod 2.000 ms;
+            - `package.json` dobiva samo tri `@fontsource` paketa;
+            - nijedan od 27 commitova nema atribuciju, a 94 promijenjene datoteke su UTF-8 bez CR;
+            - nema storagea ni cookieja, a `text-dim` i prozirnost koriste samo ukrasi;
+            - vrijeme do prikaza planera iz Taska 8 je 606 ms prije i 576,5 ms poslije.
+            - **U pravom Edgeu** (Opus, 28 pokretanja, na 1366 × 768, 1400 px i 390 × 844) prošla je 20 od 21 točke. Među njima su:
+              - tri koraka iz STATUS-a i traka s Main DPS-om;
+              - `scrollWidth` 390 u 18 stanja;
+              - prijedlog buildera na mobitelu, picker i „Try again“;
+              - `#/b/garbage`, povijest i nijedan prazan frame pri otvaranju linka;
+              - jedan zahtjev za „55“ i blokirani fontovi;
+              - tablica tipkovnicom, notch kroz emulaciju, stablo pristupačnosti i Apply.
+            - R14 pada samo zbog izgleda: prazni odlomci stanja dodaju 4 px razmaka (R-F-4).
+            - Agent je pregledao 20 snimki, a Claude je sam pogledao četiri.
+         3. **STATUS:** stavke 5a u „Za sljedeće faze“ označene su kao riješene. Dodani su odluke, odgođene stavke i iskustva faze 5a.
+         4. **Sljedeće: izbornik za spajanje u `main`.** Odluka je vlasnikova. Nakon spajanja briše se radna mapa ledgera.
      - Ulaz za fazu 5:
        - tab „Guide“;
        - stavke iz „Za sljedeće faze“, uključujući „Faza 4b, ostaci“ (npr. izgled panela buildera prema mockupu A);
@@ -636,6 +632,39 @@
   - **„Powerful“** se čita iz lore tipa (Miniboss ili Boss). Stone Golem je Major, pa nije powerful. Za Propheta se ne zna.
   - **Reload** je `ReloadTime`: montaža se ubrzava ✓ (`GetReloadPlayRate`). Shell reload iz praznog vjerojatno traje dulje (Echo ≈ 7,4 s umjesto 3,6 s). Koschei se iz praznog puni ≈ 4,2 s.
 - **Otvoreno (kod igre, testovi u igri):** Decay tick na neprijatelju (nije 1 s), pad Shock lanca (polje ne postoji), Burn od 25 % i kombinacije s Burnom (nisu 0).
+
+## Odluke donesene tijekom faze 5a
+
+Izvedba je Subagent-driven. Svaka odluka ima razlog i cijenu ako je pogrešna. Završni pregled na Fableu potvrdio je R-P1 … R-P6, R-T4-1 i R-T9-1.
+
+- **R-P1:** error boundary za rute ne ključa se s `location.key`. Dobiva prop `resetKey` i vraća se samo dok pokazuje grešku. Test provjerava da se zdrava stranica ne montira ponovno.
+  - Razlog: `useLinkSync` dok se build mijenja piše adresu kroz replace otprilike svakih 200 ms, i svaki upis daje novi ključ. S ključem bi se planer ponovno montirao pri svakom upisu, a fokus, otvoreni picker i upisani tekst bi se izgubili.
+  - Cijena ako je pogrešno: jedan prop i jedna metoda.
+- **R-P2:** Task 9 smije mijenjati `PlannerContext.tsx`, a `state.ts` samo za navedene sitnice, jer ih tablica datoteka u planu navodi. Cijena: nešto širi diff.
+- **R-P3:** testovi pišu U+00A0 gdje kod spaja broj i jedinicu, kao `format.ts`. Tekst „under +0.1 % on average“ ima U+00A0 prije znaka %. Cijena: izmjena doslovnog teksta.
+- **R-P4:** stranica ne dobiva donji razmak (odluka plana 3), jer se traka nikad ne vidi dok je footer na ekranu. Cijena: jedno CSS pravilo.
+- **R-P5:** pri mjerenju vremena do prikaza planera prihvaća se do 10 % šuma između medijana. Veći rast se prijavljuje. Cijena: ponovno mjerenje.
+- **R-P6:** `queue.ts` smije primiti `AbortSignal`, jer to nije DOM, vrijeme, slučajnost ni I/O. Cijena: premještanje slušača u `client.ts`.
+- **R-T4-1:** test skrivanja trake iz plana prolazio je i za traku koja se nikad ne pokaže. Test zato prvo pokaže traku, pa provjeri skrivanje. Cijena: nikakva, test je samo stroži.
+- **R-T9-1:** Back ili Forward na `/planner` učitava prazan build i briše napomene samo ako build već nije prazan.
+  - Pravilo postoji da ponovi Start over.
+  - Iz faze 3 ostaje pravilo „link, Library, Back vraća build i traku“. Vrijedi i za nečitljiv link, čija je adresa `/planner`.
+  - Test je dodao val ispravaka. Cijena: izmjena jednog retka.
+- **R-F-1:** jedan val ispravaka nakon završnog pregleda pokrio je I-1, I-2 (s klasom gumba na Torments), I-3, M-1, M-2, M-3, M-4, M-7, M-8, M-9 i `endWindow` u Applyju.
+  - M-5, M-6 i sitnice „može čekati“ otišle su u „Za sljedeće faze“. Val je samo jedan, a M-5 i M-6 imaju malen učinak i traže odluke o rasporedu i značenju.
+  - Cijena: mali dodatak u 5b ili 5c.
+- **R-F-2:** vanjski boundary vraća se po putanji, upitu i ključu adrese, a ne samo po ključu.
+  - Zalijepljen link i prvi unos imaju isti ključ, „default“, pa se boundary s ključem kao jedinim uvjetom tu nikad ne bi vratio. Val ispravaka to je pokazao testom.
+  - R-P1 i dalje vrijedi, jer se boundary vraća samo dok pokazuje grešku. Ponovni pregled ocijenio je odstupanje opravdanim.
+  - Cijena: jedan redak, ako se ikad vrati na sam ključ.
+- **R-F-3:** tri sitnice iz ponovnog pregleda i preostali doslovni neprelomivi razmaci otišli su u „Za sljedeće faze“, bez novih ispravaka. Sitnice su: panel buildera s `tabIndex={-1}`, rubni slučaj ključa i prazan prostor od 15 px. Nijedna nije Critical ni Important, a drugog vala nema. Cijena: mali dodatak kasnije.
+- **R-F-4:** nalazi završne provjere u pregledniku otišli su u „Za sljedeće faze“, bez ispravka prije spajanja:
+  - razmak od 4 px praznih odlomaka stanja (R14);
+  - širenje stranice kod ručno složenog linka sa slugom od 64 znaka;
+  - stari Arial na gumbu „Remove“;
+  - stari prelazak panela s rezultatima za 18 px na 1366 × 768.
+  - Nijedan ne nosi funkciju: to su izgled, ručno složen link ili staro stanje s `main`a. Vlasnik ih vidi uz izbor spajanja i može tražiti ispravak prije.
+  - Cijena: mali CSS dodatak (`overflow-wrap` na napomenama, prazni odlomci bez razmaka).
 
 ## Odluke donesene tijekom faze 4b
 
@@ -856,23 +885,17 @@ Vlasnik je prihvatio plan kakav jest, uključujući 15 „Odluka plana“. Tijek
 Stavke iz reviewa koje nisu blokirale spajanje:
 
 - **Faza 4b, ostaci** (ništa od ovoga ne blokira spajanje; odluka R-F-2):
-  - **Izgled prema mockupu A, izvan vala ispravaka:**
-    - velika brojka ima 44 px, a sažetak je u vlastitom retku (u mockupu 30 px i u istom retku);
-    - raspored i boje redova;
-    - razmak napomena.
+  - **Riješeno u fazi 5a** (Task 11, osim gdje piše drugi task):
+    - izgled panela buildera prema mockupu A: veličina brojke i sažetak u istom retku, raspored i boje redova, razmak napomena;
+    - N-a, N-b i N-c;
+    - N-e (Task 6);
+    - r1 (Task 5: „Try again“ ponovno pita isti ključ, pa se spremljena greška ne pokazuje odmah);
+    - N-f/n4 (Task 7: `search.ts` izvozi dijelove koje `builder.ts` treba);
+    - tekstovi t1 i t2.
   - **R-T3-2 i R-T3-3**, poznata ograničenja (vidi „Odluke donesene tijekom faze 4b“). R-T3-2 je prihvaćen vlasnikovim izborom A. Moguća rješenja, ako se ikad budu htjela:
     - pamćenje igračevog Mysteriuma za zamijenjene predmete;
     - jača pretraga s trostrukom promjenom opreme, uz novi Torment JSON.
-  - **N-a:** kad builder samo popuni oružje ili raste samo Backup ili Demonic, sažetak glasi „Main DPS, now 165 · —“.
-  - **N-b:** redak Prophecy može glasiti „— on average“ kad je dobitak manji od 0,05 %.
-  - **N-c:** bead izvan matematike preko broja slotova (nakon spuštanja Gnosisa) postaje zaključan i istisne bead u matematici.
-  - **N-e:** kad Back zatvori prijedlog s fokusom, fokus pada na `body`.
-  - **r1:** ponovni pokušaj nakon greške odmah pokaže spremljenu grešku. Rješenje pripada zajedničkom hooku `useOptimizerResult`.
-  - **N-f/n4:** `builder.ts` kopira privatne dijelove `search.ts` (`EPSILON`, `GEAR_SLOTS`, `gains`…). Izvesti ih iz `search.ts` kad se on idući put mijenja.
-  - **Tekst:**
-    - `#/math` „Not in math“ i dalje navodi „Prophecies and omens“ (t1);
-    - u §6.10 glavnog speca ostatak retka „Prophecies ne ulaze u izračun“ stoji uz novu rečenicu (t2).
-  - **Testovi koje vrijedi pooštriti:**
+  - **Testovi koje vrijedi pooštriti** (r2, r4, r8 i q4 bili su u planu 5a, ali ih je Task 11 preskočio jer ih ovaj popis opisuje preopćenito):
     - `start` u pretrazi i prednost prve vrijednosti (M1–M3);
     - Prophecies (m1–m4);
     - `handle` (o1);
@@ -904,12 +927,15 @@ Stavke iz reviewa koje nisu blokirale spajanje:
   - `meta.json` nema revizije wiki stranica.
   - `wikiUrl` treba ograničiti na https ili na `wikiBase`, a `counts` vezati uz ključeve kolekcija. To treba prije izvora `game-files`.
   - Dobro bi došla zaštita od nepoznatih HTML entiteta.
-- **Faza 5 (plan faze 4 to je prebacio ovamo):** podatke treba izdvojiti u lijeno učitavan chunk. Glavni JS imao je 681 kB nakon faze 2b, 740,6 kB nakon faze 3 i 781,8 kB nakon faze 4.
+- **Faza 5 (plan faze 4 to je prebacio ovamo):** riješeno u fazi 5a (Task 8).
+  - Podaci i biblioteke su u vlastitim chunkovima: data 389 kB, vendor 261 kB, a aplikacija 154 kB.
+  - Glavni JS prije je imao 681 kB nakon faze 2b, 740,6 kB nakon faze 3, 781,8 kB nakon faze 4 i 801 kB neposredno prije Taska 8.
 - **Faza 5:**
-  - error boundary
-  - `npm test` u deploy poslu
-  - pristupačna imena tablica
-  - mobilni prikaz
+  - **Riješeno u fazi 5a:**
+    - error boundary (Task 5, a vanjski boundary dodao je val ispravaka);
+    - pristupačna imena tablica (Task 2: regija s imenom i skriveni `<caption>`);
+    - mobilni prikaz (Task 2 za tablice, Task 4 za traku s Main DPS-om).
+  - **Ostaje za 5c:** `npm test` u deploy poslu.
 
 Stavke iz faze 2b koje nisu blokirale spajanje (završni review i reviewi taskova):
 
@@ -926,10 +952,10 @@ Stavke iz faze 2b koje nisu blokirale spajanje (završni review i reviewi taskov
 - **Iz faze 4:**
   - Otvoreno pitanje, ostaje i nakon faze 4: dobivaju li Ascended neprijatelji otpornost na Air (R28)? Podaci to ne pokazuju. Kandidat je za test u igri.
   - `scenario.ignoreAttributes` (napomena u točki 1.7): riješeno odlukom 1 faze 4. Zastavica i dalje samo ukida uvjete beadova i ne dira statove.
-- **Faza 5, izgled:**
-  - Oznaka `*` („razlikuje se od wikija“) pali se i kad wiki samo odreže decimale, npr. Duelist 4,17 prema 4,1.
-  - Tekst „full damage to N m“ lomi se u tri retka u uskom stupcu Range.
-  - Weak spotovi neprijatelja prikazuju sirova imena sekcija (`Arm_L`, `Skull_LF`), a kod Concelebranta je redak dugačak.
+- **Faza 5, izgled:** riješeno u fazi 5a.
+  - Oznaka `*` pali se samo kad se brojka stvarno razlikuje od wikija, a ne kad wiki odreže decimale (Task 10, `wikiMark.ts`).
+  - „full damage to N m“ više se ne lomi u stupcu Range (Task 2).
+  - Weak spotovi imaju čitljiva imena, a jednaki se spajaju, npr. „Skull (4 spots) ×2.25“ (Task 10, `sections.ts`).
 - **Sitnice u kodu iz faze 2b:**
   - Usporedba po code pointu napisana je četiri puta u `scripts/data/game/`.
   - Greška zod sheme u `fetch-game.ts` izlazi kao sirovi ZodError.
@@ -950,38 +976,30 @@ Stavke iz faze 3 koje nisu blokirale spajanje (završni pregled, val ispravaka, 
   - tab „Guide“ sa slikama;
   - poveznica „New here? Read the guide“ na praznom planeru.
 - **Faza 5, robusnost:**
-  - **Error boundary oko ruta.** Neočekivana greška danas ostavlja praznu stranicu, a trebala bi pokazati poruku i link „Back to planner“.
-  - **Prolaz u pravom pregledniku, i u Safariju ako se može**, na prozoru visokom 768 px:
-    - držati strelicu u polju atributa;
-    - obrisati broj i upisati novi;
-    - otvoriti link, otići u Library i pritisnuti Back.
-  - **Rijedak slučaj pravila F-l bez svog testa** (parkirano u Tasku 12).
-  - **„Start over“ i povijest preglednika:**
-    - Start over unutar 200 ms od promjene koja čeka upis preskače taj upis, pa Back vraća build jedan korak stariji.
-    - Forward nakon Backa ne ponavlja Start over.
-- **Faza 5, pristupačnost:**
-  - Fokus pada na `<body>` nakon „Remove“ u popisu, nakon zadnjeg beada i nakon „Dismiss“. Treba ga vratiti na stabilan element, npr. naslov odjeljka.
-  - `role="status"` trake ubacuje se već popunjen, pa ga neki čitači preskoče.
-  - Promjena rezultata ne najavljuje se čitaču.
-  - Picker ne zaključava pomicanje stranice iza sebe i ne čini je inertnom.
-  - Polje udaljenosti nema vidljivu labelu.
-- **Faza 5, sitnice u sučelju i tekstu:**
-  - **Picker:** povlačenje odabira teksta koje završi na pozadini zatvara picker. Treba ga zatvoriti samo ako je i pritisak počeo na pozadini.
-  - **Rubni brojevi:**
-    - `formatDps(99.96)` daje „100.0“;
-    - razlika od 9,96 % daje „+10.0 %“;
-    - sitna razlika daje „+0.0“.
-  - **`#/math`:** broj i jedinica u tekstu još su odvojeni običnim razmakom, pa se npr. „9.9“ i „m“ lome u dva retka.
-  - **Napomene linka:**
-    - Negativan ili necijeli tier arcanuma ima stariju napomenu, „…was reset to the lowest tier.“, a prevelik tier ima onu iz F-c. Tekst treba ujednačiti.
-    - Backup jednak Mainu uz nevaljan Mysterium daje dvije napomene.
-  - **README:** ne spominje granicu od 4.096 znakova, najviše 5 napomena u traci ni da se „Start over“ poništava Backom.
-  - **Ostalo:**
-    - „Add bead“ se skriva kad je bead neispunjen;
-    - prazan slot „Add bead“ ima kuglicu;
-    - okvir `.beadOff` prekriva boju pri prelasku mišem;
-    - polje za neuspjelo kopiranje može se nakon povratka iz Libraryja ponovno otvoriti s autofokusom;
-    - otvoreni link može na jedan frame pokazati prazan build (`useLayoutEffect`).
+  - **Riješeno u fazi 5a:**
+    - error boundary oko ruta, s porukom i linkom „Back to planner“ (Task 5), i vanjski boundary za greške iznad ruta (val ispravaka);
+    - rijedak slučaj pravila F-l ima deterministički test (Task 9);
+    - „Start over“ i povijest preglednika: Start over prvo zapiše promjenu koja čeka, a Forward nakon Backa ponavlja Start over (Task 9).
+  - **Prolaz u pravom pregledniku** prošao je u Edgeu u završnoj provjeri 5a (8. 12. 2026.), na 1366 × 768 i na 390 × 844:
+    - držana strelica podiže vrijednost za 1 po pritisku i staje na 100;
+    - broj se može obrisati i upisati novi;
+    - link, Library pa Back vraća build i traku s napomenama.
+    - Safari ostaje za ručnu provjeru u 5c.
+- **Faza 5, pristupačnost:** riješeno u fazi 5a.
+  - Nakon „Remove“, zadnjeg beada i „Dismiss“ fokus ide na imenovano mjesto, npr. naslov odjeljka (Taskovi 3 i 6).
+  - Područja `role="status"` postoje stalno i mijenjaju samo tekst (Task 6).
+  - Promjenu rezultata najavljuje `ResultsAnnouncer` (Task 6).
+  - Picker zaključava stranicu iza sebe i čini je inertnom (Task 3).
+  - Polje udaljenosti ima vidljivu labelu „Metres“ (Task 3).
+- **Faza 5, sitnice u sučelju i tekstu:** riješeno u fazi 5a.
+  - Picker se zatvara samo ako je pritisak počeo na pozadini (Task 3).
+  - Rubni brojevi (Task 10): `formatDps(99.96)` daje „100“, a ne „100.0“; razlika od 9,96 % daje „+10 %“; sitna razlika daje crticu, a ne „+0.0“.
+  - Na `#/math` broj i jedinica drže se zajedno neprelomivim razmakom, i u tekstovima iz podataka igre (Task 10, `keepUnits()`).
+  - Napomene linka: svaki nevaljan tier arcanuma ima istu napomenu, a Backup jednak Mainu daje samo jednu (Task 9).
+  - README navodi granicu linka, najviše 5 napomena u traci i da Back poništava „Start over“ (Task 10).
+  - „Add bead“ prati pravilo enginea (odluka plana 14), prazan slot nema kuglicu, a okvir `.beadOff` pri prelasku mišem postaje zlatan (Task 10).
+  - Polje za neuspjelo kopiranje nema autofokus; fokus dobiva jednom, odmah nakon neuspjeha (Task 9).
+  - Otvoreni link više ne pokazuje prazan build ni na jedan frame (Task 9, `useLayoutEffect`).
 - **Testovi i sitnice u kodu iz faze 3:**
   - Testovi koje vrijedi dodati:
     - upozorenje `tierClamped` za arcanum s jednim tierom;
@@ -990,18 +1008,16 @@ Stavke iz faze 3 koje nisu blokirale spajanje (završni pregled, val ispravaka, 
     - redoslijed Backup i Demonic te samo Demonic u kandidatima;
     - povratak iz Libraryja i ponovni odabir pretpostavke;
     - jednina „1 assumption“.
+  - **Riješeno u fazi 5a:**
+    - natpisi u `PlannerPage.test.tsx` koriste imenovanu konstantu `NBSP` (Task 10);
+    - `isInitialState` i `encodeLink` računaju se samo kad se build promijeni (Task 9);
+    - picker: `onCloseRef` se postavlja u efektu, suvišni `stopPropagation` je uklonjen, a oznake se uvoze iz `mathLabels.ts`, ne iz `ItemCard` (Task 3).
   - `RunExtras` dvaput računa broj tierova, a uvoz enginea stoji između srodnih uvoza.
-  - U testu `PlannerPage.test.tsx` očekivani natpisi sadrže nevidljiv U+00A0 umjesto imenovane konstante.
   - `TargetSchema` i `VariantSchema` u `link.ts` kopija su tipova iz enginea, bez provjere jednakosti tipova.
   - **`slotItem`:** gradi popis kandidata pri svakom renderu.
   - **Stanje:**
-    - `isInitialState` i `encodeLink` nisu memoizirani;
     - akcija s jednakom vrijednošću vraća novi objekt;
     - `MYSTERIUM_LABELS` nije `readonly`.
-  - **Picker:**
-    - `onCloseRef` se postavlja u renderu;
-    - koristi sintetički `stopPropagation`;
-    - uvozi iz `ItemCard`.
   - **Usporedba imena:** jednaka imena kandidata padaju na redoslijed podataka, bez završne usporedbe po slugu.
   - **Plan:** redak 372 plana faze 3 još kaže da tier pada na 0. Vrijedi T4-e.
   - **Planner u navigaciji** je poseban slučaj unutar petlje u `Header`.
@@ -1010,28 +1026,29 @@ Stavke iz faze 4 koje nisu blokirale spajanje (završni pregled i pregledi tasko
 
 - **Faza 4b (gotova, 6. 12. 2026.):** builder koristi pretragu iz `src/features/optimizer/search.ts`, preko općeg `SearchSpec`.
 - **Faza 5, brzina:**
-  - **Weak spot:** svaki upisani znak pokreće cijelu pretragu. „55“ znači dvije pretrage, oko 1,6 s umjesto 0,8 s. Pomoći će odgoda zahtjeva od oko 250 ms, uz dva uvjeta:
-    - dok odgoda traje, stranica mora pokazivati „Computing…“ da se ne vide zastarjele kartice;
-    - test s ručnim klijentom mora i dalje imati dva zahtjeva koji se preklapaju.
-  - **Vraćene postavke:** povratak postavki na prijašnju vrijednost dok se ona još računa baci taj odgovor i pokrene ga ponovno. Ključ ovisi i o redoslijedu modifikatora za Alphu.
-  - **Jedan worker za obje vrste zahtjeva:** zamjene mogu čekati iza pretrage Tormenta (najviše oko 1 s), a zahtjevi se ne otkazuju kad se komponenta ukloni.
-  - **Chunk workera nosi zod i sheme** jer `model.ts` čita `AttributeSchema.options`. Utječe samo na veličinu.
-  - **Budžet pretrage:** budžet od 60.000 poziva ne čuva vrijeme od 2 s. Stvarno je 14–19 tisuća poziva, pa bi granica od oko 30.000 čuvala i vrijeme.
-- **Faza 5, robusnost:**
-  - Rezerva u istoj niti (bez Workera) možda blokira stranicu prije nego što se iscrta „Computing…“. Pomoći će dvostruki `requestAnimationFrame` ili odgoda od oko 30 ms.
-  - Ništa automatski ne čuva chunk workera bez podataka: provjera je ručni grep. Test koji prolazi uvozima od `worker.ts` bi to zaključao.
-  - Poruka o grešci, na stranici Torments i u Better swapsu, nema gumb „Try again“.
-- **Faza 5, pristupačnost:**
-  - Fokus pada na `<body>` nakon „Apply“ u Better swapsu, jer gumb postane onemogućen dok se računa.
-  - `role="status"` u Better swapsu i na stranici Torments ubacuje se već popunjen i postoji samo dok se računa.
-  - Nepoznati Torment nema `<h1>`.
-  - Okvir za zaključavanje beada dvaput navodi svoje ime.
+  - **Riješeno u fazi 5a (Task 7):**
+    - weak spot čeka 250 ms prije zahtjeva, a „Computing…“ se pokaže odmah;
+    - zahtjev jednak onome koji se izvodi dijeli njegov odgovor, a Alpha modifikatori se sortiraju prije ključa;
+    - zahtjev koji čeka izbacuje se iz reda kad se komponenta ukloni;
+    - granica u testu budžeta pretrage je 30.000 poziva.
+  - **Ostaje, kao odluka dizajna 5a:** jedan worker za obje vrste zahtjeva. Zamjene mogu čekati iza pretrage Tormenta, najviše oko 1 s.
+  - **Chunk workera nosi zod i sheme** jer `model.ts` čita `AttributeSchema.options`. Utječe samo na veličinu (worker ima 154 kB).
+- **Faza 5, robusnost:** riješeno u fazi 5a.
+  - Rezerva u istoj niti čeka iscrtavanje (`requestAnimationFrame`) prije pretrage (Task 7).
+  - Test `worker.imports.test.ts` prolazi uvozima od `worker.ts` i pada ako worker uveze podatke igre, i kroz JSON import (Task 8 i val ispravaka).
+  - Poruka o grešci na stranici Torments, u Better swapsu i u builderu ima gumb „Try again“ (Task 5).
+- **Faza 5, pristupačnost:** riješeno u fazi 5a.
+  - Nakon „Apply“ u Better swapsu fokus ide na odjeljak (Task 6).
+  - Područja `role="status"` u Better swapsu i na stranici Torments postoje stalno (Task 6). Iznimka je M-5, vidi stavke iz faze 5a.
+  - Nepoznati Torment ima `<h1>` (Task 3).
+  - Okvir za zaključavanje beada već je bio riješen: ime dobiva samo iz `aria-label` (odluka plana 13).
 - **Faza 5, sitnice u sučelju i tekstu:**
-  - Pri prvom računanju panel „Better swaps“ oko 0,3 s pokazuje samo naslov.
-  - `.swapRow` u planeru nije provjeren ispod 900 px.
-  - Na `#/math` „5 rosary slots“ ima običan razmak.
-  - Crtica za praznu karticu je U+2013, a `formatDps` koristi U+2014.
-  - Better swaps može predložiti zamjenu beada koji nije u matematici, npr. beada za preživljavanje (R-F-D).
+  - **Riješeno u fazi 5a:**
+    - pri prvom računanju Better swaps pokazuje „Computing better swaps…“, ne samo naslov (Task 6);
+    - „5 rosary slots“ na `#/math` ima neprelomivi razmak (Task 10);
+    - prazna kartica i `formatDps` koriste istu crticu, U+2014 (Task 10);
+    - R-F-D je već bio riješen u 4b: Better swaps ne dira predmete izvan matematike (odluka plana 13);
+    - `.swapRow` je provjeren na 390 px u završnoj provjeri 5a: redovi su čitljivi, bez preklapanja.
 - **Testovi i sitnice u kodu iz faze 4:**
   - **Pretraga:**
     - nijedan test ne zaključava redoslijed izjednačenja R-P4;
@@ -1068,6 +1085,85 @@ Stavke iz faze 4 koje nisu blokirale spajanje (završni pregled i pregledi tasko
     - `defaultWeakSpot` bi bez A-WEAKSPOT pao na 0 (štiti ga test podataka);
     - nepoznati slugovi u `requiredAttributes` preskaču se tiho;
     - nekoliko slabijih testova rečenice „zašto“.
+
+Stavke iz faze 5a koje nisu blokirale spajanje (završni pregled, val ispravaka, ponovni pregled, pregledi taskova i završna provjera):
+
+- **Za 5c:**
+  - **Ručna provjera u Firefoxu i Safariju te sa stvarnim čitačem ekrana:**
+    - picker: pamti li gumb koji ga je otvorio i u pregledniku koji pri `inert` makne fokus (u Edgeu radi);
+    - traka s napomenama linka: njezina živa regija ima `display: contents`, pa je Safari i stariji preglednici možda ne najave;
+    - poruka o grešci.
+  - **Možda gumb Close u pickeru.** Danas ga nema, a Back na mobitelu picker ne zatvara.
+- **Pristupačnost:**
+  - **M-5:** Better swaps nema regiju stanja prije prvog Maina.
+  - **M-6:** najava rezultata javi se jednom pri otvaranju linka, a komentar u kodu to ne opisuje točno.
+  - `ResultsAnnouncer` ne kaže ništa za slijed A, prazno, pa opet A.
+  - Regije „Attribute stats“ i „Status durations by rank“ sadrže tablicu istog imena, pa čitač ime kaže dvaput. Imena je propisao plan.
+  - Pozadina pickera zatvara ga samo nakon pritiska i klika na njoj. Klik bez pritiska, kakav šalju neke pomoćne tehnologije, ne zatvara ga.
+  - Panel buildera ima `tabIndex={-1}` u svakom prikazu, pa klik mišem na običan tekst fokusira odjeljak, bez vidljivog okvira.
+- **Robusnost i povijest:**
+  - Boundary za rute (Task 5) vraća se samo po ključu adrese. Zalijepljen novi link dok se greška vidi zato je ne makne. „Back to planner“ i vanjski boundary i dalje rade.
+  - Vanjski boundary ima rubni slučaj pri prvoj izmjeni nakon izravnog otvaranja `#/planner`. Praktično je nedostižan, jer engine ne baca grešku na stanjima koja sučelje može napraviti.
+  - Prva greška na stranici vjerojatno dvaput zapiše „Page failed:“. Ono što se vidi je ispravno.
+  - Stranica Torments pita i dok weak spot čeka. Promjena mete, beada ili Tormenta unutar 250 ms od tipkanja pokrene pretragu za postavke koje se nikad ne pokažu, a upisana vrijednost čeka iza nje. Završna provjera to je potvrdila u pravom pregledniku: prave kartice stignu jednu pretragu kasnije.
+  - `retry` ne radi ništa za spremljene buildove ni za Alphu bez modifikatora. Bezopasno je i ima komentar.
+  - U kartici u pozadini `requestAnimationFrame` pauzira rezervu u istoj niti. Ovo je samo informacija.
+- **Izgled:**
+  - Na ekranu višem od planera otvoreni picker dodaje prazan prostor od 15 px (`scrollbar-gutter: stable`).
+  - Stupac oznaka od 88 px u panelu buildera lomi duga imena Prophecyja. Treba ga usporediti s mockupom A.
+  - Bead izvan matematike bez slota, dodan iza beadova buildera, zauzme slobodan slot kad builder složi manje beadova nego što ima slotova. Odluka plana 12 kaže „i dalje bez slota“. DPS se ne mijenja.
+  - Sitan negativan prosjek u prijedlogu također bi glasio „under +0.1 %“ (`proposalView.ts`). Ne bi se smio dogoditi, jer se Prophecies rangiraju kao korisne.
+  - `formatDps(-0.04)` daje „−0.0“. To je staro ponašanje.
+  - `sectionBase` bi `Leg_L` pretvorio u „Leg l“. U podacima 0.9.6 takvog imena nema.
+  - **Iz završne provjere u pregledniku:**
+    - Prazni odlomci stanja dodaju 4 px razmaka: u BuildCards 16 umjesto 12 px, a ispod gumba buildera 28 umjesto 24 px (R14). Better swaps ne dodaje ništa, jer prazan odlomak skriva klasom.
+    - Ručno složen link čija napomena navodi slug od 64 znaka bez crtice raširi stranicu na 578 px pri širini od 390 px, a „Dismiss“ ode izvan ekrana. Takav link aplikacija nikad ne napravi. Rješenje je `overflow-wrap: anywhere` na napomenama.
+    - Staro, isto i na `main`: gumb „Remove“ u pickeru piše se Arialom, jer `.remove` nema `font: inherit`.
+    - Staro, isto i na `main`: zalijepljeni panel s rezultatima na 1366 × 768 završava 18 px ispod prozora.
+- **Kod:**
+  - preostali doslovni neprelomivi razmaci (`MathPage.tsx:250` i nekoliko testova);
+  - `sections.ts` kopira `trim2` iz `WeaponTable.tsx`;
+  - CSS za stupac koji stoji na mjestu i sjenu kopiran je u modulima Library i Math, kako je propisao plan;
+  - `NumberField.tsx` za omot labele koristi klasu `styles.radio`, čije ime zavarava;
+  - efekt `onCloseRef` namjerno nema niz ovisnosti, a fali komentar koji to kaže;
+  - `TableScroll` ima `className` tipa `string | undefined`;
+  - `fonts.test.ts` uspoređuje `unicode-range` kao doslovni tekst, a komentar u `fonts.css` mogao bi jasnije opisati podjelu raspona.
+- **Testovi koje vrijedi dodati ili pooštriti:**
+  - test za N-c pokriva samo bead bez slota; grane za duplikat, neispunjen uvjet, nepoznat bead i `ignoreAttributes` nemaju test;
+  - ponovni pokušaj dok zahtjev radi i kasni odgovor ranijeg pokušaja;
+  - promjena Tormenta dok weak spot čeka i izlazak sa stranice dok zahtjev čeka u stvarnom redu;
+  - StrictMode test za POP na `/planner`;
+  - testovi za `ResultsAnnouncer` nemaju zaseban RED;
+  - pomoćnik `bigNumber` u `PlannerPage.test.tsx` uzima `[0]!` i daje slabu poruku o grešci;
+  - filtar trake napisan je dvaput (`PlannerPage.test.tsx` i `Builder.test.tsx`), a `Builder.test.tsx` dvaput uvozi iz `../state`;
+  - zamjena za `jest` pod lažnim timerima postoji u tri datoteke; bolje je zajednički `userWithFakeTimers` u `src/test/`;
+  - `goBack` i `goForward` vise pod lažnim timerima, što treba zapisati u pomoćniku;
+  - regex za uvoze u `worker.imports.test.ts` može uhvatiti i komentar, ali to daje samo lažno pozitivan rezultat.
+- **Stari nalazi iz završnog pregleda** (nisu nastali u 5a):
+  - picker ostavljen otvoren preko Backa između dva builda pokazuje zastarjeli popis;
+  - promjena unutar 200 ms prije izlaska s planera gubi se na Backu (pravilo iz faze 3);
+  - klik na „Planner“ dok je planer otvoren dodaje isti unos u povijest;
+  - Close pa ponovno „Build…“ nakon greške na trenutak pokaže spremljenu grešku;
+  - stupac DPS u Libraryju koristi `toFixed(1)`, a ne `formatDps`;
+  - worker koji umre bez događaja greške ostavlja svoj red u stanju „computing“;
+  - README kaže da link drži 4.096 znakova, a granica vrijedi za payload.
+- Ovo je sažetak. Ledger izvedbe s punim opisima briše se nakon spajanja, po pravilu SDD-a.
+
+## Iskustva iz izvođenja faze 5a
+
+- **Test iz plana koji ne može pasti.** Pregledi su našli dva: test skrivanja trake (Task 4, R-T4-1) i regex bez obrnute kose crte (Task 10).
+  - Svaki novi test treba RED koji pokazuje baš tu grešku.
+  - Kad je test iz plana, kontroler prije dispatcha provjerava može li uopće pasti.
+- **Završni pregled našao je ono što pregledi taskova nisu:** tri Important nalaza koja prelaze granice taskova.
+  - Boundary je stajao ispod providera koji računa.
+  - Gumb koji sam sebe ukloni ispuštao je fokus.
+  - Observer je propuštao skok u jednom frameu.
+  - **Pouka:** plan koji dodaje gumb koji sam sebe ukloni u istom tasku imenuje kamo ide fokus. Plan koji dodaje boundary imenuje što sve obuhvaća, i providere.
+- **`location.key` je „default“** i za zalijepljen link i za prvi unos. Uvjet vraćanja koji gleda samo ključ tu nikad ne okine.
+- **Pravi preglednik nalazi ono što jsdom ne može:** skok trake u pejzažu, pomak zaglavlja kad se otvori picker i fokus na `<body>`.
+- **Gašenje previewa:** gašenje omotača `npx` ili `bash` ostavlja `node.exe` da radi. Gasi se stablo procesa po PID-u vlasnika porta, pa se provjeri da je port slobodan.
+- **Komanda iz plana:** `git grep -n "opacity" src -- "*.css"` ne radi, jer git čita `src` kao reviziju. Ispravno je `git grep -n "opacity" -- "src/*.css"`.
+- **Ponovni pregled vala ispravaka** na Sonnetu trajao je ispod minute, pa ga vrijedi uvijek pokrenuti.
 
 ## Iskustva iz izvođenja faze 4b
 
@@ -1257,9 +1353,41 @@ Puni popis je u dizajnu, §5 (odluke iz razgovora) i §13 (prijedlozi koji se mo
   - **Izvoz je napravljen 4. 12. 2026.** u `data-raw/game/0.9.6/Witchfire/Content/Gameplay`: 8.762 JSON datoteke, 258 MB. Mapa je u `.gitignore` i ne objavljuje se.
   - **Analiza je gotova** (4. 12. 2026.); sažetak je u „Nalazi iz podataka igre“, a izvještaji su u `.superpowers/game-data/0.9.6/`, izvan gita.
   - Slijedi faza 2b (vidi „Sljedeći koraci“). U njoj pretpostavke prelaze u status `game-files` ili `measured`.
+  - **Kada igrati testove G1–G23** (8. 12. 2026., Claudeova preporuka; vlasnik: „Dobro, čekam 1.0“): pričekati 1.0, koji se očekuje do kraja prosinca.
+    - Testovi traju 3–4 sata. Ako 1.0 promijeni ono što test mjeri, test bi se ponavljao.
+    - Ništa ne čeka na njih, ni 5b ni 5c, a `#/math` pretpostavke već označava kao pretpostavke.
+    - Ako 1.0 kasni dulje od otprilike sredine siječnja 2027., testovi se igraju na 0.9.6. Testovi koji provjeravaju kako nešto radi uglavnom vrijede i poslije, pa se nakon 1.0 ponavljaju samo oni čije je područje 1.0 promijenio.
+    - Nakon izvoza za 1.0 Claude kaže koje je testove 1.0 pogodio.
   - **Fontovi igre** (mapa `Gameplay/UI/Fonts`, prema vlasniku): Ballet, CrimsonPro, IMFellDWPica i NotoSerif. Stranica sada koristi EB Garamond, odobren u dizajnu. Svi navedeni fontovi postoje i kao besplatni Google Fonts pod licencom OFL, pa vlasnik može odlučiti želi li stranicu bliže igri.
 - **Faza 5c:** hosting je GitHub Pages (vlasnik, 7. 12. 2026.). Licenca koda još nije odabrana.
 - **Git autor prije objave:** commitovi zasad idu s privremenim autorom `Buildfire dev <buildfire-dev@localhost>` (lokalna postavka repozitorija, po izboru vlasnika). Prije prvog pusha na GitHub treba postaviti pravo ime i email te prepisati autora u svim commitovima, npr. `git rebase --root --rebase-merges --exec "git commit --amend --no-edit --reset-author"`. Vlasnik je 7. 12. 2026. odredio ime „Bam2bus“ i e-mail s GitHuba; točna adresa potvrđuje se u 5c.
+- **Možda kasnije: drugi način buildera, „oba oružja zajedno“** (vlasnik, 8. 12. 2026.: „A, oba oružja zajedno, ali za sada ne, MOŽDA poslije ćemo raditi, zapiši pa ako pitam da znam“). Nije u planu nijedne faze.
+  - **Ideja:** uz „Build the rest around these weapons“ ide drugi način u kojem su Main i Backup ravnopravni, npr. najveći zbroj Main i Backup DPS-a.
+    - Danas vrijedi cilj A, „Main first“: builder gleda Main DPS, a Backup odlučuje samo pri izjednačenju.
+    - Današnji gumb već računa sinergiju oružja sa spellovima, gearom i beadovima, onoliko koliko je kalkulator modelira. Drugi način zato mijenja samo cilj, ne i ono što se računa.
+  - **Izvedba (Claudeov prijedlog):**
+    - novo pravilo ocjenjivanja: pretraga ga već prima kroz `scoreOf` u `src/features/optimizer/builder.ts`;
+    - iznad gumba mali prekidač s dvije opcije, npr. „Main DPS | Both weapons“. Izgleda kao dva gumba, a ispod je radio grupa, pa radi s tipkovnicom i čitačem ekrana;
+    - tekst prijedloga koji pokazuje oba broja;
+    - testovi, kao i za sve ostalo.
+  - **Opseg:** kratki dizajn, plan i 3–4 taska, otprilike 2 sata.
+  - **Kada:** najbolje prije 5b, jer Guide snima builder. Ako dođe nakon 5b, slike buildera u Guideu treba snimiti ponovno.
+  - **Druga značenja „sinergije“, nisu izabrana:**
+    - B, Arcana u ocjeni pretrage: vlasnik je to odbio već 6. 12. 2026.;
+    - C, ono što kalkulator ne računa (statusi izvan matematike, preživljavanje, municija): teško, jer to treba prvo modelirati i provjeriti u igri.
+  - **Stil igre: istraživanje** (8. 12. 2026., na vlasnikov zahtjev; ideja je da builder složi build i po stilu igre: mobilnost, daljina, blizina i kombinacije).
+    - **Što igrači pišu.** Izvori su Steam vodiči i rasprave. Reddit alatu nije dostupan, a rasprave o mobilnosti uglavnom su stare 500–800 dana.
+      - Kretanje je temelj borbe: dash i skok su glavno izmicanje, a stamina je „najvažniji resurs“ (vodič za početnike, 0.9).
+      - Svako oružje ima svoj najbolji domet. Klasa se bira po stilu: Slayer za blizinu, Shadow za daljinu.
+      - Česta kombinacija je oružje za daljinu uz oružje za blizinu.
+      - Za mobilnost se najčešće spominju Ring of Wings (dash u zraku) i Shadowmist Ring (dash kroz neprijatelje), uz beadove za dash i sprint.
+      - Buildovi se slažu i oko parova elemenata (vatra i decay, vatra i munja, decay i led…), a „najboljeg elementa nema“.
+    - **Što to znači za Buildfire:**
+      - **Daljina i blizina:** kalkulator već računa udaljenost (pad štete, svako oružje na svom dometu), pa stil može postaviti udaljenost.
+      - **Mobilnost:** beadovi za dash, sprint i staminu, Ring of Wings, Shadowmist Ring i Long Range Bead su izvan matematike. Builder bi im mogao samo rezervirati mjesta i pokazati koliko DPS-a mobilnost košta. Preživljavanje se ne računa.
+      - **Elementi:** filtar „samo vatra“, „samo led“ i sl. je jednostavan.
+      - **Kombinacija daljine i blizine** prirodno se veže uz način „oba oružja zajedno“.
+    - **Opseg:** veći od samog načina „oba oružja zajedno“. Kad dođe na red, treba mu vlastiti kratki dizajn.
 
 ## Okruženje i reference
 
