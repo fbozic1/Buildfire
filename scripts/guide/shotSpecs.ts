@@ -103,9 +103,9 @@ export const SHOT_SPECS: readonly ShotSpec[] = [
     actions: [],
     crop: [GNOSIS],
     markers: [
-      // After the row of levels as a whole (its buttons' boxes). A spot on the chosen button's corner is under number 2,
-      // which follows the note, and one on its right edge also touches the next level.
-      { n: 1, target: `${GNOSIS} > div:has(> button[aria-pressed])`, anchor: "after", measure: "text" },
+      // After the last level, VII: the end of the row of levels, also where the row wraps on a phone. A spot on the chosen
+      // button's corner is under number 2, which follows the note, and one on its right edge also touches the next level.
+      { n: 1, target: `${GNOSIS} > div:has(> button[aria-pressed]) > button:last-of-type`, anchor: "after" },
       { n: 2, target: `${GNOSIS} > p`, anchor: "after", measure: "text" },
     ],
     desktopViewport: DESKTOP,
