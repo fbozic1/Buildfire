@@ -114,7 +114,8 @@
     - worker je bez podataka.
   - Odluke izvođenja, poznata ograničenja i rezultati su u „Odluke donesene tijekom faze 4b“.
 - **Faza 5 (dorada i objava) podijeljena je na tri dijela** (7. 12. 2026., vlasnik: „Može A, nastavi“). Dijelovi idu ovim redom: 5a dorada, 5b Guide, 5c objava.
-  - **Faza 5a je gotova i spojena u `main`** (8. 12. 2026., vlasnik: „1, spoji u main“). Sljedeća je faza 5b, Guide.
+  - **Faza 5a je gotova i spojena u `main`** (8. 12. 2026., vlasnik: „1, spoji u main“).
+  - **Faza 5b je gotova i spojena u `main`** (8. 12. 2026.). Sljedeća je faza 5c, objava.
   - **Dizajn 5a je odobren** i commitan na `main` kao `b7bfec5`: [dizajn faze 5a](specs/2026-12-07-buildfire-phase-5a-polish-design.md).
   - **Plan 5a je napisan i odobren:** [plan faze 5a](plans/2026-12-07-buildfire-phase-5a-polish.md), s 11 taskova. Vlasnik je izabrao Subagent-driven.
   - **Svih 11 taskova faze 5a je gotovo i pregledano** (7. 12. 2026.), na grani `phase-5a-polish` (`e65a443..a51e2b7`).
@@ -129,7 +130,7 @@
       - `main` je pomaknut fast-forwardom s `b24460b` na `d86b176`, bez promjene radnog stabla.
       - Na `main` prolazi 997 testova, a typecheck i build su čisti.
       - Grana `phase-5a-polish` je obrisana. Ledger izvedbe obrisan je po pravilu SDD-a, a zapis su sada ovaj STATUS i git povijest.
-    - **Faza 5b, Guide:** dizajn je odobren (8. 12. 2026., „Može, odobreno, nastavi“): [dizajn faze 5b](specs/2026-12-08-buildfire-phase-5b-guide-design.md). Plan je napisan, s 4 taska: [plan faze 5b](plans/2026-12-08-buildfire-phase-5b-guide.md). Plan je odobren, a izvedba (Subagent-driven) teče na grani `phase-5b-guide`. Sva 4 taska, završni pregled (Fable) s jednim valom ispravaka i završna provjera su gotovi. Vlasnik je unaprijed odobrio spajanje u `main` („Da spoji u main“).
+    - **Faza 5b, Guide:** dizajn je odobren (8. 12. 2026., „Može, odobreno, nastavi“): [dizajn faze 5b](specs/2026-12-08-buildfire-phase-5b-guide-design.md). Plan je napisan, s 4 taska: [plan faze 5b](plans/2026-12-08-buildfire-phase-5b-guide.md). **Faza 5b je gotova i spojena u `main`** (8. 12. 2026., vlasnik unaprijed: „Da spoji u main“). Sljedeća je faza 5c, objava.
     - Detalji su u „Sljedeći koraci“, točka 5.
   - Stanje i način nastavka su u „Sljedeći koraci“, točka 5.
 
@@ -645,6 +646,17 @@
                 - **Commitovi:** svi su od autora „Buildfire dev“, bez Co-Authored-By. Promijenjene tekstualne datoteke su UTF-8 bez CR.
                 - Claude je pogledao snimke Guidea za builder, Gnosis, Library i share.
                 - Preview na 5174 ugašen je po PID-u, a 5173 vlasnika nije diran.
+              - **Spojeno u `main`** (8. 12. 2026., uz vlasnikovo unaprijed dano odobrenje).
+                - `main` je pomaknut s `210f9fe` na `17a3777`: `git fetch . phase-5b-guide:main`, pa `git switch main`.
+                - Radno stablo se nije mijenjalo, pa dev server na 5173 ništa nije osjetio.
+                - Na `main` prolazi 1044 testa, a typecheck je čist.
+                - Grana `phase-5b-guide` i radna mapa ledgera su obrisane. Zapis su sada ovaj STATUS i git povijest.
+              - **Sljedeće: faza 5c, objava:**
+                - hosting na GitHub Pages;
+                - licenca koda;
+                - autor Bam2bus i e-mail s GitHuba, za koji se predlaže noreply;
+                - deploy s testovima.
+                - Stavke „Za 5c“ iz 5a i 5b su u „Za sljedeće faze“.
             - Način buildera „oba oružja zajedno“ i stil igre zapisani su kao „možda kasnije“, pod „Kasnije“.
             - Ako se ikad rade, najbolje je prije 5b, jer Guide snima builder.
      - Ulaz za fazu 5:
