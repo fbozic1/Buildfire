@@ -115,7 +115,10 @@
   - Odluke izvođenja, poznata ograničenja i rezultati su u „Odluke donesene tijekom faze 4b“.
 - **Faza 5 (dorada i objava) podijeljena je na tri dijela** (7. 12. 2026., vlasnik: „Može A, nastavi“). Dijelovi idu ovim redom: 5a dorada, 5b Guide, 5c objava.
   - **Faza 5a je gotova i spojena u `main`** (8. 12. 2026., vlasnik: „1, spoji u main“).
-  - **Faza 5b je gotova i spojena u `main`** (8. 12. 2026.). Sljedeća je faza 5c, objava.
+  - **Faza 5b je gotova i spojena u `main`** (8. 12. 2026.).
+  - **Faza 5c, objava: odluka B, ali tek nakon 1.0** (8. 12. 2026., vlasnik: „Bude bio B, ALI za sada ne, sada će koristiti samo meni, kada izađe 1.0 onda ćemo publicirati kada doradimo za 1.0“).
+    - Do tada Buildfire koristi samo vlasnik, lokalno.
+    - Redoslijed i detalji su u „Sljedeći koraci“, točka 5, pod „Faza 5c“.
   - **Dizajn 5a je odobren** i commitan na `main` kao `b7bfec5`: [dizajn faze 5a](specs/2026-12-07-buildfire-phase-5a-polish-design.md).
   - **Plan 5a je napisan i odobren:** [plan faze 5a](plans/2026-12-07-buildfire-phase-5a-polish.md), s 11 taskova. Vlasnik je izabrao Subagent-driven.
   - **Svih 11 taskova faze 5a je gotovo i pregledano** (7. 12. 2026.), na grani `phase-5a-polish` (`e65a443..a51e2b7`).
@@ -651,12 +654,33 @@
                 - Radno stablo se nije mijenjalo, pa dev server na 5173 ništa nije osjetio.
                 - Na `main` prolazi 1044 testa, a typecheck je čist.
                 - Grana `phase-5b-guide` i radna mapa ledgera su obrisane. Zapis su sada ovaj STATUS i git povijest.
-              - **Sljedeće: faza 5c, objava:**
-                - hosting na GitHub Pages;
-                - licenca koda;
-                - autor Bam2bus i e-mail s GitHuba, za koji se predlaže noreply;
-                - deploy s testovima.
-                - Stavke „Za 5c“ iz 5a i 5b su u „Za sljedeće faze“.
+         6. **Faza 5c, objava** (brainstorm 8. 12. 2026., vlasnik: „Krenimo s 5c, objava“):
+            - **Nalazi iz pregleda projekta:**
+              - Besplatni GitHub Pages radi samo s javnim repozitorijem. Za privatni treba plaćeni GitHub Pro.
+              - Privatnih podataka nema nigdje.
+                - Svih 220 commitova ima autora i committera „Buildfire dev <buildfire-dev@localhost>“.
+                - Vlasnikovog imena, e-maila ni korisničkog imena nema ni u datotekama ni u povijesti.
+                - `data-raw/` i `.superpowers/` nisu u gitu, a testni podaci u `scripts/data/game/fixtures` su izmišljeni.
+              - Footer već kaže „Fan-made, not affiliated with The Astronauts.“, a `src/data/LICENSE-DATA.md` navodi CC BY-SA 4.0 za podatke s wikija.
+              - Prepisivanje autora promijenilo bi ID svih 220 commitova, a STATUS i planovi ih navode na stotine.
+              - `gh` nije instaliran, pa prazan repozitorij na GitHubu otvara vlasnik.
+            - **Odluka vlasnika: B, čist početak.**
+              - Javni repozitorij počinje jednim početnim commitom s tadašnjim stanjem. Autor je Bam2bus, s GitHubovom noreply adresom.
+              - `.claude/skills` (80 kopija skillova) se ne objavljuje.
+              - Bilješke `docs/superpowers` objavljuju se, jer ne sadrže ništa osobno.
+              - Stara povijest (220+ commitova) ostaje samo lokalno, kao arhivska grana koja se ne pusha.
+              - Ništa se ne prepisuje, a ID-evi u bilješkama i dalje vrijede lokalno.
+            - **ALI ne sada.** Do 1.0 Buildfire koristi samo vlasnik, lokalno (dev server na `http://localhost:5173`).
+            - **Redoslijed nakon izlaska 1.0** („kada izađe 1.0 onda ćemo publicirati kada doradimo za 1.0“):
+              1. Vlasnik izveze datoteke igre 1.0 (FModel, `docs/game-data-guide.md`). Claude osvježi podatke i pokaže što se promijenilo.
+              2. Vlasnik odigra testove G1–G23 u 1.0, a Claude ispravi ono što testovi pokažu. To je dorada za 1.0, sa svojim dizajnom i planom.
+              3. `GUIDE_OLD_VERSION` postaje `"0.9.6"`, pa se pokrene `npm run guide:shots`.
+              4. 5c, prema odluci B:
+                 - Claude predlaže dvije ili tri licence za kod, s preporukom;
+                 - potvrđuju se točna noreply adresa i ime repozitorija;
+                 - deploy ide preko GitHub Actions s testovima, a push tek na vlasnikovu riječ;
+                 - tu su i stavke „Za 5c“ iz „Za sljedeće faze“: favicon, ručna provjera u Firefoxu i Safariju te možda gumb Close u pickeru.
+            - Ako 1.0 kasni do sredine siječnja 2027., testovi G1–G23 igraju se na 0.9.6 (vlasnikova odluka od 8. 12. 2026.).
             - Način buildera „oba oružja zajedno“ i stil igre zapisani su kao „možda kasnije“, pod „Kasnije“.
             - Ako se ikad rade, najbolje je prije 5b, jer Guide snima builder.
      - Ulaz za fazu 5:
@@ -1533,8 +1557,8 @@ Puni popis je u dizajnu, §5 (odluke iz razgovora) i §13 (prijedlozi koji se mo
     - Ako 1.0 kasni dulje od otprilike sredine siječnja 2027., testovi se igraju na 0.9.6. Testovi koji provjeravaju kako nešto radi uglavnom vrijede i poslije, pa se nakon 1.0 ponavljaju samo oni čije je područje 1.0 promijenio.
     - Nakon izvoza za 1.0 Claude kaže koje je testove 1.0 pogodio.
   - **Fontovi igre** (mapa `Gameplay/UI/Fonts`, prema vlasniku): Ballet, CrimsonPro, IMFellDWPica i NotoSerif. Stranica sada koristi EB Garamond, odobren u dizajnu. Svi navedeni fontovi postoje i kao besplatni Google Fonts pod licencom OFL, pa vlasnik može odlučiti želi li stranicu bliže igri.
-- **Faza 5c:** hosting je GitHub Pages (vlasnik, 7. 12. 2026.). Licenca koda još nije odabrana.
-- **Git autor prije objave:** commitovi zasad idu s privremenim autorom `Buildfire dev <buildfire-dev@localhost>` (lokalna postavka repozitorija, po izboru vlasnika). Prije prvog pusha na GitHub treba postaviti pravo ime i email te prepisati autora u svim commitovima, npr. `git rebase --root --rebase-merges --exec "git commit --amend --no-edit --reset-author"`. Vlasnik je 7. 12. 2026. odredio ime „Bam2bus“ i e-mail s GitHuba; točna adresa potvrđuje se u 5c.
+- **Faza 5c:** hosting je GitHub Pages (vlasnik, 7. 12. 2026.). Licenca koda još nije odabrana. Vlasnik je 8. 12. 2026. izabrao B, čist početak, ali objava dolazi tek nakon 1.0 i dorade za 1.0.
+- **Git autor prije objave:** commitovi zasad idu s privremenim autorom `Buildfire dev <buildfire-dev@localhost>` (lokalna postavka repozitorija, po izboru vlasnika). Vlasnik je 7. 12. 2026. odredio ime „Bam2bus“ i e-mail s GitHuba; točna adresa potvrđuje se u 5c. Po odluci B (8. 12. 2026.) stara povijest se ne prepisuje. Javni repozitorij počinje novim početnim commitom pod imenom Bam2bus, s noreply adresom, a stara povijest ostaje lokalno kao arhivska grana koja se nikad ne pusha.
 - **Možda kasnije: drugi način buildera, „oba oružja zajedno“** (vlasnik, 8. 12. 2026.: „A, oba oružja zajedno, ali za sada ne, MOŽDA poslije ćemo raditi, zapiši pa ako pitam da znam“). Nije u planu nijedne faze.
   - **Ideja:** uz „Build the rest around these weapons“ ide drugi način u kojem su Main i Backup ravnopravni, npr. najveći zbroj Main i Backup DPS-a.
     - Danas vrijedi cilj A, „Main first“: builder gleda Main DPS, a Backup odlučuje samo pri izjednačenju.
