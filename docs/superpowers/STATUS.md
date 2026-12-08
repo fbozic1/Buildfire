@@ -129,7 +129,7 @@
       - `main` je pomaknut fast-forwardom s `b24460b` na `d86b176`, bez promjene radnog stabla.
       - Na `main` prolazi 997 testova, a typecheck i build su čisti.
       - Grana `phase-5a-polish` je obrisana. Ledger izvedbe obrisan je po pravilu SDD-a, a zapis su sada ovaj STATUS i git povijest.
-    - **Faza 5b, Guide:** dizajn je odobren (8. 12. 2026., „Može, odobreno, nastavi“): [dizajn faze 5b](specs/2026-12-08-buildfire-phase-5b-guide-design.md). Slijedi plan, a izvedba je Subagent-driven.
+    - **Faza 5b, Guide:** dizajn je odobren (8. 12. 2026., „Može, odobreno, nastavi“): [dizajn faze 5b](specs/2026-12-08-buildfire-phase-5b-guide-design.md). Plan je napisan, s 4 taska: [plan faze 5b](plans/2026-12-08-buildfire-phase-5b-guide.md). Čeka vlasnikov pregled, a izvedba je Subagent-driven.
     - Detalji su u „Sljedeći koraci“, točka 5.
   - Stanje i način nastavka su u „Sljedeći koraci“, točka 5.
 
@@ -572,7 +572,15 @@
               - Snimke nastaju naredbom `npm run guide:shots`, u dvije veličine, a položaji brojeva računaju se iz stranice.
               - Claudeove odluke su u dizajnu, §8.
               - Agent je dokument provjerio i postavio četiri pitanja. Claude ih je riješio u dokumentu.
-            - **Sljedeće:** plan faze 5b.
+            - **Plan 5b je napisan:** [plan faze 5b](plans/2026-12-08-buildfire-phase-5b-guide.md).
+              - Ima 4 taska:
+                1. stranica Guidea, tab i poveznica na praznom planeru;
+                2. opis snimki i pomoćnici skripte;
+                3. skripta `npm run guide:shots` i snimke;
+                4. slike s brojevima u Guideu.
+              - Plan ima i odluke plana (tablica snimki, popisi ispod slika, stanja, geometrija i redoslijed skripte) te Review Focus od 5 stavki.
+              - **Prijedlog modela:** Opus za Task 3 i njegov pregled, Sonnet za ostale, a Fable za završni pregled.
+            - **Sljedeće:** vlasnik pregleda plan. Zatim slijedi izvedba na novoj grani `phase-5b-guide`.
             - Način buildera „oba oružja zajedno“ i stil igre zapisani su kao „možda kasnije“, pod „Kasnije“.
             - Ako se ikad rade, najbolje je prije 5b, jer Guide snima builder.
      - Ulaz za fazu 5:
