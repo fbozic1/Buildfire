@@ -129,7 +129,7 @@
       - `main` je pomaknut fast-forwardom s `b24460b` na `d86b176`, bez promjene radnog stabla.
       - Na `main` prolazi 997 testova, a typecheck i build su čisti.
       - Grana `phase-5a-polish` je obrisana. Ledger izvedbe obrisan je po pravilu SDD-a, a zapis su sada ovaj STATUS i git povijest.
-    - **Sljedeća je faza 5b, Guide.** Počinje kratkim dizajnom.
+    - **Faza 5b, Guide:** dizajn je odobren (8. 12. 2026., „Može, odobreno, nastavi“): [dizajn faze 5b](specs/2026-12-08-buildfire-phase-5b-guide-design.md). Slijedi plan, a izvedba je Subagent-driven.
     - Detalji su u „Sljedeći koraci“, točka 5.
   - Stanje i način nastavka su u „Sljedeći koraci“, točka 5.
 
@@ -562,7 +562,17 @@
             - `main` je pomaknut s `b24460b` na `d86b176` naredbom `git fetch . phase-5a-polish:main`, pa `git switch main`. Radno stablo se nije mijenjalo, pa dev server na portu 5173 ništa nije osjetio.
             - Na `main` prolazi 997 testova, a typecheck i build su čisti.
             - Grana je obrisana, a radna mapa ledgera također.
-         5. **Sljedeće:** faza 5b, Guide. Počinje kratkim dizajnom.
+         5. **Faza 5b, Guide** (8. 12. 2026., vlasnik: „Krenimo s 5b, Guide. Kako smo i do sada sa agentima“):
+            - **Odluke vlasnika:**
+              - brzi početak, a ne potpuni priručnik („A, brzi početak“);
+              - svaki korak ima izrez sa zlatnim brojevima i popis s istim brojevima ispod („B, izrez s brojevima“), prema mockupu ;
+              - sadržaj: uvod, „Your first build in 5 steps“, Make it better, Share your build, Torments te Library and How it's calculated („Može, sadržaj štima, nastavi“);
+              - izvedba s agentima, kao dosad.
+            - **Dizajn je odobren** („Može, odobreno, nastavi“): [dizajn faze 5b](specs/2026-12-08-buildfire-phase-5b-guide-design.md).
+              - Snimke nastaju naredbom , u dvije veličine, a položaji brojeva računaju se iz stranice.
+              - Claudeove odluke su u dizajnu, §8.
+              - Agent je dokument provjerio i postavio četiri pitanja. Claude ih je riješio u dokumentu.
+            - **Sljedeće:** plan faze 5b.
             - Način buildera „oba oružja zajedno“ i stil igre zapisani su kao „možda kasnije“, pod „Kasnije“.
             - Ako se ikad rade, najbolje je prije 5b, jer Guide snima builder.
      - Ulaz za fazu 5:
