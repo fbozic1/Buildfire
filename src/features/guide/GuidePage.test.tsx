@@ -1,7 +1,9 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 import { describe, expect, it } from "vitest";
+import { MANIFEST, SHOT_URLS } from "./GuideFigure";
 import { GuidePage } from "./GuidePage";
+import { MARKER_COUNTS, SHOT_IDS, type ShotId } from "./manifest";
 
 const renderGuide = () => render(<MemoryRouter><GuidePage /></MemoryRouter>);
 
@@ -25,5 +27,20 @@ describe("GuidePage", () => {
   it("quotes no numbers in its paragraphs", () => {
     const { container } = renderGuide();
     for (const p of container.querySelectorAll("p")) expect(p.textContent, p.textContent ?? "").not.toMatch(/\d/);
+  });
+  it("shows every shot once, in order, with a legend item per marker and a description", () => {
+    const { container } = renderGuide();
+    const figures = [...container.querySelectorAll("figure[data-shot]")];
+    expect(figures.map((f) => f.getAttribute("data-shot"))).toEqual([...SHOT_IDS]);
+    for (const figure of figures) {
+      const id = figure.getAttribute("data-shot") as ShotId;
+      expect(within(figure as HTMLElement).getAllByRole("listitem"), id).toHaveLength(MARKER_COUNTS[id]);
+      expect(within(figure as HTMLElement).getByRole("img").getAttribute("alt"), id).not.toBe("");
+    }
+  });
+  it("has an image for every entry of the manifest", () => {
+    for (const id of SHOT_IDS) {
+      for (const v of ["desktop", "phone"] as const) expect(SHOT_URLS[MANIFEST[id][v].file], `${id} ${v}`).toBeDefined();
+    }
   });
 });

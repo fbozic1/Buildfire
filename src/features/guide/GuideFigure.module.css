@@ -1,0 +1,84 @@
+.figure {
+  container-type: inline-size;
+  margin: 16px 0 24px;
+  padding: 0;
+}
+
+.frame {
+  --d: min(28px, calc(100cqw * 28 / var(--w)));
+  display: inline-block;
+  position: relative;
+  max-width: 100%;
+  padding: 0;
+  border: 0;
+  line-height: 0;
+}
+
+.picture,
+.image {
+  display: block;
+}
+
+.image {
+  height: auto;
+  max-width: 100%;
+  border: 0;
+}
+
+.marker {
+  position: absolute;
+  left: var(--dx);
+  top: var(--dy);
+  transform: translate(-50%, -50%);
+  box-sizing: border-box;
+  width: var(--d);
+  height: var(--d);
+  border-radius: 50%;
+  background: var(--gold);
+  color: var(--bg);
+  font-size: calc(var(--d) * 16 / 28);
+  font-weight: 700;
+  line-height: var(--d);
+  text-align: center;
+  pointer-events: none;
+}
+
+.legend {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+  max-width: 75ch;
+}
+
+.item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 6px 0;
+  color: var(--text);
+}
+
+.badge {
+  flex: none;
+  box-sizing: border-box;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--gold);
+  color: var(--bg);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 24px;
+  text-align: center;
+}
+
+@media (max-width: 900px) {
+  .frame {
+    --d: min(28px, calc(100cqw * 28 / var(--pw)));
+  }
+
+  .marker {
+    left: var(--px);
+    top: var(--py);
+  }
+}
