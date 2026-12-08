@@ -565,11 +565,11 @@
          5. **Faza 5b, Guide** (8. 12. 2026., vlasnik: „Krenimo s 5b, Guide. Kako smo i do sada sa agentima“):
             - **Odluke vlasnika:**
               - brzi početak, a ne potpuni priručnik („A, brzi početak“);
-              - svaki korak ima izrez sa zlatnim brojevima i popis s istim brojevima ispod („B, izrez s brojevima“), prema mockupu ;
+              - svaki korak ima izrez sa zlatnim brojevima i popis s istim brojevima ispod („B, izrez s brojevima“), prema mockupu `.superpowers/brainstorm/565-1796748881/content/guide-step-layout-v2.html`;
               - sadržaj: uvod, „Your first build in 5 steps“, Make it better, Share your build, Torments te Library and How it's calculated („Može, sadržaj štima, nastavi“);
               - izvedba s agentima, kao dosad.
             - **Dizajn je odobren** („Može, odobreno, nastavi“): [dizajn faze 5b](specs/2026-12-08-buildfire-phase-5b-guide-design.md).
-              - Snimke nastaju naredbom , u dvije veličine, a položaji brojeva računaju se iz stranice.
+              - Snimke nastaju naredbom `npm run guide:shots`, u dvije veličine, a položaji brojeva računaju se iz stranice.
               - Claudeove odluke su u dizajnu, §8.
               - Agent je dokument provjerio i postavio četiri pitanja. Claude ih je riješio u dokumentu.
             - **Sljedeće:** plan faze 5b.
