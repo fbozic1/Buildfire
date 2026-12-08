@@ -587,6 +587,20 @@
                 - R-P1: traka s napomenama mjeri se po svom vidljivom okviru, jer njezina regija ima `display: contents`;
                 - R-P2: brojevi u pickeru pokazuju na prvi predmet koji ima promjenu DPS-a, odnosno uvjete;
                 - R-P3: ako alat ne prikazuje WebP, slike se pregledavaju kao PNG u scratchpadu.
+              - **Gotovo i pregledano** (8. 12. 2026.):
+                1. **Task 1** (`6f321d8`): stranica Guidea s tekstom, tab „Guide“ i poveznica „New here? Read the guide“ na praznom planeru.
+                   - Pregled je čist.
+                   - Claude je u pregledniku, emulacijom mobitela, provjerio dvije stvari koje se iz diffa ne vide: četiri taba stanu u jedan red na 390 i na 360 px („Guide“ završava na x = 295), a poveznica i „Start over“ stoje u istom retku.
+                   - Prolazi 1004 testa.
+                2. **Task 2** (`bb90b2e`): opis snimki (`manifest.ts`), geometrija izreza i provjere skripte (port, proračun, starija verzija, siguran zapis).
+                   - Pregled je čist, a moduli se učitavaju pod `tsx`-om.
+                   - Prolazi 1026 testova.
+              - **Pauza na vlasnikovu riječ** („Pričekaj sad sa ostalim taskovima, mora ići compact…“). HEAD je `bb90b2e`, a stablo je čisto.
+              - **Sljedeće, kad vlasnik kaže „nastavi“:**
+                1. Task 3, skripta `npm run guide:shots` i snimke, na Opusu. Sadržaj dispatcha pripremljen je u radnoj mapi ledgera (`task-3-dispatch-notes.md`).
+                2. Task 4, slike s brojevima u Guideu.
+                3. Završni pregled na Fableu, jedan val ispravaka i kratki ponovni pregled.
+                4. Završna provjera, STATUS i izbor spajanja u `main`.
             - Način buildera „oba oružja zajedno“ i stil igre zapisani su kao „možda kasnije“, pod „Kasnije“.
             - Ako se ikad rade, najbolje je prije 5b, jer Guide snima builder.
      - Ulaz za fazu 5:
