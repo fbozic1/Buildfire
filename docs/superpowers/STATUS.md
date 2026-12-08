@@ -1,6 +1,6 @@
 # Buildfire: stanje projekta
 
-**Ažurirano:** 7. 12. 2026.
+**Ažurirano:** 8. 12. 2026.
 
 ## Gdje smo
 
@@ -114,6 +114,7 @@
     - worker je bez podataka.
   - Odluke izvođenja, poznata ograničenja i rezultati su u „Odluke donesene tijekom faze 4b“.
 - **Faza 5 (dorada i objava) podijeljena je na tri dijela** (7. 12. 2026., vlasnik: „Može A, nastavi“). Dijelovi idu ovim redom: 5a dorada, 5b Guide, 5c objava.
+  - **Faza 5a je gotova i spojena u `main`** (8. 12. 2026., vlasnik: „1, spoji u main“). Sljedeća je faza 5b, Guide.
   - **Dizajn 5a je odobren** i commitan na `main` kao `b7bfec5`: [dizajn faze 5a](specs/2026-12-07-buildfire-phase-5a-polish-design.md).
   - **Plan 5a je napisan i odobren:** [plan faze 5a](plans/2026-12-07-buildfire-phase-5a-polish.md), s 11 taskova. Vlasnik je izabrao Subagent-driven.
   - **Svih 11 taskova faze 5a je gotovo i pregledano** (7. 12. 2026.), na grani `phase-5a-polish` (`e65a443..a51e2b7`).
@@ -124,7 +125,11 @@
       - kratki pregled vala ispravaka: svih 11 nalaza je riješeno, bez novih ozbiljnih grešaka;
       - završna provjera je prošla, a u pravom Edgeu 20 od 21 točke. R14, razmak od 4 px, samo je izgled i odložen je;
       - STATUS je ažuriran.
-    - **Sljedeće: vlasnikov izbor spajanja u `main`.** Nakon spajanja briše se radna mapa ledgera.
+    - **Spojeno u `main`** (8. 12. 2026., vlasnik: „1, spoji u main“).
+      - `main` je pomaknut fast-forwardom s `b24460b` na `d86b176`, bez promjene radnog stabla.
+      - Na `main` prolazi 997 testova, a typecheck i build su čisti.
+      - Grana `phase-5a-polish` je obrisana. Ledger izvedbe obrisan je po pravilu SDD-a, a zapis su sada ovaj STATUS i git povijest.
+    - **Sljedeća je faza 5b, Guide.** Počinje kratkim dizajnom.
     - Detalji su u „Sljedeći koraci“, točka 5.
   - Stanje i način nastavka su u „Sljedeći koraci“, točka 5.
 
@@ -450,7 +455,7 @@
      - **Vlasnik je odobrio plan i izabrao Subagent-driven** (7. 12. 2026.: „Može, Subagent-driven, ide compact“). Prijedlog modela vrijedi.
      - **Izvedba (od 7. 12. 2026.):** nakon compacta vlasnik je rekao „Učitaj memoriju i sesiju i skillove, pa nastavi“.
        - Grana `phase-5a-polish` je odvojena od `main` na `b24460b`, u istom checkoutu.
-       - **Ledger:** `.superpowers/sdd/2026-12-07-buildfire-phase-5a-polish/progress.md`, izvan gita. Nakon compacta čita se prvi.
+       - **Ledger:** `.superpowers/sdd/2026-12-07-buildfire-phase-5a-polish/progress.md`, izvan gita. Obrisan je nakon spajanja, po pravilu SDD-a.
          - U istoj mapi su i datoteke za agente: `global-constraints.md` i `plan-context.md`.
        - **Pre-flight je gotov.** Odluke:
          - **R-P1:** error boundary se ne ključa s `location.key`.
@@ -553,7 +558,13 @@
             - R14 pada samo zbog izgleda: prazni odlomci stanja dodaju 4 px razmaka (R-F-4).
             - Agent je pregledao 20 snimki, a Claude je sam pogledao četiri.
          3. **STATUS:** stavke 5a u „Za sljedeće faze“ označene su kao riješene. Dodani su odluke, odgođene stavke i iskustva faze 5a.
-         4. **Sljedeće: izbornik za spajanje u `main`.** Odluka je vlasnikova. Nakon spajanja briše se radna mapa ledgera.
+         4. **Spojeno u `main`** (8. 12. 2026., vlasnik: „1, spoji u main“).
+            - `main` je pomaknut s `b24460b` na `d86b176` naredbom `git fetch . phase-5a-polish:main`, pa `git switch main`. Radno stablo se nije mijenjalo, pa dev server na portu 5173 ništa nije osjetio.
+            - Na `main` prolazi 997 testova, a typecheck i build su čisti.
+            - Grana je obrisana, a radna mapa ledgera također.
+         5. **Sljedeće:** faza 5b, Guide. Počinje kratkim dizajnom.
+            - Način buildera „oba oružja zajedno“ i stil igre zapisani su kao „možda kasnije“, pod „Kasnije“.
+            - Ako se ikad rade, najbolje je prije 5b, jer Guide snima builder.
      - Ulaz za fazu 5:
        - tab „Guide“;
        - stavke iz „Za sljedeće faze“, uključujući „Faza 4b, ostaci“ (npr. izgled panela buildera prema mockupu A);
