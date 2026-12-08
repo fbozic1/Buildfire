@@ -129,7 +129,7 @@
       - `main` je pomaknut fast-forwardom s `b24460b` na `d86b176`, bez promjene radnog stabla.
       - Na `main` prolazi 997 testova, a typecheck i build su čisti.
       - Grana `phase-5a-polish` je obrisana. Ledger izvedbe obrisan je po pravilu SDD-a, a zapis su sada ovaj STATUS i git povijest.
-    - **Faza 5b, Guide:** dizajn je odobren (8. 12. 2026., „Može, odobreno, nastavi“): [dizajn faze 5b](specs/2026-12-08-buildfire-phase-5b-guide-design.md). Plan je napisan, s 4 taska: [plan faze 5b](plans/2026-12-08-buildfire-phase-5b-guide.md). Čeka vlasnikov pregled, a izvedba je Subagent-driven.
+    - **Faza 5b, Guide:** dizajn je odobren (8. 12. 2026., „Može, odobreno, nastavi“): [dizajn faze 5b](specs/2026-12-08-buildfire-phase-5b-guide-design.md). Plan je napisan, s 4 taska: [plan faze 5b](plans/2026-12-08-buildfire-phase-5b-guide.md). Plan je odobren, a izvedba (Subagent-driven) je počela na grani `phase-5b-guide`.
     - Detalji su u „Sljedeći koraci“, točka 5.
   - Stanje i način nastavka su u „Sljedeći koraci“, točka 5.
 
@@ -580,7 +580,13 @@
                 4. slike s brojevima u Guideu.
               - Plan ima i odluke plana (tablica snimki, popisi ispod slika, stanja, geometrija i redoslijed skripte) te Review Focus od 5 stavki.
               - **Prijedlog modela:** Opus za Task 3 i njegov pregled, Sonnet za ostale, a Fable za završni pregled.
-            - **Sljedeće:** vlasnik pregleda plan. Zatim slijedi izvedba na novoj grani `phase-5b-guide`.
+            - **Vlasnik je odobrio plan** („Može, plan štima, nastavi“).
+            - **Izvedba je počela** (8. 12. 2026.) na grani `phase-5b-guide`, odvojenoj od `main` na `210f9fe`, u istom checkoutu.
+              - **Ledger:** `.superpowers/sdd/2026-12-08-buildfire-phase-5b-guide/progress.md`, izvan gita. Nakon compacta čita se prvi.
+              - **Odluke iz pre-flighta:**
+                - R-P1: traka s napomenama mjeri se po svom vidljivom okviru, jer njezina regija ima `display: contents`;
+                - R-P2: brojevi u pickeru pokazuju na prvi predmet koji ima promjenu DPS-a, odnosno uvjete;
+                - R-P3: ako alat ne prikazuje WebP, slike se pregledavaju kao PNG u scratchpadu.
             - Način buildera „oba oružja zajedno“ i stil igre zapisani su kao „možda kasnije“, pod „Kasnije“.
             - Ako se ikad rade, najbolje je prije 5b, jer Guide snima builder.
      - Ulaz za fazu 5:
