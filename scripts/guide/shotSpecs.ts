@@ -1,6 +1,6 @@
 import { gameData, versionChanges } from "../../src/data";
 import { CURRENT_GAME_VERSION } from "../../src/data/version";
-import { emptyBuild } from "../../src/engine";
+import { emptyBuild, type Build, type WeaponPick } from "../../src/engine";
 import type { ShotId } from "../../src/features/guide/manifest";
 import { decodeLink, encodeLink } from "../../src/features/planner/link";
 import { initialPlannerState, type PlannerState } from "../../src/features/planner/state";
@@ -20,6 +20,26 @@ export function startState(): PlannerState {
       weapons: { main: { slug: "midas", mysterium: 3 }, backup: { slug: "cricket", mysterium: 3 }, demonic: "vulture" },
     },
   };
+}
+
+const weaponsText = (w: Build["weapons"]) =>
+  `Main ${w.main?.slug ?? "empty"}, Backup ${w.backup?.slug ?? "empty"}, Demonic ${w.demonic ?? "empty"}`;
+
+/**
+ * Why the example build's link does not open as the example (design §6.8), one message each: every note decodeLink
+ * gives, such as a weapon that is gone or renamed in the data, and the weapons it opens when they are not the example's.
+ * Empty when all is well. The script stops on any message, and the test of this file fails after such a data refresh.
+ */
+export function startLinkProblems(payload: string): string[] {
+  const { state, notes } = decodeLink(payload, gameData, { version: CURRENT_GAME_VERSION, changes: versionChanges });
+  const problems = notes.map((note) => note.text);
+  const want = startState().build.weapons;
+  const got = state.build.weapons;
+  const same = (a: WeaponPick | null, b: WeaponPick | null) => a?.slug === b?.slug && a?.mysterium === b?.mysterium;
+  if (!same(got.main, want.main) || !same(got.backup, want.backup) || got.demonic !== want.demonic) {
+    problems.push(`The weapons open as ${weaponsText(got)}, not as ${weaponsText(want)}.`);
+  }
+  return problems;
 }
 
 /** The same build in a link made for GUIDE_OLD_VERSION, so the planner shows its notes for an older link. */
@@ -83,8 +103,9 @@ export const SHOT_SPECS: readonly ShotSpec[] = [
     actions: [],
     crop: [GNOSIS],
     markers: [
-      // On the chosen button's right edge: its top-right corner is under the end of the note, where number 2 sits.
-      { n: 1, target: `${GNOSIS} button[aria-pressed="true"]`, anchor: "right" },
+      // After the row of levels as a whole (its buttons' boxes). A spot on the chosen button's corner is under number 2,
+      // which follows the note, and one on its right edge also touches the next level.
+      { n: 1, target: `${GNOSIS} > div:has(> button[aria-pressed])`, anchor: "after", measure: "text" },
       { n: 2, target: `${GNOSIS} > p`, anchor: "after", measure: "text" },
     ],
     desktopViewport: DESKTOP,
@@ -189,8 +210,11 @@ export const SHOT_SPECS: readonly ShotSpec[] = [
     markers: [
       // After the caption beside the new Main DPS, which says how much it adds.
       { n: 1, target: `${BUILDER_PANEL} p.num + p`, anchor: "after" },
-      { n: 2, target: `${BUILDER_PANEL} dl > div:first-child > dd`, anchor: "after", measure: "text" },
-      { n: 3, target: BUILDER_APPLY, anchor: "after", measure: "text" },
+      // The first slot it changes, "Light spell: empty → Lightning Bolt". Rows 1 and 2 are the Backup DPS and Demonic
+      // results, not slots: the index holds for the example build, so check it when the example or the builder changes.
+      { n: 2, target: `${BUILDER_PANEL} dl > div:nth-child(3) > dd`, anchor: "after", measure: "text" },
+      // Before Apply and after Cancel, so neither number sits between the two buttons.
+      { n: 3, target: BUILDER_APPLY, anchor: "before" },
       { n: 4, target: BUILDER_CANCEL, anchor: "after", measure: "text" },
     ],
     desktopViewport: DESKTOP_TALL,
@@ -230,7 +254,8 @@ export const SHOT_SPECS: readonly ShotSpec[] = [
     // The header row and the sixth row: the union holds the five rows between them.
     crop: ['nav[aria-label="Library categories"]', 'input[aria-label="Search"]', `${TABLE} thead`, `${TABLE} tbody > tr:nth-child(6)`],
     markers: [
-      { n: 1, target: 'nav[aria-label="Library categories"]', anchor: "top-right", measure: "text" },
+      // After the category strip as a whole (its tabs' boxes), at its middle: on a tab's corner it would read as that tab.
+      { n: 1, target: 'nav[aria-label="Library categories"]', anchor: "after", measure: "text" },
       { n: 2, target: 'input[aria-label="Search"]', anchor: "top-right" },
       { n: 3, target: `${TABLE} thead th:has(button)`, anchor: "top-right" },
       // The first row's name cell, at the corner where the row starts: after the name, the number would cover the

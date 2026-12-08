@@ -88,5 +88,11 @@ Run it after a change to the app's look or to the data, for example for game ver
 - It runs `npm run build`, serves the build with its own `vite preview --port 5174 --strictPort`, and drives headless Edge, with a temporary profile, over the DevTools protocol.
 - The shots open the example build (Midas and Cricket at Mysterium III, Vulture, Gnosis V), the build the builder makes of it, that build in a link from an older game version, or a page such as `#/torments/i`.
 - An image may have at most 200,000 bytes, and all of them together 2,500,000. The script lowers the WebP quality from 80 to 50 to fit, and stops when an image is still too large.
+- It stops with a message when a weapon of the example build is missing or renamed in the data (the tests of `scripts/guide/shotSpecs.ts` fail for that too), and when two numbers of a shot would be closer than 36 px.
 - It writes to `src/features/guide/.shots-staging/` first, and replaces the images and `shots.json` only when every shot has succeeded. A failed run leaves the old ones as they were.
+- Ctrl+C stops the preview and Edge it started before it exits.
 - At the end it stops the preview and Edge it started, by process id, prints each file with its size, and checks that port 5174 and Edge's debugging port are free.
+
+The WebP files alone do not show the numbers: after a run, open `#/guide` at a desktop width and at a phone width (for example in DevTools' device mode) and check every number against its item in the list under the image.
+
+At the 1.0 data refresh, set `GUIDE_OLD_VERSION` in `scripts/guide/shotSpecs.ts` to "0.9.6" first, so the share shot's link is still from an older game version, then run the script.

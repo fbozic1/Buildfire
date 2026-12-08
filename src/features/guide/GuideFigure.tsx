@@ -49,7 +49,8 @@ export function FigureView({ id, entry, urls, alt, legend }: FigureViewProps) {
           );
         })}
       </div>
-      <ol className={styles.legend}>
+      {/* The role keeps the list in Safari and VoiceOver, which drop it for a list with list-style none. */}
+      <ol className={styles.legend} role="list">
         {legend.map((item, i) => (
           <li key={i} className={styles.item}>
             <span className={styles.badge} aria-hidden="true">

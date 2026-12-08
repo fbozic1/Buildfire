@@ -53,6 +53,8 @@ describe("FigureView", () => {
   });
   it("lists the legend in order", () => {
     renderFigure();
+    // An explicit role: with list-style none, Safari and VoiceOver would not expose the list.
+    expect(screen.getByRole("list")).toHaveAttribute("role", "list");
     const items = screen.getAllByRole("listitem");
     expect(items).toHaveLength(2);
     expect(items[0]).toHaveTextContent("First");

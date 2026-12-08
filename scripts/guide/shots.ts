@@ -11,7 +11,7 @@ import { connect, type Cdp } from "./cdp";
 import { anchorPoint, closestMarkers, markerPercent, padBox, unionBox, type Box } from "./geometry";
 import { checkBudget, commitShots, isPortFree } from "./safety";
 import {
-  BUILDER_APPLY, MOBILE_BAR, oldVersionPayload, SHOT_SPECS, startState, type Action, type ShotSpec,
+  BUILDER_APPLY, MOBILE_BAR, oldVersionPayload, SHOT_SPECS, startLinkProblems, startState, type Action, type ShotSpec,
 } from "./shotSpecs";
 
 // `npm run guide:shots` (plan decision 5): builds the app, serves it on its own preview, drives headless Edge over CDP
@@ -44,6 +44,16 @@ const QUALITIES = [80, 70, 60, 50];
 const MAX_BYTES = 200_000;
 
 const delay = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+
+/** Waits for `promise`, at most `ms`; its timer is cleared either way, so it never keeps the process alive. */
+async function within(promise: Promise<unknown>, ms: number): Promise<void> {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  try {
+    await Promise.race([promise, new Promise((resolve) => { timer = setTimeout(resolve, ms); })]);
+  } finally {
+    clearTimeout(timer);
+  }
+}
 
 // In the page. Plain JavaScript in strings: a function's own text would carry the transpiler's helpers.
 
@@ -164,7 +174,14 @@ function exited(child: ChildProcess): boolean {
   return child.exitCode !== null || child.signalCode !== null;
 }
 
+const PORT_TAKEN = `Port ${PORT} was taken during the build. Stop whatever listens on it and run again; nothing was photographed.`;
+
+/**
+ * Serves the build on PORT. Another server must never be photographed: the port is checked again after the build, and
+ * after the first answer this script's preview must still be running (with --strictPort it stops when the port is taken).
+ */
 async function startPreview(running: Running): Promise<void> {
+  if (!(await isPortFree(PORT))) throw new Error(PORT_TAKEN);
   const preview = spawn(process.execPath, ["node_modules/vite/bin/vite.js", "preview", "--port", String(PORT), "--strictPort"], {
     cwd: ROOT, stdio: ["ignore", "pipe", "pipe"],
   });
@@ -173,11 +190,19 @@ async function startPreview(running: Running): Promise<void> {
   const deadline = Date.now() + 30_000;
   while (Date.now() < deadline) {
     if (exited(preview)) throw new Error(`the preview stopped:\n${output()}`);
+    let ok = false;
     try {
       const response = await fetch(`${ORIGIN}/`);
-      if (response.ok) return;
+      ok = response.ok;
+      await response.body?.cancel();
     } catch {
       // Not up yet.
+    }
+    if (ok) {
+      // A preview that lost the port stops at once: give it a moment, then make sure the answer was this one's.
+      await delay(300);
+      if (exited(preview)) throw new Error(`${PORT_TAKEN}\n${output()}`);
+      return;
     }
     await delay(200);
   }
@@ -221,7 +246,7 @@ async function stop(child: ChildProcess | undefined): Promise<void> {
   const gone = new Promise((resolve) => child.once("exit", resolve));
   if (process.platform === "win32") spawnSync("taskkill", ["/PID", String(child.pid), "/T", "/F"], { stdio: "ignore" });
   else child.kill();
-  await Promise.race([gone, delay(5000)]);
+  await within(gone, 5000);
 }
 
 async function waitUntilFree(port: number): Promise<boolean> {
@@ -235,12 +260,12 @@ async function waitUntilFree(port: number): Promise<boolean> {
 async function shutDown(running: Running): Promise<void> {
   running.page?.close();
   if (running.browser) {
-    await Promise.race([running.browser.send("Browser.close").catch(() => undefined), delay(5000)]);
+    await within(running.browser.send("Browser.close").catch(() => undefined), 5000);
     running.browser.close();
   }
   // Browser.close ends Edge on its own; it is stopped by PID only if it is still there after a while.
   const edge = running.edge;
-  if (edge && !exited(edge)) await Promise.race([new Promise((resolve) => edge.once("exit", resolve)), delay(5000)]);
+  if (edge && !exited(edge)) await within(new Promise((resolve) => edge.once("exit", resolve)), 5000);
   await stop(edge);
   await stop(running.preview);
   if (running.profile) {
@@ -257,7 +282,9 @@ async function shutDown(running: Running): Promise<void> {
     console.error(`Still busy after shutting down: port ${busy.join(" and ")}.`);
     process.exitCode = 1;
   } else {
-    console.log(`Port ${PORT}${running.cdpPort === undefined ? "" : ` and the CDP port ${running.cdpPort}`} are free.`);
+    console.log(running.cdpPort === undefined
+      ? `Port ${PORT} is free.`
+      : `Port ${PORT} and the CDP port ${running.cdpPort} are free.`);
   }
 }
 
@@ -273,18 +300,25 @@ function snapOut(box: Box): Box {
   return { x, y, width: Math.ceil(box.x + box.width) - x, height: Math.ceil(box.y + box.height) - y };
 }
 
+/** Opens `url` and waits for its load event. A navigation error stops the run, naming the shot and the address. */
+async function navigate(page: Cdp, name: string, url: string): Promise<void> {
+  // The wait starts before the navigation, so it cannot miss the event; its catch keeps it from rejecting unhandled
+  // when the navigation fails first. It is awaited below all the same.
+  const loaded = page.waitFor("Page.loadEventFired", () => true, WAIT_MS);
+  loaded.catch(() => undefined);
+  const { errorText } = await page.send<{ errorText?: string }>("Page.navigate", { url });
+  if (errorText) throw new Error(`${name}: could not open ${url}: ${errorText}`);
+  await loaded;
+}
+
 /** A fresh load: about:blank, the viewport and reduced motion, then the address. */
-async function load(page: Cdp, url: string, viewport: Size, kind: Kind): Promise<void> {
-  const blank = page.waitFor("Page.loadEventFired", () => true, WAIT_MS);
-  await page.send("Page.navigate", { url: "about:blank" });
-  await blank;
+async function load(page: Cdp, name: string, url: string, viewport: Size, kind: Kind): Promise<void> {
+  await navigate(page, name, "about:blank");
   const phone = kind === "phone";
   await page.send("Emulation.setDeviceMetricsOverride", { ...viewport, deviceScaleFactor: SCALE, mobile: phone });
   await page.send("Emulation.setTouchEmulationEnabled", phone ? { enabled: true, maxTouchPoints: 5 } : { enabled: false });
   await page.send("Emulation.setEmulatedMedia", { features: [{ name: "prefers-reduced-motion", value: "reduce" }] });
-  const loaded = page.waitFor("Page.loadEventFired", () => true, WAIT_MS);
-  await page.send("Page.navigate", { url });
-  await loaded;
+  await navigate(page, name, url);
 }
 
 /**
@@ -330,7 +364,7 @@ async function waitReady(page: Cdp, name: string, selectors: readonly string[]):
 async function shoot(page: Cdp, spec: ShotSpec, kind: Kind, url: string): Promise<Shot> {
   const name = `${spec.id}-${kind}`;
   const viewport = kind === "phone" ? PHONE : spec.desktopViewport;
-  await load(page, url, viewport, kind);
+  await load(page, name, url, viewport, kind);
   for (const action of spec.actions) await act(page, name, action);
   const targets = spec.markers.map((m) => m.target);
   await waitReady(page, name, [...spec.crop, ...targets]);
@@ -397,7 +431,13 @@ async function appliedHash(page: Cdp, before: string): Promise<string> {
 async function captureAll(page: Cdp): Promise<Map<string, Shot>> {
   const shots = new Map<string, Shot>();
   const specOf = (id: string) => SHOT_SPECS.find((s) => s.id === id)!;
-  const startHash = `#/b/${encodeLink(startState(), CURRENT_GAME_VERSION)}`;
+  const startPayload = encodeLink(startState(), CURRENT_GAME_VERSION);
+  // A weapon of the example build that the data dropped or renamed would leave its slot empty in every shot.
+  const problems = startLinkProblems(startPayload);
+  if (problems.length > 0) {
+    throw new Error(`The example build (startState in scripts/guide/shotSpecs.ts) does not open as it should:\n${problems.map((p) => `- ${p}`).join("\n")}`);
+  }
+  const startHash = `#/b/${startPayload}`;
 
   // The desktop builder run comes first: its Apply makes the full build, whose address every "full" shot opens.
   const builder = await shoot(page, specOf("builder"), "desktop", `${ORIGIN}/${startHash}`);
@@ -473,8 +513,17 @@ async function main(): Promise<void> {
   if (!(await isPortFree(PORT))) {
     throw new Error(`Port ${PORT} is busy. Stop whatever listens on it and run again; nothing was started.`);
   }
-  build();
   const running: Running = {};
+  let shuttingDown: Promise<void> | null = null;
+  const shutDownOnce = () => (shuttingDown ??= shutDown(running));
+  // Ctrl+C, or Ctrl+Break on Windows, skips `finally`: stop what this script started, once, then exit.
+  const onSignal = () => {
+    console.error("Interrupted: stopping what this script started…");
+    void shutDownOnce().finally(() => process.exit(130));
+  };
+  process.once("SIGINT", onSignal);
+  process.once("SIGBREAK", onSignal);
+  build();
   try {
     await startPreview(running);
     await startEdge(running);
@@ -485,7 +534,9 @@ async function main(): Promise<void> {
     printTable(shots);
     console.log(`Wrote ${shots.size} images to ${IMAGES} and ${MANIFEST}.`);
   } finally {
-    await shutDown(running);
+    await shutDownOnce();
+    process.off("SIGINT", onSignal);
+    process.off("SIGBREAK", onSignal);
   }
 }
 
