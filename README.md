@@ -70,3 +70,23 @@ Objective: the highest Main DPS first, then Backup DPS, then Demonic damage per 
 Apply writes the proposal as a new history entry, so Back returns exactly the build before it. Cancel and Close leave your build as it was.
 
 Prophecies: each Prophecy is scored by the average Main DPS gain of the Arcana it can grant, measured at tier 0; Arcana outside the math count as 0. The slots fill best first: 3 at Gnosis IV, 5 at V, 7 at VI and VII, none below IV. Only Prophecies that help are placed, and Arcana themselves are never placed because they are random in a run. This assumes that each Prophecy brings Arcana of its own type; in-game test G23 in `docs/game-data-guide.md` checks that. The Torment builds get their Prophecies by the same rule.
+
+## Guide
+
+The Guide (`#/guide`) is a quick start: five steps to a first build, then better builds, share links, the Torments and the Library. Each part has a screenshot crop with gold numbers, explained in a list under it. The empty planner links to it with "New here? Read the guide".
+
+The screenshots and the positions of their numbers come from one command:
+
+```
+npm run guide:shots
+```
+
+Run it after a change to the app's look or to the data, for example for game version 1.0, then look at the images and commit them. It writes `src/features/guide/shots/*.webp`, a desktop and a phone image of each shot, and `src/features/guide/shots.json`. The shots, with the elements each crop holds and the element each number points at, are listed in `scripts/guide/shotSpecs.ts`.
+
+- It needs Microsoft Edge at `C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe`; set `GUIDE_BROWSER` to the path of another Chromium browser.
+- It uses port 5174 and never touches port 5173, where `npm run dev` runs. If 5174 is busy, it stops before it starts anything.
+- It runs `npm run build`, serves the build with its own `vite preview --port 5174 --strictPort`, and drives headless Edge, with a temporary profile, over the DevTools protocol.
+- The shots open the example build (Midas and Cricket at Mysterium III, Vulture, Gnosis V), the build the builder makes of it, that build in a link from an older game version, or a page such as `#/torments/i`.
+- An image may have at most 200,000 bytes, and all of them together 2,500,000. The script lowers the WebP quality from 80 to 50 to fit, and stops when an image is still too large.
+- It writes to `src/features/guide/.shots-staging/` first, and replaces the images and `shots.json` only when every shot has succeeded. A failed run leaves the old ones as they were.
+- At the end it stops the preview and Edge it started, by process id, prints each file with its size, and checks that port 5174 and Edge's debugging port are free.
