@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { anchorPoint, markerPercent, padBox, unionBox } from "./geometry";
+import { anchorPoint, closestMarkers, markerPercent, padBox, unionBox } from "./geometry";
 
 describe("unionBox", () => {
   it("covers every box", () => {
@@ -44,5 +44,30 @@ describe("markerPercent", () => {
   });
   it("throws for a point outside the crop", () => {
     expect(() => markerPercent({ x: 420, y: 50 }, crop)).toThrow(/outside its crop/);
+  });
+});
+
+describe("the after anchor", () => {
+  it("sits 16 px past the right edge, at the vertical centre", () => {
+    expect(anchorPoint({ x: 100, y: 50, width: 200, height: 40 }, "after")).toEqual({ x: 316, y: 70 });
+  });
+});
+
+describe("the before anchor", () => {
+  it("sits 16 px before the left edge, at the vertical centre", () => {
+    expect(anchorPoint({ x: 100, y: 50, width: 200, height: 40 }, "before")).toEqual({ x: 84, y: 70 });
+  });
+});
+
+describe("closestMarkers", () => {
+  const crop = { width: 400, height: 200 };
+  it("is null for fewer than two markers", () => {
+    expect(closestMarkers([], crop)).toBeNull();
+    expect(closestMarkers([{ n: 1, x: 50, y: 50 }], crop)).toBeNull();
+  });
+  it("finds the nearest two, measured in px of the crop", () => {
+    // In px: 1 at (40, 20), 2 at (80, 50), 3 at (200, 140).
+    const markers = [{ n: 1, x: 10, y: 10 }, { n: 2, x: 20, y: 25 }, { n: 3, x: 50, y: 70 }];
+    expect(closestMarkers(markers, crop)).toEqual({ a: 1, b: 2, distance: 50 });
   });
 });

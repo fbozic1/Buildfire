@@ -8,7 +8,7 @@ import { CURRENT_GAME_VERSION } from "../../src/data/version";
 import { parseManifest, SHOT_IDS, type Variant } from "../../src/features/guide/manifest";
 import { decodeLink, encodeLink } from "../../src/features/planner/link";
 import { connect, type Cdp } from "./cdp";
-import { anchorPoint, markerPercent, padBox, unionBox, type Box } from "./geometry";
+import { anchorPoint, closestMarkers, markerPercent, padBox, unionBox, type Box } from "./geometry";
 import { checkBudget, commitShots, isPortFree } from "./safety";
 import {
   BUILDER_APPLY, MOBILE_BAR, oldVersionPayload, SHOT_SPECS, startState, type Action, type ShotSpec,
@@ -35,6 +35,11 @@ const WAIT_MS = 20_000;
 /** The page counts as ready once the checks pass this many times in a row, POLL_MS apart. */
 const READY_STREAK = 3;
 const POLL_MS = 100;
+/**
+ * The least distance between the centres of two numbers, in CSS px of the crop. The page shows a number 28 px wide, and
+ * a crop at most at its own size: the widest desktop crops at about 0.8, so 36 keeps two numbers apart.
+ */
+const MIN_MARKER_GAP = 36;
 const QUALITIES = [80, 70, 60, 50];
 const MAX_BYTES = 200_000;
 
@@ -43,8 +48,9 @@ const delay = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 // In the page. Plain JavaScript in strings: a function's own text would carry the transpiler's helpers.
 
 /**
- * `boxOf(selector)`: the box of the first element the selector finds, in document px, or null when there is none or it
- * has no size. An element with `display: contents` has its children's boxes together (ruling R-P1).
+ * `boxOf(selector, text)`: the box of the first element the selector finds, or of its text with `text`, in document px;
+ * null when there is none or it has no size. An element with `display: contents` has its children's boxes together
+ * (ruling R-P1).
  */
 const PAGE_HELPERS = `
   const boxOfElement = (el) => {
@@ -61,9 +67,17 @@ const PAGE_HELPERS = `
     if (r.width === 0 || r.height === 0) return null;
     return { x: r.left + window.scrollX, y: r.top + window.scrollY, width: r.width, height: r.height };
   };
-  const boxOf = (selector) => {
+  const textBoxOfElement = (el) => {
+    const range = document.createRange();
+    range.selectNodeContents(el);
+    const r = range.getBoundingClientRect();
+    if (r.width === 0 || r.height === 0) return null;
+    return { x: r.left + window.scrollX, y: r.top + window.scrollY, width: r.width, height: r.height };
+  };
+  const boxOf = (selector, text = false) => {
     const el = document.querySelector(selector);
-    return el ? boxOfElement(el) : null;
+    if (!el) return null;
+    return text ? textBoxOfElement(el) : boxOfElement(el);
   };
 `;
 
@@ -76,10 +90,13 @@ const readyCheck = (selectors: readonly string[]) => `(() => {
   return null;
 })()`;
 
-const measureScript = (selectors: readonly string[]) => `(() => {
+/** What to measure: an element's box, or its text's with `text`. */
+type Measured = { selector: string; text: boolean };
+
+const measureScript = (targets: readonly Measured[]) => `(() => {
   ${PAGE_HELPERS}
   return {
-    boxes: ${JSON.stringify(selectors)}.map(boxOf),
+    boxes: ${JSON.stringify(targets)}.map((t) => boxOf(t.selector, t.text)),
     page: { width: document.documentElement.scrollWidth, height: document.documentElement.scrollHeight },
     viewport: { width: window.innerWidth, height: window.innerHeight },
     scrollY: window.scrollY,
@@ -325,10 +342,15 @@ async function shoot(page: Cdp, spec: ShotSpec, kind: Kind, url: string): Promis
   await evaluate(page, "(window.scrollTo(0, 0), true)");
   await evaluate(page, TWO_FRAMES);
 
+  const toMeasure: Measured[] = [
+    ...spec.crop.map((selector) => ({ selector, text: false })),
+    ...spec.markers.map((m) => ({ selector: m.target, text: m.measure === "text" })),
+  ];
   const measured = await evaluate<{ boxes: (Box | null)[]; page: Size; viewport: Size; scrollY: number }>(
-    page, measureScript([...spec.crop, ...targets]));
+    page, measureScript(toMeasure));
   const boxes = measured.boxes.map((box, i) => {
-    if (box === null) throw new Error(`${name}: ${[...spec.crop, ...targets][i]} has no box`);
+    const what = toMeasure[i]!;
+    if (box === null) throw new Error(`${name}: ${what.text ? "the text of " : ""}${what.selector} has no box`);
     return box;
   });
   if (measured.scrollY !== 0) throw new Error(`${name}: the page is scrolled to ${measured.scrollY}, not 0`);
@@ -340,6 +362,10 @@ async function shoot(page: Cdp, spec: ShotSpec, kind: Kind, url: string): Promis
       throw new Error(`${name}: marker ${m.n} (${m.target}): ${(error as Error).message}`);
     }
   });
+  const closest = closestMarkers(markers, crop);
+  if (closest !== null && closest.distance < MIN_MARKER_GAP) {
+    throw new Error(`${name}: numbers ${closest.a} and ${closest.b} are ${closest.distance.toFixed(1)} CSS px apart, under ${MIN_MARKER_GAP}`);
+  }
 
   for (const quality of QUALITIES) {
     const { data } = await page.send<{ data: string }>("Page.captureScreenshot", {
@@ -347,7 +373,8 @@ async function shoot(page: Cdp, spec: ShotSpec, kind: Kind, url: string): Promis
     });
     const image = Buffer.from(data, "base64");
     if (image.length <= MAX_BYTES) {
-      console.log(`  ${name}: ${crop.width} × ${crop.height} CSS px, quality ${quality}, ${image.length} bytes`);
+      const apart = closest === null ? "" : `, numbers at least ${closest.distance.toFixed(1)} px apart`;
+      console.log(`  ${name}: ${crop.width} × ${crop.height} CSS px, quality ${quality}, ${image.length} bytes${apart}`);
       return { name, image, quality, variant: { file: `${name}.webp`, width: crop.width, height: crop.height, markers } };
     }
   }

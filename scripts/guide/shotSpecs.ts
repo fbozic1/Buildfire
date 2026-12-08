@@ -43,8 +43,11 @@ export type ShotSpec = {
   actions: readonly Action[];
   /** The crop is the union of the first element each selector finds. */
   crop: readonly string[];
-  /** Each number sits on the anchor of the first element its selector finds. */
-  markers: readonly { n: number; target: string; anchor: Anchor }[];
+  /**
+   * Each number sits on the anchor of the first element its selector finds. With `measure: "text"` the anchor is on that
+   * element's text, measured with a DOM Range, for an element much wider than its text.
+   */
+  markers: readonly { n: number; target: string; anchor: Anchor; measure?: "text" }[];
   desktopViewport: { width: number; height: number };
 };
 
@@ -80,8 +83,9 @@ export const SHOT_SPECS: readonly ShotSpec[] = [
     actions: [],
     crop: [GNOSIS],
     markers: [
-      { n: 1, target: `${GNOSIS} button[aria-pressed="true"]`, anchor: "top-right" },
-      { n: 2, target: `${GNOSIS} > p`, anchor: "right" },
+      // On the chosen button's right edge: its top-right corner is under the end of the note, where number 2 sits.
+      { n: 1, target: `${GNOSIS} button[aria-pressed="true"]`, anchor: "right" },
+      { n: 2, target: `${GNOSIS} > p`, anchor: "after", measure: "text" },
     ],
     desktopViewport: DESKTOP,
   },
@@ -96,7 +100,7 @@ export const SHOT_SPECS: readonly ShotSpec[] = [
       { n: 2, target: `${FIREARMS} button[aria-label^="Backup:"]`, anchor: "top-right" },
       { n: 3, target: `${FIREARMS} button[aria-label^="Demonic:"]`, anchor: "top-right" },
       // The Main's Mysterium select comes first: it follows the Main slot.
-      { n: 4, target: `${FIREARMS} select`, anchor: "right" },
+      { n: 4, target: `${FIREARMS} select`, anchor: "after" },
       { n: 5, target: `${FIREARMS} button[aria-describedby="builder-note"]`, anchor: "right" },
     ],
     desktopViewport: DESKTOP,
@@ -110,9 +114,11 @@ export const SHOT_SPECS: readonly ShotSpec[] = [
     markers: [
       { n: 1, target: `${PICKER} input[type="search"]`, anchor: "right" },
       // A row's button holds its name block and, when it has one, the delta: the only span with an id among its children.
-      { n: 2, target: `${PICKER} li > button > span[id]`, anchor: "right" },
-      // In a row's description (a span with an id), the requirements are the span whose children hold a span each.
-      { n: 3, target: `${PICKER} li span[id] > span:has(> span > span)`, anchor: "right" },
+      // Its last child is the visible change, e.g. "+7.0 %"; the delta's own box is wider than that text.
+      { n: 2, target: `${PICKER} li > button > span[id] > span:last-child`, anchor: "before" },
+      // In a row's description (a span with an id), the requirements are the span whose children hold a span each; the
+      // number follows the last of them.
+      { n: 3, target: `${PICKER} li span[id] > span:has(> span > span) > span:last-child`, anchor: "after" },
     ],
     desktopViewport: DESKTOP,
   },
@@ -123,9 +129,9 @@ export const SHOT_SPECS: readonly ShotSpec[] = [
     actions: [],
     crop: [ATTRIBUTES, TORMENT],
     markers: [
-      { n: 1, target: `${ATTRIBUTES} input[type="number"]`, anchor: "right" },
-      { n: 2, target: `${ATTRIBUTES} > p`, anchor: "right" },
-      { n: 3, target: 'select[aria-label="Torment"]', anchor: "right" },
+      { n: 1, target: `${ATTRIBUTES} input[type="number"]`, anchor: "top-right" },
+      { n: 2, target: `${ATTRIBUTES} > p`, anchor: "after", measure: "text" },
+      { n: 3, target: 'select[aria-label="Torment"]', anchor: "after" },
     ],
     desktopViewport: DESKTOP,
   },
@@ -138,11 +144,13 @@ export const SHOT_SPECS: readonly ShotSpec[] = [
     markers: [
       { n: 1, target: `${RESULTS} [role="group"][aria-label="Target"]`, anchor: "top-right" },
       // The distance fieldset's first label is the radio "Each weapon at its full-damage range".
-      { n: 2, target: `${RESULTS} fieldset > label:first-of-type`, anchor: "right" },
-      { n: 3, target: `${RESULTS} input[aria-label="Weak spot hits (%)"]`, anchor: "right" },
+      { n: 2, target: `${RESULTS} fieldset > label:first-of-type`, anchor: "after", measure: "text" },
+      // The "%" after the field ends at the column's edge, so the number goes before the field.
+      { n: 3, target: `${RESULTS} input[aria-label="Weak spot hits (%)"]`, anchor: "before" },
       { n: 4, target: `${RESULTS} section[aria-label="Main weapon"]`, anchor: "top-right" },
       { n: 5, target: `${RESULTS} section[aria-label="Backup weapon"]`, anchor: "top-right" },
-      { n: 6, target: `${RESULTS} ul[aria-label="Time to kill"]`, anchor: "top-right" },
+      // The Time to kill block, like the weapons' blocks: the list's own corner is on its first row's numbers.
+      { n: 6, target: `${RESULTS} section:has(> ul[aria-label="Time to kill"])`, anchor: "top-right" },
     ],
     desktopViewport: DESKTOP_TALL,
   },
@@ -153,8 +161,9 @@ export const SHOT_SPECS: readonly ShotSpec[] = [
     actions: [],
     crop: [MOBILE_BAR],
     markers: [
-      { n: 1, target: `${MOBILE_BAR} .num`, anchor: "right" },
-      { n: 2, target: `${MOBILE_BAR} > button`, anchor: "right" },
+      { n: 1, target: `${MOBILE_BAR} .num`, anchor: "after", measure: "text" },
+      // The button ends at the bar's padding: no room after it.
+      { n: 2, target: `${MOBILE_BAR} > button`, anchor: "top-right" },
     ],
     desktopViewport: DESKTOP,
   },
@@ -165,8 +174,9 @@ export const SHOT_SPECS: readonly ShotSpec[] = [
     actions: [],
     crop: [SWAPS],
     markers: [
-      { n: 1, target: `${SWAPS} li`, anchor: "top-right" },
-      { n: 2, target: `${SWAPS} li button`, anchor: "right" },
+      // The first row's change, "+N %": Apply follows it 12 px later, so the number goes before it.
+      { n: 1, target: `${SWAPS} li:first-child > .num`, anchor: "before" },
+      { n: 2, target: `${SWAPS} li:first-child button`, anchor: "top-right" },
     ],
     desktopViewport: DESKTOP_TALL,
   },
@@ -177,10 +187,11 @@ export const SHOT_SPECS: readonly ShotSpec[] = [
     actions: [{ clickButton: BUILDER_BUTTON }],
     crop: [BUILDER_PANEL],
     markers: [
-      { n: 1, target: `${BUILDER_PANEL} p.num`, anchor: "right" },
-      { n: 2, target: `${BUILDER_PANEL} dl > div`, anchor: "right" },
-      { n: 3, target: BUILDER_APPLY, anchor: "right" },
-      { n: 4, target: BUILDER_CANCEL, anchor: "right" },
+      // After the caption beside the new Main DPS, which says how much it adds.
+      { n: 1, target: `${BUILDER_PANEL} p.num + p`, anchor: "after" },
+      { n: 2, target: `${BUILDER_PANEL} dl > div:first-child > dd`, anchor: "after", measure: "text" },
+      { n: 3, target: BUILDER_APPLY, anchor: "after", measure: "text" },
+      { n: 4, target: BUILDER_CANCEL, anchor: "after", measure: "text" },
     ],
     desktopViewport: DESKTOP_TALL,
   },
@@ -192,9 +203,9 @@ export const SHOT_SPECS: readonly ShotSpec[] = [
     crop: ["header", BANNER],
     markers: [
       // Copy link is the header's only button.
-      { n: 1, target: "header button", anchor: "right" },
-      { n: 2, target: `${BANNER} h2`, anchor: "top-right" },
-      { n: 3, target: `${BANNER} > button`, anchor: "right" },
+      { n: 1, target: "header button", anchor: "after" },
+      { n: 2, target: `${BANNER} h2`, anchor: "after", measure: "text" },
+      { n: 3, target: `${BANNER} > button`, anchor: "after" },
     ],
     desktopViewport: DESKTOP,
   },
@@ -207,7 +218,7 @@ export const SHOT_SPECS: readonly ShotSpec[] = [
     markers: [
       { n: 1, target: `${SETTINGS} [role="group"][aria-label="Target"]`, anchor: "top-right" },
       { n: 2, target: FIRST_CARD, anchor: "top-right" },
-      { n: 3, target: `${FIRST_CARD} > a`, anchor: "right" },
+      { n: 3, target: `${FIRST_CARD} > a`, anchor: "after" },
     ],
     desktopViewport: DESKTOP,
   },
@@ -219,10 +230,12 @@ export const SHOT_SPECS: readonly ShotSpec[] = [
     // The header row and the sixth row: the union holds the five rows between them.
     crop: ['nav[aria-label="Library categories"]', 'input[aria-label="Search"]', `${TABLE} thead`, `${TABLE} tbody > tr:nth-child(6)`],
     markers: [
-      { n: 1, target: 'nav[aria-label="Library categories"]', anchor: "top-right" },
-      { n: 2, target: 'input[aria-label="Search"]', anchor: "right" },
+      { n: 1, target: 'nav[aria-label="Library categories"]', anchor: "top-right", measure: "text" },
+      { n: 2, target: 'input[aria-label="Search"]', anchor: "top-right" },
       { n: 3, target: `${TABLE} thead th:has(button)`, anchor: "top-right" },
-      { n: 4, target: `${TABLE} tbody > tr:first-child > td:first-child > a`, anchor: "right" },
+      // The first row's name cell, at the corner where the row starts: after the name, the number would cover the
+      // description under it.
+      { n: 4, target: `${TABLE} tbody > tr:first-child > td:first-child`, anchor: "top-right" },
     ],
     desktopViewport: DESKTOP,
   },

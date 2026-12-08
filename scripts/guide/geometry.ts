@@ -1,5 +1,8 @@
 export type Box = { x: number; y: number; width: number; height: number };
-export type Anchor = "top-right" | "right" | "center";
+export type Anchor = "top-right" | "right" | "center" | "after" | "before";
+
+/** How far the "after" and "before" anchors sit outside a box's side: far enough for a number to clear the box. */
+const SIDE_GAP = 16;
 
 export function unionBox(boxes: readonly Box[]): Box {
   if (boxes.length === 0) throw new Error("unionBox needs at least one box");
@@ -27,6 +30,10 @@ export function anchorPoint(box: Box, anchor: Anchor): { x: number; y: number } 
       return { x: box.x + box.width, y: box.y + box.height / 2 };
     case "center":
       return { x: box.x + box.width / 2, y: box.y + box.height / 2 };
+    case "after":
+      return { x: box.x + box.width + SIDE_GAP, y: box.y + box.height / 2 };
+    case "before":
+      return { x: box.x - SIDE_GAP, y: box.y + box.height / 2 };
   }
 }
 
@@ -46,4 +53,19 @@ export function markerPercent(
   const x = Math.min(Math.max(dx, inset), crop.width - inset);
   const y = Math.min(Math.max(dy, inset), crop.height - inset);
   return { x: round1((x / crop.width) * 100), y: round1((y / crop.height) * 100) };
+}
+
+/** The two markers nearest each other and the distance between their centres in px of the crop; null for fewer than two. */
+export function closestMarkers(
+  markers: readonly { n: number; x: number; y: number }[],
+  crop: { width: number; height: number },
+): { a: number; b: number; distance: number } | null {
+  let closest: { a: number; b: number; distance: number } | null = null;
+  markers.forEach((p, i) => {
+    for (const q of markers.slice(i + 1)) {
+      const distance = Math.hypot(((p.x - q.x) * crop.width) / 100, ((p.y - q.y) * crop.height) / 100);
+      if (closest === null || distance < closest.distance) closest = { a: p.n, b: q.n, distance };
+    }
+  });
+  return closest;
 }
