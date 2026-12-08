@@ -8,9 +8,11 @@
   --d: min(28px, calc(100cqw * 28 / var(--w)));
   display: inline-block;
   position: relative;
+  box-sizing: border-box;
   max-width: 100%;
   padding: 0;
-  border: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
   line-height: 0;
 }
 
@@ -23,6 +25,7 @@
   height: auto;
   max-width: 100%;
   border: 0;
+  border-radius: 5px;
 }
 
 .marker {
