@@ -129,7 +129,7 @@
       - `main` je pomaknut fast-forwardom s `b24460b` na `d86b176`, bez promjene radnog stabla.
       - Na `main` prolazi 997 testova, a typecheck i build su čisti.
       - Grana `phase-5a-polish` je obrisana. Ledger izvedbe obrisan je po pravilu SDD-a, a zapis su sada ovaj STATUS i git povijest.
-    - **Faza 5b, Guide:** dizajn je odobren (8. 12. 2026., „Može, odobreno, nastavi“): [dizajn faze 5b](specs/2026-12-08-buildfire-phase-5b-guide-design.md). Plan je napisan, s 4 taska: [plan faze 5b](plans/2026-12-08-buildfire-phase-5b-guide.md). Plan je odobren, a izvedba (Subagent-driven) teče na grani `phase-5b-guide`. Sva 4 taska su gotova i pregledana, a slijedi završni pregled. Vlasnik je unaprijed odobrio spajanje u `main` („Da spoji u main“).
+    - **Faza 5b, Guide:** dizajn je odobren (8. 12. 2026., „Može, odobreno, nastavi“): [dizajn faze 5b](specs/2026-12-08-buildfire-phase-5b-guide-design.md). Plan je napisan, s 4 taska: [plan faze 5b](plans/2026-12-08-buildfire-phase-5b-guide.md). Plan je odobren, a izvedba (Subagent-driven) teče na grani `phase-5b-guide`. Sva 4 taska, završni pregled (Fable) s jednim valom ispravaka i završna provjera su gotovi. Vlasnik je unaprijed odobrio spajanje u `main` („Da spoji u main“).
     - Detalji su u „Sljedeći koraci“, točka 5.
   - Stanje i način nastavka su u „Sljedeći koraci“, točka 5.
 
@@ -613,9 +613,38 @@
               - **Vlasnik je unaprijed odobrio spajanje** (8. 12. 2026., „Da spoji u main“, pa „Dobro, nastavi“).
                 - Claude spaja bez ponovnog pitanja kad prođu završni pregled, val ispravaka, završna provjera i testovi na spojenom stanju.
                 - Ako nešto ne prođe ili iskrsne odluka koja je vlasnikova, Claude staje i pita.
-              - **Sljedeće:**
-                1. Završni pregled na Fableu (`210f9fe..HEAD`), s popisom odgođenih sitnica u `final-review-notes.md` u radnoj mapi ledgera. Zatim jedan val ispravaka i kratki ponovni pregled.
-                2. Završna provjera iz plana, STATUS i spajanje u `main`. Zatim popis Claudeovih odluka vlasniku i brisanje radne mape.
+              - **Završni pregled (Fable): „spojiti uz ispravke“.** Kritičnih nalaza nije bilo. Važna su bila tri:
+                - I-1: skripta nije stajala kad oružje iz primjera nestane (dizajn §6.8);
+                - I-2: broj 2 u builderu pokazivao je na „Backup DPS“, a ne na slot;
+                - I-3: brojevi na spoju dviju kontrola (builder 3, Gnosis 1).
+              - **Jedan val ispravaka** (`1779a31`, dopuna `dd6229a`):
+                - `startLinkProblems` zaustavi skriptu, a test javi ako primjer više ne postoji u podacima;
+                - novi ciljevi za builder 2 i 3, Gnosis 1 (iza zadnje razine, VII) i Library 1 (iza trake kategorija);
+                - Ctrl+C uredno gasi Edge;
+                - port se ponovno provjerava prije previewa;
+                - obećanja u CDP klijentu ne mogu ostati neuhvaćena;
+                - README opisuje pregled brojeva i `GUIDE_OLD_VERSION`;
+                - popis ispod slike ima `role="list"`.
+                - Slike su ostale bajt za bajtom iste. Ponovni pregled (Sonnet) potvrdio je svih 8 nalaza.
+              - **Završna provjera** (8. 12. 2026., na `dd6229a`):
+                - **Testovi i build:** prolaze 1044 testa u 80 datoteka, a typecheck i build su čisti. Najveći chunk ima 388,89 kB.
+                - **Slike:** 21 slika, ukupno 813.546 B, najveća 105.708 B.
+                - **`package.json`:** dodan je samo redak `guide:shots`, uz zarez na retku iznad.
+                - **Pravi Edge, `#/guide` na 1366 × 768, 1000 × 800 i 390 × 844 (mobilno):**
+                  - `scrollWidth` je jednak širini;
+                  - svih 11 slika se učita;
+                  - svaki broj je najviše 0,015 px od svoje točke;
+                  - promjer brojeva prati R-T4-1: share i library na 1000 imaju 19,2 i 19,6 px, a slike na mobitelu 23,4–28 px;
+                  - svaka slika ima okvir, a svaki popis `role="list"`.
+                - **Zaglavlje:** četiri taba stoje u jednom redu na 390 i 360 px, a `scrollWidth` je jednak širini.
+                - **Poveznica „New here? Read the guide“:**
+                  - stoji u retku sa „Start over“ na praznom planeru, na 1366 i na 390 px;
+                  - nestaje nakon odabira Main oružja (Tribunal);
+                  - vidi se na `#/b/garbage`.
+                - **Konzola:** jedina greška je 404 za `/favicon.ico`. Ona je stara, jer aplikacija nema favicon, i zapisana je za 5c.
+                - **Commitovi:** svi su od autora „Buildfire dev“, bez Co-Authored-By. Promijenjene tekstualne datoteke su UTF-8 bez CR.
+                - Claude je pogledao snimke Guidea za builder, Gnosis, Library i share.
+                - Preview na 5174 ugašen je po PID-u, a 5173 vlasnika nije diran.
             - Način buildera „oba oružja zajedno“ i stil igre zapisani su kao „možda kasnije“, pod „Kasnije“.
             - Ako se ikad rade, najbolje je prije 5b, jer Guide snima builder.
      - Ulaz za fazu 5:
@@ -696,6 +725,27 @@
   - **„Powerful“** se čita iz lore tipa (Miniboss ili Boss). Stone Golem je Major, pa nije powerful. Za Propheta se ne zna.
   - **Reload** je `ReloadTime`: montaža se ubrzava ✓ (`GetReloadPlayRate`). Shell reload iz praznog vjerojatno traje dulje (Echo ≈ 7,4 s umjesto 3,6 s). Koschei se iz praznog puni ≈ 4,2 s.
 - **Otvoreno (kod igre, testovi u igri):** Decay tick na neprijatelju (nije 1 s), pad Shock lanca (polje ne postoji), Burn od 25 % i kombinacije s Burnom (nisu 0).
+
+## Odluke donesene tijekom faze 5b
+
+Claudeove odluke tijekom izvedbe. Svaka ima i cijenu ako je kriva.
+
+- **R-P1:** traka s napomenama mjeri se po svom vidljivom djetetu, jer živa regija ima `display: contents`. Cijena: drugi izrez za share.
+- **R-P2:** brojevi u pickeru pokazuju na prvi predmet koji ima promjenu DPS-a, odnosno uvjete. To mogu biti dva različita predmeta. Cijena: drugi cilj.
+- **R-P3:** ako alat ne prikazuje WebP, slike se pregledavaju kao PNG u scratchpadu. Cijena: jedno dodatno snimanje.
+- **R-T3-1:** broj ne prekriva tekst ni znakove, središte mu je unutar oko 24 px od sadržaja, a dva broja su barem 36 px razmaknuta (skripta to provjerava). Cijena: brojevi su drukčije postavljeni nego u odluci plana 4.
+- **R-T3-2:** dodani su sidro „after“ i mjerenje teksta. Broj smije pokazati na potomka cilja, a swaps 1 pokazuje na „+N %“. Cijena: mali dodatak tipu `Anchor`.
+- **R-T3-3:** rubovi izreza smiju pokazati susjedni sadržaj (rub od 16 px iz odluke 4). Cijena: novo snimanje s drukčijim izrezima.
+- **R-T3-4:** dodano je sidro „before“. Za swaps 1 nema drugog mjesta. Cijena: još jedna vrijednost tipa.
+- **R-T3-5:** builder 1, results 6 i library 4 pokazuju na brata ili roditelja cilja, uz isto značenje. Cijena: drugi cilj.
+- **R-T4-1:** broj ima 28 px kad je slika u punoj veličini, a smanjuje se sa slikom, inače bi na 901–1130 px prekrio tekst. Cijena: manji brojevi na srednjim širinama.
+- **C-T4-1:** okvir izreza vraćen je kao u mockupu B. Claudeova napomena „bez obruba“ povučena je. Cijena: jedno CSS pravilo.
+- **Opseg vala ispravaka:** ušli su I-1, I-2, I-3, M-1, M-2, M-3, M-4 i T4-4, i library 1 po istom načelu kao Gnosis 1. Cijena: library 1 vraća se na kut taba.
+- **Gnosis 1:** stoji iza zadnjeg gumba razine (VII), jer se red na mobitelu lomi. Cijena: jedan cilj.
+- **Library 1 na mobitelu:** prihvaćen je na oko 30 px od trake, jer je u njezinu praznom prostoru i ništa ne prekriva. Cijena: jedan cilj.
+- **M-1 i M-4:** provjereni su čitanjem koda. Ctrl+C se odavde ne može poslati, a za M-4 bi trebao tuđi server usred builda. Cijena: Edge koji ostane ili pogrešno snimljen tuđi server, a oboje se vidi pri sljedećem pokretanju.
+- **Dvije sitnice oko signala** ostale su zapisane. Prozori su sićušni. Cijena: jedan zaostali Edge.
+- **Library 2–4, results 5 i rubovi izreza:** ostaju za vlasnikov pogled. Cijena: promjena cilja i novo snimanje.
 
 ## Odluke donesene tijekom faze 5a
 
@@ -1036,9 +1086,10 @@ Stavke iz faze 2b koje nisu blokirale spajanje (završni review i reviewi taskov
 Stavke iz faze 3 koje nisu blokirale spajanje (završni pregled, val ispravaka, Task 12 i pregledi taskova):
 
 - **Faza 4b:** builder za odabrana oružja je gotov i spojen u `main` (6. 12. 2026.).
-- **Faza 5, Guide:**
-  - tab „Guide“ sa slikama;
-  - poveznica „New here? Read the guide“ na praznom planeru.
+- **Faza 5, Guide:** riješeno u fazi 5b (8. 12. 2026.).
+  - Tab „Guide“ ima slike iz prave aplikacije, sa zlatnim brojevima i popisom ispod, u verziji za računalo i za mobitel.
+  - Poveznica „New here? Read the guide“ stoji na praznom planeru.
+  - Slike se ponovno snimaju naredbom `npm run guide:shots`.
 - **Faza 5, robusnost:**
   - **Riješeno u fazi 5a:**
     - error boundary oko ruta, s porukom i linkom „Back to planner“ (Task 5), i vanjski boundary za greške iznad ruta (val ispravaka);
@@ -1212,6 +1263,53 @@ Stavke iz faze 5a koje nisu blokirale spajanje (završni pregled, val ispravaka,
   - worker koji umre bez događaja greške ostavlja svoj red u stanju „computing“;
   - README kaže da link drži 4.096 znakova, a granica vrijedi za payload.
 - Ovo je sažetak. Ledger izvedbe s punim opisima briše se nakon spajanja, po pravilu SDD-a.
+
+Stavke iz faze 5b koje nisu blokirale spajanje (pregledi taskova, završni pregled, ponovni pregled i završna provjera):
+
+- **Za 5c:**
+  - **Nakon osvježavanja podataka za 1.0:**
+    1. postaviti `GUIDE_OLD_VERSION` u `scripts/guide/shotSpecs.ts` na `"0.9.6"`;
+    2. pokrenuti `npm run guide:shots`;
+    3. otvoriti `#/guide` na računalu i na mobitelu i provjeriti svaki broj prema popisu ispod slike (README, odjeljak „Guide“).
+    - Ako je neko od oružja iz primjera (Midas, Cricket, Vulture) nestalo ili promijenilo ime, to javljaju test u `shotSpecs.test.ts` i skripta. Tada treba odabrati novi primjer.
+  - **Favicon:** aplikacija ga nema, pa preglednik javlja 404 za `/favicon.ico`. Ovo je staro, nije nastalo u 5b.
+- **Vlasniku na pogled, bez promjene za sada:**
+  - Rubovi izreza pokazuju susjedni sadržaj (R-T3-3):
+    - u Tormentima se vidi dio kartice #2, a uvodni redak je odrezan;
+    - u Libraryju se vidi početak 7. reda;
+    - iznad trake na mobitelu vidi se 16 px stranice.
+  - **Results:** brojevi 4–6 stoje na desnom kraju crta između blokova. Broj 5 je bliže „Decay +32.1“ nego naslovu „Backup“.
+  - **Library:**
+    - brojevi 3 i 4 stoje jedan ispod drugog na crti između stupaca Name i Type, 36 px razmaka;
+    - broj 1 stoji odmah iza zadnjeg taba, „Gnosis“;
+    - na mobitelu broj 1 stoji oko 30 px od trake.
+- **Skripta `guide:shots`:**
+  - `shots.ts` ima oko 500 redaka i miješa skripte stranice, procese, snimanje i staging.
+  - Provjere `spec.id === "bar"` i `"builder"` mogle bi biti zastavice u `shotSpecs.ts`.
+  - `snapOut` je čista geometrija bez testa.
+  - Ctrl+C u djeliću sekunde između pokretanja Edgea i zapisa njegova PID-a mogao bi ostaviti Edge.
+  - `commitShots` briše stare slike prije kopiranja. To je ublaženo, jer se staging provjeri prije brisanja, a slike su u gitu.
+  - Regex imena datoteke ne veže datoteku uz snimku i verziju.
+  - `markerPercent` bi se obrnuo za izrez uži od 28 px. S rubom od 16 px to se ne može dogoditi.
+- **Testovi i kod:**
+  - `GuidePage.test.tsx` ne provjerava podebljana imena.
+  - CSS testovi samo traže podniz, a put za `readFileSync` ovisi o radnom direktoriju.
+  - `phone.markers[i] ?? d` je mrtva pričuva, a URL koji nedostaje tiho izostavi `src`. Oboje hvataju `parseManifest` i test stranice.
+  - Nema testa s više prekoračenja proračuna ni testa za `commitShots` bez mape slika.
+  - `PlannerPage.tsx` slaže klasu trake u istom retku.
+
+## Iskustva iz izvođenja faze 5b
+
+- **Brojevi na snimkama traže oči, a ne samo testove.**
+  - U prvom krugu sidro „desno“ centriralo je broj na desni rub cilja i prekrivalo tekst. To je pokazao tek pregled slika s ucrtanim brojevima.
+  - Riješila su to pravila R-T3-1 (bez prekrivanja, blizu sadržaja, 36 px razmaka u skripti) i R-T4-1 (broj se smanjuje sa slikom).
+- **Kontrolerova uputa može biti greška.**
+  - Napomena „okvir bez obruba“ maknula je okvir iz mockupa, a obrub uopće ne pomiče postotke (C-T4-1).
+  - Uputa koja odstupa od mockupa treba razlog.
+- **Završni pregled našao je obećanje iz dizajna koje nitko nije testirao:** skripta staje kad oružje iz primjera nestane (§6.8). Svaka rečenica oblika „skripta staje ako…“ u dizajnu treba test u planu.
+- **Prelamanje na mobitelu mijenja značenje „iza reda“.** Red razina Gnosisa lomi se u dva retka, pa je broj pao uz VI. Sidro ide na zadnji element, a ne na okvir reda.
+- **Stupac Guidea širok je 1100 px na računalu i 324 px na mobitelu** (bez okvira). Slike se zato često prikazuju smanjeno, pa je skaliranje brojeva bilo potrebno i na mobitelu.
+- **Isti Opus agent vodio je Task 3, njegov popravak i val ispravaka**, s vlastitim alatom za pregled slika. Tako se znanje o skripti nije gubilo.
 
 ## Iskustva iz izvođenja faze 5a
 
