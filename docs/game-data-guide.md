@@ -89,6 +89,7 @@ Testovi su poredani po tome koliko mijenjaju DPS. **Prvi krug (G1–G10)** je na
 - Husk: 38 u tijelo, 51 u glavu (38 × 1,34).
 - S Deadeyeom na glavu: 56 ako množi cijeli crit pogodak (38 × 1,34 × 1,1), 55 ako dodaje 0,1 množitelju (38 × 1,44) ili 52 ako množi samo bonus (38 × 1,374).
 - Holy Sister: glava ÷ tijelo = 1,85, rep ÷ tijelo = 2,7. Ako je svugdje 1,34, weak spot množitelj nije svojstvo neprijatelja nego je općenit. Buildfire sada računa po neprijatelju: baza × (1 + (weak spot − 1) × faktor oružja).
+- Izmjereno 0.9.6 (All-Seeing Eye na Mysteriumu I): 76 u tijelo svježeg Huska, 101 u glavu; bonus +100 % vrijedi iznad 75 % i ispod 25 % zdravlja, pa Buildfire računa ×1,333 kroz ubojstvo.
 
 #### G2. Pad štete i nišanjenje
 *Što mjeri:* pad štete i nišanjenje: Midas na 10, 17 i 30 m, bez nišanjenja i s nišanjenjem. Potvrđuje A-FALLOFF i A-ADS-RANGE. Izvor: T2, pitanje 2.

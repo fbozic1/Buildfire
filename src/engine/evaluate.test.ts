@@ -43,10 +43,10 @@ describe("evaluateBuild", () => {
   it("adds All-Seeing Eye's hits on the other Crowd enemies", () => {
     // M2: a crit deals 35 to each of the 2 extra targets; crit chance 0.4. Sustained shots per second
     // 6 ÷ (6 ÷ 1 + 4.25) (reload 4 s plus the 0.25 s automatic delay), so crowd hits = 35 × 2 × 0.4 × 6 ÷ 10.25; burst adds 35 × 2 × 0.4 × fire rate 1 = 28.
-    // Hit: E_hit = 38 × 1.136 × 1.5 (M1 +100 % at uptime medium 0.5).
+    // Hit: E_hit = 38 × 1.136 × (1 + 1/3) (M1 +100 % on a third of a kill's hits, measured in G1 and G8).
     const r = evaluateBuild(buildWith({ weapons: { main: { slug: "all-seeing-eye", mysterium: 2 }, backup: null, demonic: null } }),
       DEFAULT_SCENARIO, gameData).main!;
-    const eHit = 38 * 1.136 * 1.5;
+    const eHit = 38 * 1.136 * (1 + 1 / 3);
     expect(r.crowdHitDps).toBeCloseTo(35 * 2 * 0.4 * (6 / (6 / 1 + 4.25)), 9);
     expect(r.burstDps).toBeCloseTo(eHit * 1 + 35 * 2 * 0.4 * 1, 9);
     expect(r.sustainedDps).toBeCloseTo((6 * eHit) / (6 / 1 + 4.25) + 35 * 2 * 0.4 * (6 / (6 / 1 + 4.25)), 9);

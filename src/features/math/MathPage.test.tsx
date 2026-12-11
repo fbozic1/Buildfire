@@ -116,8 +116,8 @@ describe("MathPage", () => {
     expect(within(weakspot).getByText("40 %")).toBeInTheDocument();
     expect(within(weakspot).getByText("assumed")).toBeInTheDocument();
     const crit = rows.find((r) => within(r).queryByText("A-CRIT"))!;
-    expect(within(crit).getByRole("link", { name: "assumed, wiki source for A-CRIT" })).toHaveAttribute("href", "https://witchfire.wiki.gg/wiki/Game_Mechanics#Critical_Hit");
-    for (const id of ["A-ATTR-INPUT", "A-MAXAMMO", "A-ADS-RANGE"]) expect(within(rows.find((r) => within(r).queryByText(id))!).getByText("assumed")).toBeInTheDocument();
+    expect(within(crit).getByRole("link", { name: "measured, wiki source for A-CRIT" })).toHaveAttribute("href", "https://witchfire.wiki.gg/wiki/Game_Mechanics#Critical_Hit");
+    for (const id of ["A-ATTR-INPUT", "A-MAXAMMO", "A-ADS-RANGE"]) expect(within(rows.find((r) => within(r).queryByText(id))!).getByText("measured")).toBeInTheDocument();
     expect(rows.some((r) => within(r).queryByText("game-files"))).toBe(true);
   });
 
@@ -127,7 +127,7 @@ describe("MathPage", () => {
     expect(sourced.length).toBeGreaterThan(0);
     const names = screen.getAllByRole("link").filter((l) => l.getAttribute("href")?.startsWith("http")).map((l) => l.getAttribute("aria-label"));
     expect(names).toEqual(sourced.map((a) => `${a.status}, wiki source for ${a.id}`));
-    expect(screen.getByRole("link", { name: "assumed, wiki source for A-CRIT" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "measured, wiki source for A-CRIT" })).toBeInTheDocument();
   });
 
   it("states the role metrics and the ailment power values", () => {

@@ -65,6 +65,14 @@ const SPEC_IDS = ["A-CRIT", "A-BLESSED", "A-STACK", "A-UPTO", "A-RES", "A-T-RANG
 describe("assumption registry", () => {
   const byId = new Map(gameData.assumptions.map((a) => [a.id, a]));
   const v = (id: string) => byId.get(id)?.value;
+  it("marks the assumptions the 0.9.6 in-game tests confirmed as measured", () => {
+    const confirmed = { "A-CRIT": "G1", "A-BLESSED": "G4", "A-ATTR-INPUT": "G4", "A-FALLOFF": "G2", "A-ADS-RANGE": "G2",
+      "A-ROF": "G16", "A-PELLETS": "G14", "A-MAXAMMO": "G22" };
+    for (const [id, test] of Object.entries(confirmed)) {
+      expect(byId.get(id)?.status, id).toBe("measured");
+      expect(byId.get(id)?.rationale, id).toContain(test);
+    }
+  });
   it("has unique ids", () => expect(byId.size).toBe(gameData.assumptions.length));
   it("contains every assumption the spec names", () => {
     for (const id of SPEC_IDS) expect(byId.has(id), id).toBe(true);
@@ -74,7 +82,7 @@ describe("assumption registry", () => {
       "A-POWERFUL", "A-DECAY-TICK", "A-UPTIME-STUN"].map(v)).toEqual([0.4, null, 2, 0.5, 0.5, 2, 1, 1, null, 4, 0]);
     expect(byId.get("A-T-DMG")).toMatchObject({ display: "×1.5", status: "game-files", adjustable: true, range: [0, 1] });
     expect(byId.get("A-CRIT")).toMatchObject({
-      value: null, status: "assumed", display: "base × (1 + (weak spot − 1) × weapon factor)",
+      value: null, status: "measured", display: "base × (1 + (weak spot − 1) × weapon factor)",
       source: "https://witchfire.wiki.gg/wiki/Game_Mechanics#Critical_Hit",
     });
     expect(byId.get("A-CRIT")?.rationale).toContain("G1");
@@ -90,15 +98,15 @@ describe("assumption registry", () => {
     expect(byId.get("A-RES")?.status).toBe("game-files");
     expect(["A-UPTIME-HIGH", "A-UPTIME-MEDIUM", "A-UPTIME-LOW", "A-UPTIME-RARE"].map(v)).toEqual([0.75, 0.5, 0.25, 0.1]);
     expect(byId.get("A-BLESSED")).toMatchObject({ value: null, adjustable: true, range: [0, 1], display: "from Faith and Arsenal" });
-    expect(byId.get("A-ATTR-INPUT")).toMatchObject({ value: null, adjustable: false, status: "assumed" });
+    expect(byId.get("A-ATTR-INPUT")).toMatchObject({ value: null, adjustable: false, status: "measured" });
     expect(byId.get("A-UPTO")?.status).toBe("game-files");
     for (const s of ["BURN", "FREEZE", "SHOCK", "DECAY"])
       expect(byId.get(`A-UPTIME-${s}`)).toMatchObject({ value: null, adjustable: true, range: [0, 1] });
   });
   it("describes distance, falloff and the Torment values from the game files", () => {
-    expect(byId.get("A-FALLOFF")).toMatchObject({ value: null, adjustable: false, status: "assumed", display: "linear drop to the weapon's floor" });
+    expect(byId.get("A-FALLOFF")).toMatchObject({ value: null, adjustable: false, status: "measured", display: "linear drop to the weapon's floor" });
     for (const field of ["BaseRange", "FalloffRange", "FalloffValue", "G2"]) expect(byId.get("A-FALLOFF")?.rationale).toContain(field);
-    expect(byId.get("A-ADS-RANGE")).toMatchObject({ value: null, adjustable: false, status: "assumed" });
+    expect(byId.get("A-ADS-RANGE")).toMatchObject({ value: null, adjustable: false, status: "measured" });
     for (const field of ["OpticsMultiplier", "G2"]) expect(byId.get("A-ADS-RANGE")?.rationale).toContain(field);
     expect(byId.get("A-T-RANGE")).toMatchObject({
       value: 0.5, display: "×0.5", status: "assumed",

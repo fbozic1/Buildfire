@@ -579,13 +579,12 @@
     "kind": "weapon",
     "slug": "all-seeing-eye",
     "math": "partial",
-    "note": "M1: +100 % damage above 75 % or below 25 % health (uptime medium). M2: critical hits deal 35 to the other Crowd targets. M3's Decay is not counted.",
+    "note": "M1: +100 % damage above 75 % or below 25 % health, a third of the hits of a kill (measured in-game, G1 and G8). M2: critical hits deal 35 to the other Crowd targets. M3's Decay is not counted.",
     "effects": [
       {
         "type": "damage",
         "category": "baseDamage",
-        "value": 1,
-        "uptime": "medium",
+        "value": 0.3333333333333333,
         "minMysterium": 1
       },
       {

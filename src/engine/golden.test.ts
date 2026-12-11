@@ -66,6 +66,8 @@ describe("hand-computed DPS", () => {
   it("All-Seeing Eye on a Holy Sister: head ×(1 + 0.5 × 1.7) = ×1.85, physical resistance 35 %", () =>
     expect(solo("all-seeing-eye", "main", scenarioWith({ target: "enemy", enemy: "holy-sister" })).hit.expected)
       .toBeCloseTo(38 * (0.6 + 0.4 * 1.85) * 0.65, 9));
+  it("All-Seeing Eye at Mysterium 0 has no health-threshold bonus", () =>
+    expect(solo("all-seeing-eye", "main", scenarioWith({})).hit.expected).toBeCloseTo(38 * 1.136, 9));
   it("Freeze and Stun multiply: ×3, as G5 measured for Freeze and Anti-Element", () =>
     expect(solo("all-seeing-eye", "main", scenarioWith({ overrides: { "A-UPTIME-FREEZE": 1, "A-UPTIME-STUN": 1 } })).hit.expected)
       .toBeCloseTo(38 * 1.136 * 3, 9));

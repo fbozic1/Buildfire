@@ -21,10 +21,10 @@
     "value": null,
     "display": "base × (1 + (weak spot − 1) × weapon factor)",
     "adjustable": false,
-    "status": "assumed",
+    "status": "measured",
     "source": "https://witchfire.wiki.gg/wiki/Game_Mechanics#Critical_Hit",
     "usedIn": "Crit damage",
-    "rationale": "The numbers are in the game files: each enemy's weak spots (BoneModifierComponent sections, CriticalInfo BaseDamageMultiplier and CriticalDamageMultiplier) and each weapon's CriticalSectionMultiplier and CriticalDamageMultiplier (Archetypes); how they combine is assumed. On the standard weak spot (1 and 1.2) the rule gives the wiki's crit percentage for every weapon that can crit and the wiki's example: All-Seeing Eye deals 38, or 51 on a critical hit (38 × 1.34). In-game test G1."
+    "rationale": "The numbers are in the game files: each enemy's weak spots (BoneModifierComponent sections, CriticalInfo BaseDamageMultiplier and CriticalDamageMultiplier) and each weapon's CriticalSectionMultiplier and CriticalDamageMultiplier (Archetypes); how they combine is assumed. On the standard weak spot (1 and 1.2) the rule gives the wiki's crit percentage for every weapon that can crit and the wiki's example: All-Seeing Eye deals 38, or 51 on a critical hit (38 × 1.34). Measured in-game (0.9.6, 11 Dec 2026, test G1): head ÷ body 1.329 on a Husk, as the rule gives; test G5: Oracle crit 224 = 160 × 1.4."
   },
   {
     "id": "A-BLESSED",
@@ -37,9 +37,9 @@
       0,
       1
     ],
-    "status": "assumed",
+    "status": "measured",
     "usedIn": "Crit chance",
-    "rationale": "Computed from the PlayerStatData and BlessedAimChanceCurve curves in the game files (Faith and Arsenal); enter a value to replace it. To be checked by in-game test G4."
+    "rationale": "Computed from the PlayerStatData and BlessedAimChanceCurve curves in the game files (Faith and Arsenal); enter a value to replace it. Measured in-game (0.9.6, 11 Dec 2026, test G4): Blessed Aim 17.1 %, 23.9 % and 7.4 % for the three builds tried, and a bead adds 15 points."
   },
   {
     "id": "A-ATTR-INPUT",
@@ -48,9 +48,9 @@
     "value": null,
     "display": "levels as entered",
     "adjustable": false,
-    "status": "assumed",
+    "status": "measured",
     "usedIn": "Blessed Aim and other attribute stats",
-    "rationale": "PlayerStatData gives each stat's attribute weights (<Attribute>Weight, such as FaithWeight), its StatCurve, MinValue and MaxValue. That the weighted sum of your build's attribute levels is the curve's input (0 to 100) is assumed. To be checked by in-game test G4."
+    "rationale": "PlayerStatData gives each stat's attribute weights (<Attribute>Weight, such as FaithWeight), its StatCurve, MinValue and MaxValue. That the weighted sum of your build's attribute levels is the curve's input (0 to 100) is assumed. Measured in-game (0.9.6, 11 Dec 2026, tests G4 and G22): the same Blessed Aim figures as in G4, and Angelus 70 / 510 ammunition at the entered levels."
   },
   {
     "id": "A-STACK",
@@ -107,9 +107,9 @@
     "value": null,
     "display": "linear drop to the weapon's floor",
     "adjustable": false,
-    "status": "assumed",
+    "status": "measured",
     "usedIn": "Damage per hit",
-    "rationale": "The weapon table (Archetypes) gives BaseRange, FalloffRange, FalloffValue and CutoffRange, and the tag Damage.Falloff.Ignore.Pure shows that hit damage falls off with range. The linear shape follows the radial attack sets (DamageFalloffMultiplier) and is assumed. In-game test G2."
+    "rationale": "The weapon table (Archetypes) gives BaseRange, FalloffRange, FalloffValue and CutoffRange, and the tag Damage.Falloff.Ignore.Pure shows that hit damage falls off with range. The linear shape follows the radial attack sets (DamageFalloffMultiplier) and is assumed. Measured in-game (0.9.6, 11 Dec 2026, test G2): Midas deals 1 at 30 m without aiming."
   },
   {
     "id": "A-ADS-RANGE",
@@ -118,9 +118,9 @@
     "value": null,
     "display": "hip-fire range × optics multiplier",
     "adjustable": false,
-    "status": "assumed",
+    "status": "measured",
     "usedIn": "Damage falloff",
-    "rationale": "The weapon table (Archetypes) gives BaseRange, WeaponRangeStat_RangeModifier and OpticsMultiplier; for most weapons the wiki's aimed range is its hip-fire range times OpticsMultiplier (Hailstorm 67 ÷ 15 ≈ 4.5). In-game test G2."
+    "rationale": "The weapon table (Archetypes) gives BaseRange, WeaponRangeStat_RangeModifier and OpticsMultiplier; for most weapons the wiki's aimed range is its hip-fire range times OpticsMultiplier (Hailstorm 67 ÷ 15 ≈ 4.5). Measured in-game (0.9.6, 11 Dec 2026, test G2): Midas deals 11 at 17 m while aiming."
   },
   {
     "id": "A-ROF",
@@ -129,9 +129,9 @@
     "value": null,
     "display": "1000 ÷ time between shots",
     "adjustable": false,
-    "status": "game-files",
+    "status": "measured",
     "usedIn": "Fire cycle",
-    "rationale": "The weapon table (Archetypes) gives TimeBetweenShots, and BurstSize and BurstDelay for burst fire; the tier row's RateOfFire rating picks the point in a TimeBetweenShots range (A-TIER-INDEX). To be checked by in-game tests G12, G13 and G16, which time the shots."
+    "rationale": "The weapon table (Archetypes) gives TimeBetweenShots, and BurstSize and BurstDelay for burst fire; the tier row's RateOfFire rating picks the point in a TimeBetweenShots range (A-TIER-INDEX). Measured in-game (0.9.6, 11 Dec 2026, test G16): 4 gaps between shots, allowing for the delay of the click."
   },
   {
     "id": "A-RELOAD",
@@ -530,9 +530,9 @@
     "value": null,
     "display": "Damage per shot, all pellets hit",
     "adjustable": false,
-    "status": "assumed",
+    "status": "measured",
     "usedIn": "Weapon numbers",
-    "rationale": "The shotguns' tier rows (ShotgunsAttribData) give NumberOfPellets, and the weapon table (Archetypes) gives one BaseDamage. That BaseDamage is the damage of the whole shot, with every pellet hitting, is assumed. To be checked by in-game test G14."
+    "rationale": "The shotguns' tier rows (ShotgunsAttribData) give NumberOfPellets, and the weapon table (Archetypes) gives one BaseDamage. That BaseDamage is the damage of the whole shot, with every pellet hitting, is assumed. Measured in-game (0.9.6, 11 Dec 2026, test G14): Echo deals 95 and the Husk survives."
   },
   {
     "id": "A-MAXAMMO",
@@ -541,9 +541,9 @@
     "value": null,
     "display": "MaxAmmo is total ammo",
     "adjustable": false,
-    "status": "assumed",
+    "status": "measured",
     "usedIn": "Weapon numbers",
-    "rationale": "The weapon table (Archetypes) gives MaxAmmo, and WeaponMaxAmmoStat_MaxAmmoModifier, through which the Ammo Reserves stat adds to it. That MaxAmmo is the total ammunition, so the reserves are MaxAmmo minus the magazine and a larger magazine is filled from them, is assumed. To be checked by in-game test G22."
+    "rationale": "The weapon table (Archetypes) gives MaxAmmo, and WeaponMaxAmmoStat_MaxAmmoModifier, through which the Ammo Reserves stat adds to it. That MaxAmmo is the total ammunition, so the reserves are MaxAmmo minus the magazine and a larger magazine is filled from them, is assumed. Measured in-game (0.9.6, 11 Dec 2026, test G22): Angelus 70 / 510."
   },
   {
     "id": "A-RAMP",
