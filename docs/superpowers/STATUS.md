@@ -681,7 +681,12 @@
                  - deploy ide preko GitHub Actions s testovima, a push tek na vlasnikovu riječ;
                  - tu su i stavke „Za 5c“ iz „Za sljedeće faze“: favicon, ručna provjera u Firefoxu i Safariju te možda gumb Close u pickeru.
             - Ako 1.0 kasni do sredine siječnja 2027., testovi G1–G23 igraju se na 0.9.6 (vlasnikova odluka od 8. 12. 2026.).
-            - **Datum izlaska 1.0 je 27. 2. 2027.** (vlasnik, 11. 12. 2026.), dakle poslije sredine siječnja. Po tom uvjetu testovi G1–G23 idu na 0.9.6. Vlasnik o tome još odlučuje.
+            - **Datum izlaska 1.0 je 27. 2. 2027.** (vlasnik, 11. 12. 2026.), dakle poslije sredine siječnja. Po tom uvjetu testovi G1–G23 idu na 0.9.6.
+            - **Vlasnik igra testove G1–G23 na 0.9.6** (11. 12. 2026.: „Da, odraditi ću testove“).
+              - Upute su u `docs/game-data-guide.md`, Dio 2. Rezultati idu u `data-raw/game/0.9.6/tests.csv`; datoteku piše vlasnik, a Claude je samo čita.
+              - Kad vlasnik javi da je gotovo, Claude preračuna očekivanja za vlasnikove razine atributa i usporedi ih s izmjerenim.
+              - Pretpostavke koje se potvrde mijenjaju oznaku s „assumed“ na „measured“. Gdje igra odstupa, Claude predlaže ispravak kao malu fazu, s dizajnom i planom.
+              - Nakon izvoza za 1.0 Claude kaže koje testove treba ponoviti.
             - **Do 1.0 nema novog posla** (8. 12. 2026., vlasnik: „C, javim se kad izađe 1.0“).
               - Vlasnik koristi Buildfire u igri i bilježi sve čudno ili nejasno. To je ulaz za doradu za 1.0.
               - Sitnice iz pregleda 5a i 5b idu u doradu za 1.0: gumb Close u pickeru, favicon, Arial na „Remove“, preljev duge napomene i panel 18 px ispod prozora.
