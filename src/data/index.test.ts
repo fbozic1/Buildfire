@@ -67,11 +67,20 @@ describe("assumption registry", () => {
   const v = (id: string) => byId.get(id)?.value;
   it("marks the assumptions the 0.9.6 in-game tests confirmed as measured", () => {
     const confirmed = { "A-CRIT": "G1", "A-BLESSED": "G4", "A-ATTR-INPUT": "G4", "A-FALLOFF": "G2", "A-ADS-RANGE": "G2",
-      "A-ROF": "G16", "A-PELLETS": "G14", "A-MAXAMMO": "G22" };
+      "A-ROF": "G16", "A-PELLETS": "G14", "A-MAXAMMO": "G22", "A-RELOAD": "T4", "A-DURATION": "T6", "A-RAMP": "T8" };
     for (const [id, test] of Object.entries(confirmed)) {
       expect(byId.get(id)?.status, id).toBe("measured");
       expect(byId.get(id)?.rationale, id).toContain(test);
     }
+  });
+  it("notes the re-tests on the assumptions they did not confirm", () => {
+    const noted = { "A-TIER-INDEX": "T3", "A-SHELL": "T5", "A-HANDLING": "T10" };
+    for (const [id, test] of Object.entries(noted)) {
+      expect(byId.get(id)?.status, id).toBe("assumed");
+      expect(byId.get(id)?.rationale, id).toContain(test);
+      expect(byId.get(id)?.rationale, id).not.toContain("To be checked");
+    }
+    expect(byId.get("A-ROF")?.rationale).toContain("T3");
   });
   it("has unique ids", () => expect(byId.size).toBe(gameData.assumptions.length));
   it("contains every assumption the spec names", () => {
@@ -121,7 +130,7 @@ describe("assumption registry", () => {
   });
   it("lists Tempest's linear damage ramp with the numbers of the game files", () => {
     const ramp = (key: string) => gameData.game.values[`weapon.tempest.${key}`]?.value;
-    expect(byId.get("A-RAMP")).toMatchObject({ value: null, adjustable: false, status: "assumed" });
+    expect(byId.get("A-RAMP")).toMatchObject({ value: null, adjustable: false, status: "measured" });
     expect(byId.get("A-RAMP")?.explanation).toContain(`from ×1 at the first shot to ×${ramp("rampMaxMultiplier")} after ${ramp("rampSeconds")} s of firing`);
     for (const field of ["Perk_RG", "DamageRampupMaxMultiplier", "DamageRampupDuration", "G15"]) expect(byId.get("A-RAMP")?.rationale).toContain(field);
   });

@@ -131,7 +131,7 @@
     "adjustable": false,
     "status": "measured",
     "usedIn": "Fire cycle",
-    "rationale": "The weapon table (Archetypes) gives TimeBetweenShots, and BurstSize and BurstDelay for burst fire; the tier row's RateOfFire rating picks the point in a TimeBetweenShots range (A-TIER-INDEX). Measured in-game (0.9.6, 11 Dec 2026, test G16): over 4 gaps between shots Basilisk took 4.14 s (engine 3.60), Vulture 4.44 s (4.00), All-Seeing Eye 4.36 s (4.00) and Hypnosis Mysterium III 4.68 s (4.40); the difference is the delay of the click, and it shrinks as the gap grows."
+    "rationale": "The weapon table (Archetypes) gives TimeBetweenShots, and BurstSize and BurstDelay for burst fire; the tier row's RateOfFire rating picks the point in a TimeBetweenShots range (A-TIER-INDEX). Measured in-game (0.9.6, 11 Dec 2026, test G16): over 4 gaps between shots Basilisk took 4.14 s (engine 3.60), Vulture 4.44 s (4.00), All-Seeing Eye 4.36 s (4.00) and Hypnosis Mysterium III 4.68 s (4.40); the difference is the delay of the click, and it shrinks as the gap grows. In the Testing Ground (re-test T3) All-Seeing Eye took 4.04 s, so most of that delay came from the fight, not the gun."
   },
   {
     "id": "A-RELOAD",
@@ -140,9 +140,9 @@
     "value": null,
     "display": "reload time + automatic reload delay",
     "adjustable": false,
-    "status": "assumed",
+    "status": "measured",
     "usedIn": "Fire cycle",
-    "rationale": "The weapon table (Archetypes) gives ReloadTime and AutoReloadDelay. That the delay adds to every reload from an empty magazine is assumed. To be checked by in-game test G21."
+    "rationale": "The weapon table (Archetypes) gives ReloadTime and AutoReloadDelay. That the delay adds to every reload from an empty magazine was assumed. Measured in-game (0.9.6, 11 Dec 2026, test G21 and re-tests T4 and T13): from the last shot to the next, All-Seeing Eye took 2.90 s with the automatic reload (engine 2.80 s) and 2.71 s when reloaded by hand at once (2.55 s plus reaction), and Midas cannot fire before its reload animation ends, even when its ammunition counter is already full."
   },
   {
     "id": "A-SHELL",
@@ -153,7 +153,7 @@
     "adjustable": false,
     "status": "assumed",
     "usedIn": "Fire cycle",
-    "rationale": "The four shell weapons' blueprints set ReloadAbility to AbilityShotgunReload_C, and WeaponAnimations (M_Reload and CustomMontages) points to their reload montages, whose SequenceLength and ShellSequenceEnd or BulletSequenceEnd notify are read. That a reload from empty is this chain of montages, sped up so that one shell takes the weapon's ReloadTime, is assumed. To be checked by in-game test G3."
+    "rationale": "The four shell weapons' blueprints set ReloadAbility to AbilityShotgunReload_C, and WeaponAnimations (M_Reload and CustomMontages) points to their reload montages, whose SequenceLength and ShellSequenceEnd or BulletSequenceEnd notify are read. That a reload from empty is this chain of montages, sped up so that one shell takes the weapon's ReloadTime, is assumed. Measured in-game (0.9.6, 11 Dec 2026, test G3 and re-test T5): the end of the reload matches within about 0.3 s, but the reload can be cut short, and the gun fires once the last shell is in, 5 to 7 % before the end used here (Psychopomp 5.67 s against 6.1, Echo 4.89 against 5.2, Judgment 4.80 against 5.1, Nemesis 4.0 against 4.2), so Buildfire's shell reloads are slightly slow."
   },
   {
     "id": "A-KOSCHEI",
@@ -175,7 +175,7 @@
     "adjustable": false,
     "status": "assumed",
     "usedIn": "Fire cycle",
-    "rationale": "The weapon table (Archetypes) gives WeaponHandlingStat_ReloadTimeModifier, and PlayerStatData (row Stat.Main.WeaponHandling) gives the Weapon Handling stat. That the reload is ReloadTime plus the stat times this modifier is assumed. To be checked by in-game tests G4 and G22."
+    "rationale": "The weapon table (Archetypes) gives WeaponHandlingStat_ReloadTimeModifier, and PlayerStatData (row Stat.Main.WeaponHandling) gives the Weapon Handling stat. That the reload is ReloadTime plus the stat times this modifier is assumed. Measured in-game (0.9.6, 11 Dec 2026, tests G4 and T10): Midas reloads 8 to 12 % faster than this rule (2.82, 2.48 and 2.34 s against 3.20, 2.80 and 2.55 s at Weapon Handling 0.40, 0.60 and 0.73), but other weapons do not show the same pattern, so the rule stays."
   },
   {
     "id": "A-T-POWER",
@@ -210,9 +210,9 @@
     "value": null,
     "display": "from game files and effects",
     "adjustable": false,
-    "status": "assumed",
+    "status": "measured",
     "usedIn": "Statuses",
-    "rationale": "The durations by rank come from BPDimensionElementalComponent (BaseStatusDurations, BaseMajorStatusDurations, BaseBossStatusDurations), Witchery's Elemental Duration from PlayerStatData (row Stat.Main.ElementalDuration), the duration beads from BeadAbilityData (rows Bead.Stat.09.ElementalDuration and Bead.Spell.04.AilmentDurationModifier) and Lasting Element from BoostersAbilityData (row Booster.Spell.SPELL_02.BonusDuration). How these combine with each other and with the target's status resistance, and that a Miniboss uses the boss durations, are assumed. To be checked by in-game test G9."
+    "rationale": "The durations by rank come from BPDimensionElementalComponent (BaseStatusDurations, BaseMajorStatusDurations, BaseBossStatusDurations), Witchery's Elemental Duration from PlayerStatData (row Stat.Main.ElementalDuration), the duration beads from BeadAbilityData (rows Bead.Stat.09.ElementalDuration and Bead.Spell.04.AilmentDurationModifier) and Lasting Element from BoostersAbilityData (row Booster.Spell.SPELL_02.BonusDuration). How these combine with each other was assumed; how they combine with the target's status resistance, and that a Miniboss uses the boss durations, are still assumed. Measured in-game (0.9.6, 11 Dec 2026, test G9, redone as re-test T6): Blight Cyst's Decay on a Handgunner (a Major enemy) lasted 13.5 s (engine 13.6 s), and 16.7 s with Elemental Duration I (17.0 s)."
   },
   {
     "id": "A-UPTIME-HIGH",
@@ -510,7 +510,7 @@
     "adjustable": false,
     "status": "assumed",
     "usedIn": "Weapon numbers",
-    "rationale": "The weapon table (Archetypes) gives Min and Max for BaseDamage, TimeBetweenShots, ReloadTime, BaseRange and FalloffRange, and each tier row of the weapon type's AttribData table gives a 0 to 100 rating (Damage, RateOfFire, Reload, Range). That the rating picks the point in the range, with 0 at the weaker end, is assumed; it gives the wiki's numbers for every weapon with a range except Hangfire and Oracle. To be checked by in-game test G13."
+    "rationale": "The weapon table (Archetypes) gives Min and Max for BaseDamage, TimeBetweenShots, ReloadTime, BaseRange and FalloffRange, and each tier row of the weapon type's AttribData table gives a 0 to 100 rating (Damage, RateOfFire, Reload, Range). That the rating picks the point in the range, with 0 at the weaker end, is assumed; it gives the wiki's numbers for every weapon with a range except Hangfire and Oracle. Measured in-game (0.9.6, 11 Dec 2026, re-test T3): Hangfire Mysterium I fired 6 shots in 2.45 to 2.58 s, one every 0.45 to 0.49 s with the click lag, so not every 0.55 s (the engine gives 0.45 s); test G13's 6.35 s for 10 shots included a reload. Oracle reloaded in 2.14 s (engine 2.07 s, test G13)."
   },
   {
     "id": "A-CLAMP",
@@ -552,8 +552,8 @@
     "value": null,
     "display": "linear from the first shot",
     "adjustable": false,
-    "status": "assumed",
+    "status": "measured",
     "usedIn": "Weapon numbers",
-    "rationale": "Tempest's perk (Perk_RG) gives DamageRampupMaxMultiplier and DamageRampupDuration; the magazine average also uses the weapon table's TimeBetweenShots (Archetypes) and the tier row's ClipSize (RayGunsAttribData). That the damage grows in a straight line from the first shot is assumed. To be checked by in-game test G15."
+    "rationale": "Tempest's perk (Perk_RG) gives DamageRampupMaxMultiplier and DamageRampupDuration; the magazine average also uses the weapon table's TimeBetweenShots (Archetypes) and the tier row's ClipSize (RayGunsAttribData). That the damage grows in a straight line from the first shot is still assumed. Measured in-game (0.9.6, 11 Dec 2026, test G15 and re-test T8): the first shot deals 13, and holding fire tops out at 26 (×2)."
   }
 ]
