@@ -723,7 +723,9 @@
                 - Redak „Očekivano“ za G8 u vodiču ostaje kakav jest (točan, ali nespretan). Cijena: preurediti jedan redak.
                 - Naredba PowerShella u skripti nema vlastiti test (pregled ju je pokrenuo i radi). Cijena: buduća greška u navodnicima vidjela bi se tek pri snimanju.
                 - Četiri prekoračenja vremena u testovima pripisana su opterećenju računala. Cijena: ako je test stvarno nestabilan, pojavit će se opet.
-            - **Ponovni testovi** čekaju (T1–T13 u izvještaju). Treba ih dodati kao novi list u Excel, kad je datoteka zatvorena.
+            - **Ponovni testovi T1–T13** su na novom listu „Ponovni testovi“ u `data-raw/game/0.9.6/testovi-0.9.6.xlsx` (11. 12. 2026.), jedan redak po mjerenju, s očekivanjima Buildfirea.
+              - Mysterium je upisan prema vlasnikovim upisima (Midas II, Hangfire I, All-Seeing Eye I, Oracle 0, Judgment II, Psychopomp I). Za Nemesis, Echo i Tempest stoji 0; ako je vlasnikov drukčiji, prepiše ga, a Claude preračuna očekivanje.
+              - Ostali listovi su ostali netaknuti (provjereno ćeliju po ćeliju), a kopija prije izmjene je u scratchpadu.
               - Teme su zdravlje po Gnosisu, Weapon Range, Hangfire M1, ručni reload, pucanje na zadnjem metku, trajanje Decaya, Shock, Tempest i G6 bez Huska.
               - Za Midas: reload na pravim atributima (T10) i pucanje čim brojač pokaže 60 (T13).
             - **Do 1.0 nema novog posla** (8. 12. 2026., vlasnik: „C, javim se kad izađe 1.0“).
