@@ -1,6 +1,6 @@
 # Buildfire: stanje projekta
 
-**Ažurirano:** 8. 12. 2026.
+**Ažurirano:** 11. 12. 2026.
 
 ## Gdje smo
 
@@ -705,11 +705,16 @@
                 - na kraju gasi po PID-u samo Edge procese sa svojim privremenim profilom;
                 - Guide je ponovno snimljen, sa 7 promijenjenih slika i brojevima na istim mjestima.
               - Svaki task je prošao pregled, a Taskovi 1, 2 i 4 imali su po jedan krug ispravaka. Prolazi 1050 testova, a typecheck i build su čisti.
-              - **Sljedeće, odobreno** (vlasnik 11. 12. 2026.: „Ide compact pa onda možeš“):
-                - nakon compacta: završni pregled cijele grane na Fableu, jedan val ispravaka i završna provjera;
-                - ako sve prođe, spajanje u `main` bez ponovnog pitanja;
-                - ako nešto ne prođe, Claude staje i pita.
-                - Ledger: `.superpowers/sdd/2026-12-11-buildfire-engine-fixes-from-ingame-tests/progress.md`.
+              - **Završni pregled cijele grane (Fable):** „spremno uz ispravke“, bez kritičnih nalaza. Motor odgovara mjerenjima i nigdje nije ostalo staro zbrajanje.
+                - Važno: A-STACK je tvrdio „measured“ za više nego što je izmjereno. G5 je izmjerio samo Freeze s Anti-Elementom; na Freeze × Stun, Cleansing Fire i Blindfire pravilo je samo prošireno i čeka ponovni test T12.
+                - Claude je našao još jedno: formula statusa na `#/math` još je zbrajala Freeze i Stun.
+                - Jedan val ispravaka (`adfd991`): oba važna nalaza; A-ROF dobiva brojke iz G16; A-VARIANT objašnjava 8–9 pogodaka; A-FALLOFF i A-ADS-RANGE navode otvorene retke iz G2 (ponovni test T2); „is assumed“ postaje „was assumed“; komentar o neovisnosti Freezea i Anti-Elementa u `hit.ts`; skripta `guide:shots` dobiva vremensko ograničenje i upozorenja pri gašenju. Ponovni pregled potvrdio je svih devet ispravaka.
+                - Brojke motora se nisu mijenjale, pa ni Torment buildovi ni slike u Guideu.
+              - **Završna provjera** (HEAD `adfd991`):
+                - 1050 testova, typecheck i build su čisti; najveći chunk ima 390,46 kB.
+                - Nijedan commit nema Co-Authored-By; sve datoteke su UTF-8 bez CR.
+                - U pravom pregledniku `#/math` pokazuje „measured“ za svih 11 pretpostavki, ×3 za Freeze i Stun, pomnoženu formulu statusa, 4 ticka u sekundi i četverostruko zdravlje. Brojevi u Guideu su na mjestu na 1366, 1000 i 390 px.
+                - Jedno od tri dodatna pokretanja testova imalo je 4 prekoračenja vremena u datotekama koje grana ne dira, dok je računalo bilo opterećeno (51 s umjesto 21 s). Mirno ponovljeno pokretanje prošlo je čisto.
             - **Ponovni testovi** čekaju (T1–T13 u izvještaju). Treba ih dodati kao novi list u Excel, kad je datoteka zatvorena.
               - Teme su zdravlje po Gnosisu, Weapon Range, Hangfire M1, ručni reload, pucanje na zadnjem metku, trajanje Decaya, Shock, Tempest i G6 bez Huska.
               - Za Midas: reload na pravim atributima (T10) i pucanje čim brojač pokaže 60 (T13).
