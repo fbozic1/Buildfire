@@ -726,6 +726,9 @@
             - **Ponovni testovi T1–T13** su na novom listu „Ponovni testovi“ u `data-raw/game/0.9.6/testovi-0.9.6.xlsx` (11. 12. 2026.), jedan redak po mjerenju, s očekivanjima Buildfirea.
               - Mysterium je upisan prema vlasnikovim upisima (Midas II, Hangfire I, All-Seeing Eye I, Oracle 0, Judgment II, Psychopomp I). Za Nemesis, Echo i Tempest stoji 0; ako je vlasnikov drukčiji, prepiše ga, a Claude preračuna očekivanje.
               - Ostali listovi su ostali netaknuti (provjereno ćeliju po ćeliju), a kopija prije izmjene je u scratchpadu.
+              - **Gdje se testira** (vlasnik, 11. 12. 2026.): u runu se neprijatelji miču i sve je kaotično, pa se udaljenost ne može izmjeriti, a igra je nigdje ne pokazuje. U testing groundu mogu se prizvati 3 neprijatelja koji stoje na mjestu i primaju statuse.
+                - List ima stupac „Gdje“: T3–T8, T10 i T13 idu u testing ground, T11 bilo gdje, a T1 (kao G8) i neobavezni T12 u run.
+                - **T2 (domet) i T9 (kazna za domet u Tormentu III i IV) su preskočeni**, jer traže točnu udaljenost. A-FALLOFF, A-ADS-RANGE i A-T-RANGE ostaju kakvi jesu. Retci G2 „8 na 17 m“ i „1 na 30 m“ vjerojatno su greška u procjeni udaljenosti: Buildfire daje 8 na oko 18,7 m.
               - Teme su zdravlje po Gnosisu, Weapon Range, Hangfire M1, ručni reload, pucanje na zadnjem metku, trajanje Decaya, Shock, Tempest i G6 bez Huska.
               - Za Midas: reload na pravim atributima (T10) i pucanje čim brojač pokaže 60 (T13).
             - **Do 1.0 nema novog posla** (8. 12. 2026., vlasnik: „C, javim se kad izađe 1.0“).
