@@ -62,7 +62,11 @@ describe("critChances", () => {
 
 describe("expectedHit", () => {
   it("multiplies the parts", () => expect(hit().expected).toBeCloseTo(38 * (normal + weakSpot), 12));
-  it("adds Freeze and Stun in one stage", () => expect(hit({ statuses: frozenAndStunned }).statusFactor).toBeCloseTo(2.5, 12));
+  it("multiplies Freeze and Stun as their own PostAdd factors", () =>
+    expect(hit({ statuses: frozenAndStunned }).statusFactor).toBeCloseTo(3, 12));
+  it("multiplies Freeze and Anti-Element, as measured in G5 (224 -> 336 -> 370)", () =>
+    expect(hit({ effects: [bonus("elemental", 0.1)], statuses: { ...frozenAndStunned, stunUptime: 0 } }).statusFactor)
+      .toBeCloseTo(1.5 * 1.1, 12));
   it("compounds current-value bonuses and adds base-value ones", () =>
     expect(hit({ effects: [bonus("baseDamage", 0.1), bonus("baseDamage", 0.2), bonus("baseDamageCurrent", 0.2), bonus("baseDamageCurrent", 0.25)] }).bonusFactor)
       .toBeCloseTo(1.3 * 1.2 * 1.25, 12));
@@ -113,13 +117,23 @@ describe("expectedHit", () => {
     expect(hit({ effects: [bonus("eliteAscended", 1)], target: crowdTarget(scenarioWith({ variant: "elite" }), tracker()) }).statusFactor).toBe(1);
     expect(hit({ effects: [activeEffect({ type: "damage", category: "weaponPower", value: -0.25, appliesTo: "main" })], role: "backup" }).bonusFactor).toBe(1);
   });
-  it("adds the other PostAdd bonuses to Freeze and Stun but multiplies Burn", () => {
-    expect(hit({ effects: [bonus("elemental", 0.2)], statuses: frozenAndStunned }).statusFactor).toBeCloseTo(2.7, 12);
+  it("multiplies the other PostAdd bonuses with Freeze and Stun, and Burn as before", () => {
+    expect(hit({ effects: [bonus("elemental", 0.2)], statuses: frozenAndStunned }).statusFactor).toBeCloseTo(3.6, 12);
     const burnAndFreeze: StatusState = { ...frozenAndStunned, burn: { uptime: 1, expected: 0.25, strongest: 0.25 }, stunUptime: 0 };
     expect(hit({ statuses: burnAndFreeze }).statusFactor).toBeCloseTo(1.25 * 1.5, 12);
   });
-  it("gives Blindfire's non-critical bonus to normal hits only, inside PostAdd", () =>
-    expect(hit({ effects: [bonus("nonCrit", 0.2)], statuses: frozenAndStunned }).expected).toBeCloseTo(38 * (normal * 2.7 + weakSpot * 2.5), 12));
+  it("gives Blindfire's non-critical bonus to normal hits only, as one more PostAdd factor", () =>
+    expect(hit({ effects: [bonus("nonCrit", 0.2)], statuses: frozenAndStunned }).expected).toBeCloseTo(38 * (normal * 3.6 + weakSpot * 3), 12));
+  it("multiplies all four PostAdd bonuses on an Elite and Ascended enemy", () => {
+    const elite = { ...crowdTarget(scenarioWith({}), tracker()), eliteAndAscended: true };
+    expect(hit({ target: elite, effects: [bonus("elemental", 0.1), bonus("eliteAscended", 0.5)], statuses: frozenAndStunned }).statusFactor)
+      .toBeCloseTo(1.5 * 2 * 1.1 * 1.5, 12);
+  });
+  it("uses the multiplied PostAdd for Critical Burn's all-crit hits", () => {
+    const effects = [criticalBurn, bonus("elemental", 0.1)];
+    const withFreeze = hit({ effects, statuses: { ...burning(1), freeze: { uptime: 1, expected: 0.5, strongest: 0.5 } } }).expected;
+    expect(withFreeze / hit({ effects, statuses: burning(1) }).expected).toBeCloseTo(1.5, 12);
+  });
 
   it("crits on the target's own weak spot", () => {
     const sister = enemyTarget("holy-sister", "normal", gameData, tracker(), null)!;   // head: base 1, crit 1.5

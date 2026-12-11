@@ -66,9 +66,9 @@ describe("hand-computed DPS", () => {
   it("All-Seeing Eye on a Holy Sister: head ×(1 + 0.5 × 1.7) = ×1.85, physical resistance 35 %", () =>
     expect(solo("all-seeing-eye", "main", scenarioWith({ target: "enemy", enemy: "holy-sister" })).hit.expected)
       .toBeCloseTo(38 * (0.6 + 0.4 * 1.85) * 0.65, 9));
-  it("Freeze and Stun share one stage: ×2.5, not ×3", () =>
+  it("Freeze and Stun multiply: ×3, as G5 measured for Freeze and Anti-Element", () =>
     expect(solo("all-seeing-eye", "main", scenarioWith({ overrides: { "A-UPTIME-FREEZE": 1, "A-UPTIME-STUN": 1 } })).hit.expected)
-      .toBeCloseTo(38 * 1.136 * 2.5, 9));
+      .toBeCloseTo(38 * 1.136 * 3, 9));
 });
 
 // Hand-computed at a distance (spec §6.6): damage falls off past the aimed range, Torments III and IV check 18 m.

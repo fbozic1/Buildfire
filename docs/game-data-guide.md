@@ -138,7 +138,7 @@ Jednostavna formula „0,6 s × broj metaka“ daje Echo 3,6 s. Ako izmjeriš to
 *Očekivano (Oracle 160):*
 - Osnova 160, smrznut 240 (×1,5). S Anti-Elementom 256 ako se bonusi zbrajaju (×1,6) ili 264 ako se množe (×1,65).
 - Firepower Boost 176, Barachiel 200. Oba zajedno: 220 ako se množe (×1,375), 216 ako se zbrajaju (×1,35).
-- Buildfire sada: Freeze i Anti-Element zbrajaju se unutar istog koraka, a bazni bonusi (Firepower Boost) i Barachiel množe se među sobom.
+- Buildfire sada: Freeze i Anti-Element se množe (izmjereno u 0.9.6), a bazni bonusi (Firepower Boost) i Barachiel množe se među sobom.
 
 #### G6. Kazna izvan dometa
 *Što mjeri:* kazna izvan dometa u Tormentima III i IV, na 15 i 20 m. Potvrđuje A-T-RANGE. Izvor: S3.

@@ -81,7 +81,7 @@ describe("assumption registry", () => {
     expect(byId.get("A-POWERFUL")?.display).toBe("Miniboss, Boss and Whispered types");
     expect(byId.get("A-WEAKSPOT")?.rationale).toContain("To be checked by in-game test G1.");
     expect(byId.get("A-DECAY-TICK")?.rationale).toContain("To be checked by in-game test G10.");
-    expect(byId.get("A-STACK")).toMatchObject({ display: "game stages; Freeze and Stun add up", status: "assumed" });
+    expect(byId.get("A-STACK")).toMatchObject({ display: "game stages; PostAdd bonuses multiply", status: "measured" });
     expect(byId.get("A-STACK")?.rationale).toContain("G5");
     expect(byId.get("A-T1-SCOPE")?.rationale).toContain("TormentAbility_10 reads the player's weapon damage categories and is granted to the player.");
     expect(byId.get("A-POWERFUL")).toMatchObject({ value: null, adjustable: false, display: "Miniboss, Boss and Whispered types" });

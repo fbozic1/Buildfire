@@ -55,13 +55,13 @@
   {
     "id": "A-STACK",
     "title": "Bonus stacking",
-    "explanation": "Bonuses in one stage add up, except bonuses on the current BaseDamage (Health Sacrifice, Empty of Magic, Elemental Firepower, Revenge), which each multiply. Stages multiply. Freeze and Stun share a stage, so they give ×2.5.",
+    "explanation": "Bonuses in one pool add up, except bonuses on the current BaseDamage (Health Sacrifice, Empty of Magic, Elemental Firepower, Revenge), which each multiply. Pools and stages multiply. The PostAdd bonuses (Freeze, Stun, Anti-Element, Cleansing Fire, Blindfire) also multiply each other, so Freeze and Stun give ×3.",
     "value": null,
-    "display": "game stages; Freeze and Stun add up",
+    "display": "game stages; PostAdd bonuses multiply",
     "adjustable": false,
-    "status": "assumed",
+    "status": "measured",
     "usedIn": "Damage per hit",
-    "rationale": "Bonuses to one attribute add up in the game (GAS), and the pools and stages are in the game files (DamageAttribSet.BaseDamage, PowerAttribSet.WeaponPower, CriticalDamageMultiplier, the PreAdd and PostAdd damage modifiers). Multiplying across pools and stages, compounding the bonuses from the current BaseDamage, and adding inside PostAdd are assumed. In-game test G5."
+    "rationale": "Bonuses to one attribute add up in the game (GAS), and the pools and stages are in the game files (DamageAttribSet.BaseDamage, PowerAttribSet.WeaponPower, CriticalDamageMultiplier, the PreAdd and PostAdd damage modifiers). Measured in-game (0.9.6, 11 Dec 2026, test G5): 224 -> 336 frozen -> 370 with Anti-Element, so the PostAdd bonuses multiply (adding would give 358.4). Compounding the bonuses from the current BaseDamage is still assumed."
   },
   {
     "id": "A-UPTO",

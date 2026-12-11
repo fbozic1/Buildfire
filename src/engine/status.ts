@@ -146,7 +146,7 @@ export function computeStatuses(input: StatusInput): StatusState {
 }
 
 // https://witchfire.wiki.gg/wiki/Elements: Burn raises the damage taken; Shock makes Burn hit harder (x2.3).
-// Freeze and Stun are not here: they add up in the hit's PostAdd stage (hit.ts, A-STACK).
+// Freeze and Stun are not here: each is its own multiplying PostAdd factor in the hit (hit.ts, A-STACK).
 export function hitStatusFactor(s: StatusState, elements: Elements, _gameStatuses: GameStatuses): number {
   return 1 + s.burn.expected * (1 + (elements.combos.shockBurnWeapon - 1) * s.shock.uptime);
 }

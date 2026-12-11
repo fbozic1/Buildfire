@@ -109,8 +109,7 @@ export function expectedHit(input: HitInput): HitBreakdown {
     else sums[fx.category] += amount;
   }
 
-  // Freeze (with Torment power) and Stun come from the statuses and share the PostAdd stage;
-  // adding them up instead of multiplying is part of A-STACK.
+  // Freeze (with Torment power) and Stun come from the statuses; each is its own PostAdd factor (A-STACK, measured in G5).
   const freeze = statuses.freeze.expected;
   const stun = statuses.stunUptime * (gameStatuses.stun.damageTakenMultiplier - 1);
   if (freeze > 0 && stun > 0) stacked = true;
@@ -120,7 +119,7 @@ export function expectedHit(input: HitInput): HitBreakdown {
     torment = stage(track.value("A-T-DMG"));
     stacked = true;
   }
-  // A-STACK: bonuses add up within a pool or stage, PostAdd included; pools and stages multiply.
+  // A-STACK: bonuses add up within a pool; pools and stages multiply, and every PostAdd bonus is a factor of its own.
   if (stacked) track.use("A-STACK");
 
   // Kinds of hit: normal, weak spot (share w) and Blessed Aim, which crits like a weak-spot hit (A-WEAKSPOT).
@@ -133,10 +132,10 @@ export function expectedHit(input: HitInput): HitBreakdown {
   const cWeak = critable ? sectionMultiplier(target.weakSpot, ws.csm) * ws.cdm * stage(sums.crit) : 0;
   const cBlessed = cWeak * (1 + blessedBonus);
 
-  // PostAdd: Freeze, Stun, Anti-Element and Cleansing Fire, and Blindfire on normal hits only.
-  const postAdd = freeze + stun + sums.elemental + sums.eliteAscended;
-  const qCrit = stage(postAdd);
-  const qNormal = stage(postAdd + sums.nonCrit);
+  // PostAdd: Freeze, Stun, Anti-Element and Cleansing Fire multiply each other (G5: 224 -> 336 -> 370),
+  // and Blindfire is one more factor on normal hits only.
+  const qCrit = stage(freeze) * stage(stun) * stage(sums.elemental) * stage(sums.eliteAscended);
+  const qNormal = qCrit * stage(sums.nonCrit);
 
   const pNormal = critOnly ? 0 : (1 - w) * (1 - p);
   const crits = w * cWeak + (1 - w) * p * cBlessed;
