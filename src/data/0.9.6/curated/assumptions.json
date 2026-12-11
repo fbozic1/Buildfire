@@ -175,7 +175,7 @@
     "adjustable": false,
     "status": "measured",
     "usedIn": "Fire cycle",
-    "rationale": "The weapon table (Archetypes) gives WeaponHandlingStat_ReloadTimeModifier, and PlayerStatData (row Stat.Main.WeaponHandling) gives the Weapon Handling stat. That the reload is ReloadTime plus the stat times this modifier was assumed. Measured in-game (0.9.6, 11 Dec 2026, re-test T10 with the trigger held): Midas (Mysterium II) at Weapon Handling 0.73 fired its next shot 2.55 to 2.71 s after the reload began (mean 2.63 s), against the rule's 2.55 s. The gun fires about 0.3 s after the animation looks finished, so the earlier times to the visible end (test G4: 2.82 and 2.48 s at Weapon Handling 0.40 and 0.60) fit the rule's 3.20 and 2.80 s as well."
+    "rationale": "The weapon table (Archetypes) gives WeaponHandlingStat_ReloadTimeModifier, and PlayerStatData (row Stat.Main.WeaponHandling) gives the Weapon Handling stat. That the reload is ReloadTime plus the stat times this modifier was assumed. Measured in-game (0.9.6, 11 Dec 2026, re-test T10 with the trigger held): Midas (Mysterium II) at Weapon Handling 0.73 fired its next shot 2.55 to 2.71 s after the reload began (mean 2.63 s), against the rule's 2.55 s. The gun fires about 0.3 s after the animation looks finished, so the earlier times to the visible end (test G4: 2.82 and 2.48 s at Weapon Handling 0.40 and 0.60) come close to the rule's 3.20 and 2.80 s. Only Midas was timed this way, and the 0.3 s gap was measured at Weapon Handling 0.73 and is assumed to be the same at 0.40 and 0.60."
   },
   {
     "id": "A-T-POWER",
