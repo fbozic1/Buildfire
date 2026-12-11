@@ -418,7 +418,7 @@
        1. **5a dorada:** mobitel, font, pristupačnost, brzina, robusnost, sitnice i ostaci 4b.
        2. **5b Guide:** snima se tek kad je izgled konačan.
        3. **5c objava:** hosting, licenca koda, pravo ime autora u commitovima i deploy s testovima.
-          - Prije nje dolazi osvježavanje podataka za Witchfire 1.0, ako 1.0 izađe. Izlazak se očekuje „krajem Q4 2026“, bez datuma.
+          - Prije nje dolazi osvježavanje podataka za Witchfire 1.0, ako 1.0 izađe. Izlazak se očekivao „krajem Q4 2026“. Vlasnik je 11. 12. 2026. javio datum: **27. 2. 2027.**
           - Uz osvježavanje idu i stavke skripte za podatke.
           - **Odgovori vlasnika za 5c (7. 12. 2026.):** „Stranica se hosta na github pages, ne znam licencu, ime neka bude Bam2bus, email je sa gita“.
             - **Hosting:** GitHub Pages.
@@ -681,6 +681,7 @@
                  - deploy ide preko GitHub Actions s testovima, a push tek na vlasnikovu riječ;
                  - tu su i stavke „Za 5c“ iz „Za sljedeće faze“: favicon, ručna provjera u Firefoxu i Safariju te možda gumb Close u pickeru.
             - Ako 1.0 kasni do sredine siječnja 2027., testovi G1–G23 igraju se na 0.9.6 (vlasnikova odluka od 8. 12. 2026.).
+            - **Datum izlaska 1.0 je 27. 2. 2027.** (vlasnik, 11. 12. 2026.), dakle poslije sredine siječnja. Po tom uvjetu testovi G1–G23 idu na 0.9.6. Vlasnik o tome još odlučuje.
             - **Do 1.0 nema novog posla** (8. 12. 2026., vlasnik: „C, javim se kad izađe 1.0“).
               - Vlasnik koristi Buildfire u igri i bilježi sve čudno ili nejasno. To je ulaz za doradu za 1.0.
               - Sitnice iz pregleda 5a i 5b idu u doradu za 1.0: gumb Close u pickeru, favicon, Arial na „Remove“, preljev duge napomene i panel 18 px ispod prozora.
