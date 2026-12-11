@@ -317,7 +317,7 @@ Jednostavna formula „0,6 s × broj metaka“ daje Echo 3,6 s. Ako izmjeriš to
 
 ---
 
-**Gdje upisati rezultate:** datoteka `data-raw/game/<verzija>/tests.csv`, jedan red po mjerenju. Stupac `test` je ID testa (G1–G23). Za testove koji mjere vrijeme upiši vrijeme u sekundama u `biljeska` (npr. `reload 7.4 s`), a `pogodak` ostavi na `-`. Za G23 u `biljeska` upiši odabrane Prophecies i Arcana koja su se pojavila, npr. `Fire; ponuđeno 3: Accelerant, …; uzeto Accelerant`.
+**Gdje upisati rezultate:** za 0.9.6 postoji gotova Excel tablica `data-raw/game/0.9.6/testovi-0.9.6.xlsx`, s jednim retkom po mjerenju i već upisanim oružjem, neprijateljem, udaljenošću i očekivanom vrijednošću. Vlasnik upisuje samo u žuta polja. Drugi način je datoteka `data-raw/game/<verzija>/tests.csv`, jedan red po mjerenju. Stupac `test` je ID testa (G1–G23). Za testove koji mjere vrijeme upiši vrijeme u sekundama u `biljeska` (npr. `reload 7.4 s`), a `pogodak` ostavi na `-`. Za G23 u `biljeska` upiši odabrane Prophecies i Arcana koja su se pojavila, npr. `Fire; ponuđeno 3: Accelerant, …; uzeto Accelerant`.
 
 ```csv
 test,datum,verzija,gnosis,oruzje,mysterium,atributi,beadovi,neprijatelj,udaljenost_m,pogodak,pogodaka_do_smrti,prikazana_steta,video,biljeska
