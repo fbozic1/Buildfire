@@ -21,7 +21,7 @@ describe("MathPage", () => {
     expect(screen.getByRole("heading", { level: 1, name: "How it's calculated" })).toBeInTheDocument();
     for (const f of ["E_hit = D × bonuses × crit × status × resistance × falloff × Torment",
       "weak spot = base × (1 + (multiplier − 1) × weapon factor)", "uptime = 1 − (1 − u)^d",
-      "status = (1 + Burn) × (1 + Freeze + Stun)", "Decay tick with Burn = tick × (1 + Burn) × 1.5"]) expect(screen.getByText(f)).toBeInTheDocument();
+      "status = (1 + Burn) × (1 + Freeze) × (1 + Stun)", "Decay tick with Burn = tick × (1 + Burn) × 1.5"]) expect(screen.getByText(f)).toBeInTheDocument();
     for (const h of ["Damage per hit", "Critical hits", "Attributes", "Distance", "Fire cycle", "Status effects", "Targets", "Torments"]) {
       expect(screen.getByRole("heading", { level: 2, name: h })).toBeInTheDocument();
     }
@@ -82,8 +82,8 @@ describe("MathPage", () => {
 
   it("explains stages, crit, distance and the 18 m rule with numbers from the data", () => {
     renderPage();
-    expect(screen.getByText(/except PostAdd/)).toHaveTextContent("each bonus is its own factor");
-    expect(screen.getByText(/except PostAdd/)).toHaveTextContent("Freeze and Stun together give ×3.");
+    expect(screen.getByText(/Two stages are exceptions/)).toHaveTextContent("each bonus is its own factor");
+    expect(screen.getByText(/Two stages are exceptions/)).toHaveTextContent("Freeze and Stun together give ×3.");
     expect(screen.getByText(/PostAdd bonuses: Freeze/)).toHaveTextContent("each multiplies on its own");
     expect(screen.getByText(/The standard weak spot has a base/)).toHaveTextContent("×1.34");
     expect(screen.getByText(/Torment IV evaluates every weapon at 18 m/)).toBeInTheDocument();

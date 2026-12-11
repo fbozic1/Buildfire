@@ -133,7 +133,9 @@ export function expectedHit(input: HitInput): HitBreakdown {
   const cBlessed = cWeak * (1 + blessedBonus);
 
   // PostAdd: Freeze, Stun, Anti-Element and Cleansing Fire multiply each other (G5: 224 -> 336 -> 370),
-  // and Blindfire is one more factor on normal hits only.
+  // and Blindfire is one more factor on normal hits only. Anti-Element's condition (statuses.anyUptime) includes
+  // Freeze, and the product treats the two as independent (A-STATUS-IND); at partial Freeze uptime this is slightly
+  // low (about 1 % at uptime 0.5) and exact at uptime 0 or 1.
   const qCrit = stage(freeze) * stage(stun) * stage(sums.elemental) * stage(sums.eliteAscended);
   const qNormal = qCrit * stage(sums.nonCrit);
 

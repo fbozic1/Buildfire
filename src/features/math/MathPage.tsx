@@ -104,7 +104,7 @@ export function MathPage() {
         <li>The range rule of Torment III and IV</li>
       </ol>
       <p className={styles.text}>
-        Bonuses in one stage add up, and the stages multiply, except PostAdd, where each bonus is its own factor (A-STACK, measured in game, test G5). Freeze and Stun together give ×{fmt(freezeAndStun)}.
+        Bonuses in one stage add up, and the stages multiply. Two stages are exceptions: BaseDamage bonuses from the current value each multiply, and in PostAdd each bonus is its own factor (A-STACK; measured in game for Freeze with Anti-Element, test G5, and assumed for the other PostAdd bonuses). Freeze and Stun together give ×{fmt(freezeAndStun)}.
       </p>
 
       <h2 className={styles.heading}>Critical hits</h2>
@@ -198,7 +198,7 @@ export function MathPage() {
         </table>
       </TableScroll>
       <Formula>uptime = 1 − (1 − u)^d</Formula>
-      <Formula>status = (1 + Burn) × (1 + Freeze + Stun)</Formula>
+      <Formula>status = (1 + Burn) × (1 + Freeze) × (1 + Stun)</Formula>
       <Formula>{`Decay tick with Burn = tick × (1 + Burn) × ${fmt(combos.decayBurn)}`}</Formula>
       <p className={styles.text}>
         u is the uptime assumed for a source. d is the duration factor: the duration at the enemy's rank relative to a Normal enemy, times your Elemental Duration, beads and Lasting Element, so longer effects stay up more often (A-DURATION). When several sources give the same status, the strongest active one counts.

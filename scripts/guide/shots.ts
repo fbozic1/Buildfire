@@ -238,7 +238,7 @@ async function startEdge(running: Running): Promise<void> {
     }
     await delay(100);
   }
-  throw new Error(`the browser wrote no DevToolsActivePort within ${WAIT_MS / 1000} s`);
+  throw new Error(`the browser wrote no DevToolsActivePort within ${WAIT_MS / 1000} s:\n${output()}`);
 }
 
 /** Stops a child this script started, by its PID and with its tree; never by name. */
@@ -267,9 +267,11 @@ function stopHandedOffEdge(profile: string | undefined): void {
   const path = profile.replaceAll("'", "''");
   const found = spawnSync("powershell", ["-NoProfile", "-Command",
     `Get-CimInstance Win32_Process -Filter "Name='msedge.exe'" | Where-Object { $_.CommandLine -and $_.CommandLine.Contains('${path}') } | ForEach-Object { $_.ProcessId }`,
-  ], { encoding: "utf8" });
+  ], { encoding: "utf8", timeout: 15000 });
+  if (found.error || found.status !== 0) console.warn("could not look up the handed-off Edge (PowerShell query failed)");
   for (const pid of (found.stdout ?? "").split(/\s+/).filter((p) => /^\d+$/.test(p))) {
-    spawnSync("taskkill", ["/PID", pid, "/T", "/F"], { stdio: "ignore" });
+    const killed = spawnSync("taskkill", ["/PID", pid, "/T", "/F"], { stdio: "ignore", timeout: 15000 });
+    if (killed.error || killed.status !== 0) console.warn(`could not stop the handed-off Edge (taskkill failed for PID ${pid})`);
   }
 }
 
@@ -279,7 +281,8 @@ async function shutDown(running: Running): Promise<void> {
     await within(running.browser.send("Browser.close").catch(() => undefined), 5000);
     running.browser.close();
   }
-  // Browser.close ends Edge on its own; it is stopped by PID only if it is still there after a while.
+  // Browser.close ends Edge on its own; it is stopped by PID only if it is still there after a while
+  // (our child by `stop`, an Edge that was handed off to a new process by `stopHandedOffEdge`).
   const edge = running.edge;
   if (edge && !exited(edge)) await within(new Promise((resolve) => edge.once("exit", resolve)), 5000);
   await stop(edge);
