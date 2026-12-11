@@ -9,7 +9,7 @@ import { parseManifest, SHOT_IDS, type Variant } from "../../src/features/guide/
 import { decodeLink, encodeLink } from "../../src/features/planner/link";
 import { connect, type Cdp } from "./cdp";
 import { anchorPoint, closestMarkers, markerPercent, padBox, unionBox, type Box } from "./geometry";
-import { checkBudget, commitShots, isPortFree } from "./safety";
+import { browserExitIsHandOff, checkBudget, commitShots, isPortFree } from "./safety";
 import {
   BUILDER_APPLY, MOBILE_BAR, oldVersionPayload, SHOT_SPECS, startLinkProblems, startState, type Action, type ShotSpec,
 } from "./shotSpecs";
@@ -224,7 +224,8 @@ async function startEdge(running: Running): Promise<void> {
   const deadline = Date.now() + WAIT_MS;
   while (Date.now() < deadline) {
     if (spawnError) throw new Error(`could not start ${BROWSER}: ${(spawnError as Error).message}`);
-    if (exited(edge)) throw new Error(`the browser stopped:\n${output()}`);
+    // Edge may hand off to a new process and exit 0 at once; the port file then still appears.
+    if (exited(edge) && !browserExitIsHandOff(edge.exitCode, edge.signalCode)) throw new Error(`the browser stopped:\n${output()}`);
     const lines = existsSync(portFile) ? readFileSync(portFile, "utf8").split(/\r?\n/) : [];
     const [port, path] = lines;
     if (port && path) {
@@ -257,6 +258,21 @@ async function waitUntilFree(port: number): Promise<boolean> {
   return false;
 }
 
+/**
+ * After a hand-off the Edge that is still running is not our child, so `stop` cannot reach it. On Windows it is found
+ * by this run's own temporary profile path in its command line (never by name alone) and stopped by PID.
+ */
+function stopHandedOffEdge(profile: string | undefined): void {
+  if (!profile || process.platform !== "win32") return;
+  const path = profile.replaceAll("'", "''");
+  const found = spawnSync("powershell", ["-NoProfile", "-Command",
+    `Get-CimInstance Win32_Process -Filter "Name='msedge.exe'" | Where-Object { $_.CommandLine -and $_.CommandLine.Contains('${path}') } | ForEach-Object { $_.ProcessId }`,
+  ], { encoding: "utf8" });
+  for (const pid of (found.stdout ?? "").split(/\s+/).filter((p) => /^\d+$/.test(p))) {
+    spawnSync("taskkill", ["/PID", pid, "/T", "/F"], { stdio: "ignore" });
+  }
+}
+
 async function shutDown(running: Running): Promise<void> {
   running.page?.close();
   if (running.browser) {
@@ -267,6 +283,7 @@ async function shutDown(running: Running): Promise<void> {
   const edge = running.edge;
   if (edge && !exited(edge)) await within(new Promise((resolve) => edge.once("exit", resolve)), 5000);
   await stop(edge);
+  stopHandedOffEdge(running.profile);
   await stop(running.preview);
   if (running.profile) {
     try {

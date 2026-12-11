@@ -3,7 +3,7 @@ import net from "node:net";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
-import { assertOlderVersion, checkBudget, commitShots, isPortFree } from "./safety";
+import { assertOlderVersion, browserExitIsHandOff, checkBudget, commitShots, isPortFree } from "./safety";
 
 describe("isPortFree", () => {
   it("is false while a server listens and true after it closes", async () => {
@@ -79,5 +79,14 @@ describe("commitShots", () => {
     expect(readdirSync(images).sort()).toEqual(["new-desktop.webp", "new-phone.webp"]);
     expect(readFileSync(manifest, "utf8")).toBe('{"new":true}');
     expect(existsSync(staging)).toBe(false);
+  });
+});
+
+describe("browserExitIsHandOff", () => {
+  it("is true only for a clean exit without a signal", () => {
+    expect(browserExitIsHandOff(0, null)).toBe(true);
+    expect(browserExitIsHandOff(1, null)).toBe(false);
+    expect(browserExitIsHandOff(null, "SIGTERM")).toBe(false);
+    expect(browserExitIsHandOff(0, "SIGKILL")).toBe(false);
   });
 });

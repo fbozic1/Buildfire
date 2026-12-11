@@ -65,3 +65,8 @@ export function commitShots(
   copyFileSync(join(stagingDir, "shots.json"), manifestPath);
   if (existsSync(stagingDir)) rmSync(stagingDir, { recursive: true, force: true });
 }
+
+/** Newer Edge builds start a second process and let the first one exit with code 0; that is a hand-off, not a crash. */
+export function browserExitIsHandOff(code: number | null, signal: NodeJS.Signals | null): boolean {
+  return code === 0 && signal === null;
+}
