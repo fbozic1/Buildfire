@@ -737,7 +737,7 @@
                   - A-DURATION, A-RAMP i A-RELOAD su „measured“, a svaka točno kaže što je izmjereno (A-DURATION samo Major i Elemental Duration I, A-RAMP samo granicu ×2, A-RELOAD na All-Seeing Eyeu i Midasu).
                   - A-TIER-INDEX, A-SHELL i A-HANDLING ostaju „assumed“, s napomenama i brojkama; A-ROF dobiva rezultat iz testing grounda (4,04 s).
                   - Brojke motora, Torment buildovi i slike u Guideu se ne mijenjaju. Pregled je našao 4 važne i 3 sitne nepreciznosti u tekstu; sve su ispravljene i ponovno pregledane. Prolazi 1051 test, typecheck i build su čisti.
-                  - Čeka vlasnikovu riječ za spajanje u `main`.
+                  - **Spojeno u `main`** (11. 12. 2026., vlasnik: „Spoji u main“): fast-forward s `8499a05` na `397edde`; na `main` prolazi 1051 test. Grana je obrisana.
                 - **Nestabilan test (za doradu za 1.0):** testovi fokusa u `src/features/planner/builder/Builder.test.tsx` povremeno padnu kad se pokreće cijeli skup, i to i bez opterećenja računala (jednom u normalnom pokretanju od 22,6 s). Sami prolaze 5 od 5 puta. Ranija odluka da je to opterećenje bila je dakle samo djelomično točna.
               - Teme su zdravlje po Gnosisu, Weapon Range, Hangfire M1, ručni reload, pucanje na zadnjem metku, trajanje Decaya, Shock, Tempest i G6 bez Huska.
               - Za Midas: reload na pravim atributima (T10) i pucanje čim brojač pokaže 60 (T13).
