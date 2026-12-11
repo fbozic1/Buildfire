@@ -733,7 +733,12 @@
                 - Potvrđeno: brzina paljbe All-Seeing Eyea (4,04 s prema 4,00), automatski i ručni reload, trajanje Decaya na Major neprijatelju i s beadom (13,5 i 16,7 s prema 13,6 i 17,0), Shock (drugi susjed dobije pola), Tempest (najviše ×2), Midas mora završiti animaciju reloada.
                 - Hangfire: prvi test je imao grešku (6 metaka, pa je u 10 pucnjeva bio i reload; isto i G13). Ponovljen sa 6 pucnjeva: 2,58, 2,51 i 2,45 s, dakle najviše 0,49 s po pucnju. Sumnja na 0,55 s otpada; Buildfireovih 0,45 s uz kašnjenje klika odgovara.
                 - Otvoreno, bez promjene motora: shell reload puca 5–7 % prije kraja animacije; Midasov reload je 8–12 % brži od linearnog pravila za Handling, ali druga oružja to ne potvrđuju.
-                - Kandidati za oznaku „measured“: A-DURATION, A-RAMP i A-RELOAD, uz napomenu u A-TIER-INDEX da je G13 imao grešku (samo oznake i obrazloženja, bez promjene brojki). Čeka vlasnikovu odluku.
+                - **Oznake prema ponovnim testovima** (vlasnik: „Napravi izmjenu“): na grani `measured-labels-retests` (`105647b`, `147a830`).
+                  - A-DURATION, A-RAMP i A-RELOAD su „measured“, a svaka točno kaže što je izmjereno (A-DURATION samo Major i Elemental Duration I, A-RAMP samo granicu ×2, A-RELOAD na All-Seeing Eyeu i Midasu).
+                  - A-TIER-INDEX, A-SHELL i A-HANDLING ostaju „assumed“, s napomenama i brojkama; A-ROF dobiva rezultat iz testing grounda (4,04 s).
+                  - Brojke motora, Torment buildovi i slike u Guideu se ne mijenjaju. Pregled je našao 4 važne i 3 sitne nepreciznosti u tekstu; sve su ispravljene i ponovno pregledane. Prolazi 1051 test, typecheck i build su čisti.
+                  - Čeka vlasnikovu riječ za spajanje u `main`.
+                - **Nestabilan test (za doradu za 1.0):** testovi fokusa u `src/features/planner/builder/Builder.test.tsx` povremeno padnu kad se pokreće cijeli skup, i to i bez opterećenja računala (jednom u normalnom pokretanju od 22,6 s). Sami prolaze 5 od 5 puta. Ranija odluka da je to opterećenje bila je dakle samo djelomično točna.
               - Teme su zdravlje po Gnosisu, Weapon Range, Hangfire M1, ručni reload, pucanje na zadnjem metku, trajanje Decaya, Shock, Tempest i G6 bez Huska.
               - Za Midas: reload na pravim atributima (T10) i pucanje čim brojač pokaže 60 (T13).
             - **Do 1.0 nema novog posla** (8. 12. 2026., vlasnik: „C, javim se kad izađe 1.0“).
