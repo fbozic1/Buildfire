@@ -687,6 +687,28 @@
               - Kad vlasnik javi da je gotovo, Claude preračuna očekivanja za vlasnikove razine atributa i usporedi ih s izmjerenim.
               - Pretpostavke koje se potvrde mijenjaju oznaku s „assumed“ na „measured“. Gdje igra odstupa, Claude predlaže ispravak kao malu fazu, s dizajnom i planom.
               - Nakon izvoza za 1.0 Claude kaže koje testove treba ponoviti.
+            - **Prvi rezultati (11. 12. 2026.):** popunjeno je 115 od 120 redaka u `data-raw/game/0.9.6/testovi-0.9.6.xlsx`.
+              - Lik: Gnosis VI; Flesh 35, Blood 33, Mind 25, Witchery 39, Arsenal 45, Faith 40.
+              - Testovi su rađeni bez beadova, osim gdje redak navodi bead. Mysterium je onaj koji vlasnik stvarno ima i koji se ne može mijenjati, na primjer Midas M2.
+              - Analiza je usporedila svaki redak s engineom za te uvjete: 59 je potvrđeno, 4 su greške enginea, 16 je nejasno, a 39 nije odrađeno.
+                - Puni izvještaj, s dopunom za Midasov reload: `.superpowers/game-data/0.9.6/ingame-analysis-2026-12-11.md`, izvan gita.
+                - Vlasnikovi odgovori: atributi u G4 stvarno su mijenjani; „običan“ znači Husk ili Assassin, a Oracle je gađao glavu; drugih Arcana nije bilo; vrijeme je mjereno štopericom.
+            - **Faza ispravaka enginea** (vlasnik: „Može krenuti“, pa „Pokriva“):
+              - Dokumenti: [dizajn](specs/2026-12-11-buildfire-engine-fixes-from-ingame-tests-design.md) i [plan](plans/2026-12-11-buildfire-engine-fixes-from-ingame-tests.md), 4 taska. Izvedba je Subagent-driven, na grani `engine-fixes-ingame`.
+              - Task 1 (`0f22708`, `ede30c2`): bonusi PostAdd se množe (G5: 224 → 336 → 370). Stranica „How it's calculated“ to sada i piše.
+              - Task 2 (`d88966c`, `186bf96`): Decay ima 4 ticka u sekundi (G10), a Elite + Ascended ×4 zdravlja (G8, uz računicu za All-Seeing Eye M1).
+                - Torment buildovi su ponovno izračunati. Liste II, IV, V, VI, VII i VIII su se promijenile, a Koschei je ispao iz nekoliko top 3 lista.
+                - Najbolja zamjena za heavy spell u testnom buildu je sada Iron Cross, a ne Miasma.
+              - Task 3 (`4b5b3e2`): bonus All-Seeing Eyea na M1 vrijedi ×1,333 kroz ubojstvo. Oznaku „measured“ dobilo je osam pretpostavki (A-CRIT, A-BLESSED, A-ATTR-INPUT, A-FALLOFF, A-ADS-RANGE, A-ROF, A-PELLETS i A-MAXAMMO), uz A-STACK, A-DECAY-TICK i A-VARIANT.
+              - Task 4 (`0b09e48`, `fc7b842`):
+                - skripta `guide:shots` sada podnosi to što Edge 158 posao preda novom procesu;
+                - na kraju gasi po PID-u samo Edge procese sa svojim privremenim profilom;
+                - Guide je ponovno snimljen, sa 7 promijenjenih slika i brojevima na istim mjestima.
+              - Svaki task je prošao pregled, a Taskovi 1, 2 i 4 imali su po jedan krug ispravaka. Prolazi 1050 testova, a typecheck i build su čisti.
+              - **Sljedeće:** završni pregled cijele grane na Fableu, val ispravaka, završna provjera i spajanje. Vlasnik prije završnog pregleda daje svoju riječ.
+            - **Ponovni testovi** čekaju (T1–T13 u izvještaju). Treba ih dodati kao novi list u Excel, kad je datoteka zatvorena.
+              - Teme su zdravlje po Gnosisu, Weapon Range, Hangfire M1, ručni reload, pucanje na zadnjem metku, trajanje Decaya, Shock, Tempest i G6 bez Huska.
+              - Za Midas: reload na pravim atributima (T10) i pucanje čim brojač pokaže 60 (T13).
             - **Do 1.0 nema novog posla** (8. 12. 2026., vlasnik: „C, javim se kad izađe 1.0“).
               - Vlasnik koristi Buildfire u igri i bilježi sve čudno ili nejasno. To je ulaz za doradu za 1.0.
               - Sitnice iz pregleda 5a i 5b idu u doradu za 1.0: gumb Close u pickeru, favicon, Arial na „Remove“, preljev duge napomene i panel 18 px ispod prozora.
