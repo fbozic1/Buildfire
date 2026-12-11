@@ -165,7 +165,7 @@ Jednostavna formula „0,6 s × broj metaka“ daje Echo 3,6 s. Ako izmjeriš to
 2. Isto s Cleansing Fireom na neprijatelju koji je samo Elite i na onom koji je Elite + Ascended.
 3. Zapiši i koliko štete Ascended neprijatelj nanosi tebi.
 
-*Očekivano:* pogodaka do smrti: 3 (običan), 6 (Elite), 6 (Ascended), 8 (oba, ×3 HP) ili 11 (oba, ×4 HP). Buildfire sada računa ×2 svaki i ×4 zajedno (izmjereno: Elite + Ascended Husk Archer padao je nakon 8, 9 i 8 pogodaka, a 6 uz Cleansing Fire). Cleansing Fire: bonus samo kad je neprijatelj i Elite i Ascended, ne na samo-Elite.
+*Očekivano:* pogodaka do smrti: 3 (običan), 6 (Elite), 6 (Ascended), 8 (oba, ×3 HP) ili 11 (oba, ×4 HP). Buildfire sada računa ×2 svaki i ×4 zajedno (izmjereno: Elite + Ascended Husk Archer padao je nakon 8, 9 i 8 pogodaka, a 6 uz Cleansing Fire). Uz All-Seeing Eye na Mysteriumu I (×2 iznad 75 % i ispod 25 % zdravlja): ×3 daje 6 pogodaka (uz Cleansing Fire 4), a ×4 daje 8–9 (uz Cleansing Fire 6). Izmjereno 0.9.6: 8, 9, 8 i 6, dakle ×4. Cleansing Fire: bonus samo kad je neprijatelj i Elite i Ascended, ne na samo-Elite.
 
 #### G9. Burn i trajanje statusa
 *Što mjeri:* Burn (+25 %?) i trajanje statusa uz Witchery, Acute Ailment i Elemental Duration. Potvrđuje `burn.magnitude` i A-DURATION. Izvor: S4, S7.
