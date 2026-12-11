@@ -175,7 +175,8 @@ describe("betterSwaps, one swap per slot group (owner decision O-2)", () => {
     expect(expectedRows).toHaveLength(2);
     expect(swaps.map((w) => [groupOf(w.slot), w.to.slug, w.delta])).toEqual(expectedRows.map((e) => [groupOf(e.slot), e.slug, e.delta]));
     expect(swaps[0]?.slot).toEqual(gear("heavySpell"));
-    expect(swaps[0]?.to.slug).toBe("miasma");
+    // Miasma won while Decay ticked 5 times a second; at the measured 4 it is Iron Cross.
+    expect(swaps[0]?.to.slug).toBe("iron-cross");
     expect(groupOf((swaps[1] as { slot: SlotRef }).slot)).not.toBe("heavySpell");
   });
 

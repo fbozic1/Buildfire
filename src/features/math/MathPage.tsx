@@ -216,7 +216,7 @@ export function MathPage() {
 
       <h2 className={styles.heading}>Targets</h2>
       <p className={styles.text}>
-        An enemy's type is Minor, Major, Miniboss, Boss or Whispered (the Prophet of the Whispering God). Powerful means Miniboss, Boss or Whispered (A-POWERFUL). Elite and Ascended variants have double health, and an enemy that is both has triple health (A-VARIANT). Cleansing Fire needs an enemy that is both Elite and Ascended.
+        An enemy's type is Minor, Major, Miniboss, Boss or Whispered (the Prophet of the Whispering God). Powerful means Miniboss, Boss or Whispered (A-POWERFUL). Elite and Ascended variants have double health, and an enemy that is both has four times the health (A-VARIANT). Cleansing Fire needs an enemy that is both Elite and Ascended.
       </p>
       <p className={styles.text}>
         A Crowd is the main target plus {fmt(crowdExtra)} extra Minor enemies (A-CROWD), where Shock chains and crowd hits land. A Boss is one Boss-type enemy and counts as powerful. A specific enemy uses its own health, resistances and variants, and a variant it lacks counts as normal; Crowd and Boss ignore resistances. A resistance never makes damage negative.

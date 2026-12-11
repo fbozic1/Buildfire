@@ -110,9 +110,9 @@ export function enemyTarget(
   };
 }
 
-/** A-VARIANT: Elite and Ascended each double health, together they triple it. */
+/** A-VARIANT: Elite and Ascended each double health, together they quadruple it. */
 export function variantHealthMultiplier(v: Variant, track: AssumptionTracker): number {
   if (v === "normal") return 1;
   track.use("A-VARIANT");
-  return v === "eliteAscended" ? 3 : 2;
+  return v === "eliteAscended" ? 4 : 2;
 }

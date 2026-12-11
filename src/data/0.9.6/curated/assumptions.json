@@ -364,16 +364,16 @@
     "id": "A-DECAY-TICK",
     "title": "Decay tick rate",
     "explanation": "Decay deals its tick damage this many times per second.",
-    "value": 5,
-    "display": "5 per second",
+    "value": 4,
+    "display": "4 per second",
     "adjustable": true,
     "range": [
       1,
       10
     ],
-    "status": "assumed",
+    "status": "measured",
     "usedIn": "Decay",
-    "rationale": "All-Seeing Eye's 30 ticks at +50 % duration fit a 4 s Decay with 5 ticks per second. The enemy's tick interval is not 1 s (the player's component overrides it); its value is in native code. To be checked by in-game test G10."
+    "rationale": "Measured in-game (0.9.6, 11 Dec 2026, test G10): 4 Decay damage numbers per second, seen three times. 5 s × 1.5 × 4 per second gives the wiki's 30 ticks for All-Seeing Eye."
   },
   {
     "id": "A-SHOCK-BURN",
@@ -404,13 +404,13 @@
   {
     "id": "A-VARIANT",
     "title": "Elite and Ascended health",
-    "explanation": "Elite and Ascended each double health; together they triple it.",
+    "explanation": "Elite and Ascended each double health; together they quadruple it.",
     "value": null,
-    "display": "×2 each, ×3 together",
+    "display": "×2 each, ×4 together",
     "adjustable": false,
-    "status": "assumed",
+    "status": "measured",
     "usedIn": "Time to kill",
-    "rationale": "The wiki gives +100 % each and says they can combine; in-game test G8 checks the combined health."
+    "rationale": "Measured in-game (0.9.6, 11 Dec 2026, test G8): a Husk Archer that is Elite and Ascended took 8, 9 and 8 hits, and 6 hits with Cleansing Fire. That is not possible with ×3 health."
   },
   {
     "id": "A-GNOSIS-HP",

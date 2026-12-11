@@ -174,7 +174,7 @@ export function decayTickDamage(
   );
 }
 
-// A-DECAY-TICK: Decay ticks several times per second.
+// A-DECAY-TICK: Decay ticks 4 times per second (measured in game, test G10).
 export function decayDps(
   s: StatusState, elements: Elements, gameStatuses: GameStatuses, earthResistance: number | undefined, track: AssumptionTracker,
 ): number {

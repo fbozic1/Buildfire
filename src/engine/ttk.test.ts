@@ -41,7 +41,7 @@ describe("effectiveHealth", () => {
   const hp = (t: Target, keys: string[] = [], effects: ActiveEffect[] = []) =>
     effectiveHealth(t, effects, new Set(keys as TormentModifierKey[]), tracker());
   it("applies variants, Torments and Weakened Enemies", () => {
-    expect([hp(swordsman()), hp(swordsman("elite")), hp(swordsman("eliteAscended"))]).toEqual([200, 400, 600]);
+    expect([hp(swordsman()), hp(swordsman("elite")), hp(swordsman("eliteAscended"))]).toEqual([200, 400, 800]);
     // A-T-HEALTH: ×2 more health (Torment VII), ×0.5 less (Torment VI), from the game files.
     expect(hp(swordsman(), ["healthUp"])).toBe(400);
     expect(hp(swordsman(), ["healthDown"])).toBe(100);

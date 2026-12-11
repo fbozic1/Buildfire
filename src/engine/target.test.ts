@@ -46,7 +46,7 @@ describe("targets", () => {
     expect(t("husk").health).toBe(g.health);
   });
   it("multiplies variant health", () =>
-    expect((["normal", "elite", "ascended", "eliteAscended"] as const).map((v) => variantHealthMultiplier(v, tracker()))).toEqual([1, 2, 2, 3]));
+    expect((["normal", "elite", "ascended", "eliteAscended"] as const).map((v) => variantHealthMultiplier(v, tracker()))).toEqual([1, 2, 2, 4]));
   it("falls back to wiki data", () => {
     const data = { ...gameData, game: { ...gameData.game, enemies: [] } };
     expect(enemyTarget("anointer", "normal", data, tracker(), [])).toMatchObject({ type: "Miniboss", weakSpot: STANDARD_WEAK_SPOT, powerful: true });

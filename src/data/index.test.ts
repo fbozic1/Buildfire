@@ -71,7 +71,7 @@ describe("assumption registry", () => {
   });
   it("has the planned defaults", () => {
     expect(["A-WEAKSPOT", "A-BLESSED", "A-CROWD", "A-T-RANGE", "A-T-DMG", "A-T-HEALTH", "A-T-POWER", "A-T1-SCOPE",
-      "A-POWERFUL", "A-DECAY-TICK", "A-UPTIME-STUN"].map(v)).toEqual([0.4, null, 2, 0.5, 0.5, 2, 1, 1, null, 5, 0]);
+      "A-POWERFUL", "A-DECAY-TICK", "A-UPTIME-STUN"].map(v)).toEqual([0.4, null, 2, 0.5, 0.5, 2, 1, 1, null, 4, 0]);
     expect(byId.get("A-T-DMG")).toMatchObject({ display: "×1.5", status: "game-files", adjustable: true, range: [0, 1] });
     expect(byId.get("A-CRIT")).toMatchObject({
       value: null, status: "assumed", display: "base × (1 + (weak spot − 1) × weapon factor)",
@@ -80,12 +80,13 @@ describe("assumption registry", () => {
     expect(byId.get("A-CRIT")?.rationale).toContain("G1");
     expect(byId.get("A-POWERFUL")?.display).toBe("Miniboss, Boss and Whispered types");
     expect(byId.get("A-WEAKSPOT")?.rationale).toContain("To be checked by in-game test G1.");
-    expect(byId.get("A-DECAY-TICK")?.rationale).toContain("To be checked by in-game test G10.");
+    expect(byId.get("A-DECAY-TICK")?.rationale).toContain("G10");
+    expect(byId.get("A-DECAY-TICK")).toMatchObject({ display: "4 per second", status: "measured" });
     expect(byId.get("A-STACK")).toMatchObject({ display: "game stages; PostAdd bonuses multiply", status: "measured" });
     expect(byId.get("A-STACK")?.rationale).toContain("G5");
     expect(byId.get("A-T1-SCOPE")?.rationale).toContain("TormentAbility_10 reads the player's weapon damage categories and is granted to the player.");
     expect(byId.get("A-POWERFUL")).toMatchObject({ value: null, adjustable: false, display: "Miniboss, Boss and Whispered types" });
-    expect(byId.get("A-VARIANT")?.display).toBe("×2 each, ×3 together");
+    expect(byId.get("A-VARIANT")).toMatchObject({ display: "×2 each, ×4 together", status: "measured" });
     expect(byId.get("A-RES")?.status).toBe("game-files");
     expect(["A-UPTIME-HIGH", "A-UPTIME-MEDIUM", "A-UPTIME-LOW", "A-UPTIME-RARE"].map(v)).toEqual([0.75, 0.5, 0.25, 0.1]);
     expect(byId.get("A-BLESSED")).toMatchObject({ value: null, adjustable: true, range: [0, 1], display: "from Faith and Arsenal" });

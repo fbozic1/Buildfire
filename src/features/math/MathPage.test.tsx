@@ -149,7 +149,8 @@ describe("MathPage", () => {
     expect(screen.queryByText(/Shock lance/)).toBeNull();
     expect(screen.getByText(/Shock chains hit the next enemy/)).toHaveTextContent("Shock chains hit the next enemy for a share of each hit " +
       "(75 % for Fatum), and each further jump deals 50 % as much as the one before; chains count only for a Crowd.");
-    expect(screen.getByText(/Decay ticks/)).toHaveTextContent("Decay ticks 5 times per second (A-DECAY-TICK),");
+    expect(screen.getByText(/Decay ticks/)).toHaveTextContent("Decay ticks 4 times per second (A-DECAY-TICK),");
+    expect(screen.getByText(/An enemy.s type is Minor/)).toHaveTextContent("and an enemy that is both has four times the health (A-VARIANT)");
     expect(screen.getByText(/where Shock chains and crowd hits land/)).toHaveTextContent(
       "A Crowd is the main target plus 2 extra Minor enemies (A-CROWD), where Shock chains and crowd hits land. " +
       "A Boss is one Boss-type enemy and counts as powerful.");

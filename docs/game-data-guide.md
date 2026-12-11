@@ -165,7 +165,7 @@ Jednostavna formula „0,6 s × broj metaka“ daje Echo 3,6 s. Ako izmjeriš to
 2. Isto s Cleansing Fireom na neprijatelju koji je samo Elite i na onom koji je Elite + Ascended.
 3. Zapiši i koliko štete Ascended neprijatelj nanosi tebi.
 
-*Očekivano:* pogodaka do smrti: 3 (običan), 6 (Elite), 6 (Ascended), 8 (oba, ×3 HP) ili 11 (oba, ×4 HP). Buildfire sada pretpostavlja ×2 svaki i ×3 zajedno. Cleansing Fire: bonus samo kad je neprijatelj i Elite i Ascended, ne na samo-Elite.
+*Očekivano:* pogodaka do smrti: 3 (običan), 6 (Elite), 6 (Ascended), 8 (oba, ×3 HP) ili 11 (oba, ×4 HP). Buildfire sada računa ×2 svaki i ×4 zajedno (izmjereno: Elite + Ascended Husk Archer padao je nakon 8, 9 i 8 pogodaka, a 6 uz Cleansing Fire). Cleansing Fire: bonus samo kad je neprijatelj i Elite i Ascended, ne na samo-Elite.
 
 #### G9. Burn i trajanje statusa
 *Što mjeri:* Burn (+25 %?) i trajanje statusa uz Witchery, Acute Ailment i Elemental Duration. Potvrđuje `burn.magnitude` i A-DURATION. Izvor: S4, S7.
@@ -187,7 +187,7 @@ Jednostavna formula „0,6 s × broj metaka“ daje Echo 3,6 s. Ako izmjeriš to
 3. Zapiši izvor, njegovu štetu po ticku i štetu na svakom neprijatelju.
 
 *Očekivano:*
-- Decay: ukupno ≈ 10 štete u sekundi za izvor s Powerom 100, a interval tickova nije 1 s. Buildfire sada računa 5 tickova u sekundi. Parasite bi tada pokazivao 5 brojeva po 2 u sekundi.
+- Decay: ukupno ≈ 10 štete u sekundi za izvor s Powerom 100, a interval tickova nije 1 s. Buildfire sada računa 4 ticka u sekundi (izmjereno: 4 broja štete u sekundi, triput). Parasite tako pokazuje 4 broja po 2 u sekundi.
 - Shock: Buildfire pretpostavlja da svaki sljedeći susjed dobije pola prethodnog udjela. Ako su sva tri susjeda jednaka, lanac nema pada po skoku (domet je 14 m).
 
 ### Drugi krug (pojedina oružja i neprijatelji)

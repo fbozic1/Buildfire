@@ -106,8 +106,8 @@ describe("status damage", () => {
     expect(chainShare(state([shock(0.75)]), 2, 50, e)).toBe(0.5625);
   });
   it("adds Decay with tick rate, Necrosis and Earth resistance", () => {
-    expect(decayDps(state([decay(15)]), e, gs, undefined, tracker())).toBe(75);
-    expect(decayDps(state([decay(15), fx({ type: "decayTick", value: 0.2 })]), e, gs, undefined, tracker())).toBeCloseTo(90, 12);
+    expect(decayDps(state([decay(15)]), e, gs, undefined, tracker())).toBe(60);
+    expect(decayDps(state([decay(15), fx({ type: "decayTick", value: 0.2 })]), e, gs, undefined, tracker())).toBeCloseTo(72, 12);
     expect(decayDps(state([decay(15)]), e, gs, 100, tracker())).toBe(0);
   });
   it("does not boost Decay ticks with Stun", () =>
