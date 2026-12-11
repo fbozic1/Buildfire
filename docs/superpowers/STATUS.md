@@ -749,6 +749,7 @@
               - **Vlasnikov dojam iz igre, Torment IV** (12. 12. 2026.): predloženi build (Oracle s Blessed Aim beadovima) u igri ne radi dobro. Neprijatelji se stvore blizu, pa se ne može pucati izdaleka, a critovi se ne događaju tako često. Vlasnik će probati na karti gdje neprijatelji nisu tako jaki.
                 - Uzrok u Buildfireu: Torment IV računa kao da se uvijek puca s 18 m ili više (bez kazne za blizinu), a zadani udio pogodaka u weak spot je 40 %.
                 - Za doradu za 1.0: Torment III i IV trebaju računati s dijelom borbe na manje od 18 m (postavka ili razumna zadana vrijednost), a za Tormente treba razmotriti niži zadani weak spot. Već sada se „Weak spot hits“ može smanjiti na stranici Torments.
+                - Vlasnikov Oracle bio je na Mysteriumu 0, a Torment buildovi računaju s Mysteriumom III. Oracle je sada na M2 (12. 12. 2026.); vlasnik će ponovno probati na M3.
               - Sitnice iz pregleda 5a i 5b idu u doradu za 1.0: gumb Close u pickeru, favicon, Arial na „Remove“, preljev duge napomene i panel 18 px ispod prozora.
               - Builder za oba oružja i stil igre čekaju da se vidi što 1.0 mijenja.
               - Vlasnik se javlja kad 1.0 izađe.
