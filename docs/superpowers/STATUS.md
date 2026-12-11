@@ -715,6 +715,14 @@
                 - Nijedan commit nema Co-Authored-By; sve datoteke su UTF-8 bez CR.
                 - U pravom pregledniku `#/math` pokazuje „measured“ za svih 11 pretpostavki, ×3 za Freeze i Stun, pomnoženu formulu statusa, 4 ticka u sekundi i četverostruko zdravlje. Brojevi u Guideu su na mjestu na 1366, 1000 i 390 px.
                 - Jedno od tri dodatna pokretanja testova imalo je 4 prekoračenja vremena u datotekama koje grana ne dira, dok je računalo bilo opterećeno (51 s umjesto 21 s). Mirno ponovljeno pokretanje prošlo je čisto.
+              - **Spojeno u `main`** (11. 12. 2026., uz vlasnikovo unaprijed dano odobrenje): fast-forward s `85ddab5` na `2c8cd19`. Na `main` prolazi 1050 testova. Grana `engine-fixes-ingame` i radni prostor faze su obrisani.
+              - **Odluke koje je Claude donio tijekom faze** (ako je neka kriva, to je cijena):
+                - R-P1: test za Critical Burn daje oba pogotka bonus elemental 0,1, inače bi prolazio i na starom kodu. Cijena: jedna vrijednost u testu.
+                - Taskovi 2 i 3 provjeravali su i stranicu Math, jer ju je plan izostavio za C1. Cijena: propust bi se našao tek u pregledu.
+                - Task 4 je uz ponovno snimanje popravio i skriptu `guide:shots` (Edge 158). Plan je za takav slučaj tražio samo javljanje. Cijena: vratiti jednu pomoćnu funkciju i korak gašenja.
+                - Redak „Očekivano“ za G8 u vodiču ostaje kakav jest (točan, ali nespretan). Cijena: preurediti jedan redak.
+                - Naredba PowerShella u skripti nema vlastiti test (pregled ju je pokrenuo i radi). Cijena: buduća greška u navodnicima vidjela bi se tek pri snimanju.
+                - Četiri prekoračenja vremena u testovima pripisana su opterećenju računala. Cijena: ako je test stvarno nestabilan, pojavit će se opet.
             - **Ponovni testovi** čekaju (T1–T13 u izvještaju). Treba ih dodati kao novi list u Excel, kad je datoteka zatvorena.
               - Teme su zdravlje po Gnosisu, Weapon Range, Hangfire M1, ručni reload, pucanje na zadnjem metku, trajanje Decaya, Shock, Tempest i G6 bez Huska.
               - Za Midas: reload na pravim atributima (T10) i pucanje čim brojač pokaže 60 (T13).
