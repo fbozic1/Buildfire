@@ -729,6 +729,11 @@
               - **Gdje se testira** (vlasnik, 11. 12. 2026.): u runu se neprijatelji miču i sve je kaotično, pa se udaljenost ne može izmjeriti, a igra je nigdje ne pokazuje. U testing groundu mogu se prizvati 3 neprijatelja koji stoje na mjestu i primaju statuse.
                 - List ima stupac „Gdje“: T3–T8, T10 i T13 idu u testing ground, T11 bilo gdje, a T1 (kao G8) i neobavezni T12 u run.
                 - **T2 (domet) i T9 (kazna za domet u Tormentu III i IV) su preskočeni**, jer traže točnu udaljenost. A-FALLOFF, A-ADS-RANGE i A-T-RANGE ostaju kakvi jesu. Retci G2 „8 na 17 m“ i „1 na 30 m“ vjerojatno su greška u procjeni udaljenosti: Buildfire daje 8 na oko 18,7 m.
+              - **Prvi rezultati ponovnih testova** (11. 12. 2026., testing ground; detalji u izvještaju analize, odjeljak „Re-tests T1–T13“):
+                - Potvrđeno: brzina paljbe All-Seeing Eyea (4,04 s prema 4,00), automatski i ručni reload, trajanje Decaya na Major neprijatelju i s beadom (13,5 i 16,7 s prema 13,6 i 17,0), Shock (drugi susjed dobije pola), Tempest (najviše ×2), Midas mora završiti animaciju reloada.
+                - Hangfire: test je imao grešku (6 metaka, pa je u 10 pucnjeva bio i reload). Sumnja na 0,55 s nije potvrđena; treba ponoviti sa 6 pucnjeva.
+                - Otvoreno, bez promjene motora: shell reload puca 5–7 % prije kraja animacije; Midasov reload je 8–12 % brži od linearnog pravila za Handling, ali druga oružja to ne potvrđuju.
+                - Kandidati za oznaku „measured“: A-DURATION, A-RAMP i A-RELOAD (samo oznake i obrazloženja, bez promjene brojki). Čeka vlasnikovu odluku.
               - Teme su zdravlje po Gnosisu, Weapon Range, Hangfire M1, ručni reload, pucanje na zadnjem metku, trajanje Decaya, Shock, Tempest i G6 bez Huska.
               - Za Midas: reload na pravim atributima (T10) i pucanje čim brojač pokaže 60 (T13).
             - **Do 1.0 nema novog posla** (8. 12. 2026., vlasnik: „C, javim se kad izađe 1.0“).
