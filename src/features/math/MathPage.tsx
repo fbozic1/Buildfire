@@ -71,7 +71,7 @@ export function MathPage() {
   const fatumChain = weaponShockChain("fatum");
   const decayTicks = assumptionValue("A-DECAY-TICK");
   const crowdExtra = assumptionValue("A-CROWD");
-  const sharedStage = freeze.damageTakenMultiplier + stun.damageTakenMultiplier - 1;
+  const freezeAndStun = freeze.damageTakenMultiplier * stun.damageTakenMultiplier;
   const allSeeingEye = round2(sectionMultiplier(STANDARD_WEAK_SPOT, 1.7));
   const blessedMax = stats.blessedAimChance.curve.keys.find((k) => k.time === stats.blessedAim.max)?.value ?? 0;
   const echo = gameData.game.weapons.find((w) => w.slug === "echo");
@@ -97,14 +97,14 @@ export function MathPage() {
         <li>WeaponPower bonuses (they add up)</li>
         <li>Crit: weak spot and Blessed Aim, with bonuses to the critical damage multiplier</li>
         <li>PreAdd bonuses, such as against powerful enemies (they add up)</li>
-        <li>PostAdd bonuses: Freeze, Stun, Blindfire, Anti-Element, Cleansing Fire (they add up)</li>
+        <li>PostAdd bonuses: Freeze, Stun, Blindfire, Anti-Element, Cleansing Fire (each multiplies on its own)</li>
         <li>Elements: Burn and the bonuses against burning or frozen enemies</li>
         <li>Torment I</li>
         <li>Target resistance</li>
         <li>The range rule of Torment III and IV</li>
       </ol>
       <p className={styles.text}>
-        Bonuses in one stage add up, and the stages multiply (A-STACK). Freeze and Stun share a stage, so together they give ×{fmt(sharedStage)}.
+        Bonuses in one stage add up, and the stages multiply, except PostAdd, where each bonus is its own factor (A-STACK, measured in game, test G5). Freeze and Stun together give ×{fmt(freezeAndStun)}.
       </p>
 
       <h2 className={styles.heading}>Critical hits</h2>

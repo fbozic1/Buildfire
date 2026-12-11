@@ -82,7 +82,9 @@ describe("MathPage", () => {
 
   it("explains stages, crit, distance and the 18 m rule with numbers from the data", () => {
     renderPage();
-    expect(screen.getByText(/so together they give/)).toHaveTextContent("×2.5");
+    expect(screen.getByText(/except PostAdd/)).toHaveTextContent("each bonus is its own factor");
+    expect(screen.getByText(/except PostAdd/)).toHaveTextContent("Freeze and Stun together give ×3.");
+    expect(screen.getByText(/PostAdd bonuses: Freeze/)).toHaveTextContent("each multiplies on its own");
     expect(screen.getByText(/The standard weak spot has a base/)).toHaveTextContent("×1.34");
     expect(screen.getByText(/Torment IV evaluates every weapon at 18 m/)).toBeInTheDocument();
     expect(screen.getByText(/aimed range is the hip-fire range × the weapon's optics multiplier/)).toBeInTheDocument();
