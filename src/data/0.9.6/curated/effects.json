@@ -1459,6 +1459,18 @@
   },
   {
     "kind": "arcanum",
+    "slug": "dulled-witchcraft",
+    "math": "partial",
+    "note": "Statuses from spells lose three quarters of their power; direct spell damage is not in the math.",
+    "effects": [
+      {
+        "type": "spellStatusPower",
+        "value": -0.75
+      }
+    ]
+  },
+  {
+    "kind": "arcanum",
     "slug": "depleted-primary",
     "math": "in-math",
     "note": "Main weapon ammo reserves −50 %.",

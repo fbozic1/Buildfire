@@ -51,6 +51,11 @@ export function arcanumTierCount(data: GameData, slug: string): number {
   return Math.max(1, ...lengths);
 }
 
+/** A Corrupted arcanum may be taken more than once (the Wailing Tower repeats them); each copy counts. */
+export function isCorruptedArcanum(data: GameData, slug: string): boolean {
+  return indexData(data).arcana.get(slug)?.prophecyTypes.includes("Corrupted") ?? false;
+}
+
 export function resolveBuild(
   build: Build, scenario: Scenario, data: GameData, track: AssumptionTracker, warnings: EngineWarning[],
 ): ResolvedBuild {
@@ -139,7 +144,9 @@ export function resolveBuild(
   const seenArcana = new Set<string>();
   for (const pick of build.arcana) {
     if (!index.arcana.has(pick.slug)) { warn("unknownItem", pick.slug); continue; }
-    if (seenArcana.has(pick.slug)) { warn("duplicateItem", pick.slug); continue; }
+    if (isCorruptedArcanum(data, pick.slug)) {
+      if (seenArcana.has(pick.slug)) track.use("A-CORRUPT-STACK");
+    } else if (seenArcana.has(pick.slug)) { warn("duplicateItem", pick.slug); continue; }
     seenArcana.add(pick.slug);
     let tier = pick.tier;
     const count = arcanumTierCount(data, pick.slug);

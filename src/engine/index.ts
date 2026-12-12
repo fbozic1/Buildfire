@@ -6,4 +6,4 @@ export { emptyBuild, DEFAULT_SCENARIO, DEFAULT_ATTRIBUTES, REFERENCE_ENEMIES } f
 export { sectionMultiplier } from "./hit";
 export { STANDARD_WEAK_SPOT, isPowerful } from "./target";
 export { maxDistanceM } from "./distance";
-export { arcanumTierCount } from "./resolve";
+export { arcanumTierCount, isCorruptedArcanum } from "./resolve";

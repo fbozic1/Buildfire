@@ -320,6 +320,7 @@ export const EffectSchema = z.discriminatedUnion("type", [
     mode: z.enum(["relative", "flat", "separate"]).default("relative"),
   }),
   z.object({ ...mysteriumShape, type: z.literal("weaponStatusPower"), value: EffectValueSchema, uptime: uptimeClass }),
+  z.object({ ...mysteriumShape, type: z.literal("spellStatusPower"), value: EffectValueSchema, uptime: uptimeClass }),
   z.object({ ...mysteriumShape, type: z.literal("decayTick"), value: EffectValueSchema }),
   z.object({ ...mysteriumShape, type: z.literal("rateOfFire"), value: EffectValueSchema, uptime: uptimeClass, appliesTo }),
   z.object({ ...mysteriumShape, type: z.literal("reloadTime"), value: EffectValueSchema, uptime: uptimeClass, appliesTo }),

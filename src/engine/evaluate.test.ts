@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { gameData } from "../data";
-import { DEFAULT_ATTRIBUTES, DEFAULT_SCENARIO } from "./defaults";
+import { DEFAULT_ATTRIBUTES, DEFAULT_SCENARIO, emptyBuild } from "./defaults";
 import { evaluateBuild, neutralSustainedDps, neutralWeaponStats } from "./evaluate";
 import { playerStats } from "./stats";
 import { buildWith, scenarioWith, tracker } from "./test-helpers";
@@ -11,6 +11,18 @@ const pick = (slug: string) => ({ slug, mysterium: 0 as const });
 const usedIds = (build: Build, scenario: Scenario = DEFAULT_SCENARIO) =>
   evaluateBuild(build, scenario, gameData).assumptionsUsed.map((u) => u.id);
 describe("evaluateBuild", () => {
+  it("applies each copy of a Corrupted arcanum, adding up in the WeaponPower pool", () => {
+    const build = (arcana: string[]) => ({
+      ...emptyBuild(), weapons: { main: { slug: "midas", mysterium: 0 as const }, backup: null, demonic: null },
+      arcana: arcana.map((slug) => ({ slug, tier: 0 })),
+    });
+    const dps = (arcana: string[]) => evaluateBuild(build(arcana), DEFAULT_SCENARIO, gameData).main!.sustainedDps;
+    expect(dps(["dulled-primary"]) / dps([])).toBeCloseTo(0.75, 9);
+    expect(dps(["dulled-primary", "dulled-primary"]) / dps([])).toBeCloseTo(0.5, 9);
+    expect(evaluateBuild(build(["dulled-primary", "dulled-primary"]), DEFAULT_SCENARIO, gameData).warnings).toEqual([]);
+    expect(evaluateBuild(build(["dulled-primary", "dulled-primary"]), DEFAULT_SCENARIO, gameData).assumptionsUsed.map((a) => a.id))
+      .toContain("A-CORRUPT-STACK");
+  });
   const cainBuild = buildWith({ gnosis: 1, beads: ["bead-of-cain"], attributes: { ...DEFAULT_ATTRIBUTES, Faith: 100 },
     weapons: { main: pick("angelus"), backup: pick("midas"), demonic: "vulture" } });
   const angelus = buildWith({ weapons: { main: pick("angelus"), backup: null, demonic: null } });

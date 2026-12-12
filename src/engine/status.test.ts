@@ -118,6 +118,13 @@ describe("status damage", () => {
     expect(state([b, power]).burn.expected).toBeCloseTo(0.3125, 12);
     expect(state([burn(), power]).burn.expected).toBeCloseTo(0.25, 12);
   });
+  it("scales spell statuses by spell status power", () => {
+    const power = fx({ type: "spellStatusPower", value: -0.75 });
+    const fromSpell = { ...burn(), source: { kind: "spell" as const, slug: "test" } };
+    const fromWeapon = { ...burn(), source: { kind: "weapon" as const, slug: "test" } };
+    expect(state([fromSpell, power]).burn.expected).toBeCloseTo(0.0625, 12);
+    expect(state([fromWeapon, power]).burn.expected).toBeCloseTo(0.25, 12);
+  });
   it("shortens Freeze coverage by enemy rank", () => {
     const freeze = fx({ type: "status", status: "freeze", uptime: "medium" });
     const boss = computeStatuses(input([freeze])).freeze.uptime;

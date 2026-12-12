@@ -91,6 +91,10 @@ export function computeStatuses(input: StatusInput): StatusState {
   const weaponPower = effects.some((e) => e.effect.type === "weaponStatusPower")
     ? 1 + effects.reduce((acc, e) => (e.effect.type === "weaponStatusPower" ? acc + e.value * classUptime(e.effect.uptime, track) : acc), 0)
     : 1;
+  // Dulled Witchcraft cuts the power of statuses that come from spells.
+  const spellPower = effects.some((e) => e.effect.type === "spellStatusPower")
+    ? Math.max(0, 1 + effects.reduce((acc, e) => (e.effect.type === "spellStatusPower" ? acc + e.value * classUptime(e.effect.uptime, track) : acc), 0))
+    : 1;
 
   const compute = (s: StatusKey): StatusLine => {
     const own = effects.filter((e) => e.effect.type === "status" && e.effect.status === s);
@@ -117,6 +121,7 @@ export function computeStatuses(input: StatusInput): StatusState {
       else if (s === "shock") value = (f.chain ?? 0) * beads(f.affectedByBeads) * power;
       else value = (f.tick ?? 0) * beads(f.affectedByBeads) * power * tickBonus;
       if (e.source.kind === "weapon") value *= weaponPower;
+      else if (e.source.kind === "spell") value *= spellPower;
       return [{ value, uptime: coverage(u0, d) }];
     });
     const line = expectedStrongest(sources);

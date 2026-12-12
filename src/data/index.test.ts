@@ -65,6 +65,14 @@ const SPEC_IDS = ["A-CRIT", "A-BLESSED", "A-STACK", "A-UPTO", "A-RES", "A-T-RANG
 describe("assumption registry", () => {
   const byId = new Map(gameData.assumptions.map((a) => [a.id, a]));
   const v = (id: string) => byId.get(id)?.value;
+  it("lists the stacking of Corrupted arcana as an assumption", () => {
+    expect(byId.get("A-CORRUPT-STACK")).toMatchObject({ value: null, adjustable: false, status: "assumed" });
+  });
+  it("gives Dulled Witchcraft a three-quarter cut to spell status power", () => {
+    const entry = gameData.effects.find((e) => e.kind === "arcanum" && e.slug === "dulled-witchcraft");
+    expect(entry?.effects).toEqual([expect.objectContaining({ type: "spellStatusPower", value: -0.75 })]);
+    expect(entry?.math).toBe("partial");
+  });
   it("marks the assumptions the 0.9.6 in-game tests confirmed as measured", () => {
     const confirmed = { "A-CRIT": "G1", "A-BLESSED": "G4", "A-ATTR-INPUT": "G4", "A-FALLOFF": "G2", "A-ADS-RANGE": "G2",
       "A-ROF": "G16", "A-PELLETS": "G14", "A-MAXAMMO": "G22", "A-RELOAD": "T4", "A-DURATION": "T6", "A-RAMP": "T8", "A-HANDLING": "T10" };
@@ -255,7 +263,7 @@ describe("effect hooks", () => {
     expect(get("dulled-demonic")?.effects[0]).toMatchObject({ type: "damage", value: -0.5, appliesTo: "demonic" });
     expect(get("silent-secondary")?.effects[0]).toMatchObject({ type: "disableSlot", slot: "backup" });
     expect(get("putrefaction")).toMatchObject({ math: "not-in-math", effects: [] });
-    expect(gameData.effects.filter((e) => e.kind === "arcanum")).toHaveLength(57);
+    expect(gameData.effects.filter((e) => e.kind === "arcanum")).toHaveLength(58);
   });
   it("put weapon damage hooks in the game's damage pools", () => {
     const pool = (category: string) => gameData.effects

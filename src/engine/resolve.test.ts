@@ -137,6 +137,14 @@ describe("resolveTormentKeys", () => {
   });
 });
 
+describe("repeated arcana", () => {
+  it("still rejects a repeated regular arcanum", () => {
+    const { r, warnings } = run({ arcana: [{ slug: "accelerant", tier: 0 }, { slug: "accelerant", tier: 0 }] });
+    expect(warnings).toEqual([{ code: "duplicateItem", slug: "accelerant" }]);
+    expect(r.effects.filter((e) => e.source.slug === "accelerant")).toHaveLength(1);
+  });
+});
+
 describe("arcanumTierCount", () => {
   it("is the longest value list of the arcanum's effects, at least 1", () => {
     expect(arcanumTierCount(gameData, "accelerant")).toBe(3);

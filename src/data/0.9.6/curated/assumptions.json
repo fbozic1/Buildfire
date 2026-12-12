@@ -555,5 +555,16 @@
     "status": "measured",
     "usedIn": "Weapon numbers",
     "rationale": "Tempest's perk (Perk_RG) gives DamageRampupMaxMultiplier and DamageRampupDuration; the magazine average also uses the weapon table's TimeBetweenShots (Archetypes) and the tier row's ClipSize (RayGunsAttribData). That the damage grows in a straight line from the first shot is still assumed. Measured in-game (0.9.6, 11 Dec 2026, test G15 and re-test T8), the ×2 cap only: the first shot deals 13, and holding fire reached at most 26 (×2) in three runs."
+  },
+  {
+    "id": "A-CORRUPT-STACK",
+    "title": "Repeated Corrupted Arcana",
+    "explanation": "The same Corrupted Arcanum taken twice counts twice; two Dulled Primary give −0.50 in the WeaponPower pool.",
+    "value": null,
+    "display": "each copy counts",
+    "adjustable": false,
+    "status": "assumed",
+    "usedIn": "Tower",
+    "rationale": "The wiki's Wailing Tower page says a Corrupted Arcanum can appear in more than one row, but not how two copies combine. The game adds bonuses to one attribute together (GAS), so the copies are added."
   }
 ]
