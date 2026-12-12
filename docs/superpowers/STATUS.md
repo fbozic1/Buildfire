@@ -744,6 +744,9 @@
                 - **Nestabilan test (za doradu za 1.0):** testovi fokusa u `src/features/planner/builder/Builder.test.tsx` povremeno padnu kad se pokreće cijeli skup, i to i bez opterećenja računala (jednom u normalnom pokretanju od 22,6 s). Sami prolaze 5 od 5 puta. Ranija odluka da je to opterećenje bila je dakle samo djelomično točna.
               - Teme su zdravlje po Gnosisu, Weapon Range, Hangfire M1, ručni reload, pucanje na zadnjem metku, trajanje Decaya, Shock, Tempest i G6 bez Huska.
               - Za Midas: reload na pravim atributima (T10) i pucanje čim brojač pokaže 60 (T13).
+            - **Wailing Tower, poredak corrupted arcana** (vlasnik, 12. 12. 2026.: „Trebalo bi dodati tips za wailing tower, kako counterati corruption najbitnije“):
+              - Izbori vlasnika: pristup B (poredak svih 24 za build iz planera, s oznakom Taken), vlastiti tab Tower, upotreba usred igre preko drugog ekrana ili ALT+TAB; ocjene: stamina teška, No Retreat srednja, zdravlje blaga.
+              - Dizajn: [specs/2026-12-12-buildfire-wailing-tower-corruption-design.md](specs/2026-12-12-buildfire-wailing-tower-corruption-design.md) (`8152b79`), provjera graditelja bez otvorenih pitanja. Čeka vlasnikovo odobrenje, pa plan.
             - **Do 1.0 nema novog posla** (8. 12. 2026., vlasnik: „C, javim se kad izađe 1.0“).
               - Vlasnik koristi Buildfire u igri i bilježi sve čudno ili nejasno. To je ulaz za doradu za 1.0.
               - **Vlasnikov dojam iz igre, Torment IV** (12. 12. 2026.): predloženi build (Oracle s Blessed Aim beadovima) u igri ne radi dobro. Neprijatelji se stvore blizu, pa se ne može pucati izdaleka, a critovi se ne događaju tako često. Vlasnik će probati na karti gdje neprijatelji nisu tako jaki.
