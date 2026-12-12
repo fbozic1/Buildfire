@@ -746,7 +746,8 @@
               - Za Midas: reload na pravim atributima (T10) i pucanje čim brojač pokaže 60 (T13).
             - **Wailing Tower, poredak corrupted arcana** (vlasnik, 12. 12. 2026.: „Trebalo bi dodati tips za wailing tower, kako counterati corruption najbitnije“):
               - Izbori vlasnika: pristup B (poredak svih 24 za build iz planera, s oznakom Taken), vlastiti tab Tower, upotreba usred igre preko drugog ekrana ili ALT+TAB; ocjene: stamina teška, No Retreat srednja, zdravlje blaga.
-              - Dizajn: [specs/2026-12-12-buildfire-wailing-tower-corruption-design.md](specs/2026-12-12-buildfire-wailing-tower-corruption-design.md) (`8152b79`), provjera graditelja bez otvorenih pitanja. Čeka vlasnikovo odobrenje, pa plan.
+              - Dizajn: [specs/2026-12-12-buildfire-wailing-tower-corruption-design.md](specs/2026-12-12-buildfire-wailing-tower-corruption-design.md) (`8152b79`), provjera graditelja bez otvorenih pitanja. Vlasnik je odobrio („Može“).
+              - Plan: [plans/2026-12-12-buildfire-wailing-tower-corruption.md](plans/2026-12-12-buildfire-wailing-tower-corruption.md) (`97789ba`), 4 taska: motor (Dulled Witchcraft, ponovljene corrupted arcane, A-CORRUPT-STACK), poredak, stranica s oznakama Taken, tab i `#/math`. Odstupanja: koriste se postojeći podaci (`arcana.json`, `effects.json`) i imena s wikija. Čeka vlasnikov pregled plana i izbor načina izvedbe.
             - **Do 1.0 nema novog posla** (8. 12. 2026., vlasnik: „C, javim se kad izađe 1.0“).
               - Vlasnik koristi Buildfire u igri i bilježi sve čudno ili nejasno. To je ulaz za doradu za 1.0.
               - **Vlasnikov dojam iz igre, Torment IV** (12. 12. 2026.): predloženi build (Oracle s Blessed Aim beadovima) u igri ne radi dobro. Neprijatelji se stvore blizu, pa se ne može pucati izdaleka, a critovi se ne događaju tako često. Vlasnik će probati na karti gdje neprijatelji nisu tako jaki.
