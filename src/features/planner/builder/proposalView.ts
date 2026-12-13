@@ -52,10 +52,15 @@ function beadName(data: GameData, slug: string): string {
   return data.beads.find((b) => b.slug === slug)?.name ?? slug;
 }
 
-/** The summary line: the change of the Main DPS, or that it stays when the change is too small to show (4b N-a). */
-function mainSummary(before: number, after: number): string {
+/**
+ * The summary line: the change of the Main DPS, or that it stays when the change is too small to show (4b N-a). With
+ * `distance`, the one the proposal sets, it names it: both values are measured there, so "now" may differ from the
+ * planner's number.
+ */
+function mainSummary(before: number, after: number, distance: number | null): string {
   const change = formatDelta(after - before, before);
-  return change === DASH ? `Main DPS stays at ${formatDps(after)}` : `Main DPS, now ${formatDps(before)} · ${change}`;
+  const subject = distance === null ? "Main DPS" : `Main DPS at ${formatMeters(distance)}`;
+  return change === DASH ? `${subject} stays at ${formatDps(after)}` : `${subject}, now ${formatDps(before)} · ${change}`;
 }
 
 /** `style` is the one the proposal was started with; "any" shows no style and no stamina lines. */
@@ -177,7 +182,7 @@ export function proposalView(current: PlannerState, proposal: BuilderProposal, d
     title: backupName === null ? `Builder \u00B7 ${mainName ?? "empty"}` : `Builder \u00B7 ${mainName ?? "empty"} + ${backupName}`,
     mainBefore,
     mainAfter,
-    summary: kind === "change" ? mainSummary(mainBefore, mainAfter) : null,
+    summary: kind === "change" ? mainSummary(mainBefore, mainAfter, distanceDiffers ? proposal.state.scenario.distance : null) : null,
     styleRows,
     rows,
     kept: keptNames.length > 0 ? `Kept: ${keptNames.join(", ")} (not in math).` : null,

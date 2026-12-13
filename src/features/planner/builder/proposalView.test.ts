@@ -5,7 +5,7 @@ import { buildAround } from "../../optimizer/builder";
 import { rankProphecies } from "../../optimizer/prophecies";
 import { stateWith } from "../../optimizer/testStates";
 import { metricValues } from "../candidates";
-import { DASH, formatDelta, formatDps } from "../format";
+import { DASH, formatDelta, formatDps, formatMeters } from "../format";
 import type { PlannerState } from "../state";
 import { proposalView } from "./proposalView";
 
@@ -183,6 +183,20 @@ describe("proposalView", () => {
       expect(view(to, "hitAndRun").mainBefore).toBe(mainDps(to));
       const own = proposalView(same({ distance: 30 }), { state: same({ distance: 30 }), prophecies: [], notes: [], placedStyleBeads: [] }, gameData);
       expect(own.mainBefore).toBe(mainDps(same({ distance: 30 })));
+    });
+    it("names the distance in the summary when the proposal sets one (M1)", () => {
+      const at12 = (s: PlannerState): PlannerState => ({ ...s, scenario: { ...s.scenario, distance: 12 } });
+      const proposal = (state: PlannerState) => ({ state, prophecies: [], notes: [], placedStyleBeads: [] });
+      const before = mainDps(at12(current));
+      const change = formatDelta(mainDps(at12(proposed)) - before, before);
+      expect(change).not.toBe(DASH);
+      expect(proposalView(current, proposal(at12(proposed)), gameData, "hitAndRun").summary)
+        .toBe(`Main DPS at ${formatMeters(12)}, now ${formatDps(before)} · ${change}`);
+      const kept = proposalView(current, proposal(at12(current)), gameData, "hitAndRun");
+      expect(kept.summary).toBe(`Main DPS at ${formatMeters(12)} stays at ${formatDps(kept.mainAfter)}`);
+      // A distance the player set stays, so the summary reads as it does without a style.
+      expect(proposalView(at12(current), proposal(at12(proposed)), gameData, "hitAndRun").summary)
+        .toBe(`Main DPS, now ${formatDps(before)} · ${change}`);
     });
     it("lists in the Style row only the style's beads that hold a rosary slot (I1)", () => {
       // Oracle at Gnosis V: with attributes 0 neither the Long Range Bead nor the Dash Stamina Bead can go in.
