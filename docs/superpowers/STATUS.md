@@ -796,7 +796,18 @@
                   - Prikaz zaokružuje prema dolje (37,5 → 37).
                 - **Vlasnikova odluka** (13. 12. 2026.): meta „crowd“ dijeli spremnik na 3 mete po 2 metka (×1,5 od Mysteriuma II); boss je jedna meta.
                 - Dodatak dizajnu §5.8.1 (`2be34d6`) i plan [plans/2026-12-13-buildfire-hangfire-explosion.md](plans/2026-12-13-buildfire-hangfire-explosion.md) (`397ff8b`), 4 taska: brojevi iz datoteka igre, šteta po spremniku, eksplozije u rezultatu (s pretpostavkama i spremljenim buildovima), prikaz i `#/math`.
-                - **Sljedeće:** vlasnik pregleda plan i bira način izvedbe; zatim izvedba na novoj grani.
+                - **Izvedba** (vlasnik, 13. 12. 2026.: „Odobravam plan, radimo preko agenata“): grana `hangfire-explosion` od `main` `6be4813`; implementeri i pregledi preko agenata.
+                  - Task 1 (`a7db8bc`, `208a800`): tri vrijednosti iz datoteka igre u `values.json`. Prvi ključ krivulje ima ponderirane tangente, koje izvoz odbija; zato unos u manifestu dobiva izričitu dozvolu (`ignoreTangentWeights`), a zaštita za sve ostale krivulje ostaje.
+                  - Task 2 (`515e3b7`): `src/engine/explosion.ts` (šteta eksplozija po spremniku) i `WeaponStats.lodgedExplosion`.
+                  - Task 3 (`8fa9114`): `explosionDps` u trajnom DPS-u i šteti po punoj municiji, pretpostavke A-HANGFIRE i A-HANGFIRE-TAIL, ponovno izračunati spremljeni buildovi.
+                    - Torment IV (crowd i boss): Mainovi su sada Fatum, Hangfire i Rotweaver (prije Fatum, Rotweaver i Midas).
+                    - Hangfire je i Backup u Boss buildovima: IV #1 i #3, V #1, VI #1 i VIII #1. Torment I, II, III i VII su nepromijenjeni.
+                  - Task 4 (`bc994a1`): redak „Slug explosions“ u rezultatima, rečenica „zašto“, nova napomena u `effects.json` i odlomak na `#/math`.
+                  - Provjera: 1173 testa, tsc čist, build prolazi (najveći chunk 399 kB).
+                    - Preglednik (vlastiti preview na 5174): Hangfire M2 na Crowdu ima +43,2 od eksplozija (Main DPS 81,1, a na M0 36,2), na Bossu +17,3.
+                    - Torment IV bez računanja: Fatum 204, Hangfire 174 (eksplozije 51 % DPS-a), Rotweaver 144. Konzola bez grešaka.
+                  - Claudeove odluke (vlasnik ih može ispraviti): broj metaka po spremniku je cijeli broj, zaokružen prema dolje kad build štedi municiju; dozvola za ponderirane tangente vrijedi samo za Hangfireovu krivulju.
+                  - **Sljedeće:** završni pregled cijele grane (Fable) i jedan krug ispravaka, zatim pitanje vlasniku prije spajanja u `main`.
             - **Do 1.0 nema novog posla** (8. 12. 2026., vlasnik: „C, javim se kad izađe 1.0“).
               - Vlasnik koristi Buildfire u igri i bilježi sve čudno ili nejasno. To je ulaz za doradu za 1.0.
               - **Vlasnikov dojam iz igre, Torment IV** (12. 12. 2026.): predloženi build (Oracle s Blessed Aim beadovima) u igri ne radi dobro. Neprijatelji se stvore blizu, pa se ne može pucati izdaleka, a critovi se ne događaju tako često. Vlasnik će probati na karti gdje neprijatelji nisu tako jaki.
