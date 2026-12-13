@@ -185,9 +185,12 @@ export function styleLine(style: PlayStyle, distanceM: number, ring: string | nu
   "adjustable": false,
   "status": "assumed",
   "usedIn": "Torments, Builder",
-  "rationale": "No source gives typical fight distances per playstyle. 7 m is Echo's full-damage range, 25 m lies past the 18 m of Torment IV's far rule, and 12 m sits between them."
+  "rationale": "No source gives typical fight distances per playstyle. 7 m is the shortest full-damage range of a close-range weapon (Judgment and Tribunal, hip fire), 25 m lies past the 18 m of Torment IV's far rule, and 12 m sits between them."
 }
 ```
+
+  Pre-flight: prvotni tekst je tvrdio da Echo ima punu štetu do 7 m. Motor daje Echu 9 m, a Judgmentu i Tribunalu 7 m (hip fire, Mysterium III, zadani atributi), pa je rečenica ispravljena.
+- **`src/data/index.test.ts`** se mijenja samo ako to traži neki postojeći test podataka. Pretpostavku drži `styles.test.ts`.
 
 - [ ] **Step 1: Napiši testove koji padaju** (`styles.test.ts`)
 
@@ -260,15 +263,18 @@ git commit -m "feat: add the playstyle rules and their distance assumption"
 **Files:**
 - Modify: `src/features/optimizer/model.ts`, `src/features/optimizer/search.ts`, `src/features/optimizer/stored.ts`
 - Modify: `src/features/torments/useTormentBuilds.ts`, te svako mjesto koje gradi `TormentSettings` literal (`tsc` ih pokaže)
+- Modify (pre-flight): `src/features/torments/TormentsPage.tsx` (`TormentView`, vidi pravilo „Stranica“ niže), `src/features/optimizer/styles.ts` (`backupAllowed`)
 - Regenerate: `src/data/0.9.6/torment-builds.json` (naredbom `npm run data:torments`)
-- Test: `src/features/optimizer/model.test.ts`, `search.test.ts`, `stored.test.ts`
+- Test: `src/features/optimizer/model.test.ts`, `search.test.ts`, `stored.test.ts`, `styles.test.ts`; `src/features/torments/BuildCards.test.tsx` i `TormentsPage.test.tsx` gdje im se promijenila pretpostavka (vidi Step 1)
 
 **Interfaces:**
 - Consumes: sve iz `styles.ts` (Task 2).
 - Produces:
   - `TormentSettings.style: TormentStyle`;
   - `defaultTormentSettings(torment, data)` vraća `style: defaultTormentStyle(torment, [])` i `lockedBeads` = savjetni beadovi tog Tormenta (`tipBeads`) koji su u `DEFAULT_LOCKED_TIP_BEADS`, redom iz podataka;
-  - `isDefaultTormentSettings(settings: TormentSettings, data: GameData): boolean` u `model.ts`.
+  - `isDefaultTormentSettings(settings: TormentSettings, data: GameData): boolean` u `model.ts`;
+  - (pre-flight, Task 5 ih ponovno koristi) u `search.ts`: `export function withRingFrom(spec: SearchSpec, found: Found, rings: readonly string[]): Found` — vraća `found` kad mu je prsten jedan od `rings`, a inače pick s prstenom iz `rings` koji s ostatkom builda daje najveći rezultat (uz jednak rezultat manje pretpostavki, pa ime, kao drugdje u pretrazi);
+  - (pre-flight, Task 5 ga ponovno koristi) u `styles.ts`: `export function backupAllowed(slug: string, beads: readonly string[], data: GameData): boolean` — true kad oružje nema trošak stamine ili je njegov `unwieldyBead` u `beads`.
 
 **Pravila:**
 - **`scenarioFor`:** `distance: STYLE_DISTANCE_M[settings.style]`.
@@ -277,16 +283,22 @@ git commit -m "feat: add the playstyle rules and their distance assumption"
   - za `hitAndRun` `pools.rings` je `DASH_RINGS` (svih sedam, i oni izvan izračuna);
   - `locked` je `settings.lockedBeads`, plus `DASH_STAMINA_BEAD` za `hitAndRun`, bez ponavljanja.
 - **Po Mainu:** `searchTorment` i `bestPickFor` za svaki Main traže sa specom čiji `locked` počinje s `unwieldyBead(main)` (ako postoji), pa ostali, bez ponavljanja.
-- **`withWeapons`:** Backup za koji `unwieldyBead(backup)` nije null dolazi u obzir samo ako je taj bead već u `found.pick.beads`.
+- **`withWeapons`:** Backup za koji `unwieldyBead(backup)` nije null dolazi u obzir samo ako je taj bead već u `found.pick.beads` (`backupAllowed`).
 - **Hit and run, prsten:**
   - build uvijek ima prsten iz `DASH_RINGS`;
-  - ako ga pretraga ostavi praznog, postavlja se onaj iz `DASH_RINGS` koji s ostatkom builda daje najveći rezultat;
+  - ako ga pretraga ostavi praznog, postavlja se onaj iz `DASH_RINGS` koji s ostatkom builda daje najveći rezultat (`withRingFrom`, u koraku po Mainu, pa ga imaju i `bestPickFor` i `searchTorment`);
   - uz jednak rezultat odlučuje ime, kao drugdje u pretrazi.
+- **Pravila stila vrijede nad popisima koji se koriste:** `options.pools ?? defaultPools(data)`.
 - **`isDefaultTormentSettings`** je true samo kad vrijedi sve:
   - nije Alpha;
   - `style === defaultTormentStyle(torment, alphaModifiers)`;
-  - težina je zadana;
+  - slaba točka je zadana (`weakSpot === defaultWeakSpot(data)`, današnji uvjet);
   - `lockedBeads` je kao skup jednak zadanima.
+- **Stranica (pre-flight):** bez ovoga stranica za IV, V i VIII ne bi pokazala spremljene buildove, pa Task 3 radi najmanji dio `TormentView`:
+  - `settings.style` je `defaultTormentStyle(id, alphaChosen)`;
+  - `lockedBeads` počinje sa `defaultTormentSettings(id, gameData).lockedBeads`.
+
+  Prekidač, `chosenStyle` i retci na kartici ostaju Tasku 4.
 - **`useTormentBuilds`:** spremljeni buildovi se koriste kad je `isDefaultTormentSettings` true. Ta provjera zamjenjuje današnji uvjet „bez zaključanih i zadana težina“.
 - **Komentar `storedTormentBuilds`:** „The precomputed builds for the default settings: the Torment's default style, its default locks and the default weak spot; null for Alpha.“
 
@@ -310,6 +322,15 @@ git commit -m "feat: add the playstyle rules and their distance assumption"
     - za IV, V i VIII ima i `ailment-immunity-bead`.
 
     Postojeći test „is fresh“ i dalje ponovno izračunava rezultat, sad sa zadanim postavkama.
+  - `styles.test.ts`: `backupAllowed("echo", [], gameData)` je false, `backupAllowed("echo", ["short-range-bead"], gameData)` true, `backupAllowed("midas", [], gameData)` true.
+  - `search.test.ts`: `withRingFrom` ostavlja pick s prstenom iz popisa, a pick bez prstena dobiva prsten iz popisa.
+  - **Postojeći testovi kvalitete pretrage (pre-flight):** `bestPickFor against an exhaustive search`, `bestPickFor on the full pools` i `searchPick` provjeravaju algoritam, a ne stilove.
+    - Gdje pravila stila mijenjaju njihovu pretpostavku (zaključani beadovi, popis prstenova, udaljenost), test dobiva postavke ili ručni `SearchSpec` koji usporedbu drže istim s istim. Npr. stil koji za taj Main ne dodaje zaključani bead ni popis prstenova, uz `lockedBeads: []`; ili ručni spec koji preslikava novi `tormentSpec` kad se uspoređuje s `bestPickFor`.
+    - Tvrdnje se ne olabavljuju. Ako slučaj i tada padne jer pretraga promaši najbolji build, to ide u izvještaj kao DONE_WITH_CONCERNS, s brojevima.
+  - **Postojeći testovi stranice Torments (pre-flight):** testovi u `BuildCards.test.tsx` i `TormentsPage.test.tsx` kojima je pretpostavka bila „Ailment Immunity je po zadanom otključan“ dobivaju novu pretpostavku (po zadanom zaključan u IV, V i VIII), a namjera svakog testa ostaje:
+    - promjena postavke računa uživo;
+    - zaključani bead je u kartama sa svojim atributima;
+    - promjena Tormenta vraća zaključane beadove na zadane tog Tormenta.
 
 - [ ] **Step 2: Pokreni i vidi da padaju**
 
@@ -341,19 +362,20 @@ git commit -m "feat: build Torment builds by playstyle, with Ailment Immunity lo
 ### Task 4: Stranica Torments — prekidač stila, stamina i stil na kartici
 
 **Files:**
+- Create (pre-flight): `src/components/StyleSwitch.tsx`, `src/components/StyleSwitch.module.css`
 - Modify: `src/features/torments/TormentsPage.tsx` (`TormentView`), `TormentDetails.tsx`, `SettingsPanel.tsx`, `BuildCards.tsx`, `Torments.module.css`
 - Test: `src/features/torments/TormentsPage.test.tsx`, `BuildCards.test.tsx`
 
 **Interfaces:**
 - Consumes: `TORMENT_STYLES`, `STYLE_LABELS`, `defaultTormentStyle`, `styleBeads`, `styleLine`, `staminaLine`, `STYLE_DISTANCE_M` (Task 2); `defaultTormentSettings` i `TormentSettings.style` (Task 3).
-- Produces: nema novih imena izvan stranice.
+- Produces (pre-flight, Task 6 ga ponovno koristi): `export function StyleSwitch<S extends PlayStyle>({ styles, value, onChange }: { styles: readonly S[]; value: S; onChange: (style: S) => void })` u `src/components/StyleSwitch.tsx`. To je radio grupa s imenom „Style“, s opcijama iz `STYLE_LABELS` redom iz `styles`. Ime radio grupe je jedinstveno (`useId`). Drugih novih imena izvan stranice nema.
 
 **Pravila:**
 - **`TormentView`:**
   - stanje `chosenStyle: TormentStyle | null`, na početku `null`;
   - stil je `chosenStyle ?? defaultTormentStyle(id, alphaChosen)`, pa Alpha prati modifikatore dok igrač sam ne izabere stil;
-  - `lockedBeads` počinje sa `defaultTormentSettings(id, gameData).lockedBeads`.
-- **`SettingsPanel` dobiva prekidač:**
+  - `lockedBeads` počinje sa `defaultTormentSettings(id, gameData).lockedBeads` (to je već uveo Task 3).
+- **`SettingsPanel` dobiva prekidač** (`StyleSwitch`):
   - radio grupa s imenom „Style“ (npr. `fieldset` s `legend` „Style“, ili `role="radiogroup"` s `aria-label="Style"`);
   - tri opcije s tekstom iz `STYLE_LABELS`, redom iz `TORMENT_STYLES`;
   - izgleda kao segmentirani gumbi, u stilu prekidača „Target“.
@@ -389,7 +411,7 @@ Run: `cd C:/Projekti/Buildfire && npx vitest run src/features/torments`
 Run: `cd C:/Projekti/Buildfire && npx vitest run && npx tsc --noEmit -p .`
 
 ```bash
-git add src/features/torments
+git add src/components src/features/torments
 git commit -m "feat: choose the playstyle on the Torments page and show stamina on the build cards"
 ```
 
@@ -400,7 +422,7 @@ git commit -m "feat: choose the playstyle on the Torments page and show stamina 
 - Test: `src/features/optimizer/builder.test.ts`, `handle.test.ts`
 
 **Interfaces:**
-- Consumes: sve iz `styles.ts` (Task 2).
+- Consumes: sve iz `styles.ts` (Task 2); iz Taska 3 (pre-flight) `withRingFrom` u `search.ts` i `backupAllowed` u `styles.ts`, za pravilo prstena i pravilo Backupa.
 - Produces:
   - `buildAround(state: PlannerState, data: GameData, options: SearchOptions & { style?: PlayStyle } = {}): BuilderProposal | null`, gdje je zadano `style: "any"`;
   - `BuilderProposal` dobiva `notes: string[]`, prazan za „Any“ i kad nema napomena;
@@ -416,8 +438,8 @@ git commit -m "feat: choose the playstyle on the Torments page and show stamina 
     - Što ne stane dobiva napomenu `No rosary slot left for <Bead>.`
 - **Hit and run, prsten:**
   - ako je igračev prsten u `DASH_RINGS`, ostaje (nije među slotovima koje builder mijenja);
-  - inače builder mijenja prsten, popis kandidata je `DASH_RINGS`, a prsten nikad nije prazan (isto pravilo kao u Tasku 3).
-- **Prazan Backup:** kandidat s troškom stamine dolazi u obzir samo ako je njegov bead već u buildu.
+  - inače builder mijenja prsten, popis kandidata je `DASH_RINGS`, a prsten nikad nije prazan (`withRingFrom`, isto pravilo kao u Tasku 3).
+- **Prazan Backup:** kandidat s troškom stamine dolazi u obzir samo ako je njegov bead već u buildu (`backupAllowed`).
 - **Uvijek rezultat pretrage:** sa stilom prijedlog uvijek uzima rezultat pretrage. Ne vrijedi današnje „zadrži igračev izbor ako je bolji“, jer igračev izbor može kršiti stil.
 - **Napomene** su engleske rečenice, redom kojim su nastale.
 
@@ -458,7 +480,7 @@ git commit -m "feat: let the builder follow a playstyle and say which rules it c
 - Test: `src/features/planner/builder/Builder.test.tsx`, `proposalView.test.ts`
 
 **Interfaces:**
-- Consumes: `PLAY_STYLES`, `STYLE_LABELS`, `styleBeads`, `styleLine`, `staminaLine`, `STYLE_DISTANCE_M` (Task 2); `buildAround` s `style`, `BuilderProposal.notes` i zahtjev `build` sa `style` (Task 5).
+- Consumes: `PLAY_STYLES`, `STYLE_LABELS`, `styleBeads`, `styleLine`, `staminaLine`, `STYLE_DISTANCE_M` (Task 2); `buildAround` s `style`, `BuilderProposal.notes` i zahtjev `build` sa `style` (Task 5); `StyleSwitch` iz `src/components/StyleSwitch.tsx` (Task 4, pre-flight).
 - Produces: nema novih imena izvan buildera.
 
 **Pravila:**
@@ -469,7 +491,7 @@ git commit -m "feat: let the builder follow a playstyle and say which rules it c
 - **Prekidač iznad gumba „Build the rest around these weapons“:**
   - radio grupa s imenom „Style“;
   - četiri opcije iz `STYLE_LABELS`, redom iz `PLAY_STYLES`;
-  - isti izgled kao na stranici Torments.
+  - isti izgled kao na stranici Torments: ista komponenta `StyleSwitch`.
 - **Prijedlog (`proposalView`):**
   - za stil koji nije „any“, redak `styleLine(style, udaljenost predloženog stanja, ring, styleBeads(style, [main, backup]), data)`;
   - za Main i Backup redak `staminaLine`;
