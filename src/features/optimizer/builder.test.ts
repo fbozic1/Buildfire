@@ -4,6 +4,7 @@ import { evaluateBuild, itemMathStatus } from "../../engine";
 import { metricValues } from "../planner/candidates";
 import { initialPlannerState, type PlannerState } from "../planner/state";
 import { buildAround, type BuilderProposal } from "./builder";
+import { defaultPools } from "./search";
 import { DASH_RINGS, STYLE_DISTANCE_M } from "./styles";
 import { betterSwaps } from "./swaps";
 import { stateWith } from "./testStates";
@@ -253,6 +254,20 @@ describe("buildAround with a playstyle", () => {
     expect(p.notes).toContain("No rosary slot left for Dash Stamina Bead.");
     expect(p.placedStyleBeads).toEqual(["long-range-bead"]);
   }, 30_000);
+
+  it("fills an empty Backup only with a weapon that costs no stamina or whose bead the build has", () => {
+    // Echo, a Shotgun that costs stamina, has a higher Backup DPS than Hypnosis, which costs none, at full-damage range
+    // and at Hit and run's 12 m alike; the Short Range Bead needs Blood 15 and Arsenal 30.
+    const pools = { ...defaultPools(gameData), backups: ["echo", "hypnosis"] };
+    const s = stateWith({ main: ["midas", 3], gnosis: 5 });
+    expect(buildAround(s, gameData, { pools })!.state.build.weapons.backup?.slug).toBe("echo");
+    expect(buildAround(s, gameData, { pools, style: "hitAndRun" })!.state.build.weapons.backup?.slug).toBe("hypnosis");
+    // With the player's Short Range Bead in the build, Echo may come in, and its bead then counts as placed by the style.
+    const withBead = stateWith({ main: ["midas", 3], gnosis: 5, beads: ["short-range-bead"], attributes: { Flesh: 20, Blood: 30, Arsenal: 30 } });
+    const p = buildAround(withBead, gameData, { pools, style: "hitAndRun" })!;
+    expect(p.state.build.weapons.backup?.slug).toBe("echo");
+    expect(p.placedStyleBeads).toEqual(["short-range-bead", "dash-stamina-bead"]);
+  }, 60_000);
 
   it("Hit and run: keeps an in-math dash ring the player has, even one the search would not pick", () => {
     const attributes = { Flesh: 20, Blood: 40, Arsenal: 40 };

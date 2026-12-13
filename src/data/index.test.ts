@@ -55,6 +55,12 @@ describe("gameData", () => {
       expect(w.staminaAimDrain, w.slug).toEqual({ min, max });
     }
   });
+  it("gives each weapon the same stamina cost of firing in all its tiers, as the playstyles read only Common's", () => {
+    for (const w of gameData.game.weapons) {
+      expect(w.tiers.length, w.slug).toBeGreaterThan(0);
+      for (const t of w.tiers) expect(t.staminaFireCost, `${w.slug} ${t.rarity}`).toBe(w.tiers[0]!.staminaFireCost);
+    }
+  });
 });
 
 describe("versionChanges", () => {
