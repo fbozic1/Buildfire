@@ -761,6 +761,10 @@
                   - Provjereno (13. 12. 2026.): nema drugog Node procesa ni dev servera; postoji samo jedan Vitest (5.1.2); sama promjena `vite.config.ts` pad ne izaziva.
                   - Predmemorija modula (`fsModuleCache`) **nije** uzrok. S `fsModuleCache: false` u configu (config ima prednost) testovi su pali isto, pa se postavka nije dodala. Raniji dojam da `VITEST_FS_MODULE_CACHE=false` pomaže bio je slučajnost.
                   - Do tada: kad se pad pojavi, testove ponoviti. Za dublju istragu ispis s `DEBUG=vitest:*` uhvatiti baš za vrijeme naleta.
+            - **Stil igre u buildovima** (vlasnik, 13. 12. 2026.: „To bi trebali napraviti“; ideja iz 8. 12. 2026.):
+              - Istraživanje (tri agenta na modelu haiku, wiki, datoteke igre): na internetu gotovo ničega, Reddit alatima nedostupan, Steam iza upozorenja za odrasle. Datoteke igre: Oracle i Hailstorm troše 30 stamine po pucnju i 5 dok nišaniš; Long i Short Range Bead uklanjaju trošak; Ailment Immunity poništava modifikatore IV, V i VIII; Hangfireova eksplozija nije u izračunu.
+              - Vlasnikove odluke: pristup A (stil kao pravila, unutar njih najbolji rezultat); Torments uvijek slijedi prolaznost, bez „Any“ („Any može biti najgori build za određeni torment“); tablica zadanih stilova po Tormentu („Odgovara tablica“).
+              - Dizajn: [specs/2026-12-13-buildfire-playstyles-design.md](specs/2026-12-13-buildfire-playstyles-design.md) (`bdc8026`). Provjera graditelja je u tijeku, zatim pitanja vlasniku ako ih ima, pa odobrenje dizajna i plan.
             - **Do 1.0 nema novog posla** (8. 12. 2026., vlasnik: „C, javim se kad izađe 1.0“).
               - Vlasnik koristi Buildfire u igri i bilježi sve čudno ili nejasno. To je ulaz za doradu za 1.0.
               - **Vlasnikov dojam iz igre, Torment IV** (12. 12. 2026.): predloženi build (Oracle s Blessed Aim beadovima) u igri ne radi dobro. Neprijatelji se stvore blizu, pa se ne može pucati izdaleka, a critovi se ne događaju tako često. Vlasnik će probati na karti gdje neprijatelji nisu tako jaki.
