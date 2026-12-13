@@ -834,6 +834,17 @@
                   - Dobro za Torment IV: Nemesis (crit, Burn, označava neprijatelje) i Hangfire (metci eksplodiraju nakon reloada, pa ispucaš 6 metaka, odmakneš se i reloadaš, a šteta pada dok si udaljen); Dynamo Ring (pucaš pa dash) i Eye of the Madwoman; prophecy „kolko tolko“, beadovi dobri.
                   - Loše: Oracle i Hailstorm (i Echo s Hailstormom): neprijatelji se stvore u lice, nišanjenje sa scopeom troši staminu, pa je dash nakon što ti se zalijepe samoubojstvo.
                   - Za doradu za 1.0: s vlasnikom promisliti kako se biraju Torment buildovi (sigurnost na blizinu, odgođena šteta poput Hangfirea, trošak stamine za nišanjenje i dash, predmeti za pokretljivost), prije podešavanja brojki.
+                - **Pravilo dometa u Tormentu IV** (vlasnik, 13. 12. 2026.): unutar 18 m i critovi, i obični i Blessed, rade 1 štete. Šteta se zato radi samo izdaleka ili pasivno; vlasniku su uspjeli Nemesis i Hangfire nakon par pokušaja.
+                  - Buildfire je pretpostavljao da pogodak s pogrešne strane 18 m zadrži pola štete (A-T-RANGE ×0,5); test G6 nikad nije dovršen. Datoteke igre (provjera udaljenosti, pa „CanDealDamage“) bolje odgovaraju nuli.
+                  - Promjena (vlasnik: „Da, postavi A-T-RANGE na 0 i izračunaj“), grana `t4-range`, `092a909`: A-T-RANGE je 0, oznaka „measured“. 1 šteta po pogotku se zanemaruje. Torment III koristi istu provjeru, ali nije testiran.
+                  - Spremljeni buildovi Tormenta IV (Hit and run, 12 m): Crowd Hangfire 150, Rotweaver 115, Koschei 98; Boss Hangfire 162, Rotweaver 143, Koschei 137. Prije su bili Fatum, Hangfire i Rotweaver. Ostali Tormenti i stil Long range (25 m) su nepromijenjeni.
+                  - Testovi:
+                    - Testovi mehanizma s pogrešne strane granice sad očekuju 0.
+                    - Umnožak faktora u `hit.test.ts` i golden test za All-Seeing Eye zadržavaju izričitu vrijednost 0,5, a novi golden test drži zadanu vrijednost 0.
+                    - Test pretrage kojem treba koristan light spell prebačen je na Long range.
+                  - Provjera: 1179 testova, tsc čist, build prolazi (najveći chunk 400 kB). U pregledniku su kartice Tormenta IV i redak A-T-RANGE na `#/math` ispravni, a konzola je čista.
+                  - Sitnica za kasnije: kartica Rotweavera u Tormentu IV i dalje kaže „crits add +25 % per hit“, iako pogoci na 12 m ne rade štetu.
+                  - **Sljedeće:** vlasnik odlučuje o spajanju grane `t4-range` u `main` i o pushu.
               - Sitnice iz pregleda 5a i 5b idu u doradu za 1.0: gumb Close u pickeru, favicon, Arial na „Remove“, preljev duge napomene i panel 18 px ispod prozora.
               - Builder za oba oružja čeka da se vidi što 1.0 mijenja.
               - Vlasnik se javlja kad 1.0 izađe.
