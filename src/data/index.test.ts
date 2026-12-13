@@ -160,6 +160,8 @@ describe("assumption registry", () => {
     expect(v["weapon.hangfire.extraDamagePerTarget"]?.value).toEqual([0, 0, 0.25, 0.25]);
     const keys = (v["weapon.hangfire.slugCurve"]?.value as { keys: { time: number; value: number }[] }).keys;
     expect(keys.map((k) => k.time)).toEqual([0, 1, 2, 3, 4]);
+    // slugFactor's half-step reading and the manifest's ignoreTangentWeights comment rely on straight segments here.
+    expect(keys.slice(1).map((k) => (k as { interp?: string }).interp)).toEqual(["linear", "linear", "linear", "linear"]);
     [1, 1, 0.7, 0.5, 0.3].forEach((x, i) => expect(keys[i]?.value).toBeCloseTo(x));
   });
   it("lists Tempest's linear damage ramp with the numbers of the game files", () => {

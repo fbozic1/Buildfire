@@ -4,7 +4,7 @@ import { fireCycle } from "./cycle";
 import { DEFAULT_ATTRIBUTES, DEFAULT_SCENARIO, emptyBuild } from "./defaults";
 import { evaluateBuild, neutralSustainedDps, neutralWeaponStats } from "./evaluate";
 import { playerStats } from "./stats";
-import { buildWith, scenarioWith, tracker } from "./test-helpers";
+import { activeEffect, buildWith, scenarioWith, tracker } from "./test-helpers";
 import type { Build, Scenario } from "./types";
 import { weaponStats } from "./weaponStats";
 
@@ -311,6 +311,21 @@ describe("Hangfire's slug explosions", () => {
     const hitDps = (w.clipSize * r.hit.expected) / cycleSeconds(1);
     expect(r.sustainedDps).toBeCloseTo(hitDps + r.dotDps + r.explosionDps, 6);
     expect(r.burstDps).toBeCloseTo(r.hit.expected * w.rateOfFire + r.dotDps, 6);
+  });
+  it("keeps the whole-slug floor through the engine: 8 slugs over 3 targets with the ammo-saving bead", () => {
+    // The bead needs Arsenal 15 and Faith 30; those attributes also change the cycle, so the cycle is read with them too.
+    const attributes = { ...DEFAULT_ATTRIBUTES, Arsenal: 15, Faith: 30 };
+    const build = buildWith({ weapons: { main: { slug: "hangfire", mysterium: 2 }, backup: null, demonic: null }, beads: ["ammo-preservation-bead"], attributes });
+    const r = evaluateBuild(build, scenarioWith({}), gameData).main!;
+    const save = activeEffect({ type: "ammoSaveChance", value: 0.25 });
+    const w = weaponStats({
+      weapon: gameData.weapons.find((x) => x.slug === "hangfire")!, game: gameData.game.weapons.find((g) => g.slug === "hangfire"),
+      override: gameData.weaponOverrides.find((o) => o.slug === "hangfire") ?? null, mysterium: 2, role: "main", effects: [save],
+      stats: playerStats(attributes, gameData.game.stats, tracker()), values: gameData.game.values, track: tracker(),
+    });
+    const c = fireCycle(w, "main", [save], tracker());
+    expect(c.shotsPerMag).toBeCloseTo(8, 9);
+    expect(r.explosionDps * (c.shotsPerMag / c.rateOfFire + c.reloadSeconds)).toBeCloseTo(324, 6);
   });
   it("leaves other weapons untouched", () => {
     const r = hangfire(0, {}, "midas");

@@ -149,6 +149,7 @@ export function weaponStats(input: WeaponStatsInput): WeaponStats {
   const explosionDamage = byMysterium(`weapon.${game.slug}.explosionDamage`);
   const explosionExtra = byMysterium(`weapon.${game.slug}.extraDamagePerTarget`);
   const slugCurve = curveOf(`weapon.${game.slug}.slugCurve`);
+  // The game's tier rows keep Hangfire's hit Physical at every Mysterium; its explosion is Fire from Mysterium III (Fire attack sets in the game files, owner's test H5).
   const lodgedExplosion: LodgedExplosion | null = explosionDamage !== null && explosionDamage > 0 && explosionExtra !== null && slugCurve
     ? { damage: explosionDamage, slugCurve, extraDamagePerTarget: explosionExtra, damageType: mysterium === 3 ? "Fire" : "Physical" }
     : null;

@@ -23,6 +23,13 @@ describe("slug explosion", () => {
     expect(explosionPerMagazine(m2, 6, 2)).toBeCloseTo(195, 9);
     expect(explosionPerMagazine(m2, 6, 1)).toBeCloseTo(108, 9);
   });
+  it("splits slugs unevenly: 8 over 3 targets is 3, 3 and 2, and 5 over 2 is 3 and 2", () => {
+    expect(explosionPerMagazine(m1, 8, 3)).toBeCloseTo(216, 9);
+    expect(explosionPerMagazine(m2, 8, 3)).toBeCloseTo(324, 9);
+    expect(explosionPerMagazine(m1, 5, 2)).toBeCloseTo(138, 9);
+    expect(slugsPerTarget(8, 3)).toBe(3);
+    expect(slugsPerTarget(6, 10)).toBe(1);
+  });
   it("never uses more targets than slugs", () => expect(explosionPerMagazine(m2, 6, 10)).toBeCloseTo(405, 9));
   it("is zero without slugs or targets", () => {
     expect(explosionPerMagazine(m1, 0, 3)).toBe(0);
@@ -43,6 +50,21 @@ describe("explosionTargetFactor", () => {
     explosionTargetFactor(statuses, gameData.elements, gameData.game.statuses, { ...bossTarget(), resistances }, type);
   it("is 1 without statuses or resistance", () => expect(factor(none, {}, "Physical")).toBe(1));
   it("multiplies by Freeze", () => expect(factor({ ...none, freeze: { ...line, expected: 0.5 } }, {}, "Physical")).toBeCloseTo(1.5, 9));
+  it("raises with Burn, and more with Shock on top", () => {
+    const burn = { ...line, expected: 0.4 };
+    expect(factor({ ...none, burn }, {}, "Physical")).toBeCloseTo(1.4, 9);
+    const shock = { ...line, uptime: 1 };
+    expect(factor({ ...none, burn, shock }, {}, "Physical")).toBeCloseTo(1 + 0.4 * gameData.elements.combos.shockBurnWeapon, 9);
+  });
+  it("raises with Stun by the game's damage-taken multiplier", () => {
+    const want = 1 + 0.5 * (gameData.game.statuses.stun.damageTakenMultiplier - 1);
+    expect(factor({ ...none, stunUptime: 0.5 }, {}, "Physical")).toBeCloseTo(want, 9);
+  });
+  it("multiplies Freeze, Burn and Stun together", () => {
+    const state = { ...none, freeze: { ...line, expected: 0.5 }, burn: { ...line, expected: 0.4 }, stunUptime: 0.5 };
+    const stun = 1 + 0.5 * (gameData.game.statuses.stun.damageTakenMultiplier - 1);
+    expect(factor(state, {}, "Physical")).toBeCloseTo(1.5 * stun * 1.4, 9);
+  });
   it("takes the resistance of the explosion's damage type", () => {
     expect(factor(none, { fire: 50 }, "Fire")).toBeCloseTo(0.5, 9);
     expect(factor(none, { fire: 50 }, "Physical")).toBe(1);
