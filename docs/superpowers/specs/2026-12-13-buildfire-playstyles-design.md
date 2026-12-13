@@ -79,7 +79,7 @@
 - Pravila po stilu: udaljenost, koja oružja, obavezni predmeti (§5.1, §5.3).
 - Ailment Immunity Bead po zadanom zaključan u Tormentima IV, V i VIII (§5.4).
 - Trošak stamine Maina i Backupa vidljiv na kartici builda i u prijedlogu buildera (§5.5).
-- Hangfireova eksplozija u izračunu, iz datoteka igre i provjerena testom (§5.7, drugi dio).
+- Hangfireova eksplozija u izračunu, iz datoteka igre i provjerena testom (§5.8, drugi dio).
 
 **Ne-ciljevi:**
 - ocjena preživljavanja (pristup B);
@@ -174,7 +174,31 @@ Vrijedi u svakom stilu osim „Any“, dakle uvijek na stranici Torments.
 - **Pretpostavka:** udaljenosti 25, 7 i 12 m su nova pretpostavka u registru (npr. `A-STYLE-RANGE`, status „assumed“).
 - **Na mobitelu** (390 i 360 px) prekidač mora stati bez prelijevanja. Provjera u stvarnom pregledniku.
 
-### 5.7 Drugi dio: Hangfireova eksplozija
+### 5.7 Rubni slučajevi (Claudeove odluke, nakon provjere graditelja)
+
+1. **Prazan izbor oružja ne može nastati u Torment buildovima.**
+   - Domet „Close“ ima 7 oružja, „Long“ 6, a pokretljivost „medium“ ili veću većina.
+   - Demonic oružja imaju domet „Demonic“ i nikad nisu Main.
+   - Atributi Torment buildova slijede beadove (odluka iz faze 4), pa zaključani bead sam donosi svoje zahtjeve, npr. Blood 20 i Arsenal 40 za Long Range Bead.
+   - **U builderu** su atributi igračevi. Pravilo koje se ne može ispuniti (bead ili prsten koji igrač ne može nositi) ne ruši prijedlog: prijedlog nastaje bez toga i kaže što nedostaje, kao u §5.3.
+2. **Mjesta na krunici.**
+   - Torment buildovi računaju se uz Gnosis V ili više, dakle s 5 mjesta. Najviše zaključanih je 4 (Torment VII, Hit and run, shotgun kao Main, dva savjetna beada), pa uvijek stanu.
+   - **U builderu** igrač može imati manje mjesta. Redoslijed je: bead nezgrapnog oružja, pa Dash Stamina Bead, pa igračevi vlastiti zaključani beadovi. Što ne stane, prijedlog navodi.
+3. **Backup u Torment buildovima** bira pretraga nakon Maina, kao danas. Pravilo iz §5.3 primjenjuje se u tom koraku: nezgrapni Backup dolazi u obzir samo ako je njegov bead već u buildu.
+4. **Udaljenost.**
+   - Stranica Torments nema vlastitu udaljenost, pa vrijedi udaljenost stila.
+   - **U builderu:** ako je igrač u planeru zadao udaljenost, ona vrijedi, i stil je koristi. Ako nije, pretraga koristi udaljenost stila, a primjena prijedloga upisuje tu udaljenost u planer, da planer pokaže brojke za koje je build složen.
+   - „Any“ ne mijenja ništa od današnjeg.
+5. **Hit and run u builderu.** Builder već bira opremu, pa za prsten bira samo među prstenovima za dash (§5.1). Dash Stamina Bead je zaključan. Što igrač ne može nositi, prijedlog navodi.
+6. **Alpha** se ni danas ne sprema unaprijed; računa se uživo s modifikatorima koje igrač izabere. Zadani stil slijedi izabrane modifikatore (§5.2) i mijenja se kad se oni promijene.
+7. **Izračun uživo** za stil koji nije zadani radi kao današnji izračun za promijenjene postavke: jedan Torment i jedan cilj (crowd ili boss), tri builda, u pozadinskom workeru, s istim spremanjem rezultata u memoriji.
+8. **Podaci o stamini** dolaze postojećim izvozom podataka igre (`npm run data:game`). On `data-raw/` samo čita, kao i do sada.
+   - Shema oružja dobiva dva polja.
+   - Izvoz smije promijeniti samo `src/data/0.9.6/game/weapons.json`, a to se provjerava diffom.
+   - Testovi podataka dobivaju provjeru vrijednosti iz tablice u §2.
+9. **Drugi dio (Hangfire, §5.8)** dobiva vlastiti kratki plan nakon istraživanja i vlasnikovog testa. Plan prvog dijela završava kad su stilovi spojeni u `main`.
+
+### 5.8 Drugi dio: Hangfireova eksplozija
 
 Ide nakon prvog dijela, kao zaseban niz zadataka. Prvi dio ne ovisi o njemu.
 
@@ -213,7 +237,8 @@ Ide nakon prvog dijela, kao zaseban niz zadataka. Prvi dio ne ovisi o njemu.
 - Dash Stamina Bead;
 - izračun uživo za stil koji nije zadani;
 - pravilo za Alphu (§5.2);
-- Hangfire kao drugi dio.
+- rubni slučajevi iz §5.7: redoslijed zaključanih beadova u builderu, udaljenost iz planera ima prednost, primjena prijedloga upisuje udaljenost stila;
+- Hangfire kao drugi dio, s vlastitim planom.
 
 ## 7. Ostavljeno graditelju
 
