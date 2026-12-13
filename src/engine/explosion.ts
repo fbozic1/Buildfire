@@ -1,5 +1,8 @@
-import type { GameCurve } from "../data/schema";
+import type { Elements, GameCurve, GameStatuses } from "../data/schema";
 import { evalCurve } from "./curves";
+import { resistanceOf, stage } from "./hit";
+import { hitStatusFactor, type StatusState } from "./status";
+import type { Target } from "./target";
 
 export type LodgedExplosion = { damage: number; slugCurve: GameCurve; extraDamagePerTarget: number; damageType: "Physical" | "Fire" };
 
@@ -30,4 +33,16 @@ export function explosionPerMagazine(ex: LodgedExplosion, slugs: number, targets
 /** The most slugs any one target gets when `slugs` are spread over `targets`. */
 export function slugsPerTarget(slugs: number, targets: number): number {
   return spread(slugs, targets)[0] ?? 0;
+}
+
+/**
+ * What the target does to an explosion: Freeze, Stun and Burn as for a hit, and the target's resistance to the explosion's
+ * damage type. No crit, weak spot, build bonus or Torment rule for hits applies (A-HANGFIRE).
+ */
+export function explosionTargetFactor(
+  statuses: StatusState, elements: Elements, gameStatuses: GameStatuses, target: Target, damageType: LodgedExplosion["damageType"],
+): number {
+  const stun = statuses.stunUptime * (gameStatuses.stun.damageTakenMultiplier - 1);
+  const resistance = Math.max(0, 1 - (target.resistances[resistanceOf(damageType)] ?? 0) / 100);
+  return stage(statuses.freeze.expected) * stage(stun) * hitStatusFactor(statuses, elements, gameStatuses) * resistance;
 }

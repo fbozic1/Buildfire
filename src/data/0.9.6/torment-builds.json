@@ -404,6 +404,26 @@
         },
         {
           "pick": {
+            "main": "hangfire",
+            "backup": "fatum",
+            "demonic": "soul-eater",
+            "lightSpell": "frost-cone",
+            "heavySpell": "miasma",
+            "relic": "eye-of-the-madwoman",
+            "fetish": null,
+            "ring": "dynamo-ring",
+            "beads": [
+              "ailment-immunity-bead",
+              "dash-stamina-bead",
+              "ailment-power-bead-i",
+              "blessed-fire-bead",
+              "elemental-duration-bead-i"
+            ]
+          },
+          "score": 173.99497512391213
+        },
+        {
+          "pick": {
             "main": "rotweaver",
             "backup": "fatum",
             "demonic": "soul-eater",
@@ -421,33 +441,13 @@
             ]
           },
           "score": 143.8600821094339
-        },
-        {
-          "pick": {
-            "main": "midas",
-            "backup": "fatum",
-            "demonic": "soul-eater",
-            "lightSpell": "stigma-diabolicum",
-            "heavySpell": "miasma",
-            "relic": "eye-of-the-madwoman",
-            "fetish": null,
-            "ring": "dynamo-ring",
-            "beads": [
-              "ailment-immunity-bead",
-              "dash-stamina-bead",
-              "acute-ailment-bead",
-              "blessed-fire-bead",
-              "elemental-duration-bead-i"
-            ]
-          },
-          "score": 130.70551564698854
         }
       ],
       "boss": [
         {
           "pick": {
             "main": "fatum",
-            "backup": "rotweaver",
+            "backup": "hangfire",
             "demonic": "soul-eater",
             "lightSpell": "stigma-diabolicum",
             "heavySpell": "miasma",
@@ -466,8 +466,28 @@
         },
         {
           "pick": {
-            "main": "rotweaver",
+            "main": "hangfire",
             "backup": "fatum",
+            "demonic": "soul-eater",
+            "lightSpell": "fireballs",
+            "heavySpell": "miasma",
+            "relic": "painted-tooth",
+            "fetish": null,
+            "ring": "crown-of-fire",
+            "beads": [
+              "ailment-immunity-bead",
+              "dash-stamina-bead",
+              "acute-ailment-bead",
+              "ailment-power-bead-i",
+              "elemental-duration-bead-i"
+            ]
+          },
+          "score": 175.12441472909606
+        },
+        {
+          "pick": {
+            "main": "rotweaver",
+            "backup": "hangfire",
             "demonic": "soul-eater",
             "lightSpell": "fireballs",
             "heavySpell": "miasma",
@@ -483,26 +503,6 @@
             ]
           },
           "score": 169.49849932105576
-        },
-        {
-          "pick": {
-            "main": "midas",
-            "backup": "fatum",
-            "demonic": "soul-eater",
-            "lightSpell": "stigma-diabolicum",
-            "heavySpell": "miasma",
-            "relic": "painted-tooth",
-            "fetish": null,
-            "ring": "crown-of-fire",
-            "beads": [
-              "ailment-immunity-bead",
-              "dash-stamina-bead",
-              "acute-ailment-bead",
-              "blessed-fire-bead",
-              "elemental-duration-bead-i"
-            ]
-          },
-          "score": 166.4385353012492
         }
       ]
     },
@@ -573,7 +573,7 @@
         {
           "pick": {
             "main": "fatum",
-            "backup": "midas",
+            "backup": "hangfire",
             "demonic": "soul-eater",
             "lightSpell": "stigma-diabolicum",
             "heavySpell": "miasma",
@@ -699,7 +699,7 @@
         {
           "pick": {
             "main": "fatum",
-            "backup": "koschei",
+            "backup": "hangfire",
             "demonic": "soul-eater",
             "lightSpell": "pyre-skull",
             "heavySpell": "miasma",
@@ -951,7 +951,7 @@
         {
           "pick": {
             "main": "fatum",
-            "backup": "midas",
+            "backup": "hangfire",
             "demonic": "soul-eater",
             "lightSpell": "stigma-diabolicum",
             "heavySpell": "miasma",

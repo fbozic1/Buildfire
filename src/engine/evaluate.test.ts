@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { gameData } from "../data";
+import { fireCycle } from "./cycle";
 import { DEFAULT_ATTRIBUTES, DEFAULT_SCENARIO, emptyBuild } from "./defaults";
 import { evaluateBuild, neutralSustainedDps, neutralWeaponStats } from "./evaluate";
 import { playerStats } from "./stats";
@@ -249,5 +250,70 @@ describe("evaluateBuild for the planner", () => {
   });
   it("lists A-ADS-RANGE when an aimed range comes from the game files", () => {
     expect(usedIds(midasMain, DEFAULT_SCENARIO)).toContain("A-ADS-RANGE");
+  });
+});
+
+describe("Hangfire's slug explosions", () => {
+  const hangfire = (mysterium: 0 | 1 | 2 | 3, s: Partial<Scenario> = {}, slug = "hangfire") =>
+    evaluateBuild(buildWith({ weapons: { main: { slug, mysterium }, backup: null, demonic: null } }), scenarioWith(s), gameData);
+  const ids = (r: ReturnType<typeof hangfire>) => r.assumptionsUsed.map((u) => u.id);
+  const ws = (mysterium: 0 | 1 | 2 | 3) => weaponStats({
+    weapon: gameData.weapons.find((w) => w.slug === "hangfire")!, game: gameData.game.weapons.find((g) => g.slug === "hangfire"),
+    override: gameData.weaponOverrides.find((o) => o.slug === "hangfire") ?? null, mysterium, role: "main", effects: [],
+    stats: playerStats(DEFAULT_ATTRIBUTES, gameData.game.stats, tracker()), values: gameData.game.values, track: tracker(),
+  });
+  const cycleSeconds = (mysterium: 0 | 1 | 2 | 3) => {
+    const c = fireCycle(ws(mysterium), "main", [], tracker());
+    return c.shotsPerMag / c.rateOfFire + c.reloadSeconds;
+  };
+  it("has no explosion at Mysterium 0", () => {
+    const r = hangfire(0);
+    expect(r.main!.explosionDps).toBe(0);
+    expect(ids(r)).not.toContain("A-HANGFIRE");
+  });
+  it("adds 108 per magazine on a boss at Mysterium I, and lists both assumptions", () => {
+    const r = hangfire(1, { target: "boss" });
+    expect(r.main!.explosionDps * cycleSeconds(1)).toBeCloseTo(108, 6);
+    expect(ids(r)).toEqual(expect.arrayContaining(["A-HANGFIRE", "A-HANGFIRE-TAIL"]));
+  });
+  it("gives a crowd 270 against the boss's 108 at Mysterium II, with no tail", () => {
+    const crowd = hangfire(2);
+    const boss = hangfire(2, { target: "boss" });
+    expect(crowd.main!.explosionDps / boss.main!.explosionDps).toBeCloseTo(270 / 108, 9);
+    expect(ids(crowd)).toContain("A-CROWD");
+    expect(ids(crowd)).not.toContain("A-HANGFIRE-TAIL");
+  });
+  it("puts every slug in one target when A-CROWD is 0", () => {
+    const alone = hangfire(2, { overrides: { "A-CROWD": 0 } });
+    expect(alone.main!.explosionDps).toBeCloseTo(hangfire(2, { target: "boss" }).main!.explosionDps, 9);
+    expect(ids(alone)).toContain("A-HANGFIRE-TAIL");
+  });
+  it("counts the explosion in full under Torment IV, while hits only count crits", () => {
+    const plain = hangfire(1, { target: "boss" }).main!;
+    const iv = hangfire(1, { target: "boss", torment: "iv" }).main!;
+    expect(iv.explosionDps).toBeCloseTo(plain.explosionDps, 9);
+    expect(iv.hit.expected).toBeLessThan(plain.hit.expected);
+  });
+  it("takes the chosen enemy's Physical resistance at Mysterium I and II, and Fire at III", () => {
+    // The Anointer resists Physical 35 and Fire 75.
+    const anointer = { target: "enemy" as const, enemy: "anointer", overrides: { "A-UPTIME-BURN": 0 } };
+    const boss = (m: 1 | 2 | 3) => hangfire(m, { target: "boss", overrides: { "A-UPTIME-BURN": 0 } }).main!.explosionDps;
+    expect(hangfire(1, anointer).main!.explosionDps / boss(1)).toBeCloseTo(0.65, 9);
+    expect(hangfire(2, anointer).main!.explosionDps / boss(2)).toBeCloseTo(0.65, 9);
+    expect(hangfire(3, anointer).main!.explosionDps / boss(3)).toBeCloseTo(0.25, 9);
+  });
+  it("adds the explosions of every magazine to the ammo economy, but nothing to burst DPS", () => {
+    const r = hangfire(1, { target: "boss" }).main!;
+    const w = ws(1);
+    const magazines = (w.clipSize + w.reserves) / w.clipSize;
+    expect(r.ammoEconomy).toBeCloseTo((w.clipSize + w.reserves) * r.hit.expected + 108 * magazines, 6);
+    const hitDps = (w.clipSize * r.hit.expected) / cycleSeconds(1);
+    expect(r.sustainedDps).toBeCloseTo(hitDps + r.dotDps + r.explosionDps, 6);
+    expect(r.burstDps).toBeCloseTo(r.hit.expected * w.rateOfFire + r.dotDps, 6);
+  });
+  it("leaves other weapons untouched", () => {
+    const r = hangfire(0, {}, "midas");
+    expect(r.main!.explosionDps).toBe(0);
+    expect(ids(r)).not.toContain("A-HANGFIRE");
   });
 });

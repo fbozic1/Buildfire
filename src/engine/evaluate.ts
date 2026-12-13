@@ -1,8 +1,9 @@
 import type { GameData } from "../data/schema";
 import { AssumptionTracker } from "./assumptions";
 import { DEFAULT_SCENARIO, REFERENCE_ENEMIES, emptyBuild } from "./defaults";
-import { ammoEconomy, burstHitDps, fireCycle, sustainedHitDps, sustainedShotsPerSecond } from "./cycle";
+import { ammoEconomy, burstHitDps, cycleSeconds, fireCycle, sustainedHitDps, sustainedShotsPerSecond } from "./cycle";
 import { evaluationDistance } from "./distance";
+import { explosionPerMagazine, explosionTargetFactor, slugsPerTarget } from "./explosion";
 import { blessedAimChance, canCrit, clamp01, critChances, expectedHit } from "./hit";
 import { indexData } from "./lookup";
 import { isApproximate } from "./mathStatus";
@@ -69,7 +70,7 @@ export function evaluateBuild(build: Build, scenario: Scenario, data: GameData):
       rangeM: { hip: 0, aimed: 0 }, distance,
       hit: { base: 0, critFactor: 0, bonusFactor: 0, resistanceFactor: 0, falloffFactor: 0, rangeFactor: 0, statusFactor: 0, expected: 0 },
       statuses: { burn: { ...none }, freeze: { ...none }, shock: { ...none }, decay: { ...none }, stun: { ...none } },
-      burstDps: 0, sustainedDps: 0, chainDps: 0, dotDps: 0, crowdHitDps: 0, ammoEconomy: 0,
+      burstDps: 0, sustainedDps: 0, chainDps: 0, dotDps: 0, crowdHitDps: 0, explosionDps: 0, ammoEconomy: 0,
       ttk: ttkSlugs.map((enemy) => ({ enemy, variant: "normal" as const, shots: null, seconds: null })),
     };
   };
@@ -116,6 +117,20 @@ export function evaluateBuild(build: Build, scenario: Scenario, data: GameData):
     const crowdPerShot = crowdDamage * target.extraTargets * chances.crit;
     const crowdHitDps = crowdPerShot * sustainedShotsPerSecond(cycle);
 
+    // Hangfire's slug explosions come in the reload: whole slugs, split over the crowd, and they add no time (A-HANGFIRE).
+    let explosionPerMag = 0;
+    if (ws.lodgedExplosion && cycle.rateOfFire > 0) {
+      const slugs = Math.floor(cycle.shotsPerMag + 1e-9);
+      const targets = target.kind === "crowd" ? 1 + target.extraTargets : 1;
+      explosionPerMag = explosionPerMagazine(ws.lodgedExplosion, slugs, targets)
+        * explosionTargetFactor(statuses, elements, gameStatuses, target, ws.lodgedExplosion.damageType);
+      if (explosionPerMag > 0) {
+        track.use("A-HANGFIRE");
+        if (slugsPerTarget(slugs, targets) > 4) track.use("A-HANGFIRE-TAIL");
+      }
+    }
+    const explosionDps = explosionPerMag > 0 ? explosionPerMag / cycleSeconds(cycle) : 0;
+
     const ttk: TtkResult[] = ttkSlugs.flatMap((slug) => {
       const at = enemyTarget(slug, scenario.variant, data, track, null);
       if (!at) return [];
@@ -136,9 +151,9 @@ export function evaluateBuild(build: Build, scenario: Scenario, data: GameData):
       rangeM: { hip: ws.rangeM.hip, aimed: ws.rangeM.aimed }, distance,
       hit, statuses: resultStatuses,
       burstDps: burstHitDps(hit.expected, cycle) * (1 + share) + dotDps + crowdPerShot * cycle.rateOfFire,
-      sustainedDps: hitDps + chainDps + dotDps + crowdHitDps,
-      chainDps, dotDps, crowdHitDps,
-      ammoEconomy: ammoEconomy(hit.expected, cycle, share),
+      sustainedDps: hitDps + chainDps + dotDps + crowdHitDps + explosionDps,
+      chainDps, dotDps, crowdHitDps, explosionDps,
+      ammoEconomy: ammoEconomy(hit.expected, cycle, share) + explosionPerMag * cycle.magazines,
       ttk,
     };
   };

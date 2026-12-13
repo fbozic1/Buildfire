@@ -88,6 +88,8 @@ export type WeaponResult = {
   chainDps: number;
   dotDps: number;
   crowdHitDps: number;
+  /** Hangfire's slug explosions per second over the whole cycle (they come in the reload); in sustained DPS and ammo, not in burst. */
+  explosionDps: number;
   ammoEconomy: number;
   ttk: TtkResult[];
 };

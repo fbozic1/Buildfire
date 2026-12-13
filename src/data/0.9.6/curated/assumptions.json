@@ -577,5 +577,27 @@
     "status": "assumed",
     "usedIn": "Torments, Builder",
     "rationale": "No source gives typical fight distances per playstyle. 7 m is the shortest full-damage range of a close-range weapon (Judgment and Tribunal, hip fire), 25 m lies past the 18 m of Torment IV's far rule, and 12 m sits between them."
+  },
+  {
+    "id": "A-HANGFIRE",
+    "title": "Hangfire's slug explosions",
+    "explanation": "From Mysterium I each slug explodes when you reload, for 30 damage with no crit and none of the build's damage bonuses. In one target the third slug deals 60 % and the fourth 40 %. From Mysterium II each explosion gains 25 % for every other target holding a slug.",
+    "value": null,
+    "display": "30 per slug",
+    "adjustable": false,
+    "status": "measured",
+    "usedIn": "Weapon numbers",
+    "rationale": "Game files: PerkAbilityData rows Perk.HC.Heavy.ExplosionDamage (0, 30, 30, 30) and Perk.HC.Heavy.ExtraDamagePerBullet (0, 0, 0.25, 0.25), and the curve HC_Heavy_PureDamagePerBulletScalingCurve. The owner's Testing Ground tests H1 to H5 showed 30, 30, 18 and 12 in one target (the curve read half a step later from the third slug), 37 and 45 with two and three targets, no crit, Freeze ×1.5, and Burn from the first explosion at Mysterium III. The explosions come during the reload and add no time. Torment rules for firearm hits are not applied to them, and splash on nearby enemies is not counted."
+  },
+  {
+    "id": "A-HANGFIRE-TAIL",
+    "title": "Hangfire's later slugs in one target",
+    "explanation": "The fifth and sixth slug in one target are taken at 30 % of the explosion.",
+    "value": null,
+    "display": "30 %",
+    "adjustable": false,
+    "status": "assumed",
+    "usedIn": "Weapon numbers",
+    "rationale": "A target usually dies before its fifth explosion, so the value was not measured. It is the game-file curve read the same way as for the third and fourth slug."
   }
 ]

@@ -58,13 +58,13 @@ export function critChances(w: number, pBA: number, tormentKeys: ReadonlySet<Tor
 type Summed = Exclude<DamageCategory, "baseDamageCurrent">;
 
 /** A pool or stage multiplies by 1 plus its bonuses, never by less than 0. */
-const stage = (sum: number) => Math.max(0, 1 + sum);
+export const stage = (sum: number) => Math.max(0, 1 + sum);
 
 type DamageResistance = keyof Pick<Resistances, "physical" | "fire" | "earth" | "water" | "air">;
 
 // A-RES: a hit is reduced by the target's resistance to its damage type. Every bullet is Physical except Tempest's,
 // which is Air. A type without its own resistance counts as physical, so an unknown type never throws.
-function resistanceOf(damageType: WeaponStats["damageType"]): DamageResistance {
+export function resistanceOf(damageType: WeaponStats["damageType"]): DamageResistance {
   switch (damageType) {
     case "Fire": return "fire";
     case "Earth": return "earth";

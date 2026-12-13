@@ -41,7 +41,7 @@ function result(o: Over = {}): WeaponResult {
     sustainedDps: 100,
     chainDps: o.chainDps ?? 0,
     dotDps: o.dotDps ?? 0,
-    crowdHitDps: o.crowdHitDps ?? 0,
+    crowdHitDps: o.crowdHitDps ?? 0, explosionDps: 0,
     ammoEconomy: 0,
     ttk: [],
   };

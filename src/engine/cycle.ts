@@ -103,7 +103,7 @@ export function fireCycle(
 
 export const burstHitDps = (eHit: number, c: CycleResult): number => eHit * c.rateOfFire;
 
-const cycleSeconds = (c: CycleResult): number => c.shotsPerMag / c.rateOfFire + c.reloadSeconds;
+export const cycleSeconds = (c: CycleResult): number => c.shotsPerMag / c.rateOfFire + c.reloadSeconds;
 
 export function sustainedShotsPerSecond(c: CycleResult): number {
   return c.rateOfFire <= 0 ? 0 : c.shotsPerMag / cycleSeconds(c);

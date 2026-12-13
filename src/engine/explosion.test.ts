@@ -1,7 +1,9 @@
 import { describe, expect, it } from "vitest";
 import { gameData } from "../data";
 import type { GameCurve } from "../data/schema";
-import { explosionPerMagazine, slugFactor, slugsPerTarget, type LodgedExplosion } from "./explosion";
+import type { StatusState } from "./status";
+import { bossTarget } from "./target";
+import { explosionPerMagazine, explosionTargetFactor, slugFactor, slugsPerTarget, type LodgedExplosion } from "./explosion";
 
 const curve = gameData.game.values["weapon.hangfire.slugCurve"]!.value as GameCurve;
 const m1: LodgedExplosion = { damage: 30, slugCurve: curve, extraDamagePerTarget: 0, damageType: "Physical" };
@@ -33,3 +35,17 @@ describe("slug explosion", () => {
     expect(slugsPerTarget(0, 3)).toBe(0);
   });
 });
+
+describe("explosionTargetFactor", () => {
+  const line = { uptime: 0, expected: 0, strongest: 0 };
+  const none: StatusState = { burn: line, freeze: line, shock: line, decay: line, stunUptime: 0, anyUptime: 0 };
+  const factor = (statuses: StatusState, resistances: Record<string, number>, type: "Physical" | "Fire") =>
+    explosionTargetFactor(statuses, gameData.elements, gameData.game.statuses, { ...bossTarget(), resistances }, type);
+  it("is 1 without statuses or resistance", () => expect(factor(none, {}, "Physical")).toBe(1));
+  it("multiplies by Freeze", () => expect(factor({ ...none, freeze: { ...line, expected: 0.5 } }, {}, "Physical")).toBeCloseTo(1.5, 9));
+  it("takes the resistance of the explosion's damage type", () => {
+    expect(factor(none, { fire: 50 }, "Fire")).toBeCloseTo(0.5, 9);
+    expect(factor(none, { fire: 50 }, "Physical")).toBe(1);
+  });
+});
+
