@@ -117,7 +117,7 @@ export function evaluateBuild(build: Build, scenario: Scenario, data: GameData):
     const crowdPerShot = crowdDamage * target.extraTargets * chances.crit;
     const crowdHitDps = crowdPerShot * sustainedShotsPerSecond(cycle);
 
-    // Hangfire's slug explosions come in the reload: whole slugs, split over the crowd, and they add no time (A-HANGFIRE).
+    // Hangfire's slug explosions come in the reload: whole slugs, split over the crowd, and they add no time (A-HANGFIRE, A-HANGFIRE-RULES).
     let explosionPerMag = 0;
     if (ws.lodgedExplosion && cycle.rateOfFire > 0) {
       const slugs = Math.floor(cycle.shotsPerMag + 1e-9);
@@ -126,6 +126,7 @@ export function evaluateBuild(build: Build, scenario: Scenario, data: GameData):
         * explosionTargetFactor(statuses, elements, gameStatuses, target, ws.lodgedExplosion.damageType);
       if (explosionPerMag > 0) {
         track.use("A-HANGFIRE");
+        track.use("A-HANGFIRE-RULES");
         if (slugsPerTarget(slugs, targets) > 4) track.use("A-HANGFIRE-TAIL");
       }
     }

@@ -270,11 +270,12 @@ describe("Hangfire's slug explosions", () => {
     const r = hangfire(0);
     expect(r.main!.explosionDps).toBe(0);
     expect(ids(r)).not.toContain("A-HANGFIRE");
+    expect(ids(r)).not.toContain("A-HANGFIRE-RULES");
   });
   it("adds 108 per magazine on a boss at Mysterium I, and lists both assumptions", () => {
     const r = hangfire(1, { target: "boss" });
     expect(r.main!.explosionDps * cycleSeconds(1)).toBeCloseTo(108, 6);
-    expect(ids(r)).toEqual(expect.arrayContaining(["A-HANGFIRE", "A-HANGFIRE-TAIL"]));
+    expect(ids(r)).toEqual(expect.arrayContaining(["A-HANGFIRE", "A-HANGFIRE-RULES", "A-HANGFIRE-TAIL"]));
   });
   it("gives a crowd 270 against the boss's 108 at Mysterium II, with no tail", () => {
     const crowd = hangfire(2);
@@ -315,5 +316,6 @@ describe("Hangfire's slug explosions", () => {
     const r = hangfire(0, {}, "midas");
     expect(r.main!.explosionDps).toBe(0);
     expect(ids(r)).not.toContain("A-HANGFIRE");
+    expect(ids(r)).not.toContain("A-HANGFIRE-RULES");
   });
 });

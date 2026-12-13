@@ -36,7 +36,7 @@ describe("MathPage", () => {
 
   it("explains Hangfire's slug explosions in the fire cycle", () => {
     renderPage();
-    expect(screen.getByText(/The explosions come during the reload, so they count in sustained DPS and in damage per full ammo, but not in burst DPS or time to kill \(A-HANGFIRE, A-HANGFIRE-TAIL\)\./)).toBeInTheDocument();
+    expect(screen.getByText(/The explosions come during the reload, so they count in sustained DPS and in damage per full ammo, but not in burst DPS or time to kill \(A-HANGFIRE, A-HANGFIRE-RULES, A-HANGFIRE-TAIL\)\./)).toBeInTheDocument();
   });
 
   it("puts each table in a named region", () => {

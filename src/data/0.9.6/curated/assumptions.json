@@ -581,13 +581,24 @@
   {
     "id": "A-HANGFIRE",
     "title": "Hangfire's slug explosions",
-    "explanation": "From Mysterium I each slug explodes when you reload, for 30 damage with no crit and none of the build's damage bonuses. In one target the third slug deals 60 % and the fourth 40 %. From Mysterium II each explosion gains 25 % for every other target holding a slug.",
+    "explanation": "From Mysterium I each slug explodes when you reload, for 30 damage that never crits. In one target the third slug deals 60 % and the fourth 40 %. From Mysterium II each explosion gains 25 % for every other target holding a slug.",
     "value": null,
     "display": "30 per slug",
     "adjustable": false,
     "status": "measured",
     "usedIn": "Weapon numbers",
-    "rationale": "Game files: PerkAbilityData rows Perk.HC.Heavy.ExplosionDamage (0, 30, 30, 30) and Perk.HC.Heavy.ExtraDamagePerBullet (0, 0, 0.25, 0.25), and the curve HC_Heavy_PureDamagePerBulletScalingCurve. The owner's Testing Ground tests H1 to H5 showed 30, 30, 18 and 12 in one target (the curve read half a step later from the third slug), 37 and 45 with two and three targets, no crit, Freeze ×1.5, and Burn from the first explosion at Mysterium III. The explosions come during the reload and add no time. Torment rules for firearm hits are not applied to them, and splash on nearby enemies is not counted."
+    "rationale": "Game files: PerkAbilityData rows Perk.HC.Heavy.ExplosionDamage (0, 30, 30, 30) and Perk.HC.Heavy.ExtraDamagePerBullet (0, 0, 0.25, 0.25), and the curve HC_Heavy_PureDamagePerBulletScalingCurve. The owner's Testing Ground tests H1 to H5 showed 30, 30, 18 and 12 in one target (the curve read half a step later from the third slug), 37 and 45 with two and three targets, no crit, no change from Blessed Aim and Blessed Hits, Freeze ×1.5, and Burn from the first explosion at Mysterium III. The explosions come during the reload and add no time."
+  },
+  {
+    "id": "A-HANGFIRE-RULES",
+    "title": "What else changes Hangfire's explosions",
+    "explanation": "The build's damage bonuses do not raise the explosion. Burn (stronger with Shock) and Stun raise it as they raise a hit, and the target's resistance to its element reduces it: Physical, and Fire from Mysterium III. The Torment I bonus, the range rule of Torments III and IV and the critical-hits-only rule of Torment IV do not apply to it, and splash on nearby enemies is not counted.",
+    "value": null,
+    "display": "statuses and resistance only",
+    "adjustable": false,
+    "status": "assumed",
+    "usedIn": "Weapon numbers",
+    "rationale": "Not measured beyond the owner's tests: of the build's bonuses only Blessed Aim and Blessed Hits were tried, with no change, and Freeze raised the explosion ×1.5. The Mysterium III explosion is Fire in the game files. The owner saw the explosions deal damage in Torment IV, so the critical-hits-only rule is left out, and the other Torment rules for firearm hits are left out the same way."
   },
   {
     "id": "A-HANGFIRE-TAIL",
