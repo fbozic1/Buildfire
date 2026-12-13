@@ -1,14 +1,17 @@
+import { StyleSwitch } from "../../../components/StyleSwitch";
+import { PLAY_STYLES } from "../../optimizer/styles";
 import { usePlanner } from "../PlannerContext";
 import styles from "../Planner.module.css";
 import { useBuilder } from "./BuilderContext";
 
 export function BuilderButton() {
   const { state } = usePlanner();
-  const { status, start, buttonRef } = useBuilder();
+  const { status, style, setStyle, start, buttonRef } = useBuilder();
   const noMain = state.build.weapons.main === null;
   const computing = status === "computing";
   return (
     <div className={styles.builderStart}>
+      <StyleSwitch styles={PLAY_STYLES} value={style} onChange={setStyle} />
       <button
         ref={buttonRef}
         type="button"

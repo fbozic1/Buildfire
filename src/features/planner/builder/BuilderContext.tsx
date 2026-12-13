@@ -3,6 +3,7 @@ import {
   type ReactNode, type RefObject,
 } from "react";
 import { gameData } from "../../../data";
+import type { PlayStyle } from "../../optimizer/styles";
 import { useOptimizerResult } from "../../optimizer/useOptimizerResult";
 import { usePlanner } from "../PlannerContext";
 import type { PlannerState } from "../state";
@@ -12,6 +13,9 @@ export type BuilderStatus = "closed" | "computing" | "done" | "error";
 export type Builder = {
   status: BuilderStatus;
   view: ProposalView | null;
+  /** The playstyle the next build follows; changing it closes an open proposal. */
+  style: PlayStyle;
+  setStyle: (style: PlayStyle) => void;
   start: () => void;
   close: () => void;
   /** Asks again for the same proposal, after an error. */
@@ -29,24 +33,25 @@ const BuilderContext = createContext<Builder | null>(null);
  */
 export function BuilderProvider({ apply, children }: { apply: (state: PlannerState) => void; children: ReactNode }) {
   const { state } = usePlanner();
-  const [started, setStarted] = useState<PlannerState | null>(null);
+  const [style, setStyle] = useState<PlayStyle>("any");
+  const [started, setStarted] = useState<{ state: PlannerState; style: PlayStyle } | null>(null);
   const buttonRef = useRef<HTMLButtonElement | null>(null);
 
-  const open = started !== null && JSON.stringify(started) === JSON.stringify(state);
+  const open = started !== null && JSON.stringify(started.state) === JSON.stringify(state) && started.style === style;
   // A build that changed closes the proposal for good: going back to the same build does not reopen it.
   useEffect(() => {
     if (started !== null && !open) setStarted(null);
   }, [started, open]);
 
-  const { status: asked, result, retry } = useOptimizerResult(open ? { kind: "build", state: started, style: "any" } : null);
+  const { status: asked, result, retry } = useOptimizerResult(open ? { kind: "build", state: started.state, style: started.style } : null);
   const proposal = open && asked === "done" && result?.kind === "build" ? result.proposal : null;
   const status: BuilderStatus = !open || asked === "idle" ? "closed"
     : asked === "computing" ? "computing"
       : proposal === null ? "error" : "done";
 
-  const view = useMemo(() => (proposal === null ? null : proposalView(state, proposal, gameData)), [state, proposal]);
+  const view = useMemo(() => (proposal === null ? null : proposalView(state, proposal, gameData, started?.style ?? "any")), [state, proposal, started]);
 
-  const start = useCallback(() => setStarted(state), [state]);
+  const start = useCallback(() => setStarted({ state, style }), [state, style]);
   const close = useCallback(() => {
     setStarted(null);
     buttonRef.current?.focus();
@@ -60,8 +65,8 @@ export function BuilderProvider({ apply, children }: { apply: (state: PlannerSta
   }, [apply, proposal]);
 
   const value = useMemo<Builder>(
-    () => ({ status, view, start, close, retry, apply: applyProposal, buttonRef }),
-    [status, view, start, close, retry, applyProposal],
+    () => ({ status, view, style, setStyle, start, close, retry, apply: applyProposal, buttonRef }),
+    [status, view, style, start, close, retry, applyProposal],
   );
   return <BuilderContext.Provider value={value}>{children}</BuilderContext.Provider>;
 }

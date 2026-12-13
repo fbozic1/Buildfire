@@ -3,7 +3,8 @@ import { evaluateBuild, itemMathStatus } from "../../../engine";
 import type { ItemPick } from "../../../engine";
 import type { BuilderProposal } from "../../optimizer/builder";
 import { metricValues } from "../candidates";
-import { DASH, formatDelta, formatDps } from "../format";
+import { STYLE_DISTANCE_M, staminaLine, styleBeads, styleLine, type PlayStyle } from "../../optimizer/styles";
+import { DASH, formatDelta, formatDps, formatMeters } from "../format";
 import { MYSTERIUM_LABELS, slotLabel } from "../labels";
 import type { GearSlot, PlannerState } from "../state";
 
@@ -51,10 +52,12 @@ function mainSummary(before: number, after: number): string {
   return change === DASH ? `Main DPS stays at ${formatDps(after)}` : `Main DPS, now ${formatDps(before)} · ${change}`;
 }
 
-export function proposalView(current: PlannerState, proposal: BuilderProposal, data: GameData): ProposalView {
+/** `style` is the one the proposal was started with; "any" shows no style and no stamina lines. */
+export function proposalView(current: PlannerState, proposal: BuilderProposal, data: GameData, style: PlayStyle = "any"): ProposalView {
   const from = current.build;
   const to = proposal.state.build;
-  const [mainBefore, backupBefore, demonicBefore] = metricValues(evaluateBuild(from, current.scenario, data)).map(finiteOrZero) as [number, number, number];
+  // Both sides are measured in the proposal's scenario, so a distance the style sets does not mix into the change.
+  const [mainBefore, backupBefore, demonicBefore] = metricValues(evaluateBuild(from, proposal.state.scenario, data)).map(finiteOrZero) as [number, number, number];
   const [mainAfter, backupAfter, demonicAfter] = metricValues(evaluateBuild(to, proposal.state.scenario, data)).map(finiteOrZero) as [number, number, number];
 
   const addedBeads = to.beads.filter((b) => !from.beads.includes(b));
@@ -64,11 +67,22 @@ export function proposalView(current: PlannerState, proposal: BuilderProposal, d
   const gearDiffers = GEAR_SLOTS.some((slot) => !samePick(from[slot], to[slot]));
   const beadsDiffer = !sameSet(from.beads, to.beads);
   const propheciesDiffer = !sameSet(from.prophecies, to.prophecies);
-  const kind = weaponsDiffer || gearDiffers || beadsDiffer ? "change" : propheciesDiffer ? "prophecies" : "best";
+  const distanceDiffers = current.scenario.distance !== proposal.state.scenario.distance;
+  const kind = weaponsDiffer || gearDiffers || beadsDiffer || distanceDiffers ? "change" : propheciesDiffer ? "prophecies" : "best";
 
   const rows: ProposalRow[] = [];
   const mainName = weaponName(data, to.weapons.main?.slug ?? null);
   const backupName = weaponName(data, to.weapons.backup?.slug ?? null);
+
+  if (style !== "any") {
+    const distance = proposal.state.scenario.distance ?? STYLE_DISTANCE_M[style];
+    const line = styleLine(style, distance, to.ring?.slug ?? null, styleBeads(style, [to.weapons.main?.slug ?? null, to.weapons.backup?.slug ?? null], data), data);
+    if (line !== null) rows.push({ label: "Style", text: line });
+  }
+  if (distanceDiffers) {
+    const before = current.scenario.distance === null ? "full-damage range" : formatMeters(current.scenario.distance);
+    rows.push({ label: "Distance", text: `${before} \u2192 ${formatMeters(proposal.state.scenario.distance ?? Number.NaN)}` });
+  }
 
   // Weapons, each followed by its DPS row where it changes or the builder chose the weapon.
   if (!samePick(from.weapons.main, to.weapons.main)) {
@@ -127,16 +141,25 @@ export function proposalView(current: PlannerState, proposal: BuilderProposal, d
     }
   }
 
-  // The items of the current build that the math does not cover stay as they are; the panel says so.
+  if (style !== "any") {
+    const stamina: [string, string | null][] = [["Main", to.weapons.main?.slug ?? null], ["Backup", to.weapons.backup?.slug ?? null]];
+    for (const [role, slug] of stamina) {
+      const text = slug === null ? null : staminaLine(slug, to.beads, data);
+      if (text !== null) rows.push({ label: `${role} stamina`, text });
+    }
+  }
+  for (const note of proposal.notes) rows.push({ label: "Note", text: note });
+
+  // The items outside the math that the proposal keeps; the panel says so.
   const keptNames: string[] = [];
   for (const slot of GEAR_SLOTS) {
     const pick = from[slot];
-    if (pick !== null && itemMathStatus(data, GEAR_KINDS[slot], pick.slug) === "not-in-math") {
+    if (pick !== null && to[slot]?.slug === pick.slug && itemMathStatus(data, GEAR_KINDS[slot], pick.slug) === "not-in-math") {
       keptNames.push(gearName(data, slot, pick.slug));
     }
   }
   for (const slug of from.beads) {
-    if (itemMathStatus(data, "bead", slug) === "not-in-math") keptNames.push(beadName(data, slug));
+    if (to.beads.includes(slug) && itemMathStatus(data, "bead", slug) === "not-in-math") keptNames.push(beadName(data, slug));
   }
 
   return {

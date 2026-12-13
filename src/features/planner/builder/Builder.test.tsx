@@ -52,7 +52,7 @@ const manualClient = () => {
   };
 };
 const aProposalFor = (request: Build): BuilderProposal => {
-  const proposal = buildAround(request.state, gameData);
+  const proposal = buildAround(request.state, gameData, { style: request.style });
   if (proposal === null) throw new Error("no proposal");
   return proposal;
 };
@@ -324,6 +324,41 @@ describe("the builder in the planner", () => {
     // Nothing the proposal holds was applied.
     expect(screen.getByRole("button", { name: "Light spell: Fireballs" })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Heavy spell: empty" })).toBeInTheDocument();
+  });
+});
+
+describe("the builder's style", () => {
+  const style = () => screen.getByRole("radiogroup", { name: "Style" });
+  it("starts on Any, and the switch sits above the button", () => {
+    renderPlanner(ownersLink);
+    const labels = within(style()).getAllByRole("radio").map((r) => r.closest("label")?.textContent);
+    expect(labels).toEqual(["Any", "Long range", "Close range", "Hit and run"]);
+    expect(within(style()).getByRole("radio", { name: "Any" })).toBeChecked();
+    expect(style().compareDocumentPosition(screen.getByRole("button", BUILD))).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
+  });
+
+  it("asks for the chosen style and shows its line in the proposal", async () => {
+    const client = manualClient();
+    const user = userEvent.setup();
+    renderPlanner(ownersLink, client.client);
+    await user.click(within(style()).getByRole("radio", { name: "Hit and run" }));
+    await user.click(screen.getByRole("button", BUILD));
+    expect(client.requests[0]?.style).toBe("hitAndRun");
+    await client.resolve(0, answer(aProposalFor(client.requests[0]!)));
+    const region = await screen.findByRole("region", { name: /^Builder ·/ });
+    const line = [...region.querySelectorAll("dl > div")].find((row) => row.querySelector("dt")?.textContent === "Style");
+    expect(line?.querySelector("dd")?.textContent?.startsWith("Hit and run \u00B7 12\u00A0m")).toBe(true);
+  });
+
+  it("closes an open proposal when the style changes", async () => {
+    const client = manualClient();
+    const user = userEvent.setup();
+    renderPlanner(ownersLink, client.client);
+    await user.click(screen.getByRole("button", BUILD));
+    await client.resolve(0, answer(aProposalFor(client.requests[0]!)));
+    await screen.findByRole("region", { name: /^Builder ·/ });
+    await user.click(within(style()).getByRole("radio", { name: "Close range" }));
+    expect(panel()).toBeNull();
   });
 });
 

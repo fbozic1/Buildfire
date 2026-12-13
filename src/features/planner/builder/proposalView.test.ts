@@ -117,4 +117,44 @@ describe("proposalView", () => {
       { label: "Prophecy C", text: `best: Arcanum X ${formatDelta(9, after)}` },
     ]);
   });
+  describe("with a playstyle", () => {
+    const from = stateWith({ main: ["midas", 3], gnosis: 5 });
+    const same = (extra: Partial<PlannerState["scenario"]> = {}): PlannerState => ({ ...from, scenario: { ...from.scenario, ...extra } });
+    const view = (to: PlannerState, style: "any" | "hitAndRun", notes: string[] = []) =>
+      proposalView(from, { state: to, prophecies: [], notes }, gameData, style);
+
+    it("shows the notes, one row each", () => {
+      const note = "Long Range Bead needs Blood 20 and Arsenal 40.";
+      expect(view(same({ distance: 25 }), "hitAndRun", [note]).rows).toContainEqual({ label: "Note", text: note });
+    });
+    it("shows a style line and the stamina of the Main only for a style", () => {
+      const oracle = stateWith({ main: ["oracle", 3], gnosis: 5 });
+      const styled = proposalView(from, { state: { ...oracle, scenario: { ...oracle.scenario, distance: 12 } }, prophecies: [], notes: [] }, gameData, "hitAndRun").rows;
+      expect(styled.find((r) => r.label === "Style")?.text).toMatch(/^Hit and run \u00B7 12\u00A0m/);
+      expect(styled.find((r) => r.label === "Main stamina")?.text).toBe("Stamina: 30 per shot, 5 while aiming");
+      const plain = view(from, "any").rows;
+      expect(plain.some((r) => r.label === "Style" || r.label.endsWith("stamina") || r.label === "Note")).toBe(false);
+    });
+    it("is a change when the distance differs, with a Distance row (R-T6a)", () => {
+      const v = view(same({ distance: 12 }), "hitAndRun");
+      expect(v.kind).toBe("change");
+      expect(v.rows).toContainEqual({ label: "Distance", text: "full-damage range \u2192 12\u00A0m" });
+      const set = proposalView(same({ distance: 7 }), { state: same({ distance: 12 }), prophecies: [], notes: [] }, gameData, "hitAndRun");
+      expect(set.rows).toContainEqual({ label: "Distance", text: "7\u00A0m \u2192 12\u00A0m" });
+      expect(view(from, "any").kind).toBe("best");
+    });
+    it("measures the current build in the proposal's scenario (R-T6b)", () => {
+      const to = same({ distance: 12 });
+      expect(view(to, "hitAndRun").mainBefore).toBe(mainDps(to));
+      const own = proposalView(same({ distance: 30 }), { state: same({ distance: 30 }), prophecies: [], notes: [] }, gameData);
+      expect(own.mainBefore).toBe(mainDps(same({ distance: 30 })));
+    });
+    it("keeps only what the proposal keeps (R-T6c)", () => {
+      const cur = stateWith({ main: ["midas", 3], beads: ["ailment-immunity-bead"], relic: ["biting-tongue", 0], gnosis: 5 });
+      const to = stateWith({ main: ["midas", 3], beads: ["acute-ailment-bead"], relic: ["biting-tongue", 0], gnosis: 5 });
+      expect(proposalView(cur, { state: to, prophecies: [], notes: [] }, gameData).kept).toBe("Kept: Biting Tongue (not in math).");
+      const swapped = stateWith({ main: ["midas", 3], beads: ["ailment-immunity-bead"], fetish: ["eye-of-the-madwoman", 3], gnosis: 5 });
+      expect(proposalView(cur, { state: swapped, prophecies: [], notes: [] }, gameData).kept).toBe("Kept: Ailment Immunity Bead (not in math).");
+    });
+  });
 });
