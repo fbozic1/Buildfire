@@ -807,7 +807,20 @@
                     - Preglednik (vlastiti preview na 5174): Hangfire M2 na Crowdu ima +43,2 od eksplozija (Main DPS 81,1, a na M0 36,2), na Bossu +17,3.
                     - Torment IV bez računanja: Fatum 204, Hangfire 174 (eksplozije 51 % DPS-a), Rotweaver 144. Konzola bez grešaka.
                   - Claudeove odluke (vlasnik ih može ispraviti): broj metaka po spremniku je cijeli broj, zaokružen prema dolje kad build štedi municiju; dozvola za ponderirane tangente vrijedi samo za Hangfireovu krivulju.
-                  - **Sljedeće:** završni pregled cijele grane (Fable) i jedan krug ispravaka, zatim pitanje vlasniku prije spajanja u `main`.
+                  - **Završni pregled (Fable):** spremno uz ispravke, bez kritičnih nalaza. Claudeove odluke su potvrđene, a spremljeni buildovi provjereni ponovnim izračunom (svih 16 kombinacija Tormenta i mete identično).
+                    - Važan nalaz: A-HANGFIRE je bio označen „measured“, a nosio je i neizmjerene izbore. Podijeljen je na A-HANGFIRE (izmjereno) i novu pretpostavku A-HANGFIRE-RULES (`9e84cd0`): bonusi builda ne dižu eksploziju; Burn (jači uz Shock) i Stun je dižu kao pogodak; otpornost se uzima po elementu eksplozije; pravila Tormenta za pogotke ne vrijede; splash se ne broji.
+                    - Dodani testovi (`8fc0e33`): Burn i Stun u faktoru mete, nejednaka podjela metaka, zaokruživanje s Ammo Preservation Beadom (8 metaka) i oblik krivulje. Dodan je i komentar zašto je eksplozija na Mysteriumu III Fire.
+                    - Provjera nakon ispravaka: 1178 testova, tsc čist, build prolazi (najveći chunk 400 kB). Od četiri puna prolaza jedan je imao jedan pad u `Builder.test.tsx`, koji grana ne dira (poznata nestabilnost, vidi gore). Preglednik daje iste brojeve kao prije, a na `#/math` su tri retka pretpostavki. Konzola je čista.
+                    - Claudeove odluke iz pregleda (vlasnik ih može ispraviti): podjela pretpostavke; formula „DPS = hit DPS × (1 + chain share) + Decay DPS + crowd hits“ na `#/math` ostaje, jer odmah iza nje odlomak kaže da eksplozije ulaze samo u trajni DPS.
+                  - **Za 1.0, ponovni testovi za Hangfire:**
+                    - diže li Burn eksploziju (meta koja već gori);
+                    - diže li je Stun;
+                    - dobiva li eksplozija pravilo dometa u Tormentu IV (ispod 18 m).
+                    - O Burnu ovisi drugo mjesto Hangfirea u Tormentu IV: bez njega bi Hangfire bio izjednačen s Rotweaverom (oko 144).
+                  - Za znati:
+                    - Hangfireov trajni DPS sada može biti veći od bursta, jer eksplozije ulaze samo u trajni.
+                    - Backup se po postojećem pravilu mjeri na drugoj meti, pa se Backup Hangfire u Boss buildovima mjeri na Crowdu. Kartica za Backup pokazuje samo ukupni broj, bez retka „Slug explosions“.
+                  - **Sljedeće:** vlasnik odlučuje o spajanju u `main` (lokalno, fast-forward, bez pusha).
             - **Do 1.0 nema novog posla** (8. 12. 2026., vlasnik: „C, javim se kad izađe 1.0“).
               - Vlasnik koristi Buildfire u igri i bilježi sve čudno ili nejasno. To je ulaz za doradu za 1.0.
               - **Vlasnikov dojam iz igre, Torment IV** (12. 12. 2026.): predloženi build (Oracle s Blessed Aim beadovima) u igri ne radi dobro. Neprijatelji se stvore blizu, pa se ne može pucati izdaleka, a critovi se ne događaju tako često. Vlasnik će probati na karti gdje neprijatelji nisu tako jaki.
