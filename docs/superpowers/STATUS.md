@@ -782,7 +782,8 @@
                   - builder: bead kojem ne ostane mjesto na krunici dobiva napomenu; igračev vlastiti bead ostaje na popisu, a bead stila se izostavlja; zahtjevi vrijede kao ispunjeni uz „ignore attributes“;
                   - prijedlog buildera: redak „Distance“ kad stil postavi udaljenost; „prije“ i „poslije“ mjere se na istoj udaljenosti; „Kept“ navodi samo ono što ostaje; redak stila i stamina koriste samo postavljene beadove;
                   - `#/math`: dvije dodatne rečenice o builderu sa stilom i točka u „Best builds“.
-              - **Sljedeće:** vlasnik bira spajanje u `main` (ili zadržava granu). Drugi dio (Hangfireova eksplozija) dobiva vlastiti plan.
+              - **Spojeno u `main`** (vlasnik, 13. 12. 2026.: „Spoji u main“): fast-forward `b108209` → `99041d4`, grana `playstyles` obrisana. Na spojenom `main`: 1150 testova, tsc čist. Ništa nije pushano; `main` je 17 commitova ispred `origin/main` (`origin/main` je dobio push u 11:35 i 12:13, ne od Claudea).
+              - **Sljedeće:** drugi dio (Hangfireova eksplozija) dobiva vlastiti plan: istraživanje u datotekama igre, vlasnikov test u Testing Groundu, pa model (§5.8).
             - **Do 1.0 nema novog posla** (8. 12. 2026., vlasnik: „C, javim se kad izađe 1.0“).
               - Vlasnik koristi Buildfire u igri i bilježi sve čudno ili nejasno. To je ulaz za doradu za 1.0.
               - **Vlasnikov dojam iz igre, Torment IV** (12. 12. 2026.): predloženi build (Oracle s Blessed Aim beadovima) u igri ne radi dobro. Neprijatelji se stvore blizu, pa se ne može pucati izdaleka, a critovi se ne događaju tako često. Vlasnik će probati na karti gdje neprijatelji nisu tako jaki.
