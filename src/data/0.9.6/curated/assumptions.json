@@ -566,5 +566,16 @@
     "status": "assumed",
     "usedIn": "Tower",
     "rationale": "The wiki's Wailing Tower page says a Corrupted Arcanum can appear in more than one row, but not how two copies combine. The game adds bonuses to one attribute together (GAS), so the copies are added."
+  },
+  {
+    "id": "A-STYLE-RANGE",
+    "title": "Playstyle distances",
+    "explanation": "Long range is measured at 25 m, Close range at 7 m and Hit and run at 12 m.",
+    "value": null,
+    "display": "25 / 7 / 12 m",
+    "adjustable": false,
+    "status": "assumed",
+    "usedIn": "Torments, Builder",
+    "rationale": "No source gives typical fight distances per playstyle. 7 m is the shortest full-damage range of a close-range weapon (Judgment and Tribunal, hip fire), 25 m lies past the 18 m of Torment IV's far rule, and 12 m sits between them."
   }
 ]
