@@ -773,10 +773,16 @@
                 - Svih 7 taskova je gotovo (`5cf03af` do `6ff135c`), svaki s vlastitim pregledom. Taskovi 2, 3 i 5 trebali su po jedan krug popravaka.
                 - Spremljeni buildovi za Torment IV (crowd): Fatum, Rotweaver i Midas, svi s Dynamo Ringom i Dash Stamina Beadom. Prije su bili Oracle, Hailstorm i Basilisk. Hangfire i Nemesis ne ulaze u prva tri, jer Hangfireova eksplozija još nije u izračunu (drugi dio).
                 - Provjere na `6ff135c`: 1139 testova prolazi; tsc i build su čisti (najveći chunk 396,95 kB); `torment-builds.json` se pri buildu ne mijenja. Preglednik (1366, 390 i 360 px): prekidači ne prelijevaju, nema grešaka u konzoli, Apply u builderu upisuje 12 m.
-              - **Sljedeće:**
-                - završni pregled na Fableu i jedan val popravaka;
-                - ponovna provjera u pregledniku;
-                - pitanje vlasniku prije spajanja u `main`.
+                - **Završni pregled (Fable): spremno uz popravke.** Tri bitna nalaza, svi u prijedlogu buildera: redak stila navodio je beadove koje build nema (kad atributi ne dopuštaju); napomene su nestajale kad je build „već najbolji“; „No stamina cost“ za bead koji igrač ne može nositi. Popravljeno u jednom valu (`a4c78b1`, `cb4606a`, `4ba58b3`, `7cf1a1e`), zajedno sa sažetkom „Main DPS at 12 m, now …“, rečenicom na `#/math` da builder ne mijenja igračeva oružja i dva testa. Uži pregled popravaka: sve riješeno.
+                - Provjere na `7cf1a1e`: 1150 testova; tsc i build čisti (396,95 kB); `torment-builds.json` se pri buildu ne mijenja; 16 commitova, svi „Buildfire dev“, bez Co-Authored-By. Preglednik: prijedlog pokazuje samo postavljene beadove, napomene odmah ispod retka stila, i ostaju kad je build „već najbolji“.
+                - **Claudeove odluke tijekom izvedbe** (vlasnik ih može ispraviti; sve su u planu ili u commitima):
+                  - tekst pretpostavke A-STYLE-RANGE: „7 m is the shortest full-damage range of a close-range weapon (Judgment and Tribunal, hip fire)“ (umjesto netočnog „Echo's“);
+                  - Hit and run prima pokretljivost „medium“, „high“ i „very high“ (dizajn: „medium ili veća“);
+                  - kartica s Backupom shotgunom navodi i Short Range Bead (formula stila);
+                  - builder: bead kojem ne ostane mjesto na krunici dobiva napomenu; igračev vlastiti bead ostaje na popisu, a bead stila se izostavlja; zahtjevi vrijede kao ispunjeni uz „ignore attributes“;
+                  - prijedlog buildera: redak „Distance“ kad stil postavi udaljenost; „prije“ i „poslije“ mjere se na istoj udaljenosti; „Kept“ navodi samo ono što ostaje; redak stila i stamina koriste samo postavljene beadove;
+                  - `#/math`: dvije dodatne rečenice o builderu sa stilom i točka u „Best builds“.
+              - **Sljedeće:** vlasnik bira spajanje u `main` (ili zadržava granu). Drugi dio (Hangfireova eksplozija) dobiva vlastiti plan.
             - **Do 1.0 nema novog posla** (8. 12. 2026., vlasnik: „C, javim se kad izađe 1.0“).
               - Vlasnik koristi Buildfire u igri i bilježi sve čudno ili nejasno. To je ulaz za doradu za 1.0.
               - **Vlasnikov dojam iz igre, Torment IV** (12. 12. 2026.): predloženi build (Oracle s Blessed Aim beadovima) u igri ne radi dobro. Neprijatelji se stvore blizu, pa se ne može pucati izdaleka, a critovi se ne događaju tako često. Vlasnik će probati na karti gdje neprijatelji nisu tako jaki.
