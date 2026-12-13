@@ -201,6 +201,8 @@ describe("buildAround with a playstyle", () => {
     const p = buildAround(s, gameData, { style: "hitAndRun" })!;
     expect(p.state.build.beads.slice(0, 2)).toEqual(["long-range-bead", "dash-stamina-bead"]);
     expect(p.notes).toContain("No rosary slot left for Sprint Bead.");
+    // The player's own bead has no slot, and stays on the list after the builder's beads.
+    expect(p.state.build.beads.at(-1)).toBe("sprint-bead");
   }, 30_000);
 
   it("says which bead's requirements the attributes do not meet, and still proposes a build", () => {
@@ -234,5 +236,24 @@ describe("buildAround with a playstyle", () => {
     const attributes = { Flesh: 20, Blood: 40, Arsenal: 40 };
     const s = stateWith({ main: ["oracle", 3], gnosis: 5, ring: ["ring-of-wings", 1], attributes });
     expect(buildAround(s, gameData, { style: "hitAndRun" })!.state.build.ring).toEqual({ slug: "ring-of-wings", mysterium: 1 });
+  }, 30_000);
+
+  it("Hit and run: leaves out a style bead that finds no rosary slot, and says so", () => {
+    expect(gameData.gnosis.find((g) => g.level === 0)!.rosarySlots).toBe(1);
+    const s = stateWith({ main: ["oracle", 3], gnosis: 0, attributes: { Flesh: 20, Blood: 40, Arsenal: 40 } });
+    const p = buildAround(s, gameData, { style: "hitAndRun" })!;
+    expect(p.state.build.beads).toContain("long-range-bead");
+    expect(p.state.build.beads).not.toContain("dash-stamina-bead");
+    expect(p.notes).toContain("No rosary slot left for Dash Stamina Bead.");
+  }, 30_000);
+
+  it("Hit and run: keeps an in-math dash ring the player has, even one the search would not pick", () => {
+    const attributes = { Flesh: 20, Blood: 40, Arsenal: 40 };
+    const chosen = buildAround(stateWith({ main: ["oracle", 3], gnosis: 5, attributes }), gameData, { style: "hitAndRun" })!
+      .state.build.ring!.slug;
+    const own = ["crown-of-fire", "dynamo-ring"].find((slug) => slug !== chosen)!;
+    expect(itemMathStatus(gameData, "magicalItem", own)).not.toBe("not-in-math");
+    const s = stateWith({ main: ["oracle", 3], gnosis: 5, ring: [own, 1], attributes });
+    expect(buildAround(s, gameData, { style: "hitAndRun" })!.state.build.ring).toEqual({ slug: own, mysterium: 1 });
   }, 30_000);
 });
