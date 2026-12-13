@@ -3,6 +3,7 @@ import { evaluateBuild } from "../../engine";
 import type { TormentId } from "../../engine";
 import { gameData } from "../../data";
 import { CURRENT_GAME_VERSION } from "../../data/version";
+import { DASH_RINGS, defaultTormentStyle, mainAllowed, styleBeads } from "./styles";
 import { defaultTormentSettings, defaultWeakSpot, toPlannerState, tormentKeys, tormentScore } from "./model";
 import type { TormentTarget } from "./model";
 import { storedTormentBuilds, storedTormentFile } from "./stored";
@@ -40,6 +41,20 @@ describe("stored Torment builds", () => {
             throw new Error("Stored Torment builds are stale: run npm run data:torments");
           }
           expect(b.score).toBeCloseTo(fresh, 9);
+        }
+      }
+    }
+  });
+
+  it("follows each Torment's default style", () => {
+    for (const torment of TORMENTS) {
+      const style = defaultTormentStyle(torment, []);
+      for (const target of TARGETS) {
+        for (const { pick } of storedTormentBuilds(torment, target) ?? []) {
+          expect(mainAllowed(style, pick.main, gameData)).toBe(true);
+          expect(pick.beads).toEqual(expect.arrayContaining(styleBeads(style, [pick.main, pick.backup], gameData)));
+          if (["iv", "v", "viii"].includes(torment)) expect(pick.beads).toContain("ailment-immunity-bead");
+          if (style === "hitAndRun") expect(DASH_RINGS).toContain(pick.ring);
         }
       }
     }

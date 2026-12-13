@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { evaluateBuild } from "../../engine";
 import { gameData } from "../../data";
 import {
-  bareState, defaultTormentSettings, defaultWeakSpot, requiredAttributes, toPlannerState, tormentKeys, tormentScore,
+  bareState, defaultTormentSettings, defaultWeakSpot, isDefaultTormentSettings, requiredAttributes, toPlannerState, tormentKeys, tormentScore,
   type TormentPick, type TormentSettings,
 } from "./model";
 
@@ -22,10 +22,31 @@ describe("defaults", () => {
     expect(defaultWeakSpot(gameData)).toBe(gameData.assumptions.find((a) => a.id === "A-WEAKSPOT")!.value);
     expect(defaultWeakSpot(gameData)).toBe(0.4);
   });
-  it("starts on Crowd with the default weak spot, no locks and no Alpha modifiers", () => {
+  it("starts on Crowd with the default weak spot, the default style and Ailment Immunity locked in IV", () => {
     expect(defaultTormentSettings("iv", gameData)).toEqual({
-      torment: "iv", alphaModifiers: [], target: "crowd", weakSpot: 0.4, lockedBeads: [],
+      torment: "iv", alphaModifiers: [], target: "crowd", weakSpot: 0.4, style: "hitAndRun",
+      lockedBeads: ["ailment-immunity-bead"],
     });
+    expect(defaultTormentSettings("i", gameData)).toMatchObject({ style: "close", lockedBeads: [] });
+  });
+  it("leaves the advised ammo beads of VII unlocked", () => {
+    expect(defaultTormentSettings("vii", gameData).lockedBeads).toEqual([]);
+    expect(defaultTormentSettings("v", gameData).lockedBeads).toEqual(["ailment-immunity-bead"]);
+    expect(defaultTormentSettings("viii", gameData).lockedBeads).toEqual(["ailment-immunity-bead"]);
+  });
+  it("knows its default settings", () => {
+    const settings = defaultTormentSettings("iv", gameData);
+    expect(isDefaultTormentSettings(settings, gameData)).toBe(true);
+    expect(isDefaultTormentSettings({ ...settings, target: "boss" }, gameData)).toBe(true);
+    expect(isDefaultTormentSettings({ ...settings, style: "long" }, gameData)).toBe(false);
+    expect(isDefaultTormentSettings({ ...settings, lockedBeads: [] }, gameData)).toBe(false);
+    expect(isDefaultTormentSettings({ ...settings, lockedBeads: [...settings.lockedBeads, "bead-of-cain"] }, gameData)).toBe(false);
+    expect(isDefaultTormentSettings({ ...settings, weakSpot: 0.5 }, gameData)).toBe(false);
+    expect(isDefaultTormentSettings({ ...defaultTormentSettings("alpha", gameData), alphaModifiers: [] }, gameData)).toBe(false);
+  });
+  it("assumes the style's distance in the scenario", () => {
+    expect(toPlannerState(pick, defaultTormentSettings("iv", gameData), gameData).scenario.distance).toBe(12);
+    expect(toPlannerState(pick, defaultTormentSettings("i", gameData), gameData).scenario.distance).toBe(7);
   });
 });
 
@@ -48,7 +69,7 @@ describe("toPlannerState", () => {
     ...defaultTormentSettings("iv", gameData), ...over,
   });
   it("builds the Torment's Gnosis, Mysterium III and empty remaining slots", () => {
-    const { build } = toPlannerState(pick, settings(), gameData);
+    const { build } = toPlannerState(pick, settings({ lockedBeads: [] }), gameData);
     expect(build.gnosis).toBe(5);
     expect(build.weapons).toEqual({
       main: { slug: main, mysterium: 3 }, backup: { slug: backup, mysterium: 3 }, demonic: null,
@@ -78,7 +99,7 @@ describe("toPlannerState", () => {
     const { scenario } = toPlannerState(pick, settings({ target: "boss" }), gameData);
     expect(scenario).toMatchObject({
       target: "boss", torment: "iv", enemy: null, variant: "normal", alphaModifiers: [], ignoreAttributes: false,
-      distance: null, overrides: {},
+      distance: 12, overrides: {},
     });
   });
   it("keeps Alpha modifiers only for Alpha", () => {

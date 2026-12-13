@@ -31,7 +31,7 @@ export type StoredTorments = z.infer<typeof StoredTormentsSchema>;
 
 export const storedTormentFile: StoredTorments = StoredTormentsSchema.parse(stored);
 
-/** The precomputed default builds (default weak spot, no locks), or null for Alpha. */
+/** The precomputed builds for the default settings: the Torment's default style, its default locks and the default weak spot; null for Alpha. */
 export function storedTormentBuilds(torment: TormentId, target: TormentTarget): TormentBuild[] | null {
   if (torment === "alpha") return null;
   return storedTormentFile.torments[torment][target];

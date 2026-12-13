@@ -35,6 +35,12 @@ export function unwieldyBead(slug: string, data: GameData): string | null {
   return null;
 }
 
+/** Whether a Backup may join a build with these beads: it costs no stamina, or its unwieldy bead is already in. */
+export function backupAllowed(slug: string, beads: readonly string[], data: GameData): boolean {
+  const bead = unwieldyBead(slug, data);
+  return bead === null || beads.includes(bead);
+}
+
 /** Tier names from lowest to highest. */
 const TIERS: readonly string[] = TierSchema.options;
 

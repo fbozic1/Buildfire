@@ -3,6 +3,7 @@ import type { Build, BuildResult, Mysterium, TormentId } from "../../engine";
 import { AttributeSchema } from "../../data/schema";
 import type { Attribute, GameData, TormentModifierKey } from "../../data/schema";
 import type { PlannerState } from "../planner/state";
+import { DEFAULT_LOCKED_TIP_BEADS, STYLE_DISTANCE_M, defaultTormentStyle, type TormentStyle } from "./styles";
 
 export type TormentTarget = "crowd" | "boss";
 export type TormentSettings = {
@@ -11,6 +12,7 @@ export type TormentSettings = {
   target: TormentTarget;
   /** 0-1, the A-WEAKSPOT assumption. */
   weakSpot: number;
+  style: TormentStyle;
   lockedBeads: string[];
 };
 export type TormentPick = {
@@ -34,8 +36,27 @@ export function defaultWeakSpot(data: GameData): number {
   return data.assumptions.find((a) => a.id === WEAK_SPOT_ID)?.value ?? 0;
 }
 
+/** The Torment's advised beads that are locked by default, in the data's order. */
+function defaultLockedBeads(torment: TormentId, data: GameData): string[] {
+  const tips = data.torments.find((t) => t.id === torment)?.tipBeads ?? [];
+  return tips.filter((slug) => DEFAULT_LOCKED_TIP_BEADS.includes(slug));
+}
+
 export function defaultTormentSettings(torment: TormentId, data: GameData): TormentSettings {
-  return { torment, alphaModifiers: [], target: "crowd", weakSpot: defaultWeakSpot(data), lockedBeads: [] };
+  return {
+    torment, alphaModifiers: [], target: "crowd", weakSpot: defaultWeakSpot(data), style: defaultTormentStyle(torment, []),
+    lockedBeads: defaultLockedBeads(torment, data),
+  };
+}
+
+/** Whether the settings are the defaults the stored builds were computed for (the target is free): not Alpha. */
+export function isDefaultTormentSettings(settings: TormentSettings, data: GameData): boolean {
+  if (settings.torment === "alpha") return false;
+  const locked = defaultLockedBeads(settings.torment, data);
+  const chosen = new Set(settings.lockedBeads);
+  const same = chosen.size === locked.length && locked.every((slug) => chosen.has(slug));
+  return settings.style === defaultTormentStyle(settings.torment, settings.alphaModifiers)
+    && settings.weakSpot === defaultWeakSpot(data) && same;
 }
 
 /** Each attribute is the highest requirement any of the beads has for it; the rest are 0. */
@@ -80,7 +101,7 @@ function scenarioFor(settings: TormentSettings, data: GameData): PlannerState["s
     alphaModifiers: settings.torment === "alpha" ? [...settings.alphaModifiers] : [],
     ignoreAttributes: false,
     overrides,
-    distance: null,
+    distance: STYLE_DISTANCE_M[settings.style],
   };
 }
 

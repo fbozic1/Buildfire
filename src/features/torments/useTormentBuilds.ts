@@ -1,7 +1,7 @@
 import { useMemo } from "react";
 import { gameData } from "../../data";
 import { MAX_ALPHA_MODIFIERS } from "../planner/state";
-import { defaultWeakSpot, type TormentBuild, type TormentSettings } from "../optimizer/model";
+import { isDefaultTormentSettings, type TormentBuild, type TormentSettings } from "../optimizer/model";
 import { storedTormentBuilds } from "../optimizer/stored";
 import { useOptimizerResult } from "../optimizer/useOptimizerResult";
 import type { OptimizerRequest } from "../optimizer/handle";
@@ -20,7 +20,7 @@ const NONE: TormentBuild[] = [];
 export function useTormentBuilds(settings: TormentSettings): TormentBuildsState {
   const isAlpha = settings.torment === "alpha";
   const needsModifiers = isAlpha && settings.alphaModifiers.length < MAX_ALPHA_MODIFIERS;
-  const stored = !isAlpha && settings.lockedBeads.length === 0 && settings.weakSpot === defaultWeakSpot(gameData)
+  const stored = isDefaultTormentSettings(settings, gameData)
     ? storedTormentBuilds(settings.torment, settings.target)
     : null;
   const live = !needsModifiers && stored === null;

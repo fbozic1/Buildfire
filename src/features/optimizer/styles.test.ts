@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { gameData } from "../../data";
 import type { GameData, Tier } from "../../data/schema";
 import {
-  STYLE_DISTANCE_M, defaultTormentStyle, mainAllowed, staminaLine, styleBeads, styleLine, unwieldyBead, weaponStamina,
+  STYLE_DISTANCE_M, backupAllowed, defaultTormentStyle, mainAllowed, staminaLine, styleBeads, styleLine, unwieldyBead, weaponStamina,
 } from "./styles";
 
 describe("playstyle rules", () => {
@@ -59,5 +59,10 @@ describe("playstyle rules", () => {
     expect(styleLine("hitAndRun", 12, "dynamo-ring", ["dash-stamina-bead"], gameData)).toBe("Hit and run \u00B7 12\u00A0m \u00B7 Dynamo Ring \u00B7 Dash Stamina Bead");
     expect(styleLine("long", 25, "static-ring", ["long-range-bead"], gameData)).toBe("Long range \u00B7 25\u00A0m \u00B7 Long Range Bead");
     expect(styleLine("any", 0, null, [], gameData)).toBeNull();
+  });
+  it("lets a Backup with a stamina cost in only with its bead", () => {
+    expect(backupAllowed("echo", [], gameData)).toBe(false);
+    expect(backupAllowed("echo", ["short-range-bead"], gameData)).toBe(true);
+    expect(backupAllowed("midas", [], gameData)).toBe(true);
   });
 });

@@ -5,6 +5,7 @@ import type { PlannerState } from "../planner/state";
 import {
   toPlannerState, tormentKeys, tormentScore, type TormentBuild, type TormentPick, type TormentSettings,
 } from "./model";
+import { DASH_RINGS, DASH_STAMINA_BEAD, backupAllowed, mainAllowed, unwieldyBead } from "./styles";
 
 // The Torment build search (plan Decisions 5–8): for every standard weapon as Main, the items that raise the Torment
 // score most; the three best Mains then get the best Backup and Demonic weapon. Every number comes from the engine,
@@ -430,18 +431,27 @@ export function bestWeapon(
 
 // The Torment search.
 
-/** The Torment search's spec: its state and score, its Gnosis's rosary, the locked beads and every gear slot. */
+/**
+ * The Torment search's spec: its state and score, its Gnosis's rosary, every gear slot, and the style's rules: the
+ * Mains that suit it, for Hit and run the dash rings and the Dash Stamina Bead locked besides the chosen beads.
+ */
 function tormentSpec(settings: TormentSettings, data: GameData, options: SearchOptions): SearchSpec {
   // The rosary holds as many beads as the Torment's Gnosis gives slots, as in the engine; the Main does not matter.
   const { gnosis } = toPlannerState(emptyPick(""), settings, data).build;
   const keys = tormentKeys(settings, data);
+  const hitAndRun = settings.style === "hitAndRun";
+  const base = options.pools ?? defaultPools(data);
   return {
     data,
     evaluate: options.evaluate ?? evaluateBuild,
-    pools: options.pools ?? defaultPools(data),
+    pools: {
+      ...base,
+      mains: base.mains.filter((slug) => mainAllowed(settings.style, slug, data)),
+      rings: hitAndRun ? [...DASH_RINGS] : base.rings,
+    },
     stateOf: (pick) => toPlannerState(pick, settings, data),
     scoreOf: (result) => [tormentScore(result, keys)],
-    locked: [...new Set(settings.lockedBeads)],
+    locked: [...new Set([...settings.lockedBeads, ...(hitAndRun ? [DASH_STAMINA_BEAD] : [])])],
     rosarySlots: data.gnosis.find((g) => g.level === gnosis)?.rosarySlots ?? 1,
     gearSlots: GEAR_SLOTS,
   };
@@ -452,10 +462,32 @@ function tormentBuild({ pick, score }: Found): TormentBuild {
   return { pick, score: score[0] ?? 0 };
 }
 
-/** Decision 8: the best Backup by its sustained DPS (on the other target), then the best Demonic by damage per load. */
+/**
+ * `found`, with a ring from `rings`: its own when it has one of them, else the one that scores most with the rest of
+ * the build (then fewer assumptions, then name).
+ */
+export function withRingFrom(spec: SearchSpec, found: Found, rings: readonly string[]): Found {
+  if (found.pick.ring !== null && rings.includes(found.pick.ring)) return found;
+  const ctx = contextOf(spec);
+  const best = first(rings.map((ring, order) => {
+    const scored = scorePick(ctx, { ...found.pick, ring });
+    return { scored, rank: { values: scored.score, assumptions: scored.assumptions, names: [ctx.nameOf("magicalItem", ring)], orders: [order] } };
+  }));
+  return best ? toFound(best.scored) : found;
+}
+
+/** The best build for one Main in the Torment's spec: the Main's own unwieldy bead locked first, a Hit and run build with a dash ring. */
+function searchMain(spec: SearchSpec, settings: TormentSettings, main: string): Found {
+  const bead = unwieldyBead(main, spec.data);
+  const locked = bead ? [...new Set([bead, ...spec.locked])] : spec.locked;
+  const found = searchPick({ ...spec, locked }, emptyPick(main));
+  return settings.style === "hitAndRun" ? withRingFrom({ ...spec, locked }, found, DASH_RINGS) : found;
+}
+
+/** Decision 8: the best Backup by its sustained DPS (on the other target), then the best Demonic by damage per load. A Backup with a stamina cost needs its bead in the build. */
 function withWeapons(spec: SearchSpec, found: Found): Found {
   const main = found.pick.main;
-  const backups = spec.pools.backups.filter((slug) => slug !== main);
+  const backups = spec.pools.backups.filter((slug) => slug !== main && backupAllowed(slug, found.pick.beads, spec.data));
   const withBackup = bestWeapon(spec, backups, (backup) => ({ ...found.pick, backup }), (r) => r.backup?.sustainedDps) ?? found;
   return bestWeapon(spec, spec.pools.demonics, (demonic) => ({ ...withBackup.pick, demonic }), (r) => r.demonic?.ammoEconomy)
     ?? withBackup;
@@ -463,7 +495,7 @@ function withWeapons(spec: SearchSpec, found: Found): Found {
 
 /** The best build for one Main (Backup and Demonic empty), scored Main only. */
 export function bestPickFor(main: string, settings: TormentSettings, data: GameData, options: SearchOptions = {}): TormentBuild {
-  return tormentBuild(searchPick(tormentSpec(settings, data, options), emptyPick(main)));
+  return tormentBuild(searchMain(tormentSpec(settings, data, options), settings, main));
 }
 
 /** Up to three builds with different Mains, best first, each with the best Backup and Demonic weapon. */
@@ -475,7 +507,7 @@ export function searchTorment(settings: TormentSettings, data: GameData, options
   });
   const byRank = (a: { rank: Rank }, b: { rank: Rank }) => compareRanks(a.rank, b.rank);
   const ranked = [...new Set(spec.pools.mains)].map((main, order) => {
-    const found = searchPick(spec, emptyPick(main));
+    const found = searchMain(spec, settings, main);
     return { order, found, rank: rankOf(found, order) };
   }).sort(byRank);
   // The whole build's score is the one returned, so the order is checked again on it.

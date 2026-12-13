@@ -179,15 +179,12 @@ describe("best-build cards", () => {
     });
   });
 
-  it("locks the Ailment Immunity Bead: computing first, then three cards that all have it and its attributes", async () => {
+  it("has the Ailment Immunity Bead locked by default: three cards that all have it and its attributes, then computing live when unlocked", async () => {
     const user = userEvent.setup();
     const { client, open } = gatedInline();
     renderAt("/torments/iv", client);
-    await user.click(lockIv());
-    expect(screen.getByText("Computing the best builds…")).toHaveAttribute("role", "status");
-    expect(screen.queryByRole("list", { name: "Best builds" })).not.toBeInTheDocument();
-    open();
-    await waitFor(() => expect(screen.getByRole("list", { name: "Best builds" })).toBeInTheDocument(), LIVE);
+    expect(lockIv()).toBeChecked();
+    expect(screen.queryByText("Computing the best builds…")).not.toBeInTheDocument();
     const cards = cardsOf();
     expect(cards).toHaveLength(3);
     for (const card of cards) {
@@ -198,9 +195,17 @@ describe("best-build cards", () => {
       expect(card).toHaveTextContent(/Needs .*Flesh 30/);
       expect(card).toHaveTextContent(/Witchery 30/);
     }
-    const pickState = decode(hrefOf(cards[0]!)).state;
+    await user.click(lockIv());
+    expect(screen.getByText("Computing the best builds…")).toHaveAttribute("role", "status");
+    expect(screen.queryByRole("list", { name: "Best builds" })).not.toBeInTheDocument();
+    open();
+    await waitFor(() => expect(screen.getByRole("list", { name: "Best builds" })).toBeInTheDocument(), LIVE);
+    expect(cardsOf()).toHaveLength(3);
+    await user.click(lockIv());
+    expect(screen.queryByText("Computing the best builds…")).not.toBeInTheDocument();
+    const pickState = decode(hrefOf(cardsOf()[0]!)).state;
     const dps = formatDps(evaluate(pickState).main!.sustainedDps);
-    await user.click(within(cards[0]!).getByRole("link", { name: "Open in planner, build #1" }));
+    await user.click(within(cardsOf()[0]!).getByRole("link", { name: "Open in planner, build #1" }));
     const results = screen.getByRole("complementary", { name: "Results" });
     expect(within(results).getAllByText(dps).length).toBeGreaterThan(0);
     expect(screen.queryByRole("region", { name: "Warnings" })).not.toBeInTheDocument();
@@ -447,15 +452,16 @@ describe("best-build cards", () => {
     expect(asked).toBe(2);
   }, 60000);
 
-  it("keeps the target and the weak spot when the Torment changes, and clears the locked beads", async () => {
+  it("keeps the target and the weak spot when the Torment changes, and returns the locks to the Torment's defaults", async () => {
     const user = userEvent.setup();
     renderAt("/torments/iv", pendingClient());
     await user.click(screen.getByRole("button", { name: "Boss" }));
     const field = screen.getByRole("spinbutton", { name: "Weak spot hits (%)" });
     await user.clear(field);
     await user.type(field, "70");
-    await user.click(lockIv());
     expect(lockIv()).toBeChecked();
+    await user.click(lockIv());
+    expect(lockIv()).not.toBeChecked();
     await user.click(tormentLink("vii"));
     expect(screen.getByRole("button", { name: "Boss" })).toHaveAttribute("aria-pressed", "true");
     expect(screen.getByRole("spinbutton", { name: "Weak spot hits (%)" })).toHaveValue(70);
@@ -464,6 +470,6 @@ describe("best-build cards", () => {
       expect(screen.getByRole("checkbox", { name: `Lock ${name} (from tips)` })).not.toBeChecked();
     }
     await user.click(tormentLink("iv"));
-    expect(lockIv()).not.toBeChecked();
+    expect(lockIv()).toBeChecked();
   });
 });

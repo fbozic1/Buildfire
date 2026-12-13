@@ -3,7 +3,8 @@ import { Link, Navigate, useParams } from "react-router";
 import { gameData } from "../../data";
 import type { TormentModifierKey } from "../../data/schema";
 import type { TormentId } from "../../engine";
-import { defaultWeakSpot, type TormentSettings, type TormentTarget } from "../optimizer/model";
+import { defaultTormentSettings, defaultWeakSpot, type TormentSettings, type TormentTarget } from "../optimizer/model";
+import { defaultTormentStyle } from "../optimizer/styles";
 import { partnerChosen } from "../planner/AlphaModifierPicker";
 import { MAX_ALPHA_MODIFIERS } from "../planner/state";
 import { TormentDetails } from "./TormentDetails";
@@ -32,12 +33,13 @@ function TormentView({ id, shared, settledWeakSpot, waiting, onWeakSpot, onTarge
 }) {
   const torment = gameData.torments.find((t) => t.id === id);
   const [alphaChosen, setAlphaChosen] = useState<TormentModifierKey[]>([]);
-  const [lockedBeads, setLockedBeads] = useState<string[]>([]);
+  const [lockedBeads, setLockedBeads] = useState<string[]>(() => defaultTormentSettings(id as TormentId, gameData).lockedBeads);
   const settings = useMemo((): TormentSettings => ({
     torment: id as TormentId,
     alphaModifiers: alphaChosen,
     target: shared.target,
     weakSpot: settledWeakSpot,
+    style: defaultTormentStyle(id as TormentId, alphaChosen),
     lockedBeads,
   }), [id, alphaChosen, shared.target, settledWeakSpot, lockedBeads]);
   if (!torment) {

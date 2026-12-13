@@ -6,7 +6,10 @@ import {
   defaultTormentSettings, toPlannerState, tormentKeys, tormentScore,
   type TormentBuild, type TormentPick, type TormentSettings, type TormentTarget,
 } from "./model";
-import { bestPickFor, defaultPools, searchPick, searchTorment, type SearchPools, type SearchSpec } from "./search";
+import {
+  bestPickFor, defaultPools, searchPick, searchTorment, withRingFrom, type Found, type SearchPools, type SearchSpec,
+} from "./search";
+import { DASH_RINGS, DASH_STAMINA_BEAD, backupAllowed, mainAllowed, unwieldyBead } from "./styles";
 
 const data = gameData;
 const standard = data.weapons.filter((w) => w.range !== "Demonic").map((w) => w.slug);
@@ -117,12 +120,22 @@ describe("searchTorment", () => {
     expect(calls).toBeLessThanOrEqual(30_000);
   });
 
+  it("follows the Hit and run style in the default Torment IV", () => {
+    for (const { pick } of builds) {
+      expect(mainAllowed("hitAndRun", pick.main, data)).toBe(true);
+      expect(pick.beads).toContain("ailment-immunity-bead");
+      expect(pick.beads).toContain(DASH_STAMINA_BEAD);
+      expect(DASH_RINGS).toContain(pick.ring);
+    }
+  });
+
   it("keeps a locked bead in every pick and meets its requirements", () => {
-    const settings: TormentSettings = { ...iv, lockedBeads: ["ailment-immunity-bead"] };
+    const settings: TormentSettings = { ...iv, lockedBeads: [...iv.lockedBeads, "bead-of-cain"] };
     const locked = searchTorment(settings, data);
     expect(locked).toHaveLength(3);
     for (const { pick, score } of locked) {
       expect(pick.beads).toContain("ailment-immunity-bead");
+      expect(pick.beads).toContain("bead-of-cain");
       const codes = evaluatePick(pick, settings).warnings.map((w) => w.code);
       expect(codes).not.toContain("beadRequirementsUnmet");
       expect(codes).not.toContain("tooManyBeads");
@@ -140,6 +153,74 @@ describe("searchTorment", () => {
     }
     expect(vii.map((b) => b.score)).toEqual(vii.map((b) => b.score).sort((a, b) => b - a));
   }, 60_000);
+});
+
+describe("searchTorment by style", () => {
+  const longVi: TormentSettings = { ...defaultTormentSettings("vi", data), style: "long" };
+  const closeIii = defaultTormentSettings("iii", data);
+  let long: TormentBuild[] = [];
+  let close: TormentBuild[] = [];
+  beforeAll(() => {
+    long = searchTorment(longVi, data);
+    close = searchTorment(closeIii, data);
+  }, 120_000);
+
+  it("gives Long range only Long range Mains, and a costly Sniper Rifle its Long Range Bead", () => {
+    expect(long).toHaveLength(3);
+    for (const { pick } of long) {
+      expect(data.weapons.find((w) => w.slug === pick.main)?.range).toBe("Long");
+      if (unwieldyBead(pick.main, data)) expect(pick.beads).toContain("long-range-bead");
+    }
+  });
+
+  it("gives Close range only Close range Mains, and a Shotgun its Short Range Bead", () => {
+    expect(close).toHaveLength(3);
+    for (const { pick } of close) {
+      expect(data.weapons.find((w) => w.slug === pick.main)?.range).toBe("Close");
+      if (unwieldyBead(pick.main, data)) expect(pick.beads).toContain("short-range-bead");
+    }
+  });
+
+  it("brings a Backup with a stamina cost only together with its bead", () => {
+    for (const { pick } of [...long, ...close]) {
+      const bead = pick.backup ? unwieldyBead(pick.backup, data) : null;
+      if (bead) expect(pick.beads).toContain(bead);
+      expect(pick.backup !== null && backupAllowed(pick.backup, pick.beads, data)).toBe(true);
+    }
+  });
+});
+
+describe("withRingFrom", () => {
+  const settings = defaultTormentSettings("iv", data);
+  const spec: SearchSpec = {
+    data,
+    evaluate: evaluateBuild,
+    pools: defaultPools(data),
+    stateOf: (p) => toPlannerState(p, settings, data),
+    scoreOf: (r) => [tormentScore(r, tormentKeys(settings, data))],
+    locked: [],
+    rosarySlots: 5,
+    gearSlots: ["lightSpell", "heavySpell", "relic", "fetish", "ring"],
+  };
+  const pick = (ring: string | null): TormentPick => ({
+    main: "midas", backup: null, demonic: null, lightSpell: null, heavySpell: null, relic: null, fetish: null, ring, beads: [],
+  });
+  const found = (ring: string | null): Found => ({ pick: pick(ring), score: [scoreOf(pick(ring), settings)], assumptions: 0 });
+  const rings = ["dynamo-ring", "ring-of-wings"];
+
+  it("keeps a pick whose ring is on the list", () => {
+    const own = found("ring-of-wings");
+    expect(withRingFrom(spec, own, rings)).toBe(own);
+  });
+
+  it.each([null, "static-ring"])("gives a pick with %s the ring from the list that scores most", (ring) => {
+    const result = withRingFrom(spec, found(ring), rings);
+    expect(rings).toContain(result.pick.ring);
+    expect({ ...result.pick, ring: null }).toEqual(pick(null));
+    const scores = rings.map((r) => scoreOf(pick(r), settings));
+    expect(result.score[0]).toBeCloseTo(Math.max(...scores), 9);
+    expect(result.score[0]).toBeCloseTo(scoreOf(result.pick, settings), 9);
+  });
 });
 
 describe("bestPickFor against an exhaustive search (spec §9)", () => {
@@ -199,7 +280,8 @@ describe("bestPickFor against an exhaustive search (spec §9)", () => {
   ];
 
   it.each(cases)("finds the best $main build for Torment $torment against $target", ({ main, torment, target }) => {
-    const settings: TormentSettings = { ...defaultTormentSettings(torment, data), target };
+    // Style rules add no locked bead or ring list for these Mains, so the search and the brute force stay like for like.
+    const settings: TormentSettings = { ...defaultTormentSettings(torment, data), target, style: "close", lockedBeads: [] };
     const found = bestPickFor(main, settings, data, { pools: reduced });
     expect(found.pick.main).toBe(main);
     expect(found.pick.backup).toBeNull();
@@ -225,6 +307,23 @@ describe("bestPickFor on the full pools", () => {
     fetish: null, ring: "static-ring",
     beads: ["acute-ailment-bead", "ailment-power-bead-i", "ammo-preservation-bead", "blessed-fire-bead", "elemental-duration-bead-i"],
   };
+  /**
+   * The Torment spec for a Close range search with no locks and no Main's bead, so the comparison with the brute force
+   * holds: Psychopomp would otherwise lock its Short Range Bead, which the brute force did not.
+   */
+  const specFor = (settings: TormentSettings): SearchSpec => ({
+    data,
+    evaluate: evaluateBuild,
+    pools: defaultPools(data),
+    stateOf: (p) => toPlannerState(p, settings, data),
+    scoreOf: (r) => [tormentScore(r, tormentKeys(settings, data))],
+    locked: [],
+    rosarySlots: data.gnosis.find((g) => g.level === toPlannerState(emptyPickOf(""), settings, data).build.gnosis)?.rosarySlots ?? 1,
+    gearSlots: ["lightSpell", "heavySpell", "relic", "fetish", "ring"],
+  });
+  const emptyPickOf = (main: string): TormentPick => ({
+    main, backup: null, demonic: null, lightSpell: null, heavySpell: null, relic: null, fetish: null, ring: null, beads: [],
+  });
   const cases: { main: string; torment: TormentId }[] = [
     { main: "fatum", torment: "i" },
     { main: "psychopomp", torment: "i" },
@@ -233,16 +332,16 @@ describe("bestPickFor on the full pools", () => {
   ];
 
   it.each(cases)("finds a build at least as good as the shock and burn build for $main in Torment $torment", ({ main, torment }) => {
-    const settings = defaultTormentSettings(torment, data);
-    const found = bestPickFor(main, settings, data);
+    const settings: TormentSettings = { ...defaultTormentSettings(torment, data), style: "close", lockedBeads: [] };
+    const found = searchPick(specFor(settings), emptyPickOf(main));
     expect(evaluatePick({ main, ...together }, settings).warnings).toEqual([]);
-    expect(found.score).toBeGreaterThanOrEqual(scoreOf({ main, ...together }, settings) - 1e-9);
+    expect(found.score[0]).toBeGreaterThanOrEqual(scoreOf({ main, ...together }, settings) - 1e-9);
   }, 30_000);
 });
 
 describe("searchPick", () => {
-  const settings: TormentSettings = { ...defaultTormentSettings("iv", gameData), target: "crowd" };
-  /** The Torment search's spec for Torment IV against a crowd. */
+  const settings: TormentSettings = { ...defaultTormentSettings("iv", gameData), target: "crowd", style: "close", lockedBeads: [] };
+  /** The Torment search's spec for Torment IV against a crowd, Close range, with no locks. */
   const spec: SearchSpec = {
     data: gameData,
     evaluate: evaluateBuild,
@@ -258,7 +357,8 @@ describe("searchPick", () => {
   });
 
   it("finds on the Torment spec what bestPickFor finds", () => {
-    const found = searchPick(spec, empty("oracle"));
+    // bestPickFor locks the Oracle's Long Range Bead first, as the Torment spec does.
+    const found = searchPick({ ...spec, locked: ["long-range-bead"] }, empty("oracle"));
     const expected = bestPickFor("oracle", settings, gameData);
     expect(found.pick).toEqual(expected.pick);
     expect(found.score[0]).toBeCloseTo(expected.score, 9);
