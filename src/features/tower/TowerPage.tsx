@@ -1,13 +1,16 @@
-import { useMemo } from "react";
+import { useEffect, useMemo } from "react";
 import { Link } from "react-router";
-import { gameData } from "../../data";
+import { gameData, versionChanges } from "../../data";
+import { CURRENT_GAME_VERSION } from "../../data/version";
+import { decodeLink, encodeLink } from "../planner/link";
 import { MYSTERIUM_LABELS } from "../planner/labels";
 import { usePlanner } from "../planner/PlannerContext";
 import { corruptedSlugs, costText, rankCorruptions, TIER_LABELS, TIER_ORDER } from "./ranking";
-import { MAX_TAKEN, useTaken } from "./takenStore";
+import { MAX_TAKEN, readBuild, useTaken, writeBuild } from "./takenStore";
 import styles from "./TowerPage.module.css";
 
 const VALID_SLUGS: ReadonlySet<string> = new Set(corruptedSlugs(gameData));
+const LINK_OPTIONS = { version: CURRENT_GAME_VERSION, changes: versionChanges };
 const weaponName = (slug: string) => gameData.weapons.find((w) => w.slug === slug)?.name ?? slug;
 
 const TIPS = [
@@ -18,9 +21,23 @@ const TIPS = [
 ];
 
 export function TowerPage() {
-  const { state } = usePlanner();
+  const { state, dispatch } = usePlanner();
   const { taken, take, undo, reset } = useTaken(VALID_SLUGS);
   const ranked = useMemo(() => rankCorruptions(state, taken, gameData), [state, taken]);
+  const hasMain = state.build.weapons.main !== null;
+
+  // An empty planner (a reload) gets the last remembered build back; a build with a Main weapon is remembered.
+  useEffect(() => {
+    if (hasMain) return;
+    const payload = readBuild();
+    if (payload === null) return;
+    const { state: stored } = decodeLink(payload, gameData, LINK_OPTIONS);
+    if (stored.build.weapons.main !== null) dispatch({ type: "load", state: stored });
+  }, [hasMain, dispatch]);
+  useEffect(() => {
+    if (hasMain) writeBuild(encodeLink(state, CURRENT_GAME_VERSION));
+  }, [hasMain, state]);
+
   const takenTotal = Object.values(taken).reduce((sum, n) => sum + n, 0);
 
   const { main, backup, demonic } = state.build.weapons;
@@ -67,7 +84,10 @@ export function TowerPage() {
                       <span className={styles.actions}>
                         {c.taken > 0 && (
                           <>
-                            <span className={styles.takenMark}>Taken {"\u00D7"}{c.taken}</span>
+                            <span className={styles.takenMark}>
+                              Taken {"\u00D7"}{c.taken}
+                              {c.another !== null && <span>{` \u00B7 Another copy: ${TIER_LABELS[c.another]}`}</span>}
+                            </span>
                             <button type="button" className={styles.button} aria-label={`Undo ${c.name}`} onClick={() => undo(c.slug)}>{"\u2212"}</button>
                           </>
                         )}

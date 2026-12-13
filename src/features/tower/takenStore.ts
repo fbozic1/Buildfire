@@ -3,6 +3,24 @@ import type { TakenCounts } from "./ranking";
 
 export const TAKEN_KEY = "buildfire.tower.taken.v1";
 export const MAX_TAKEN = 7;
+/** The last build the Tower page showed, as a link payload; a new build replaces it. */
+export const BUILD_KEY = "buildfire.tower.build.v1";
+
+export function readBuild(): string | null {
+  try {
+    return window.localStorage.getItem(BUILD_KEY);
+  } catch {
+    return null;
+  }
+}
+
+export function writeBuild(payload: string): void {
+  try {
+    window.localStorage.setItem(BUILD_KEY, payload);
+  } catch {
+    // No storage: the build is not remembered across a reload.
+  }
+}
 
 /** Keeps only known arcana with a whole count from 1 to MAX_TAKEN; anything else is dropped without a word. */
 export function parseTaken(raw: string | null, validSlugs: ReadonlySet<string>): TakenCounts {

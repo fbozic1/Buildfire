@@ -17,6 +17,8 @@ export type RankedCorruption = {
   /** the explanation shown instead of, or after, the losses */
   note: string | null;
   taken: number;
+  /** For a computed arcanum already taken: the tier of one more copy. Null for the others. */
+  another: CorruptionTier | null;
 };
 
 export const SCORE_WEIGHTS = { main: 1, backup: 0.5, demonic: 0.25 } as const;
@@ -33,13 +35,13 @@ const FIXED: readonly { slug: string; tier: CorruptionTier; note: string; empty?
   { slug: "dulled-healing", tier: "moderate", note: "Healing does a quarter as much." },
   { slug: "stationary-scope", tier: "moderate", note: "You stand still while aiming down sights." },
   { slug: "depleted-primary", tier: "moderate", note: "Half the Main ammo reserves: you run dry sooner.", empty: "main" },
+  { slug: "depleted-demonic", tier: "moderate", note: "Half the Demonic ammo reserves.", empty: "demonic" },
   { slug: "health-halved", tier: "mild", note: "Max Health halved: fine while you keep your distance." },
   { slug: "lifeleech", tier: "mild", note: "Costs half your current Health once." },
   { slug: "potion-loss", tier: "mild", note: "Costs one Healing Elixir once." },
   { slug: "grounded", tier: "mild", note: "No jumping in the air." },
   { slug: "brittle-knuckles", tier: "mild", note: "No melee. Melee is not in the math; the game files call it Numbed Fist." },
   { slug: "depleted-secondary", tier: "mild", note: "Half the Backup ammo reserves.", empty: "backup" },
-  { slug: "depleted-demonic", tier: "mild", note: "Half the Demonic ammo reserves.", empty: "demonic" },
 ];
 const EMPTY_NOTE = "No cost: that weapon is empty or already silent.";
 
@@ -87,40 +89,54 @@ function silencedSlots(arcana: readonly { slug: string }[], data: GameData): Set
 
 const clamp01 = (x: number) => Math.min(1, Math.max(0, x));
 
+type Copy = { tier: CorruptionTier; score: number; losses: CorruptionLosses; note: string | null };
+
+/** What one copy of `slug` costs: the build `from` against the build `to`, which has that copy added. */
+function rankCopy(from: PlannerState, to: PlannerState, slug: string, data: GameData): Copy {
+  const fromResult = evaluateBuild(from.build, from.scenario, data);
+  const [baseMain, baseBackup, baseDemonic] = metricValues(fromResult);
+  const baseByRole: Record<Role, number> = { main: baseMain, backup: baseBackup, demonic: baseDemonic };
+  const [main, backup, demonic] = metricValues(evaluateBuild(to.build, to.scenario, data));
+  const loss = (base: number, after: number) => (base > 0 ? clamp01(1 - after / base) : 0);
+  const losses = { main: loss(baseMain, main), backup: loss(baseBackup, backup), demonic: loss(baseDemonic, demonic) };
+  const score = SCORE_WEIGHTS.main * losses.main + SCORE_WEIGHTS.backup * losses.backup + SCORE_WEIGHTS.demonic * losses.demonic;
+  let tier: CorruptionTier =
+    score < TIER_LIMITS.free ? "free" : score <= TIER_LIMITS.mild ? "mild" : score <= TIER_LIMITS.moderate ? "moderate" : "severe";
+  let note: string | null = null;
+  const silenced = silencedSlots(from.build.arcana, data);
+  const min = MIN_MILD[slug];
+  if (min && min.slots.some((s) => from.build[s] !== null && !silenced.has(s))) {
+    if (tier === "free") tier = "mild";
+    note = min.note;
+  }
+  const role = CURSE_ROLE[slug];
+  if (role && tier === "free" && fromResult[role] && !fromResult[role]!.disabled && baseByRole[role] === 0) {
+    tier = "mild";
+    note = STACK_NOTE;
+  }
+  return { tier, score, losses, note };
+}
+
 export function rankCorruptions(state: PlannerState, taken: TakenCounts, data: GameData): RankedCorruption[] {
   if (state.build.weapons.main === null) return [];
   const baseState = withTaken(state, taken, data);
   const baseResult = evaluateBuild(baseState.build, baseState.scenario, data);
-  const [baseMain, baseBackup, baseDemonic] = metricValues(baseResult);
-  const silenced = silencedSlots(baseState.build.arcana, data);
-  const baseByRole: Record<Role, number> = { main: baseMain, backup: baseBackup, demonic: baseDemonic };
   const names = new Map(data.arcana.map((a) => [a.slug, a.name]));
-  const row = (slug: string, tier: CorruptionTier, score: number | null, losses: CorruptionLosses | null, note: string | null): RankedCorruption =>
-    ({ slug, name: names.get(slug) ?? slug, tier, score, losses, note, taken: taken[slug] ?? 0 });
+  const row = (
+    slug: string, tier: CorruptionTier, score: number | null, losses: CorruptionLosses | null, note: string | null,
+    another: CorruptionTier | null = null,
+  ): RankedCorruption => ({ slug, name: names.get(slug) ?? slug, tier, score, losses, note, taken: taken[slug] ?? 0, another });
 
   const fixedSlugs = new Set(FIXED.map((f) => f.slug));
   const computed: RankedCorruption[] = [];
   for (const slug of corruptedSlugs(data)) {
     if (fixedSlugs.has(slug)) continue;
-    const candidate = withTaken(baseState, { [slug]: 1 }, data);
-    const [main, backup, demonic] = metricValues(evaluateBuild(candidate.build, candidate.scenario, data));
-    const loss = (base: number, after: number) => (base > 0 ? clamp01(1 - after / base) : 0);
-    const losses = { main: loss(baseMain, main), backup: loss(baseBackup, backup), demonic: loss(baseDemonic, demonic) };
-    const score = SCORE_WEIGHTS.main * losses.main + SCORE_WEIGHTS.backup * losses.backup + SCORE_WEIGHTS.demonic * losses.demonic;
-    let tier: CorruptionTier =
-      score < TIER_LIMITS.free ? "free" : score <= TIER_LIMITS.mild ? "mild" : score <= TIER_LIMITS.moderate ? "moderate" : "severe";
-    let note: string | null = null;
-    const min = MIN_MILD[slug];
-    if (min && min.slots.some((s) => state.build[s] !== null && !silenced.has(s))) {
-      if (tier === "free") tier = "mild";
-      note = min.note;
-    }
-    const role = CURSE_ROLE[slug];
-    if (role && tier === "free" && baseResult[role] && !baseResult[role]!.disabled && baseByRole[role] === 0) {
-      tier = "mild";
-      note = STACK_NOTE;
-    }
-    computed.push(row(slug, tier, score, losses, note));
+    const count = taken[slug] ?? 0;
+    const n = Number.isInteger(count) && count > 0 ? count : 0;
+    const next = rankCopy(baseState, withTaken(baseState, { [slug]: 1 }, data), slug, data);
+    // A taken arcanum keeps the place of its last taken copy; the next copy only shows as `another`.
+    const place = n > 0 ? rankCopy(withTaken(state, { ...taken, [slug]: n - 1 }, data), baseState, slug, data) : next;
+    computed.push(row(slug, place.tier, place.score, place.losses, place.note, n > 0 ? next.tier : null));
   }
   // Array.sort is stable, so equal scores keep the order of corruptedSlugs.
   computed.sort((a, b) => a.score! - b.score!);

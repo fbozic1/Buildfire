@@ -171,6 +171,8 @@ describe("MathPage", () => {
       "Its score is the loss of Main DPS, plus half the loss of Backup DPS, plus a quarter of the loss of Demonic damage per load.");
     expect(screen.getByText(/^The Tower tab ranks the Corrupted Arcana/).textContent).toContain(
       "Below 0.5\u00A0% it is Free, up to 5\u00A0% Mild, up to 15\u00A0% Moderate, and above that Severe.");
+    expect(screen.getByText(/^The Tower tab ranks the Corrupted Arcana/).textContent).toContain(
+      "A taken one keeps its place, and its row shows the tier of another copy.");
     const rows = within(screen.getByRole("table", { name: "Assumptions" })).getAllByRole("row");
     expect(rows.some((r) => within(r).queryByText("A-CORRUPT-STACK"))).toBe(true);
   });

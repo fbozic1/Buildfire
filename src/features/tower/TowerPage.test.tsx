@@ -3,7 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { MemoryRouter } from "react-router";
 import { beforeEach, describe, expect, it } from "vitest";
 import { PlannerProvider, usePlanner } from "../planner/PlannerContext";
-import { TAKEN_KEY } from "./takenStore";
+import { BUILD_KEY, TAKEN_KEY } from "./takenStore";
 import { TowerPage } from "./TowerPage";
 
 let dispatch: ReturnType<typeof usePlanner>["dispatch"];
@@ -77,6 +77,34 @@ describe("TowerPage", () => {
     localStorage.setItem(TAKEN_KEY, JSON.stringify({ "silent-ring": 1 }));
     renderPage(true);
     expect(screen.getByText("Taken: 1")).toBeInTheDocument();
+  });
+
+  it("keeps a taken arcanum in its group and shows the tier of another copy", async () => {
+    const user = userEvent.setup();
+    renderPage(true);
+    act(() => dispatch({ type: "pick", slot: { kind: "weapon", role: "backup" }, slug: "cricket" }));
+    expect(within(within(screen.getByRole("region", { name: "Severe" })).getByText("Silent Secondary").closest("li") as HTMLElement).queryByText(/Taken/)).toBeNull();
+    await user.click(screen.getByRole("button", { name: "Take Silent Secondary" }));
+    const severe = screen.getByRole("region", { name: "Severe" });
+    const li = within(severe).getByText("Silent Secondary").closest("li") as HTMLElement;
+    expect(li).toHaveTextContent("Taken \u00D71");
+    expect(li).toHaveTextContent("Another copy: Free");
+  });
+
+  it("remembers the build across a reload", () => {
+    const first = renderPage(true);
+    expect(localStorage.getItem(BUILD_KEY)).toBeTruthy();
+    first.unmount();
+    renderPage(false);
+    expect(screen.getByText(/^For:/)).toHaveTextContent("For: Midas 0");
+    expect(screen.getByRole("region", { name: "Severe" })).toBeInTheDocument();
+    expect(screen.queryByText("Pick a Main weapon in the planner first.")).toBeNull();
+  });
+
+  it("shows the empty message when the remembered build is unreadable", () => {
+    localStorage.setItem(BUILD_KEY, "not a payload !!");
+    renderPage(false);
+    expect(screen.getByText("Pick a Main weapon in the planner first.")).toBeInTheDocument();
   });
 
   it("shows the tips", () => {

@@ -48,13 +48,24 @@ describe("rankCorruptions", () => {
     expect(find(list, "depleted-secondary").tier).toBe("free");
     expect(find(list, "silent-secondary").taken).toBe(1);
   });
+  it("keeps a taken Silent Secondary in its place and shows the tier of another copy", () => {
+    const c = find(rankCorruptions(withBackup(), { "silent-secondary": 1 }, gameData), "silent-secondary");
+    expect(c.tier).toBe("severe");
+    expect(c.losses!.backup).toBeCloseTo(1, 9);
+    expect(c).toMatchObject({ taken: 1, another: "free" });
+  });
   it("measures the next copy against the copies already taken", () => {
-    // Pool 1 - 0.50 -> 1 - 0.75: the third copy costs half of what is left.
-    expect(find(rankCorruptions(state({}), { "dulled-primary": 2 }, gameData), "dulled-primary").losses!.main).toBeCloseTo(0.5, 9);
+    // The taken second copy took the pool from 0.75 to 0.5; a third would take it from 0.5 to 0.25.
+    const c = find(rankCorruptions(state({}), { "dulled-primary": 2 }, gameData), "dulled-primary");
+    expect(c.losses!.main).toBeCloseTo(1 / 3, 9);
+    expect(c.another).toBe("severe");
+    expect(find(rankCorruptions(state({}), {}, gameData), "dulled-primary").another).toBeNull();
   });
   it("counts a copy in the planner and a taken copy both", () => {
     const planner = state({ arcana: [{ slug: "dulled-primary", tier: 0 }] });
-    expect(find(rankCorruptions(planner, { "dulled-primary": 1 }, gameData), "dulled-primary").losses!.main).toBeCloseTo(0.5, 9);
+    const c = find(rankCorruptions(planner, { "dulled-primary": 1 }, gameData), "dulled-primary");
+    expect(c.losses!.main).toBeCloseTo(1 / 3, 9);
+    expect(c.another).toBe("severe");
   });
   it("keeps a spell curse at least Mild while the spell slot is filled", () => {
     expect(find(rankCorruptions(state({}), {}, gameData), "silent-light-spell").tier).toBe("free");
@@ -68,6 +79,19 @@ describe("rankCorruptions", () => {
     expect(find(list, "no-retreat").tier).toBe("moderate");
     expect(find(list, "health-halved").tier).toBe("mild");
     expect(find(list, "depleted-secondary")).toMatchObject({ tier: "free", note: "No cost: that weapon is empty or already silent." });
+  });
+  it("puts Depleted Demonic in Moderate right after Depleted Primary, and Free without a Demonic weapon", () => {
+    const list = rankCorruptions(vulture(), {}, gameData);
+    expect(find(list, "depleted-demonic")).toMatchObject({ tier: "moderate", note: "Half the Demonic ammo reserves." });
+    expect(list.findIndex((c) => c.slug === "depleted-demonic")).toBe(list.findIndex((c) => c.slug === "depleted-primary") + 1);
+    expect(find(rankCorruptions(state({}), {}, gameData), "depleted-demonic")).toMatchObject({
+      tier: "free", note: "No cost: that weapon is empty or already silent.",
+    });
+  });
+  it("gives every fixed row no tier for another copy, also when taken", () => {
+    const list = rankCorruptions(state({}), { "health-halved": 1, "depleted-demonic": 2, "stamina-halved": 1 }, gameData);
+    for (const slug of ["health-halved", "depleted-demonic", "stamina-halved", "no-retreat"]) expect(find(list, slug).another).toBeNull();
+    expect(find(list, "health-halved").taken).toBe(1);
   });
   it("orders by tier, then computed by score, then fixed ones", () => {
     const list = rankCorruptions(state({}), {}, gameData);
@@ -86,9 +110,11 @@ describe("rankCorruptions", () => {
 
 describe("rankCorruptions: silenced slots and stacked copies", () => {
   const AT_LEAST_MILD = TIER_ORDER.indexOf("mild");
-  it("keeps Silent Light Spell and Dulled Witchcraft Free once the Light Spell is silenced", () => {
+  it("keeps a taken Silent Light Spell in its place, and Dulled Witchcraft Free once the Light Spell is silenced", () => {
     const list = rankCorruptions(state({ lightSpell: cyst }), { "silent-light-spell": 1 }, gameData);
-    expect(find(list, "silent-light-spell")).toMatchObject({ tier: "free", note: null });
+    const c = find(list, "silent-light-spell");
+    expect(TIER_ORDER.indexOf(c.tier)).toBeGreaterThanOrEqual(AT_LEAST_MILD);
+    expect(c).toMatchObject({ note: "Direct spell damage is not in the math.", another: "free" });
     expect(find(list, "dulled-witchcraft")).toMatchObject({ tier: "free", note: null });
   });
   it("keeps Dulled Witchcraft at least Mild while a Heavy Spell is equipped", () => {
@@ -100,7 +126,9 @@ describe("rankCorruptions: silenced slots and stacked copies", () => {
     const c = find(rankCorruptions(s, {}, gameData), "silent-ring");
     expect(TIER_ORDER.indexOf(c.tier)).toBeGreaterThanOrEqual(AT_LEAST_MILD);
     expect(c.note).toBe("Its other effects are lost too.");
-    expect(find(rankCorruptions(s, { "silent-ring": 1 }, gameData), "silent-ring")).toMatchObject({ tier: "free", note: null });
+    expect(find(rankCorruptions(s, { "silent-ring": 1 }, gameData), "silent-ring")).toMatchObject({ another: "free" });
+    expect(find(rankCorruptions({ ...s, build: { ...s.build, arcana: [{ slug: "silent-ring", tier: 0 }] } }, {}, gameData), "silent-ring"))
+      .toMatchObject({ tier: "free", note: null });
   });
   it("counts a Silent arcanum in the planner's own arcana like a taken one", () => {
     const s = state({ lightSpell: cyst, arcana: [{ slug: "silent-light-spell", tier: 0 }] });
@@ -110,19 +138,21 @@ describe("rankCorruptions: silenced slots and stacked copies", () => {
   });
   it("does not call a curse Free when only stacked copies zero its role", () => {
     const list = rankCorruptions(vulture(), { "dulled-demonic": 2 }, gameData);
-    for (const slug of ["dulled-demonic", "silent-demonic"]) {
-      expect(find(list, slug)).toMatchObject({ tier: "mild", note: "Assumes repeated copies add up." });
-    }
-    expect(costText(find(list, "dulled-demonic"))).toBe("No DPS effect \u00B7 Assumes repeated copies add up.");
+    expect(find(list, "silent-demonic")).toMatchObject({ tier: "mild", note: "Assumes repeated copies add up.", another: null });
+    // The taken second copy zeroed the pool (0.5 to 0) and keeps its place; a third copy is the stack floor.
+    const place = find(list, "dulled-demonic");
+    expect(place).toMatchObject({ tier: "severe", another: "mild" });
+    expect(place.losses!.demonic).toBeCloseTo(1, 9);
     const main = find(rankCorruptions(state({}), { "dulled-primary": 4 }, gameData), "dulled-primary");
-    expect(main).toMatchObject({ tier: "mild", note: "Assumes repeated copies add up." });
+    expect(main).toMatchObject({ tier: "severe", another: "mild" });
+    expect(find(rankCorruptions(state({}), { "dulled-primary": 3 }, gameData), "dulled-primary").another).toBe("severe");
   });
 });
 
 describe("costText", () => {
   it("says No DPS effect when there is a note but no loss, and No cost without a note", () => {
     const none = { main: 0, backup: 0, demonic: 0 };
-    const row = { slug: "x", name: "X", tier: "mild", score: 0, losses: none, taken: 0 } as const;
+    const row = { slug: "x", name: "X", tier: "mild", score: 0, losses: none, taken: 0, another: null } as const;
     expect(costText({ ...row, note: "Some note." })).toBe("No DPS effect \u00B7 Some note.");
     expect(costText({ ...row, note: null })).toBe("No cost for this build");
   });
