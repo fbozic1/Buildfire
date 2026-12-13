@@ -1,7 +1,7 @@
 # Buildfire: stil igre u buildovima — dizajn
 
 **Datum:** 13. 12. 2026.
-**Status:** nacrt za odobrenje vlasnika.
+**Status:** odobren (vlasnik, 13. 12. 2026.: „Odobravam dizajn, napiši plan“). Plan pokriva prvi dio; drugi dio (§5.8) dobiva vlastiti plan.
 **Polazište:** `main` na `00ac571` (1090 testova). Podaci igre 0.9.6.
 
 ## 1. Namjera
