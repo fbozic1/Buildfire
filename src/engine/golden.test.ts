@@ -82,8 +82,11 @@ describe("hand-computed hits at a distance", () => {
     expect([r.distance, r.hit.falloffFactor, r.hit.rangeFactor]).toEqual([18, 0.1, 1]);
     expect(r.hit.expected).toBeCloseTo(95 * 0.1 * 0.4 * 1.1, 9);
   });
-  it("All-Seeing Eye in Torment III at 20 m: ×1.5 for ranged damage, ×0.5 past 18 m", () =>
-    expect(solo("all-seeing-eye", "main", scenarioWith({ torment: "iii", distance: 20 })).hit.expected).toBeCloseTo(38 * 1.136 * 1.5 * 0.5, 9));
+  it("All-Seeing Eye in Torment III at 20 m: ×1.5 for ranged damage, ×0.5 past 18 m when A-T-RANGE is 0.5", () =>
+    expect(solo("all-seeing-eye", "main", scenarioWith({ torment: "iii", distance: 20, overrides: { "A-T-RANGE": 0.5 } })).hit.expected)
+      .toBeCloseTo(38 * 1.136 * 1.5 * 0.5, 9));
+  it("All-Seeing Eye in Torment III at 20 m deals nothing past 18 m by default", () =>
+    expect(solo("all-seeing-eye", "main", scenarioWith({ torment: "iii", distance: 20 })).hit.expected).toBe(0));
   it("Whisper at 12 m: 50 from its distance curve", () =>
     expect(solo("whisper", "demonic", scenarioWith({ distance: 12 })).hit.expected).toBeCloseTo(50, 3));
 });

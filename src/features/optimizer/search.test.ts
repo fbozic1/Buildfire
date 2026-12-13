@@ -379,8 +379,13 @@ describe("searchPick", () => {
   }, 30_000);
 
   it("also improves from start, keeping what the pools cannot reach", () => {
+    // Long range: in Torment IV the Oracle's hits count only from 18 m on, so the start's light spell has something to add.
+    const long: TormentSettings = { ...settings, style: "long" };
+    const longSpec: SearchSpec = {
+      ...spec, stateOf: (p) => toPlannerState(p, long, gameData), scoreOf: (r) => [tormentScore(r, tormentKeys(long, gameData))],
+    };
     const pools = { ...spec.pools, lightSpells: [] };
-    const found = searchPick({ ...spec, pools }, empty("oracle"), { ...empty("oracle"), lightSpell: "lightning-bolt" });
+    const found = searchPick({ ...longSpec, pools }, empty("oracle"), { ...empty("oracle"), lightSpell: "lightning-bolt" });
     expect(found.pick.lightSpell).toBe("lightning-bolt");
   }, 30_000);
 });

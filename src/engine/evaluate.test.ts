@@ -208,8 +208,8 @@ describe("distance", () => {
   it("applies the 18 m rule of Torment III only at a set distance", () => {
     expect(solo("all-seeing-eye", { torment: "iii" }).hit.rangeFactor).toBe(1);
     expect(solo("all-seeing-eye", { torment: "iii", distance: 18 }).hit.rangeFactor).toBe(1);
-    expect(solo("all-seeing-eye", { torment: "iii", distance: 20 }).hit.rangeFactor).toBe(0.5);
-    expect(solo("all-seeing-eye", { torment: "iv", distance: 10 }).hit.rangeFactor).toBe(0.5);
+    expect(solo("all-seeing-eye", { torment: "iii", distance: 20 }).hit.rangeFactor).toBe(0);
+    expect(solo("all-seeing-eye", { torment: "iv", distance: 10 }).hit.rangeFactor).toBe(0);
   });
   it("gives a finite DPS of at least 0 at 1000 m", () => {
     const r = evaluateBuild(buildWith({ weapons: { main: pick("all-seeing-eye"), backup: pick("echo"), demonic: "whisper" } }),

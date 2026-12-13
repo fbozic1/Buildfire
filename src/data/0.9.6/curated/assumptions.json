@@ -89,16 +89,16 @@
     "id": "A-T-RANGE",
     "title": "Torment range penalty",
     "explanation": "Damage factor outside 18 m in Torment III and inside 18 m in Torment IV.",
-    "value": 0.5,
-    "display": "×0.5",
+    "value": 0,
+    "display": "×0 (1 damage)",
     "adjustable": true,
     "range": [
       0,
       1
     ],
-    "status": "assumed",
+    "status": "measured",
     "usedIn": "Torments III and IV",
-    "rationale": "TormentAbility_23 (Torment III, MaxRange 1800) and TormentAbility_22 (Torment IV, MinRange 1800) compare the distance from a shot's origin to the hit with 18 m (CheckDistance, then CanDealDamage), so the rule is a distance per hit, not a weapon class. How much damage a hit on the wrong side keeps is not in the files. In-game test G6."
+    "rationale": "TormentAbility_23 (Torment III, MaxRange 1800) and TormentAbility_22 (Torment IV, MinRange 1800) compare the distance from a shot's origin to the hit with 18 m (CheckDistance, then CanDealDamage), so the rule is a distance per hit, not a weapon class. In Torment IV the owner saw hits inside 18 m deal 1 damage, crits and Blessed Aim crits included, so the factor is 0 and the 1 damage is left out. Torment III uses the same check and was not tested; in-game test G6 was never completed."
   },
   {
     "id": "A-FALLOFF",

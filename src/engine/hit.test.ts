@@ -77,8 +77,11 @@ describe("expectedHit", () => {
       h.base * h.critFactor * h.bonusFactor * h.resistanceFactor * h.falloffFactor * h.rangeFactor * h.statusFactor;
     const h = hit({ effects: [bonus("powerful", 0.25)], target: bossTarget() });
     expect(product(h)).toBeCloseTo(h.expected, 12);
-    // At 33.6 m in Torment III: halfway down the falloff and past 18 m.
-    const far = hit({ effects: [bonus("powerful", 0.25)], target: bossTarget(), keys: ["rangedDamageUp", "rangeRuleClose"], distance: 33.6 });
+    // At 33.6 m in Torment III: halfway down the falloff and past 18 m. A-T-RANGE is set to 0.5 so the product stays informative.
+    const far = hit({
+      effects: [bonus("powerful", 0.25)], target: bossTarget(), keys: ["rangedDamageUp", "rangeRuleClose"], distance: 33.6,
+      track: tracker({ "A-T-RANGE": 0.5 }),
+    });
     expect([far.falloffFactor, far.rangeFactor]).toEqual([expect.closeTo(1 - 0.95 * 0.5, 12), 0.5]);
     expect(product(far)).toBeCloseTo(far.expected, 12);
   });
@@ -181,12 +184,12 @@ describe("expectedHit", () => {
   });
   it("applies the Torment range rules by distance, not by weapon range", () => {
     const close = testWeapon({ range: "Close" });
-    expect(hit({ keys: ["rangeRuleClose"], distance: 20 }).rangeFactor).toBe(0.5);
+    expect(hit({ keys: ["rangeRuleClose"], distance: 20 }).rangeFactor).toBe(0);
     expect(hit({ keys: ["rangeRuleClose"], distance: 18 }).rangeFactor).toBe(1);
     expect(hit({ keys: ["rangeRuleClose"] }).rangeFactor).toBe(1);
-    expect(hit({ keys: ["rangeRuleFar"], distance: 10 }).rangeFactor).toBe(0.5);
+    expect(hit({ keys: ["rangeRuleFar"], distance: 10 }).rangeFactor).toBe(0);
     expect(hit({ weapon: close, keys: ["rangeRuleFar"], distance: 20 }).rangeFactor).toBe(1);
-    expect(hit({ weapon: close, keys: ["rangeRuleClose"], distance: 20 }).rangeFactor).toBe(0.5);
+    expect(hit({ weapon: close, keys: ["rangeRuleClose"], distance: 20 }).rangeFactor).toBe(0);
     expect(hit({ keys: ["rangeRuleClose"], distance: 20, track: tracker({ "A-T-RANGE": 0.3 }) }).rangeFactor).toBe(0.3);
   });
   it("applies Torment I to your weapons unless A-T1-SCOPE is 0", () => {

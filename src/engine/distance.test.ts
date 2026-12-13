@@ -95,13 +95,13 @@ describe("damageAt", () => {
 
 describe("tormentRangeFactor", () => {
   it("penalises the wrong side of 18 m", () => {
-    expect(tormentRangeFactor(20, new Set(["rangeRuleClose"]), 18, tracker())).toBe(0.5);
+    expect(tormentRangeFactor(20, new Set(["rangeRuleClose"]), 18, tracker())).toBe(0);
     expect(tormentRangeFactor(18, new Set(["rangeRuleFar"]), 18, tracker())).toBe(1);
     expect(tormentRangeFactor(null, new Set(["rangeRuleClose"]), 18, tracker())).toBe(1);
   });
   it("keeps full damage on the allowed side and without a range rule", () => {
     expect(tormentRangeFactor(18, new Set(["rangeRuleClose"]), 18, tracker())).toBe(1);
-    expect(tormentRangeFactor(10, new Set(["rangeRuleFar"]), 18, tracker())).toBe(0.5);
+    expect(tormentRangeFactor(10, new Set(["rangeRuleFar"]), 18, tracker())).toBe(0);
     expect(tormentRangeFactor(30, new Set(["rangeRuleFar"]), 18, tracker())).toBe(1);
     expect(tormentRangeFactor(5, new Set(), 18, tracker())).toBe(1);
     expect(tormentRangeFactor(Number.NaN, new Set(["rangeRuleClose", "rangeRuleFar"]), 18, tracker())).toBe(1);

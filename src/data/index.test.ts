@@ -114,7 +114,7 @@ describe("assumption registry", () => {
   });
   it("has the planned defaults", () => {
     expect(["A-WEAKSPOT", "A-BLESSED", "A-CROWD", "A-T-RANGE", "A-T-DMG", "A-T-HEALTH", "A-T-POWER", "A-T1-SCOPE",
-      "A-POWERFUL", "A-DECAY-TICK", "A-UPTIME-STUN"].map(v)).toEqual([0.4, null, 2, 0.5, 0.5, 2, 1, 1, null, 4, 0]);
+      "A-POWERFUL", "A-DECAY-TICK", "A-UPTIME-STUN"].map(v)).toEqual([0.4, null, 2, 0, 0.5, 2, 1, 1, null, 4, 0]);
     expect(byId.get("A-T-DMG")).toMatchObject({ display: "×1.5", status: "game-files", adjustable: true, range: [0, 1] });
     expect(byId.get("A-CRIT")).toMatchObject({
       value: null, status: "measured", display: "base × (1 + (weak spot − 1) × weapon factor)",
@@ -144,10 +144,10 @@ describe("assumption registry", () => {
     expect(byId.get("A-ADS-RANGE")).toMatchObject({ value: null, adjustable: false, status: "measured" });
     for (const field of ["OpticsMultiplier", "G2"]) expect(byId.get("A-ADS-RANGE")?.rationale).toContain(field);
     expect(byId.get("A-T-RANGE")).toMatchObject({
-      value: 0.5, display: "×0.5", status: "assumed",
+      value: 0, display: "×0 (1 damage)", status: "measured",
       explanation: "Damage factor outside 18 m in Torment III and inside 18 m in Torment IV.",
     });
-    expect(byId.get("A-T-RANGE")?.rationale).toContain("G6");
+    for (const part of ["G6", "Torment IV", "1 damage"]) expect(byId.get("A-T-RANGE")?.rationale).toContain(part);
     expect(byId.get("A-T-HEALTH")).toMatchObject({ value: 2, display: "×2 more, ×0.5 less", status: "game-files", adjustable: true, range: [1, 3] });
     // Read from the game files now, so the wiki link goes.
     expect(byId.get("A-ROSARY-SLOTS")).toMatchObject({ status: "game-files", display: "1 · 2 · 3 · 4 · 4 · 5 · 5 · 5" });
