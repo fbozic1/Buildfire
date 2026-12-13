@@ -766,12 +766,16 @@
               - Vlasnikove odluke: pristup A (stil kao pravila, unutar njih najbolji rezultat); Torments uvijek slijedi prolaznost, bez „Any“ („Any može biti najgori build za određeni torment“); tablica zadanih stilova po Tormentu („Odgovara tablica“).
               - Dizajn: [specs/2026-12-13-buildfire-playstyles-design.md](specs/2026-12-13-buildfire-playstyles-design.md) (`bdc8026`, dopune `f75fa25`). Provjera graditelja nije trebala vlasnika; devet rubnih slučajeva riješio je Claude (§5.7). Vlasnik je odobrio dizajn („Odobravam dizajn, napiši plan“).
               - Plan prvog dijela: [plans/2026-12-13-buildfire-playstyles.md](plans/2026-12-13-buildfire-playstyles.md) (`09a210a`), 7 taskova: podaci o stamini, pravila stila, Torment pretraga i spremljeni buildovi, stranica Torments, builder (logika), builder (sučelje), `#/math`. Drugi dio (Hangfireova eksplozija) dobiva vlastiti plan.
-              - **Izvedba:** preko agenata, Subagent-driven (vlasnik, 13. 12. 2026.: „Preko agenta radimo, zapiši u memoriju ide compact“). Ništa još nije pokrenuto: nema grane ni ledgera.
-              - **Sljedeće, nakon compacta, na vlasnikovu riječ:**
-                - nova grana `playstyles` od `main`;
-                - SDD radni prostor i provjera plana;
-                - Task 1 (implementeri i recenzenti na Sonnetu);
-                - na kraju završni pregled na Fableu i provjera u pregledniku;
+              - **Izvedba:** preko agenata, Subagent-driven (vlasnik, 13. 12. 2026.: „Preko agenta radimo, zapiši u memoriju ide compact“). Pokrenuta 13. 12. 2026. na vlasnikov „Nastavi“, na grani `playstyles` (od `main` `b108209`). Ledger: `.superpowers/sdd/2026-12-13-buildfire-playstyles/progress.md`.
+                - Provjera plana prije Taska 1 našla je dvije greške u planu, ispravljene u `bcb0068`:
+                  - tekst pretpostavke A-STYLE-RANGE tvrdio je da Echo ima punu štetu do 7 m, a motor daje Echu 9 m (Judgmentu i Tribunalu 7 m);
+                  - Task 3 nije mogao proći testove bez najmanjeg dijela stranice Torments.
+                - Svih 7 taskova je gotovo (`5cf03af` do `6ff135c`), svaki s vlastitim pregledom. Taskovi 2, 3 i 5 trebali su po jedan krug popravaka.
+                - Spremljeni buildovi za Torment IV (crowd): Fatum, Rotweaver i Midas, svi s Dynamo Ringom i Dash Stamina Beadom. Prije su bili Oracle, Hailstorm i Basilisk. Hangfire i Nemesis ne ulaze u prva tri, jer Hangfireova eksplozija još nije u izračunu (drugi dio).
+                - Provjere na `6ff135c`: 1139 testova prolazi; tsc i build su čisti (najveći chunk 396,95 kB); `torment-builds.json` se pri buildu ne mijenja. Preglednik (1366, 390 i 360 px): prekidači ne prelijevaju, nema grešaka u konzoli, Apply u builderu upisuje 12 m.
+              - **Sljedeće:**
+                - završni pregled na Fableu i jedan val popravaka;
+                - ponovna provjera u pregledniku;
                 - pitanje vlasniku prije spajanja u `main`.
             - **Do 1.0 nema novog posla** (8. 12. 2026., vlasnik: „C, javim se kad izađe 1.0“).
               - Vlasnik koristi Buildfire u igri i bilježi sve čudno ili nejasno. To je ulaz za doradu za 1.0.
@@ -784,9 +788,9 @@
                   - Loše: Oracle i Hailstorm (i Echo s Hailstormom): neprijatelji se stvore u lice, nišanjenje sa scopeom troši staminu, pa je dash nakon što ti se zalijepe samoubojstvo.
                   - Za doradu za 1.0: s vlasnikom promisliti kako se biraju Torment buildovi (sigurnost na blizinu, odgođena šteta poput Hangfirea, trošak stamine za nišanjenje i dash, predmeti za pokretljivost), prije podešavanja brojki.
               - Sitnice iz pregleda 5a i 5b idu u doradu za 1.0: gumb Close u pickeru, favicon, Arial na „Remove“, preljev duge napomene i panel 18 px ispod prozora.
-              - Builder za oba oružja i stil igre čekaju da se vidi što 1.0 mijenja.
+              - Builder za oba oružja čeka da se vidi što 1.0 mijenja.
               - Vlasnik se javlja kad 1.0 izađe.
-            - Način buildera „oba oružja zajedno“ i stil igre zapisani su kao „možda kasnije“, pod „Kasnije“.
+            - Način buildera „oba oružja zajedno“ zapisan je kao „možda kasnije“, pod „Kasnije“. Stil igre se radi od 13. 12. 2026. (gore).
             - Ako se ikad rade, najbolje je prije 5b, jer Guide snima builder.
      - Ulaz za fazu 5:
        - tab „Guide“;
