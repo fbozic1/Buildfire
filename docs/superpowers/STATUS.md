@@ -791,7 +791,10 @@
                   - Eksplozije počinju 0,31 s u animaciji reloada, jedna za drugom svakih 0,12 s, pa ne produljuju reload. Puna šteta do 1,5 m, do 4,5 m pada na ×0,1.
                   - Otvoreno: dižu li bonusi builda tih 30; ima li crit; Burn nakon 1. ili 2. eksplozije.
                 - **Test u igri:** novi list „Hangfire“ u `data-raw/game/0.9.6/testovi-0.9.6.xlsx`, testovi H1–H5 (osnovna šteta i krivulja, više meta za M2, crit, bonus builda, Burn na M3). Rezerva prije upisa je u scratchpadu sesije.
-                - **Sljedeće:** vlasnik odigra H1–H5 i upiše rezultate; zatim kratki plan za model (§5.8.3) i izvedba.
+                - **Rezultati testa** (vlasnik, 13. 12. 2026.): 30 po metku potvrđeno; Mysterium 0 bez štete; bez crita i weak spota; Blessed Aim i Blessed Hits ne mijenjaju eksploziju; smrzavanje ×1,5 vrijedi; M2 ×1,25 (dvije mete) i ×1,5 (tri) potvrđeno, metci u zidu se ne broje; Burn na M3 kreće nakon prve eksplozije.
+                  - Razlika: u istoj meti igra daje 30, 30, 18, 12 (faktori 1,0 · 1,0 · 0,6 · 0,4), a datoteka 0,7 i 0,5. To je ista krivulja očitana pola koraka kasnije od trećeg metka; peti i šesti metak bi tako bili 0,3 (pretpostavka, jer meta prije umre).
+                  - Prikaz zaokružuje prema dolje (37,5 → 37).
+                - **Sljedeće:** vlasnikova odluka o meti „crowd“ (na koliko meta se dijeli spremnik), zatim kratki plan za model (§5.8.3) i izvedba.
             - **Do 1.0 nema novog posla** (8. 12. 2026., vlasnik: „C, javim se kad izađe 1.0“).
               - Vlasnik koristi Buildfire u igri i bilježi sve čudno ili nejasno. To je ulaz za doradu za 1.0.
               - **Vlasnikov dojam iz igre, Torment IV** (12. 12. 2026.): predloženi build (Oracle s Blessed Aim beadovima) u igri ne radi dobro. Neprijatelji se stvore blizu, pa se ne može pucati izdaleka, a critovi se ne događaju tako često. Vlasnik će probati na karti gdje neprijatelji nisu tako jaki.
