@@ -1,4 +1,5 @@
 import type { TormentId } from "../../engine";
+import { TierSchema } from "../../data/schema";
 import type { GameData, TormentModifierKey } from "../../data/schema";
 import { formatMeters } from "../planner/format";
 
@@ -34,13 +35,16 @@ export function unwieldyBead(slug: string, data: GameData): string | null {
   return null;
 }
 
+/** Tier names from lowest to highest. */
+const TIERS: readonly string[] = TierSchema.options;
+
 export function mainAllowed(style: PlayStyle, slug: string, data: GameData): boolean {
   const weapon = data.weapons.find((w) => w.slug === slug);
   if (!weapon || weapon.range === "Demonic") return false;
   if (style === "any") return true;
   if (style === "long") return weapon.range === "Long";
   if (style === "close") return weapon.range === "Close";
-  return weapon.mobility === "medium" || weapon.mobility === "very high";
+  return weapon.mobility !== null && TIERS.indexOf(weapon.mobility) >= TIERS.indexOf("medium");
 }
 
 export function defaultTormentStyle(torment: TormentId, alphaModifiers: readonly TormentModifierKey[]): TormentStyle {

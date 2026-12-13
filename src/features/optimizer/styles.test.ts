@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { gameData } from "../../data";
+import type { GameData, Tier } from "../../data/schema";
 import {
   STYLE_DISTANCE_M, defaultTormentStyle, mainAllowed, staminaLine, styleBeads, styleLine, unwieldyBead, weaponStamina,
 } from "./styles";
@@ -25,6 +26,16 @@ describe("playstyle rules", () => {
     expect(mainAllowed("close", "echo", gameData)).toBe(true);
     expect(mainAllowed("close", "midas", gameData)).toBe(false);
     expect(mainAllowed("any", "oracle", gameData)).toBe(true);
+  });
+  it("lets Hit and run take mobility medium or higher, in the schema's order", () => {
+    const withMobility = (mobility: Tier | null): GameData => ({
+      ...gameData,
+      weapons: gameData.weapons.map((w) => (w.slug === "oracle" ? { ...w, mobility } : w)),
+    });
+    const allowed = (m: Tier | null) => mainAllowed("hitAndRun", "oracle", withMobility(m));
+    expect(["medium", "high", "very high"].map((m) => allowed(m as Tier))).toEqual([true, true, true]);
+    expect(["very low", "low", "average"].map((m) => allowed(m as Tier))).toEqual([false, false, false]);
+    expect(allowed(null)).toBe(false);
   });
   it("gives each Torment its default style", () => {
     expect((["i", "ii", "iii"] as const).map((t) => defaultTormentStyle(t, []))).toEqual(["close", "close", "close"]);
