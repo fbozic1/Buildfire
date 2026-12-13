@@ -21,7 +21,7 @@ function sample(): Sample {
   return {
     meta: { gameVersion: "0.9.6", source: "game-files" },
     weapons: [{
-      slug: "test-gun", source: "BP_TestGun", firingMode: "auto",
+      slug: "test-gun", source: "BP_TestGun", firingMode: "auto", staminaAimDrain: mkRange(),
       damage: mkRange(), timeBetweenShotsMs: mkRange(), reloadTimeMs: mkRange(), baseRangeM: mkRange(),
       falloffRangeM: mkRange(), cutoffRangeM: mkRange(), falloffValue: 0.5,
       clamps: { damage: mkClamp(), timeBetweenShotsMs: mkClamp(), reloadTimeMs: mkClamp(), baseRangeM: mkClamp() },
@@ -29,7 +29,7 @@ function sample(): Sample {
       statModifiers: { reloadTimeMs: 0, maxAmmo: 0, rangeM: 0 },
       tiers: [{
         rarity: "Common", clipSize: 10, pellets: 1, damageType: "Physical",
-        indices: { damage: 50, rateOfFire: 50, reload: 50, range: 50 }, source: "DT_Tier",
+        indices: { damage: 50, rateOfFire: 50, reload: 50, range: 50 }, staminaFireCost: 0, source: "DT_Tier",
       }],
       shellReload: { oneShell: mkMontage(), chain: [{ montage: mkMontage(), count: "one" }] },
     }],

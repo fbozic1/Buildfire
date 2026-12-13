@@ -3,6 +3,10 @@
     "slug": "all-seeing-eye",
     "source": "Weapons/Data/Archetypes.json#BoltActionRifle.Light",
     "firingMode": "single",
+    "staminaAimDrain": {
+      "min": 0,
+      "max": 0
+    },
     "damage": {
       "min": 38,
       "max": 38
@@ -69,6 +73,7 @@
           "reload": 12.5,
           "range": 0
         },
+        "staminaFireCost": 0,
         "source": "Gameplay/Weapons/Data/BoltActionRiflesAttribData.json#BoltActionRifle.Light.Common"
       },
       {
@@ -82,6 +87,7 @@
           "reload": 12.5,
           "range": 0
         },
+        "staminaFireCost": 0,
         "source": "Gameplay/Weapons/Data/BoltActionRiflesAttribData.json#BoltActionRifle.Light.Rare"
       },
       {
@@ -95,6 +101,7 @@
           "reload": 25,
           "range": 0
         },
+        "staminaFireCost": 0,
         "source": "Gameplay/Weapons/Data/BoltActionRiflesAttribData.json#BoltActionRifle.Light.Epic"
       },
       {
@@ -108,6 +115,7 @@
           "reload": 50,
           "range": 0
         },
+        "staminaFireCost": 0,
         "source": "Gameplay/Weapons/Data/BoltActionRiflesAttribData.json#BoltActionRifle.Light.Legendary"
       }
     ],
@@ -117,6 +125,10 @@
     "slug": "angelus",
     "source": "Weapons/Data/Archetypes.json#AutoRifle.Heavy",
     "firingMode": "auto",
+    "staminaAimDrain": {
+      "min": 0,
+      "max": 0
+    },
     "damage": {
       "min": 13,
       "max": 13
@@ -183,6 +195,7 @@
           "reload": 0,
           "range": 0
         },
+        "staminaFireCost": 0,
         "source": "Gameplay/Weapons/Data/AutoRiflesAttribData.json#AutoRifle.Heavy.Common"
       },
       {
@@ -196,6 +209,7 @@
           "reload": 0,
           "range": 0
         },
+        "staminaFireCost": 0,
         "source": "Gameplay/Weapons/Data/AutoRiflesAttribData.json#AutoRifle.Heavy.Rare"
       },
       {
@@ -209,6 +223,7 @@
           "reload": 0,
           "range": 0
         },
+        "staminaFireCost": 0,
         "source": "Gameplay/Weapons/Data/AutoRiflesAttribData.json#AutoRifle.Heavy.Epic"
       },
       {
@@ -222,6 +237,7 @@
           "reload": 0,
           "range": 0
         },
+        "staminaFireCost": 0,
         "source": "Gameplay/Weapons/Data/AutoRiflesAttribData.json#AutoRifle.Heavy.Legendary"
       }
     ],
@@ -231,6 +247,10 @@
     "slug": "basilisk",
     "source": "Weapons/Data/Archetypes.json#SniperRifle.Light",
     "firingMode": "single",
+    "staminaAimDrain": {
+      "min": 5,
+      "max": 10
+    },
     "damage": {
       "min": 60,
       "max": 60
@@ -297,6 +317,7 @@
           "reload": 0,
           "range": 0
         },
+        "staminaFireCost": 10,
         "source": "Gameplay/Weapons/Data/SniperRiflesAttribData.json#SniperRifle.Light.Common"
       },
       {
@@ -310,6 +331,7 @@
           "reload": 20,
           "range": 0
         },
+        "staminaFireCost": 10,
         "source": "Gameplay/Weapons/Data/SniperRiflesAttribData.json#SniperRifle.Light.Rare"
       },
       {
@@ -323,6 +345,7 @@
           "reload": 40,
           "range": 0
         },
+        "staminaFireCost": 10,
         "source": "Gameplay/Weapons/Data/SniperRiflesAttribData.json#SniperRifle.Light.Epic"
       },
       {
@@ -336,6 +359,7 @@
           "reload": 65,
           "range": 0
         },
+        "staminaFireCost": 10,
         "source": "Gameplay/Weapons/Data/SniperRiflesAttribData.json#SniperRifle.Light.Legendary"
       }
     ],
@@ -345,6 +369,10 @@
     "slug": "corpse-eater",
     "source": "Weapons/Data/Archetypes.json#HandCannon.Used",
     "firingMode": "auto",
+    "staminaAimDrain": {
+      "min": 0,
+      "max": 0
+    },
     "damage": {
       "min": 25,
       "max": 25
@@ -411,6 +439,7 @@
           "reload": 0,
           "range": 0
         },
+        "staminaFireCost": 0,
         "source": "Gameplay/Weapons/Data/HandCannonsAttribData.json#HandCannon.Used.Common"
       },
       {
@@ -424,6 +453,7 @@
           "reload": 0,
           "range": 0
         },
+        "staminaFireCost": 0,
         "source": "Gameplay/Weapons/Data/HandCannonsAttribData.json#HandCannon.Used.Rare"
       },
       {
@@ -437,6 +467,7 @@
           "reload": 0,
           "range": 0
         },
+        "staminaFireCost": 0,
         "source": "Gameplay/Weapons/Data/HandCannonsAttribData.json#HandCannon.Used.Epic"
       },
       {
@@ -450,6 +481,7 @@
           "reload": 0,
           "range": 0
         },
+        "staminaFireCost": 0,
         "source": "Gameplay/Weapons/Data/HandCannonsAttribData.json#HandCannon.Used.Legendary"
       }
     ],
@@ -459,6 +491,10 @@
     "slug": "cricket",
     "source": "Weapons/Data/Archetypes.json#MachinePistol.Light",
     "firingMode": "auto",
+    "staminaAimDrain": {
+      "min": 0,
+      "max": 0
+    },
     "damage": {
       "min": 17,
       "max": 17
@@ -525,6 +561,7 @@
           "reload": 15,
           "range": 0
         },
+        "staminaFireCost": 0,
         "source": "Gameplay/Weapons/Data/MachinePistolsAttribData.json#MachinePistol.Light.Common"
       },
       {
@@ -538,6 +575,7 @@
           "reload": 40,
           "range": 0
         },
+        "staminaFireCost": 0,
         "source": "Gameplay/Weapons/Data/MachinePistolsAttribData.json#MachinePistol.Light.Rare"
       },
       {
@@ -551,6 +589,7 @@
           "reload": 60,
           "range": 0
         },
+        "staminaFireCost": 0,
         "source": "Gameplay/Weapons/Data/MachinePistolsAttribData.json#MachinePistol.Light.Epic"
       },
       {
@@ -564,6 +603,7 @@
           "reload": 75,
           "range": 0
         },
+        "staminaFireCost": 0,
         "source": "Gameplay/Weapons/Data/MachinePistolsAttribData.json#MachinePistol.Light.Legendary"
       }
     ],
@@ -573,6 +613,10 @@
     "slug": "duelist",
     "source": "Weapons/Data/Archetypes.json#HandCannon.Light",
     "firingMode": "auto",
+    "staminaAimDrain": {
+      "min": 0,
+      "max": 0
+    },
     "damage": {
       "min": 25,
       "max": 25
@@ -639,6 +683,7 @@
           "reload": 0,
           "range": 0
         },
+        "staminaFireCost": 0,
         "source": "Gameplay/Weapons/Data/HandCannonsAttribData.json#HandCannon.Light.Common"
       },
       {
@@ -652,6 +697,7 @@
           "reload": 0,
           "range": 0
         },
+        "staminaFireCost": 0,
         "source": "Gameplay/Weapons/Data/HandCannonsAttribData.json#HandCannon.Light.Rare"
       },
       {
@@ -665,6 +711,7 @@
           "reload": 0,
           "range": 0
         },
+        "staminaFireCost": 0,
         "source": "Gameplay/Weapons/Data/HandCannonsAttribData.json#HandCannon.Light.Epic"
       },
       {
@@ -678,6 +725,7 @@
           "reload": 0,
           "range": 0
         },
+        "staminaFireCost": 0,
         "source": "Gameplay/Weapons/Data/HandCannonsAttribData.json#HandCannon.Light.Legendary"
       }
     ],
@@ -687,6 +735,10 @@
     "slug": "echo",
     "source": "Weapons/Data/Archetypes.json#Shotgun.Medium",
     "firingMode": "single",
+    "staminaAimDrain": {
+      "min": 0,
+      "max": 0
+    },
     "damage": {
       "min": 95,
       "max": 95
@@ -753,6 +805,7 @@
           "reload": 0,
           "range": 0
         },
+        "staminaFireCost": 13,
         "source": "Gameplay/Weapons/Data/ShotgunsAttribData.json#Shotgun.Medium.Common"
       },
       {
@@ -766,6 +819,7 @@
           "reload": 0,
           "range": 0
         },
+        "staminaFireCost": 13,
         "source": "Gameplay/Weapons/Data/ShotgunsAttribData.json#Shotgun.Medium.Rare"
       },
       {
@@ -779,6 +833,7 @@
           "reload": 0,
           "range": 0
         },
+        "staminaFireCost": 13,
         "source": "Gameplay/Weapons/Data/ShotgunsAttribData.json#Shotgun.Medium.Epic"
       },
       {
@@ -792,6 +847,7 @@
           "reload": 0,
           "range": 0
         },
+        "staminaFireCost": 13,
         "source": "Gameplay/Weapons/Data/ShotgunsAttribData.json#Shotgun.Medium.Legendary"
       }
     ],
@@ -833,6 +889,10 @@
     "slug": "falling-star",
     "source": "Weapons/Data/Archetypes.json#GrenadeLauncher.Medium",
     "firingMode": "single",
+    "staminaAimDrain": {
+      "min": 0,
+      "max": 0
+    },
     "damage": {
       "min": 250,
       "max": 300
@@ -899,6 +959,7 @@
           "reload": 0,
           "range": 0
         },
+        "staminaFireCost": 0,
         "source": "Gameplay/Weapons/Data/GrenadeLaunchersAttribData.json#GrenadeLauncher.Medium.Common"
       }
     ],
@@ -908,6 +969,10 @@
     "slug": "fatum",
     "source": "Weapons/Data/Archetypes.json#MachinePistol.Heavy",
     "firingMode": "auto",
+    "staminaAimDrain": {
+      "min": 0,
+      "max": 0
+    },
     "damage": {
       "min": 10,
       "max": 10
@@ -974,6 +1039,7 @@
           "reload": 0,
           "range": 0
         },
+        "staminaFireCost": 0,
         "source": "Gameplay/Weapons/Data/MachinePistolsAttribData.json#MachinePistol.Heavy.Common"
       },
       {
@@ -987,6 +1053,7 @@
           "reload": 0,
           "range": 0
         },
+        "staminaFireCost": 0,
         "source": "Gameplay/Weapons/Data/MachinePistolsAttribData.json#MachinePistol.Heavy.Rare"
       },
       {
@@ -1000,6 +1067,7 @@
           "reload": 0,
           "range": 0
         },
+        "staminaFireCost": 0,
         "source": "Gameplay/Weapons/Data/MachinePistolsAttribData.json#MachinePistol.Heavy.Epic"
       },
       {
@@ -1013,6 +1081,7 @@
           "reload": 0,
           "range": 0
         },
+        "staminaFireCost": 0,
         "source": "Gameplay/Weapons/Data/MachinePistolsAttribData.json#MachinePistol.Heavy.Legendary"
       }
     ],
@@ -1022,6 +1091,10 @@
     "slug": "frostbite",
     "source": "Weapons/Data/Archetypes.json#BoltActionRifle.Medium",
     "firingMode": "single",
+    "staminaAimDrain": {
+      "min": 0,
+      "max": 0
+    },
     "damage": {
       "min": 77,
       "max": 90
@@ -1088,6 +1161,7 @@
           "reload": 0,
           "range": 0
         },
+        "staminaFireCost": 0,
         "source": "Gameplay/Weapons/Data/BoltActionRiflesAttribData.json#BoltActionRifle.Medium.Common"
       },
       {
@@ -1101,6 +1175,7 @@
           "reload": 25,
           "range": 0
         },
+        "staminaFireCost": 0,
         "source": "Gameplay/Weapons/Data/BoltActionRiflesAttribData.json#BoltActionRifle.Medium.Rare"
       },
       {
@@ -1114,6 +1189,7 @@
           "reload": 50,
           "range": 0
         },
+        "staminaFireCost": 0,
         "source": "Gameplay/Weapons/Data/BoltActionRiflesAttribData.json#BoltActionRifle.Medium.Epic"
       },
       {
@@ -1127,6 +1203,7 @@
           "reload": 100,
           "range": 0
         },
+        "staminaFireCost": 0,
         "source": "Gameplay/Weapons/Data/BoltActionRiflesAttribData.json#BoltActionRifle.Medium.Legendary"
       }
     ],
@@ -1136,6 +1213,10 @@
     "slug": "hailstorm",
     "source": "Weapons/Data/Archetypes.json#SniperRifle.Medium",
     "firingMode": "single",
+    "staminaAimDrain": {
+      "min": 5,
+      "max": 5
+    },
     "damage": {
       "min": 160,
       "max": 160
@@ -1202,6 +1283,7 @@
           "reload": 0,
           "range": 0
         },
+        "staminaFireCost": 30,
         "source": "Gameplay/Weapons/Data/SniperRiflesAttribData.json#SniperRifle.Medium.Common"
       },
       {
@@ -1215,6 +1297,7 @@
           "reload": 20,
           "range": 0
         },
+        "staminaFireCost": 30,
         "source": "Gameplay/Weapons/Data/SniperRiflesAttribData.json#SniperRifle.Medium.Rare"
       },
       {
@@ -1228,6 +1311,7 @@
           "reload": 40,
           "range": 0
         },
+        "staminaFireCost": 30,
         "source": "Gameplay/Weapons/Data/SniperRiflesAttribData.json#SniperRifle.Medium.Epic"
       },
       {
@@ -1241,6 +1325,7 @@
           "reload": 60,
           "range": 0
         },
+        "staminaFireCost": 30,
         "source": "Gameplay/Weapons/Data/SniperRiflesAttribData.json#SniperRifle.Medium.Legendary"
       }
     ],
@@ -1250,6 +1335,10 @@
     "slug": "hangfire",
     "source": "Weapons/Data/Archetypes.json#HandCannon.Heavy",
     "firingMode": "single",
+    "staminaAimDrain": {
+      "min": 0,
+      "max": 0
+    },
     "damage": {
       "min": 38,
       "max": 38
@@ -1316,6 +1405,7 @@
           "reload": 0,
           "range": 0
         },
+        "staminaFireCost": 0,
         "source": "Gameplay/Weapons/Data/HandCannonsAttribData.json#HandCannon.Heavy.Common"
       },
       {
@@ -1329,6 +1419,7 @@
           "reload": 0,
           "range": 0
         },
+        "staminaFireCost": 0,
         "source": "Gameplay/Weapons/Data/HandCannonsAttribData.json#HandCannon.Heavy.Rare"
       },
       {
@@ -1342,6 +1433,7 @@
           "reload": 0,
           "range": 0
         },
+        "staminaFireCost": 0,
         "source": "Gameplay/Weapons/Data/HandCannonsAttribData.json#HandCannon.Heavy.Epic"
       },
       {
@@ -1355,6 +1447,7 @@
           "reload": 0,
           "range": 0
         },
+        "staminaFireCost": 0,
         "source": "Gameplay/Weapons/Data/HandCannonsAttribData.json#HandCannon.Heavy.Legendary"
       }
     ],
@@ -1364,6 +1457,10 @@
     "slug": "heart-eater",
     "source": "Weapons/Data/Archetypes.json#HandCannon.Shiny",
     "firingMode": "single",
+    "staminaAimDrain": {
+      "min": 0,
+      "max": 0
+    },
     "damage": {
       "min": 53,
       "max": 53
@@ -1430,6 +1527,7 @@
           "reload": 0,
           "range": 0
         },
+        "staminaFireCost": 0,
         "source": "Gameplay/Weapons/Data/HandCannonsAttribData.json#HandCannon.Shiny.Common"
       },
       {
@@ -1443,6 +1541,7 @@
           "reload": 0,
           "range": 0
         },
+        "staminaFireCost": 0,
         "source": "Gameplay/Weapons/Data/HandCannonsAttribData.json#HandCannon.Shiny.Rare"
       },
       {
@@ -1456,6 +1555,7 @@
           "reload": 0,
           "range": 0
         },
+        "staminaFireCost": 0,
         "source": "Gameplay/Weapons/Data/HandCannonsAttribData.json#HandCannon.Shiny.Epic"
       },
       {
@@ -1469,6 +1569,7 @@
           "reload": 0,
           "range": 0
         },
+        "staminaFireCost": 0,
         "source": "Gameplay/Weapons/Data/HandCannonsAttribData.json#HandCannon.Shiny.Legendary"
       }
     ],
@@ -1478,6 +1579,10 @@
     "slug": "hunger",
     "source": "Weapons/Data/Archetypes.json#HandCannon.Medium",
     "firingMode": "single",
+    "staminaAimDrain": {
+      "min": 0,
+      "max": 0
+    },
     "damage": {
       "min": 38,
       "max": 50
@@ -1544,6 +1649,7 @@
           "reload": 0,
           "range": 0
         },
+        "staminaFireCost": 0,
         "source": "Gameplay/Weapons/Data/HandCannonsAttribData.json#HandCannon.Medium.Common"
       },
       {
@@ -1557,6 +1663,7 @@
           "reload": 25,
           "range": 0
         },
+        "staminaFireCost": 0,
         "source": "Gameplay/Weapons/Data/HandCannonsAttribData.json#HandCannon.Medium.Rare"
       },
       {
@@ -1570,6 +1677,7 @@
           "reload": 50,
           "range": 0
         },
+        "staminaFireCost": 0,
         "source": "Gameplay/Weapons/Data/HandCannonsAttribData.json#HandCannon.Medium.Epic"
       },
       {
@@ -1583,6 +1691,7 @@
           "reload": 80,
           "range": 0
         },
+        "staminaFireCost": 0,
         "source": "Gameplay/Weapons/Data/HandCannonsAttribData.json#HandCannon.Medium.Legendary"
       }
     ],
@@ -1592,6 +1701,10 @@
     "slug": "hypnosis",
     "source": "Weapons/Data/Archetypes.json#BoltActionRifle.Heavy",
     "firingMode": "single",
+    "staminaAimDrain": {
+      "min": 0,
+      "max": 0
+    },
     "damage": {
       "min": 40,
       "max": 120
@@ -1658,6 +1771,7 @@
           "reload": 0,
           "range": 0
         },
+        "staminaFireCost": 0,
         "source": "Gameplay/Weapons/Data/BoltActionRiflesAttribData.json#BoltActionRifle.Heavy.Common"
       },
       {
@@ -1671,6 +1785,7 @@
           "reload": 0,
           "range": 0
         },
+        "staminaFireCost": 0,
         "source": "Gameplay/Weapons/Data/BoltActionRiflesAttribData.json#BoltActionRifle.Heavy.Rare"
       },
       {
@@ -1684,6 +1799,7 @@
           "reload": 0,
           "range": 0
         },
+        "staminaFireCost": 0,
         "source": "Gameplay/Weapons/Data/BoltActionRiflesAttribData.json#BoltActionRifle.Heavy.Epic"
       },
       {
@@ -1697,6 +1813,7 @@
           "reload": 0,
           "range": 0
         },
+        "staminaFireCost": 0,
         "source": "Gameplay/Weapons/Data/BoltActionRiflesAttribData.json#BoltActionRifle.Heavy.Legendary"
       }
     ],
@@ -1706,6 +1823,10 @@
     "slug": "judgment",
     "source": "Weapons/Data/Archetypes.json#Shotgun.Heavy",
     "firingMode": "single",
+    "staminaAimDrain": {
+      "min": 0,
+      "max": 0
+    },
     "damage": {
       "min": 140,
       "max": 140
@@ -1772,6 +1893,7 @@
           "reload": 0,
           "range": 0
         },
+        "staminaFireCost": 16,
         "source": "Gameplay/Weapons/Data/ShotgunsAttribData.json#Shotgun.Heavy.Common"
       },
       {
@@ -1785,6 +1907,7 @@
           "reload": 0,
           "range": 0
         },
+        "staminaFireCost": 16,
         "source": "Gameplay/Weapons/Data/ShotgunsAttribData.json#Shotgun.Heavy.Rare"
       },
       {
@@ -1798,6 +1921,7 @@
           "reload": 0,
           "range": 0
         },
+        "staminaFireCost": 16,
         "source": "Gameplay/Weapons/Data/ShotgunsAttribData.json#Shotgun.Heavy.Epic"
       },
       {
@@ -1811,6 +1935,7 @@
           "reload": 0,
           "range": 0
         },
+        "staminaFireCost": 16,
         "source": "Gameplay/Weapons/Data/ShotgunsAttribData.json#Shotgun.Heavy.Legendary"
       }
     ],
@@ -1852,6 +1977,10 @@
     "slug": "koschei",
     "source": "Weapons/Data/Archetypes.json#AutoRifle.Bone",
     "firingMode": "burst",
+    "staminaAimDrain": {
+      "min": 0,
+      "max": 0
+    },
     "damage": {
       "min": 20,
       "max": 20
@@ -1921,6 +2050,7 @@
           "reload": 0,
           "range": 0
         },
+        "staminaFireCost": 0,
         "source": "Gameplay/Weapons/Data/AutoRiflesAttribData.json#AutoRifle.Bone.Common"
       },
       {
@@ -1934,6 +2064,7 @@
           "reload": 0,
           "range": 0
         },
+        "staminaFireCost": 0,
         "source": "Gameplay/Weapons/Data/AutoRiflesAttribData.json#AutoRifle.Bone.Rare"
       },
       {
@@ -1947,6 +2078,7 @@
           "reload": 0,
           "range": 0
         },
+        "staminaFireCost": 0,
         "source": "Gameplay/Weapons/Data/AutoRiflesAttribData.json#AutoRifle.Bone.Epic"
       },
       {
@@ -1960,6 +2092,7 @@
           "reload": 0,
           "range": 0
         },
+        "staminaFireCost": 0,
         "source": "Gameplay/Weapons/Data/AutoRiflesAttribData.json#AutoRifle.Bone.Legendary"
       }
     ],
@@ -1969,6 +2102,10 @@
     "slug": "martyr",
     "source": "Weapons/Data/Archetypes.json#StakeGun.Light",
     "firingMode": "auto",
+    "staminaAimDrain": {
+      "min": 0,
+      "max": 0
+    },
     "damage": {
       "min": 20,
       "max": 20
@@ -2035,6 +2172,7 @@
           "reload": 0,
           "range": 0
         },
+        "staminaFireCost": 0,
         "source": "Gameplay/Weapons/Data/StakeGunsAttribData.json#StakeGun.Light.Common"
       },
       {
@@ -2048,6 +2186,7 @@
           "reload": 0,
           "range": 0
         },
+        "staminaFireCost": 0,
         "source": "Gameplay/Weapons/Data/StakeGunsAttribData.json#StakeGun.Light.Rare"
       },
       {
@@ -2061,6 +2200,7 @@
           "reload": 0,
           "range": 0
         },
+        "staminaFireCost": 0,
         "source": "Gameplay/Weapons/Data/StakeGunsAttribData.json#StakeGun.Light.Epic"
       },
       {
@@ -2074,6 +2214,7 @@
           "reload": 0,
           "range": 0
         },
+        "staminaFireCost": 0,
         "source": "Gameplay/Weapons/Data/StakeGunsAttribData.json#StakeGun.Light.Legendary"
       }
     ],
@@ -2083,6 +2224,10 @@
     "slug": "midas",
     "source": "Weapons/Data/Archetypes.json#AutoRifle.Light",
     "firingMode": "auto",
+    "staminaAimDrain": {
+      "min": 0,
+      "max": 0
+    },
     "damage": {
       "min": 11,
       "max": 11
@@ -2149,6 +2294,7 @@
           "reload": 10,
           "range": 0
         },
+        "staminaFireCost": 0,
         "source": "Gameplay/Weapons/Data/AutoRiflesAttribData.json#AutoRifle.Light.Common"
       },
       {
@@ -2162,6 +2308,7 @@
           "reload": 30,
           "range": 0
         },
+        "staminaFireCost": 0,
         "source": "Gameplay/Weapons/Data/AutoRiflesAttribData.json#AutoRifle.Light.Rare"
       },
       {
@@ -2175,6 +2322,7 @@
           "reload": 50,
           "range": 0
         },
+        "staminaFireCost": 0,
         "source": "Gameplay/Weapons/Data/AutoRiflesAttribData.json#AutoRifle.Light.Epic"
       },
       {
@@ -2188,6 +2336,7 @@
           "reload": 70,
           "range": 0
         },
+        "staminaFireCost": 0,
         "source": "Gameplay/Weapons/Data/AutoRiflesAttribData.json#AutoRifle.Light.Legendary"
       }
     ],
@@ -2197,6 +2346,10 @@
     "slug": "nemesis",
     "source": "Weapons/Data/Archetypes.json#LeverActionRifle.Light",
     "firingMode": "single",
+    "staminaAimDrain": {
+      "min": 0,
+      "max": 0
+    },
     "damage": {
       "min": 70,
       "max": 70
@@ -2263,6 +2416,7 @@
           "reload": 0,
           "range": 0
         },
+        "staminaFireCost": 0,
         "source": "Gameplay/Weapons/Data/LeverActionRiflesAttribData.json#LeverActionRifle.Light.Common"
       },
       {
@@ -2276,6 +2430,7 @@
           "reload": 0,
           "range": 0
         },
+        "staminaFireCost": 0,
         "source": "Gameplay/Weapons/Data/LeverActionRiflesAttribData.json#LeverActionRifle.Light.Rare"
       },
       {
@@ -2289,6 +2444,7 @@
           "reload": 0,
           "range": 0
         },
+        "staminaFireCost": 0,
         "source": "Gameplay/Weapons/Data/LeverActionRiflesAttribData.json#LeverActionRifle.Light.Epic"
       },
       {
@@ -2302,6 +2458,7 @@
           "reload": 0,
           "range": 0
         },
+        "staminaFireCost": 0,
         "source": "Gameplay/Weapons/Data/LeverActionRiflesAttribData.json#LeverActionRifle.Light.Legendary"
       }
     ],
@@ -2343,6 +2500,10 @@
     "slug": "oracle",
     "source": "Weapons/Data/Archetypes.json#SniperRifle.Heavy",
     "firingMode": "single",
+    "staminaAimDrain": {
+      "min": 5,
+      "max": 5
+    },
     "damage": {
       "min": 160,
       "max": 160
@@ -2409,6 +2570,7 @@
           "reload": 0,
           "range": 0
         },
+        "staminaFireCost": 30,
         "source": "Gameplay/Weapons/Data/SniperRiflesAttribData.json#SniperRifle.Heavy.Common"
       },
       {
@@ -2422,6 +2584,7 @@
           "reload": 60,
           "range": 0
         },
+        "staminaFireCost": 30,
         "source": "Gameplay/Weapons/Data/SniperRiflesAttribData.json#SniperRifle.Heavy.Rare"
       },
       {
@@ -2435,6 +2598,7 @@
           "reload": 60,
           "range": 0
         },
+        "staminaFireCost": 30,
         "source": "Gameplay/Weapons/Data/SniperRiflesAttribData.json#SniperRifle.Heavy.Epic"
       },
       {
@@ -2448,6 +2612,7 @@
           "reload": 0,
           "range": 0
         },
+        "staminaFireCost": 30,
         "source": "Gameplay/Weapons/Data/SniperRiflesAttribData.json#SniperRifle.Heavy.Legendary"
       }
     ],
@@ -2457,6 +2622,10 @@
     "slug": "psychopomp",
     "source": "Weapons/Data/Archetypes.json#Shotgun.Light",
     "firingMode": "auto",
+    "staminaAimDrain": {
+      "min": 0,
+      "max": 0
+    },
     "damage": {
       "min": 90,
       "max": 90
@@ -2523,6 +2692,7 @@
           "reload": 0,
           "range": 0
         },
+        "staminaFireCost": 10,
         "source": "Gameplay/Weapons/Data/ShotgunsAttribData.json#Shotgun.Light.Common"
       },
       {
@@ -2536,6 +2706,7 @@
           "reload": 0,
           "range": 0
         },
+        "staminaFireCost": 10,
         "source": "Gameplay/Weapons/Data/ShotgunsAttribData.json#Shotgun.Light.Rare"
       },
       {
@@ -2549,6 +2720,7 @@
           "reload": 0,
           "range": 0
         },
+        "staminaFireCost": 10,
         "source": "Gameplay/Weapons/Data/ShotgunsAttribData.json#Shotgun.Light.Epic"
       },
       {
@@ -2562,6 +2734,7 @@
           "reload": 0,
           "range": 0
         },
+        "staminaFireCost": 10,
         "source": "Gameplay/Weapons/Data/ShotgunsAttribData.json#Shotgun.Light.Legendary"
       }
     ],
@@ -2603,6 +2776,10 @@
     "slug": "ricochet",
     "source": "Weapons/Data/Archetypes.json#AutoRifle.Medium",
     "firingMode": "auto",
+    "staminaAimDrain": {
+      "min": 0,
+      "max": 0
+    },
     "damage": {
       "min": 16,
       "max": 24
@@ -2669,6 +2846,7 @@
           "reload": 0,
           "range": 0
         },
+        "staminaFireCost": 0,
         "source": "Gameplay/Weapons/Data/AutoRiflesAttribData.json#AutoRifle.Medium.Common"
       },
       {
@@ -2682,6 +2860,7 @@
           "reload": 0,
           "range": 0
         },
+        "staminaFireCost": 0,
         "source": "Gameplay/Weapons/Data/AutoRiflesAttribData.json#AutoRifle.Medium.Rare"
       },
       {
@@ -2695,6 +2874,7 @@
           "reload": 0,
           "range": 0
         },
+        "staminaFireCost": 0,
         "source": "Gameplay/Weapons/Data/AutoRiflesAttribData.json#AutoRifle.Medium.Epic"
       },
       {
@@ -2708,6 +2888,7 @@
           "reload": 0,
           "range": 0
         },
+        "staminaFireCost": 0,
         "source": "Gameplay/Weapons/Data/AutoRiflesAttribData.json#AutoRifle.Medium.Legendary"
       }
     ],
@@ -2717,6 +2898,10 @@
     "slug": "rotweaver",
     "source": "Weapons/Data/Archetypes.json#MachinePistol.Medium",
     "firingMode": "auto",
+    "staminaAimDrain": {
+      "min": 0,
+      "max": 0
+    },
     "damage": {
       "min": 8,
       "max": 8
@@ -2783,6 +2968,7 @@
           "reload": 0,
           "range": 0
         },
+        "staminaFireCost": 0,
         "source": "Gameplay/Weapons/Data/MachinePistolsAttribData.json#MachinePistol.Medium.Common"
       },
       {
@@ -2796,6 +2982,7 @@
           "reload": 0,
           "range": 0
         },
+        "staminaFireCost": 0,
         "source": "Gameplay/Weapons/Data/MachinePistolsAttribData.json#MachinePistol.Medium.Rare"
       },
       {
@@ -2809,6 +2996,7 @@
           "reload": 0,
           "range": 0
         },
+        "staminaFireCost": 0,
         "source": "Gameplay/Weapons/Data/MachinePistolsAttribData.json#MachinePistol.Medium.Epic"
       },
       {
@@ -2822,6 +3010,7 @@
           "reload": 0,
           "range": 0
         },
+        "staminaFireCost": 0,
         "source": "Gameplay/Weapons/Data/MachinePistolsAttribData.json#MachinePistol.Medium.Legendary"
       }
     ],
@@ -2831,6 +3020,10 @@
     "slug": "soul-eater",
     "source": "Weapons/Data/Archetypes.json#HandCannon.Junk",
     "firingMode": "single",
+    "staminaAimDrain": {
+      "min": 0,
+      "max": 0
+    },
     "damage": {
       "min": 145,
       "max": 145
@@ -2897,6 +3090,7 @@
           "reload": 0,
           "range": 0
         },
+        "staminaFireCost": 0,
         "source": "Gameplay/Weapons/Data/HandCannonsAttribData.json#HandCannon.Junk.Common"
       }
     ],
@@ -2906,6 +3100,10 @@
     "slug": "striga",
     "source": "Weapons/Data/Archetypes.json#StakeGun.Medium",
     "firingMode": "single",
+    "staminaAimDrain": {
+      "min": 0,
+      "max": 0
+    },
     "damage": {
       "min": 80,
       "max": 80
@@ -2972,6 +3170,7 @@
           "reload": 0,
           "range": 0
         },
+        "staminaFireCost": 0,
         "source": "Gameplay/Weapons/Data/StakeGunsAttribData.json#StakeGun.Medium.Common"
       },
       {
@@ -2985,6 +3184,7 @@
           "reload": 0,
           "range": 0
         },
+        "staminaFireCost": 0,
         "source": "Gameplay/Weapons/Data/StakeGunsAttribData.json#StakeGun.Medium.Rare"
       },
       {
@@ -2998,6 +3198,7 @@
           "reload": 0,
           "range": 0
         },
+        "staminaFireCost": 0,
         "source": "Gameplay/Weapons/Data/StakeGunsAttribData.json#StakeGun.Medium.Epic"
       },
       {
@@ -3011,6 +3212,7 @@
           "reload": 0,
           "range": 0
         },
+        "staminaFireCost": 0,
         "source": "Gameplay/Weapons/Data/StakeGunsAttribData.json#StakeGun.Medium.Legendary"
       }
     ],
@@ -3020,6 +3222,10 @@
     "slug": "tempest",
     "source": "Weapons/Data/Archetypes.json#RayGun.Medium",
     "firingMode": "auto",
+    "staminaAimDrain": {
+      "min": 0,
+      "max": 0
+    },
     "damage": {
       "min": 13,
       "max": 13
@@ -3086,6 +3292,7 @@
           "reload": 0,
           "range": 0
         },
+        "staminaFireCost": 0,
         "source": "Gameplay/Weapons/Data/RayGunsAttribData.json#RayGun.Medium.Common"
       }
     ],
@@ -3095,6 +3302,10 @@
     "slug": "tribunal",
     "source": "Weapons/Data/Archetypes.json#Shotgun.Triple",
     "firingMode": "single",
+    "staminaAimDrain": {
+      "min": 0,
+      "max": 0
+    },
     "damage": {
       "min": 160,
       "max": 160
@@ -3161,6 +3372,7 @@
           "reload": 0,
           "range": 0
         },
+        "staminaFireCost": 16,
         "source": "Gameplay/Weapons/Data/ShotgunsAttribData.json#Shotgun.Triple.Common"
       },
       {
@@ -3174,6 +3386,7 @@
           "reload": 0,
           "range": 0
         },
+        "staminaFireCost": 16,
         "source": "Gameplay/Weapons/Data/ShotgunsAttribData.json#Shotgun.Triple.Rare"
       },
       {
@@ -3187,6 +3400,7 @@
           "reload": 0,
           "range": 0
         },
+        "staminaFireCost": 16,
         "source": "Gameplay/Weapons/Data/ShotgunsAttribData.json#Shotgun.Triple.Epic"
       },
       {
@@ -3200,6 +3414,7 @@
           "reload": 0,
           "range": 0
         },
+        "staminaFireCost": 16,
         "source": "Gameplay/Weapons/Data/ShotgunsAttribData.json#Shotgun.Triple.Legendary"
       }
     ],
@@ -3209,6 +3424,10 @@
     "slug": "vulture",
     "source": "Weapons/Data/Archetypes.json#Crossbow.Medium",
     "firingMode": "single",
+    "staminaAimDrain": {
+      "min": 0,
+      "max": 0
+    },
     "damage": {
       "min": 200,
       "max": 200
@@ -3275,6 +3494,7 @@
           "reload": 0,
           "range": 0
         },
+        "staminaFireCost": 0,
         "source": "Gameplay/Weapons/Data/CrossbowsAttribData.json#Crossbow.Medium.Common"
       }
     ],
@@ -3284,6 +3504,10 @@
     "slug": "whisper",
     "source": "Weapons/Data/Archetypes.json#StunGun.Medium",
     "firingMode": "single",
+    "staminaAimDrain": {
+      "min": 0,
+      "max": 0
+    },
     "damage": {
       "min": 0,
       "max": 0
@@ -3350,6 +3574,7 @@
           "reload": 0,
           "range": 0
         },
+        "staminaFireCost": 0,
         "source": "Gameplay/Weapons/Data/StunGunsAttribData.json#StunGun.Medium.Common"
       }
     ],

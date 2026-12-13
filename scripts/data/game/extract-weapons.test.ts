@@ -27,6 +27,19 @@ describe("extractWeapons", () => {
     expect(shotgun!.tiers[0]!.damageType).toBe("Air");
   });
 
+  it("reads the stamina costs of aiming and firing", () => {
+    expect(rifle!.staminaAimDrain).toEqual({ min: 5, max: 10 });
+    expect(rifle!.tiers.map((t) => t.staminaFireCost)).toEqual([10, 10, 10, 10]);
+    expect(shotgun!.staminaAimDrain).toEqual({ min: 0, max: 0 });
+    expect(shotgun!.tiers[0]!.staminaFireCost).toBe(0);
+  });
+
+  it("fails the export when the stamina fields are missing", () => {
+    const w = FIXTURE_MANIFEST.weapons[0]!;
+    expect(() => extractWeapons(FIXTURE_ROOT, [{ ...w, tierRows: ["TestRifle.NoStamina"] }])).toThrow(/StaminaFireCost/);
+    expect(() => extractWeapons(FIXTURE_ROOT, [{ ...w, archetypeRow: "Test.NoAim" }])).toThrow(/StaminaDrainOnTargeting/);
+  });
+
   it("reads the shell reload montage chain", () => {
     expect(rifle!.shellReload).toBeNull();
     expect(shotgun!.shellReload!.chain.map((s) => [s.count, s.montage.lengthS, s.montage.sequenceEndS])).toEqual([

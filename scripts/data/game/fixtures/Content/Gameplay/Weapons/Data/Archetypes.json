@@ -5,6 +5,20 @@
     "Rows": {
       "Test.Rifle": {
         "FiringMode": "EFiringMode::AutoFire",
+        "StaminaDrainOnTargeting": { "Min": 5.0, "Max": 10.0 },
+        "BaseDamage": { "Min": 10.0, "Max": 12.0 }, "BaseDamageClamp": { "Min": 1.0, "Max": 0.0 },
+        "TimeBetweenShots": { "Min": 60.0, "Max": 90.0 }, "TimeBetweenShotsClamp": { "Min": 40.0, "Max": 150.0 },
+        "ReloadTime": { "Min": 3000.0, "Max": 4000.0 }, "ReloadTimeClamp": { "Min": 1500.0, "Max": 4000.0 },
+        "BaseRange": { "Min": 1300.0, "Max": 1500.0 }, "BaseRangeClamp": { "Min": 1.0, "Max": 10000.0 },
+        "FalloffRange": { "Min": 800.0, "Max": 900.0 }, "CutoffRange": { "Min": 9000.0, "Max": 10000.0 },
+        "FalloffValue": 0.1, "OpticsMultiplier": 1.4, "MaxAmmo": 600.0,
+        "BurstSize": 1.0, "BurstDelay": 0.0, "AutoReloadDelay": 0.0,
+        "CriticalSectionMultiplier": 1.0, "CriticalDamageMultiplier": 1.5,
+        "WeaponHandlingStat_ReloadTimeModifier": -2000.0, "WeaponMaxAmmoStat_MaxAmmoModifier": 200.0,
+        "WeaponRangeStat_RangeModifier": 550.0
+      },
+      "Test.NoAim": {
+        "FiringMode": "EFiringMode::AutoFire",
         "BaseDamage": { "Min": 10.0, "Max": 12.0 }, "BaseDamageClamp": { "Min": 1.0, "Max": 0.0 },
         "TimeBetweenShots": { "Min": 60.0, "Max": 90.0 }, "TimeBetweenShotsClamp": { "Min": 40.0, "Max": 150.0 },
         "ReloadTime": { "Min": 3000.0, "Max": 4000.0 }, "ReloadTimeClamp": { "Min": 1500.0, "Max": 4000.0 },
@@ -18,6 +32,7 @@
       },
       "Test.Shotgun": {
         "FiringMode": "EFiringMode::BurstFire",
+        "StaminaDrainOnTargeting": { "Min": 0.0, "Max": 0.0 },
         "BaseDamage": { "Min": 5.0, "Max": 5.0 }, "BaseDamageClamp": { "Min": 1.0, "Max": 50.0 },
         "TimeBetweenShots": { "Min": 500.0, "Max": 700.0 }, "TimeBetweenShotsClamp": { "Min": 300.0, "Max": 900.0 },
         "ReloadTime": { "Min": 2000.0, "Max": 2000.0 }, "ReloadTimeClamp": { "Min": 1000.0, "Max": 3000.0 },

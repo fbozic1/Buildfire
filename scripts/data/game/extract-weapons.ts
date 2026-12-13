@@ -82,6 +82,7 @@ function readTier(attrib: FExport[], entry: WeaponEntry, row: string, rarity: Ga
       reload: readNumber(r, "Reload", ctx, f),
       range: readNumber(r, "Range", ctx, f),
     },
+    staminaFireCost: readNumber(r, "StaminaFireCost", ctx, f),
     source: `${f}#${row}`,
   };
 }
@@ -108,6 +109,7 @@ function extractOne(root: string, entry: WeaponEntry): GameWeapon {
     slug: entry.slug,
     source: `Weapons/Data/Archetypes.json#${entry.archetypeRow}`,
     firingMode: readEnum(a, "FiringMode", FIRING_MODES, ctx, ARCHETYPES),
+    staminaAimDrain: range(a, "StaminaDrainOnTargeting", ctx),
     damage: range(a, "BaseDamage", ctx),
     timeBetweenShotsMs: range(a, "TimeBetweenShots", ctx),
     reloadTimeMs: range(a, "ReloadTime", ctx),

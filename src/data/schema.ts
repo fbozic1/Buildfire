@@ -411,6 +411,7 @@ export const GameWeaponTierSchema = z.object({
     reload: percentIndex,
     range: percentIndex,
   }),
+  staminaFireCost: z.number().min(0),
   source: z.string(),
 });
 export type GameWeaponTier = z.infer<typeof GameWeaponTierSchema>;
@@ -419,6 +420,7 @@ export const GameWeaponSchema = z.object({
   slug: SlugSchema,
   source: z.string(),
   firingMode: z.enum(["auto", "single", "burst"]),
+  staminaAimDrain: MinMaxSchema,
   damage: MinMaxSchema,
   timeBetweenShotsMs: MinMaxSchema,
   reloadTimeMs: MinMaxSchema,

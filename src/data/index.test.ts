@@ -44,6 +44,17 @@ describe("gameData", () => {
   });
   it("rejects in-math modifiers without a key", () =>
     expect(TormentModifierSchema.safeParse({ text: "x", hook: "in-math", key: null }).success).toBe(false));
+  it("holds the stamina costs from the game files", () => {
+    const expected: Record<string, [number, number, number]> = {
+      oracle: [30, 5, 5], hailstorm: [30, 5, 5], basilisk: [10, 5, 10], judgment: [16, 0, 0],
+      tribunal: [16, 0, 0], echo: [13, 0, 0], psychopomp: [10, 0, 0],
+    };
+    for (const w of gameData.game.weapons) {
+      const [fire, min, max] = expected[w.slug] ?? [0, 0, 0];
+      expect(w.tiers.find((t) => t.rarity === "Common")?.staminaFireCost, w.slug).toBe(fire);
+      expect(w.staminaAimDrain, w.slug).toEqual({ min, max });
+    }
+  });
 });
 
 describe("versionChanges", () => {

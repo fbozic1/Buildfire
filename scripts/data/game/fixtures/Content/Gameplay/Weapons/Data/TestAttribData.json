@@ -3,14 +3,15 @@
     "Type": "DataTable",
     "Name": "TestAttribData",
     "Rows": {
-      "TestRifle.Common": {"DefaultPureDamageType": "EDamageType::Physical", "ClipSize": 30.0, "Damage": 10.0, "RateOfFire": 20.0, "Reload": 30.0, "Range": 40.0},
-      "TestRifle.Rare": {"DefaultPureDamageType": "EDamageType::Physical", "ClipSize": 31.0, "Damage": 20.0, "RateOfFire": 21.0, "Reload": 31.0, "Range": 41.0},
-      "TestRifle.Epic": {"DefaultPureDamageType": "EDamageType::Physical", "ClipSize": 32.0, "Damage": 30.0, "RateOfFire": 22.0, "Reload": 32.0, "Range": 42.0},
-      "TestRifle.Legendary": {"DefaultPureDamageType": "EDamageType::Physical", "ClipSize": 33.0, "Damage": 40.0, "RateOfFire": 23.0, "Reload": 33.0, "Range": 43.0},
-      "TestShotgun.Common": {"NumberOfPellets": 6.0, "DefaultPureDamageType": "EDamageType::Air", "ClipSize": 8.0, "Damage": 10.0, "RateOfFire": 20.0, "Reload": 30.0, "Range": 40.0},
-      "TestShotgun.Rare": {"NumberOfPellets": 7.0, "DefaultPureDamageType": "EDamageType::Air", "ClipSize": 9.0, "Damage": 20.0, "RateOfFire": 21.0, "Reload": 31.0, "Range": 41.0},
-      "TestShotgun.Epic": {"NumberOfPellets": 8.0, "DefaultPureDamageType": "EDamageType::Air", "ClipSize": 10.0, "Damage": 30.0, "RateOfFire": 22.0, "Reload": 32.0, "Range": 42.0},
-      "TestShotgun.Legendary": {"NumberOfPellets": 9.0, "DefaultPureDamageType": "EDamageType::Air", "ClipSize": 11.0, "Damage": 40.0, "RateOfFire": 23.0, "Reload": 33.0, "Range": 43.0}
+      "TestRifle.Common": {"DefaultPureDamageType": "EDamageType::Physical", "ClipSize": 30.0, "Damage": 10.0, "RateOfFire": 20.0, "Reload": 30.0, "Range": 40.0, "StaminaFireCost": 10.0},
+      "TestRifle.Rare": {"DefaultPureDamageType": "EDamageType::Physical", "ClipSize": 31.0, "Damage": 20.0, "RateOfFire": 21.0, "Reload": 31.0, "Range": 41.0, "StaminaFireCost": 10.0},
+      "TestRifle.Epic": {"DefaultPureDamageType": "EDamageType::Physical", "ClipSize": 32.0, "Damage": 30.0, "RateOfFire": 22.0, "Reload": 32.0, "Range": 42.0, "StaminaFireCost": 10.0},
+      "TestRifle.Legendary": {"DefaultPureDamageType": "EDamageType::Physical", "ClipSize": 33.0, "Damage": 40.0, "RateOfFire": 23.0, "Reload": 33.0, "Range": 43.0, "StaminaFireCost": 10.0},
+      "TestShotgun.Common": {"NumberOfPellets": 6.0, "DefaultPureDamageType": "EDamageType::Air", "ClipSize": 8.0, "Damage": 10.0, "RateOfFire": 20.0, "Reload": 30.0, "Range": 40.0, "StaminaFireCost": 0.0},
+      "TestShotgun.Rare": {"NumberOfPellets": 7.0, "DefaultPureDamageType": "EDamageType::Air", "ClipSize": 9.0, "Damage": 20.0, "RateOfFire": 21.0, "Reload": 31.0, "Range": 41.0, "StaminaFireCost": 0.0},
+      "TestShotgun.Epic": {"NumberOfPellets": 8.0, "DefaultPureDamageType": "EDamageType::Air", "ClipSize": 10.0, "Damage": 30.0, "RateOfFire": 22.0, "Reload": 32.0, "Range": 42.0, "StaminaFireCost": 0.0},
+      "TestShotgun.Legendary": {"NumberOfPellets": 9.0, "DefaultPureDamageType": "EDamageType::Air", "ClipSize": 11.0, "Damage": 40.0, "RateOfFire": 23.0, "Reload": 33.0, "Range": 43.0, "StaminaFireCost": 0.0},
+      "TestRifle.NoStamina": {"DefaultPureDamageType": "EDamageType::Physical", "ClipSize": 30.0, "Damage": 10.0, "RateOfFire": 20.0, "Reload": 30.0, "Range": 40.0}
     }
   }
 ]
