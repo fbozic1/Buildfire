@@ -296,7 +296,7 @@ export function MathPage() {
         In every playstyle a sniper rifle comes with the Long Range Bead and a shotgun with the Short Range Bead. Without them every shot costs stamina, and a sniper rifle also costs stamina while aiming. Vigor lowers that cost, but it is not counted here. In Torments IV, V and VIII the Ailment Immunity Bead is locked by default. Within these rules the search picks the highest score, as before. The distances are an assumption (A-STYLE-RANGE).
       </p>
       <p className={styles.text}>
-        With a playstyle other than Any, the builder always offers the best build it finds within these rules, even if your current build scores higher, and the proposal names any rule that your attributes or rosary slots cannot meet. A distance you set in the planner stays; otherwise Apply sets the playstyle's distance.
+        With a playstyle other than Any, the builder always offers the best build it finds within these rules, even if your current build scores higher, and the proposal names any rule that your attributes or rosary slots cannot meet. A distance you set in the planner stays; otherwise Apply sets the playstyle's distance. In the builder the weapons stay yours, so a playstyle does not filter the Main, and an empty Backup is filled only with a weapon that costs no stamina or whose bead the build already has.
       </p>
       <ul className={styles.list}>
         {gameData.torments.filter((t) => t.id !== "alpha").map((t) => (

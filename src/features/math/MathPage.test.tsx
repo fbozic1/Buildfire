@@ -201,4 +201,13 @@ describe("MathPage", () => {
     const rows = within(screen.getByRole("table", { name: "Assumptions" })).getAllByRole("row");
     expect(rows.some((r) => within(r).queryByText("A-STYLE-RANGE"))).toBe(true);
   });
+
+  it("says that a playstyle keeps your weapons in the builder and how it fills an empty Backup", () => {
+    renderPage();
+    const sentence = "In the builder the weapons stay yours, so a playstyle does not filter the Main, and an empty Backup is filled " +
+      "only with a weapon that costs no stamina or whose bead the build already has.";
+    const paragraph = screen.getByText(/A distance you set in the planner stays/).textContent ?? "";
+    expect(paragraph).toContain(`otherwise Apply sets the playstyle's distance. ${sentence}`);
+    expect(paragraph.endsWith(sentence)).toBe(true);
+  });
 });
