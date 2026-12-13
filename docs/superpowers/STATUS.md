@@ -844,7 +844,8 @@
                     - Test pretrage kojem treba koristan light spell prebačen je na Long range.
                   - Provjera: 1179 testova, tsc čist, build prolazi (najveći chunk 400 kB). U pregledniku su kartice Tormenta IV i redak A-T-RANGE na `#/math` ispravni, a konzola je čista.
                   - Sitnica za kasnije: kartica Rotweavera u Tormentu IV i dalje kaže „crits add +25 % per hit“, iako pogoci na 12 m ne rade štetu.
-                  - **Sljedeće:** vlasnik odlučuje o spajanju grane `t4-range` u `main` i o pushu.
+                  - **Spojeno u `main` i pushano** (vlasnik, 13. 12. 2026.: „Spoji u main i pushaj“): fast-forward `c5278d2` → `491654a`, grana `t4-range` obrisana. Na spojenom `main`: 1179 testova, tsc čist.
+                    - Push na GitHub nosi i ovaj zapis. Prije pusha provjereno: svi commitovi od „Buildfire dev“, bez Co-Authored-By i bez osobnog e-maila.
               - Sitnice iz pregleda 5a i 5b idu u doradu za 1.0: gumb Close u pickeru, favicon, Arial na „Remove“, preljev duge napomene i panel 18 px ispod prozora.
               - Builder za oba oružja čeka da se vidi što 1.0 mijenja.
               - Vlasnik se javlja kad 1.0 izađe.
