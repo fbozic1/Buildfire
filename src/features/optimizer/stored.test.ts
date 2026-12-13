@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { evaluateBuild } from "../../engine";
+import { evaluateBuild, itemMathStatus } from "../../engine";
 import type { TormentId } from "../../engine";
 import { gameData } from "../../data";
 import { CURRENT_GAME_VERSION } from "../../data/version";
@@ -53,8 +53,23 @@ describe("stored Torment builds", () => {
         for (const { pick } of storedTormentBuilds(torment, target) ?? []) {
           expect(mainAllowed(style, pick.main, gameData)).toBe(true);
           expect(pick.beads).toEqual(expect.arrayContaining(styleBeads(style, [pick.main, pick.backup], gameData)));
-          if (["iv", "v", "viii"].includes(torment)) expect(pick.beads).toContain("ailment-immunity-bead");
+          expect(pick.beads).toEqual(expect.arrayContaining(defaultTormentSettings(torment, gameData).lockedBeads));
           if (style === "hitAndRun") expect(DASH_RINGS).toContain(pick.ring);
+        }
+      }
+    }
+  });
+
+  it("has beads outside the math only where the default locks or style put them", () => {
+    for (const torment of TORMENTS) {
+      const locked = defaultTormentSettings(torment, gameData).lockedBeads;
+      const style = defaultTormentStyle(torment, []);
+      for (const target of TARGETS) {
+        for (const { pick } of storedTormentBuilds(torment, target) ?? []) {
+          const allowed = [...locked, ...styleBeads(style, [pick.main, pick.backup], gameData)];
+          for (const bead of pick.beads) {
+            if (itemMathStatus(gameData, "bead", bead) === "not-in-math") expect(allowed).toContain(bead);
+          }
         }
       }
     }

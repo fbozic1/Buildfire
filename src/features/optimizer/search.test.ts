@@ -66,9 +66,11 @@ describe("defaultPools", () => {
   });
 });
 
+/** The default Torment IV search (Hit and run), computed once by the first describe and reused below. */
+let builds: TormentBuild[] = [];
+
 describe("searchTorment", () => {
   const iv = defaultTormentSettings("iv", data);
-  let builds: TormentBuild[] = [];
   let calls = 0;
   beforeAll(() => {
     const evaluate: typeof evaluateBuild = (build, scenario, d) => {
@@ -182,7 +184,7 @@ describe("searchTorment by style", () => {
   });
 
   it("brings a Backup with a stamina cost only together with its bead", () => {
-    for (const { pick } of [...long, ...close]) {
+    for (const { pick } of [...builds, ...long, ...close]) {
       const bead = pick.backup ? unwieldyBead(pick.backup, data) : null;
       if (bead) expect(pick.beads).toContain(bead);
       expect(pick.backup !== null && backupAllowed(pick.backup, pick.beads, data)).toBe(true);
