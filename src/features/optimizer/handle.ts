@@ -3,6 +3,7 @@ import type { PlannerState } from "../planner/state";
 import type { TormentBuild, TormentSettings } from "./model";
 import { buildAround, type BuilderProposal } from "./builder";
 import { searchTorment } from "./search";
+import type { PlayStyle } from "./styles";
 import { betterSwaps, type Swap } from "./swaps";
 
 // The optimizer's one entry point, the same in the Web Worker (worker.ts) and on the page (client.ts). Pure: the game
@@ -11,7 +12,7 @@ import { betterSwaps, type Swap } from "./swaps";
 export type OptimizerRequest =
   | { kind: "torment"; settings: TormentSettings }
   | { kind: "swaps"; state: PlannerState }
-  | { kind: "build"; state: PlannerState };
+  | { kind: "build"; state: PlannerState; style: PlayStyle };
 export type OptimizerResult =
   | { kind: "torment"; builds: TormentBuild[] }
   | { kind: "swaps"; swaps: Swap[] }
@@ -26,6 +27,6 @@ export function handleRequest(request: OptimizerRequest, data: GameData): Optimi
   switch (request.kind) {
     case "torment": return { kind: "torment", builds: searchTorment(request.settings, data) };
     case "swaps": return { kind: "swaps", swaps: betterSwaps(request.state, data) };
-    case "build": return { kind: "build", proposal: buildAround(request.state, data) };
+    case "build": return { kind: "build", proposal: buildAround(request.state, data, { style: request.style }) };
   }
 }

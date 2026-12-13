@@ -38,7 +38,7 @@ export function BuilderProvider({ apply, children }: { apply: (state: PlannerSta
     if (started !== null && !open) setStarted(null);
   }, [started, open]);
 
-  const { status: asked, result, retry } = useOptimizerResult(open ? { kind: "build", state: started } : null);
+  const { status: asked, result, retry } = useOptimizerResult(open ? { kind: "build", state: started, style: "any" } : null);
   const proposal = open && asked === "done" && result?.kind === "build" ? result.proposal : null;
   const status: BuilderStatus = !open || asked === "idle" ? "closed"
     : asked === "computing" ? "computing"

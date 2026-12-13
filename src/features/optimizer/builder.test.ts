@@ -4,6 +4,7 @@ import { evaluateBuild, itemMathStatus } from "../../engine";
 import { metricValues } from "../planner/candidates";
 import { initialPlannerState, type PlannerState } from "../planner/state";
 import { buildAround, type BuilderProposal } from "./builder";
+import { DASH_RINGS, STYLE_DISTANCE_M } from "./styles";
 import { betterSwaps } from "./swaps";
 import { stateWith } from "./testStates";
 
@@ -168,4 +169,70 @@ describe("buildAround", () => {
       expect(buildAround(first.state, gameData)!.state).toEqual(first.state);
     }, 30_000);
   });
+});
+
+describe("buildAround with a playstyle", () => {
+  const sniperLong = { Blood: 20, Arsenal: 40 };
+
+  it("gives no notes for Any", () => {
+    expect(buildAround(stateWith({ main: ["midas", 3], gnosis: 5 }), gameData)!.notes).toEqual([]);
+  }, 30_000);
+
+  it("Long range: locks the Main's unwieldy bead and measures at the style's distance", () => {
+    const s = stateWith({ main: ["oracle", 3], gnosis: 5, attributes: sniperLong });
+    const p = buildAround(s, gameData, { style: "long" })!;
+    expect(p.state.build.beads).toContain("long-range-bead");
+    expect(p.state.scenario.distance).toBe(STYLE_DISTANCE_M.long);
+    expect(p.notes).toEqual([]);
+  }, 30_000);
+
+  it("keeps the distance the player set", () => {
+    const s = stateWith({ main: ["oracle", 3], gnosis: 5, attributes: sniperLong });
+    const withDistance = { ...s, scenario: { ...s.scenario, distance: 30 } };
+    const p = buildAround(withDistance, gameData, { style: "long" })!;
+    expect(p.state.scenario.distance).toBe(30);
+  }, 30_000);
+
+  it("Hit and run: the style's beads come first and a bead with no slot left is named", () => {
+    const s = stateWith({
+      main: ["oracle", 3], gnosis: 1, beads: ["sprint-bead"], attributes: { Flesh: 20, Blood: 40, Arsenal: 40 },
+    });
+    expect(gameData.gnosis.find((g) => g.level === 1)!.rosarySlots).toBe(2);
+    const p = buildAround(s, gameData, { style: "hitAndRun" })!;
+    expect(p.state.build.beads.slice(0, 2)).toEqual(["long-range-bead", "dash-stamina-bead"]);
+    expect(p.notes).toContain("No rosary slot left for Sprint Bead.");
+  }, 30_000);
+
+  it("says which bead's requirements the attributes do not meet, and still proposes a build", () => {
+    const p = buildAround(stateWith({ main: ["oracle", 3], gnosis: 5 }), gameData, { style: "long" });
+    expect(p).not.toBeNull();
+    expect(p!.notes).toContain("Long Range Bead needs Blood 20 and Arsenal 40.");
+    expect(p!.state.build.beads).not.toContain("long-range-bead");
+  }, 30_000);
+
+  it("counts the requirements as met when the scenario ignores attributes", () => {
+    const s = stateWith({ main: ["oracle", 3], gnosis: 5 });
+    const p = buildAround({ ...s, scenario: { ...s.scenario, ignoreAttributes: true } }, gameData, { style: "long" })!;
+    expect(p.state.build.beads).toContain("long-range-bead");
+    expect(p.notes).toEqual([]);
+  }, 30_000);
+
+  it("Hit and run: replaces a ring that is not a dash ring with the best dash ring", () => {
+    const attributes = { Flesh: 20, Blood: 40, Arsenal: 40 };
+    const s = stateWith({ main: ["oracle", 3], gnosis: 5, ring: ["static-ring", 3], attributes });
+    expect(DASH_RINGS).not.toContain("static-ring");
+    const p = buildAround(s, gameData, { style: "hitAndRun" })!;
+    const ring = p.state.build.ring!.slug;
+    expect(DASH_RINGS).toContain(ring);
+    const scoreWith = (slug: string) => metrics({
+      ...p.state, build: { ...p.state.build, ring: { slug, mysterium: p.state.build.ring!.mysterium } },
+    });
+    for (const other of DASH_RINGS) expect(lexicographicallyAtLeast(scoreWith(ring), scoreWith(other))).toBe(true);
+  }, 30_000);
+
+  it("Hit and run: keeps a dash ring the player has", () => {
+    const attributes = { Flesh: 20, Blood: 40, Arsenal: 40 };
+    const s = stateWith({ main: ["oracle", 3], gnosis: 5, ring: ["ring-of-wings", 1], attributes });
+    expect(buildAround(s, gameData, { style: "hitAndRun" })!.state.build.ring).toEqual({ slug: "ring-of-wings", mysterium: 1 });
+  }, 30_000);
 });

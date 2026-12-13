@@ -18,8 +18,14 @@ describe("handleRequest", () => {
 
   it("answers a build request with the builder's proposal", () => {
     const s = stateWith({ main: ["midas", 3], gnosis: 5 });
-    expect(handleRequest({ kind: "build", state: s }, gameData)).toEqual({ kind: "build", proposal: buildAround(s, gameData) });
+    expect(handleRequest({ kind: "build", state: s, style: "any" }, gameData)).toEqual({ kind: "build", proposal: buildAround(s, gameData) });
   });
+
+  it("passes the playstyle of a build request to the builder", () => {
+    const s = stateWith({ main: ["oracle", 3], gnosis: 5, attributes: { Blood: 20, Arsenal: 40 } });
+    expect(handleRequest({ kind: "build", state: s, style: "long" }, gameData))
+      .toEqual({ kind: "build", proposal: buildAround(s, gameData, { style: "long" }) });
+  }, 30_000);
 
   it("answers a torment request with searchTorment", () => {
     const settings = { ...defaultTormentSettings("iv", gameData), target: "boss" as const };

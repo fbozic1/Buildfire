@@ -240,11 +240,11 @@ describe("the builder in the planner", () => {
     const state: PlannerState = {
       ...ownersState, build: { ...ownersState.build, prophecies: real.state.build.prophecies },
     };
-    await client.resolve(0, answer({ state, prophecies: real.prophecies }));
+    await client.resolve(0, answer({ state, prophecies: real.prophecies, notes: [] }));
     const region = await screen.findByRole("region", { name: /^Builder ·/ });
     expect(within(region).getByText("Your spells, items and beads are already the best for these weapons.")).toBeInTheDocument();
     // A row for each Prophecy (design 6.8).
-    const view = proposalView(ownersState, { state, prophecies: real.prophecies }, gameData);
+    const view = proposalView(ownersState, { state, prophecies: real.prophecies, notes: [] }, gameData);
     const rows = [...region.querySelectorAll("dl > div")].map((row) => [
       row.querySelector("dt")?.textContent, row.querySelector("dd")?.textContent,
     ]);
@@ -264,7 +264,7 @@ describe("the builder in the planner", () => {
     const user = userEvent.setup();
     renderPlanner(ownersLink, client.client);
     await user.click(screen.getByRole("button", BUILD));
-    await client.resolve(0, answer({ state: ownersState, prophecies: [] }));
+    await client.resolve(0, answer({ state: ownersState, prophecies: [], notes: [] }));
     const region = await screen.findByRole("region", { name: /^Builder ·/ });
     expect(within(region).getByRole("heading", { level: 2 })).toHaveFocus();
     expect(within(region).getByText("Your build is already the best the builder finds for these weapons.")).toBeInTheDocument();

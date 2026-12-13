@@ -11,7 +11,7 @@ const swapsFor = (main: string): OptimizerRequest =>
 const tormentFor = (torment: TormentId): OptimizerRequest =>
   ({ kind: "torment", settings: defaultTormentSettings(torment, gameData) });
 const buildFor = (main: string): OptimizerRequest =>
-  ({ kind: "build", state: withPick(initialPlannerState(), { kind: "weapon", role: "main" }, main) });
+  ({ kind: "build", state: withPick(initialPlannerState(), { kind: "weapon", role: "main" }, main), style: "any" });
 // Stand-in answers: the queue passes them through untouched, so the tests compare them by identity.
 const swapsAnswer = (): OptimizerResult => ({ kind: "swaps", swaps: [] });
 const buildAnswer = (): OptimizerResult => ({ kind: "build", proposal: null });
