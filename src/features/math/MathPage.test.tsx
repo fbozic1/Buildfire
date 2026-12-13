@@ -161,4 +161,17 @@ describe("MathPage", () => {
     renderPage();
     expect(screen.getByText(/Powerful means/)).toHaveTextContent("Powerful means Miniboss, Boss or Whispered (A-POWERFUL).");
   });
+
+  it("explains the Wailing Tower ranking before Not in math", () => {
+    renderPage();
+    const tower = screen.getByRole("heading", { level: 2, name: "Wailing Tower" });
+    const notIn = screen.getByRole("heading", { level: 2, name: "Not in math" });
+    expect(tower.compareDocumentPosition(notIn) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(screen.getByText(/^The Tower tab ranks the Corrupted Arcana/)).toHaveTextContent(
+      "Its score is the loss of Main DPS, plus half the loss of Backup DPS, plus a quarter of the loss of Demonic damage per load.");
+    expect(screen.getByText(/^The Tower tab ranks the Corrupted Arcana/).textContent).toContain(
+      "Below 0.5\u00A0% it is Free, up to 5\u00A0% Mild, up to 15\u00A0% Moderate, and above that Severe.");
+    const rows = within(screen.getByRole("table", { name: "Assumptions" })).getAllByRole("row");
+    expect(rows.some((r) => within(r).queryByText("A-CORRUPT-STACK"))).toBe(true);
+  });
 });

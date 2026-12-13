@@ -23,13 +23,15 @@ describe("AppRoutes", () => {
     renderAt("/planner");
     expect(screen.getByRole("link", { name: "Buildfire" })).toBeInTheDocument();
     const nav = screen.getByRole("navigation", { name: "Main" });
-    for (const name of ["Planner", "Torments", "Library", "Guide"]) {
+    const names = ["Planner", "Torments", "Tower", "Library", "Guide"];
+    for (const name of names) {
       expect(within(nav).getByRole("link", { name })).toBeInTheDocument();
     }
+    expect(within(nav).getAllByRole("link").map((l) => l.textContent)).toEqual(names);
     expect(screen.getByText("game v0.9.6 · wiki + game files")).toBeInTheDocument();
   });
   it.each([
-    ["/", "Planner"], ["/planner", "Planner"], [LINK, "Planner"], ["/torments", "Torment I"], ["/math", "How it's calculated"], ["/guide", "Guide"],
+    ["/", "Planner"], ["/planner", "Planner"], [LINK, "Planner"], ["/torments", "Torment I"], ["/tower", "Wailing Tower"], ["/math", "How it's calculated"], ["/guide", "Guide"],
   ])("renders the page heading at %s", (path, title) => {
     renderAt(path);
     expect(screen.getByRole("heading", { level: 1, name: title })).toBeInTheDocument();
@@ -57,6 +59,11 @@ describe("AppRoutes", () => {
   it("marks the Guide tab current on /guide", () => {
     renderAt("/guide");
     const link = within(screen.getByRole("navigation", { name: "Main" })).getByRole("link", { name: "Guide" });
+    expect(link).toHaveAttribute("aria-current", "page");
+  });
+  it("marks the Tower tab current on /tower", () => {
+    renderAt("/tower");
+    const link = within(screen.getByRole("navigation", { name: "Main" })).getByRole("link", { name: "Tower" });
     expect(link).toHaveAttribute("aria-current", "page");
   });
   it("shows the guide link on the planner only while there is no Main weapon", () => {

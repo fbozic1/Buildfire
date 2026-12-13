@@ -2,6 +2,7 @@ import { TableScroll } from "../../components/TableScroll";
 import { gameData } from "../../data";
 import { STANDARD_WEAK_SPOT, sectionMultiplier } from "../../engine";
 import type { Assumption } from "../../data/schema";
+import { TIER_LIMITS } from "../tower/ranking";
 import styles from "./MathPage.module.css";
 
 /** Keeps a number and its unit on one line. */
@@ -10,6 +11,7 @@ const NBSP = "\u00A0";
 const keepUnits = (text: string) => text.replace(/(\d) (m|s|%)(?![A-Za-z])/g, `$1${NBSP}$2`);
 const fmt = (n: number) => String(n);
 const round2 = (n: number) => fmt(Math.round(n * 100) / 100);
+const limitPct = (limit: number) => `${Number((limit * 100).toFixed(1))} %`;
 const pct = (n: number) => `${fmt(Math.round(n * 1000) / 10)}${NBSP}%`;
 
 function Formula({ children }: { children: string }) {
@@ -277,6 +279,11 @@ export function MathPage() {
       </p>
       <p className={styles.text}>
         Each Prophecy is scored by the average Main DPS gain of the Arcana it can grant, measured at tier 0. Arcana outside the math count as 0. The slots fill best first: 3 at Gnosis IV, 5 at V and 7 at VI and VII, and none below IV. Only Prophecies that help are placed, so a slot can stay empty. Arcana themselves are never placed, because they are random in a run. This assumes that each Prophecy brings Arcana of its own type, which the in-game test G23 in the game data guide checks. The Torment builds get their Prophecies by the same rule.
+      </p>
+
+      <h2 className={styles.heading}>Wailing Tower</h2>
+      <p className={styles.text}>
+        {keepUnits(`The Tower tab ranks the Corrupted Arcana for the build in the planner. Each one is measured by adding it to the build, together with the ones you marked as taken. Its score is the loss of Main DPS, plus half the loss of Backup DPS, plus a quarter of the loss of Demonic damage per load. Below ${limitPct(TIER_LIMITS.free)} it is Free, up to ${limitPct(TIER_LIMITS.mild)} Mild, up to ${limitPct(TIER_LIMITS.moderate)} Moderate, and above that Severe. Arcana that change no damage, such as Health Halved or Stamina Halved, have a fixed tier. Direct spell damage is not in the math, so a curse on a filled spell or item slot is at least Mild. The same arcanum taken twice counts twice (A-CORRUPT-STACK).`)}
       </p>
 
       <h2 className={styles.heading}>Not in math</h2>
