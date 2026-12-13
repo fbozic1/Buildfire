@@ -218,6 +218,31 @@ Ide nakon prvog dijela, kao zaseban niz zadataka. Prvi dio ne ovisi o njemu.
    - ono što nije potvrđeno ulazi kao pretpostavka u registar.
 4. **Dok model ne postoji**, Hangfire ostaje „partial“ s današnjom napomenom.
 
+### 5.8.1 Nalazi i odluke (13. 12. 2026.)
+
+Izvori: istraživanje datoteka igre (izvještaj `.superpowers/game-data/0.9.6/hangfire-report.md`, lokalno) i vlasnikov test H1–H5 (list „Hangfire“ u radnoj knjizi testova).
+
+**Nalazi:**
+- **Šteta:** 30 po metku od Mysteriuma I (`Weapons/Perks/PerkAbilityData.json`, red `Perk.HC.Heavy.ExplosionDamage`: 0, 30, 30, 30 za Mysterium 0–III). Na Mysteriumu 0 nema eksplozije (H1.5). Ne ovisi o šteti pogotka.
+- **Ista meta:** igra pokazuje 1,0 · 1,0 · 0,6 · 0,4 za prvi do četvrtog metak (H1, H2). Krivulja u datoteci (`HC_Heavy_PureDamagePerBulletScalingCurve`) ima 1,0 · 1,0 · 0,7 · 0,5 · 0,3 na točkama 0–4. To je ista krivulja očitana pola koraka kasnije od trećeg metka. Peti i šesti metak tako daju 0,3; to se ne može izmjeriti, jer meta u igri prije umre.
+- **M2:** ×(1 + 0,25 × (broj meta s metkom − 1)) (`Perk.HC.Heavy.ExtraDamagePerBullet`: 0, 0, 0,25, 0,25). Test H2: dvije mete 37, tri mete 45. Metci u zidu se ne broje.
+- **Crit i bonusi:** bez crita i weak spota (H3); Blessed Aim i Blessed Hits je ne mijenjaju (H4.2); smrzavanje ×1,5 vrijedi (H4.3).
+- **M3:** eksplozije su Fire, a Burn kreće nakon prve eksplozije (H5).
+- Eksplozije idu tijekom reloada i ne produljuju ga.
+
+**Vlasnikova odluka** (13. 12. 2026.): meta „crowd“ dijeli spremnik na 3 mete po 2 metka (glavna i 2 dodatne, kao pretpostavka A-CROWD). Boss i izabrani neprijatelj dobivaju svih 6 metaka.
+
+**Claudeove odluke** (vlasnik ih može ispraviti):
+- Brojevi 30 i 0,25 i krivulja dolaze iz datoteka igre kroz izvoz (`npm run data:game`), kao Tempest i Koschei. Očitanje pola koraka kasnije od trećeg metka je u kodu, uz pretpostavku u registru.
+- Na meti „crowd“ broj meta slijedi A-CROWD (1 + dodatne mete), a metci se dijele što jednakije.
+- Eksplozija ne dobiva bonuse builda (testirani su samo beadovi za crit). Dobiva stanje mete kao pogoci (Freeze, Stun, Burn) i otpornost mete na svoj element (Physical, na Mysteriumu III Fire).
+- Burn na Mysteriumu III ostaje kao danas (uptime „medium“), za pogotke i za eksplozije.
+- Trajni DPS i šteta po punoj municiji uključuju eksplozije. Burst DPS ih ne uključuje, jer dolaze tek s reloadom. Time to kill i dalje broji samo pogotke.
+- Eksplozija ne pogađa susjede: splash se ne računa.
+- Rezultati u planeru dobivaju redak „Slug explosions“, kao „Crowd hits“.
+- Hangfire ostaje „partial“, s novom napomenom. Nove pretpostavke idu u registar.
+- Spremljeni Torment buildovi se ponovno izračunaju.
+
 ## 6. Odluke
 
 **Vlasnikove:**
