@@ -42,7 +42,7 @@ function readOne(root: string, entry: ValueEntry, shockShare: number): GameValue
     case "field":
       return { value: transformed(readRefNumber(root, s.ref, ctx)), source: `${s.ref.file}#${s.ref.object}.${s.ref.path}${note}` };
     case "curveAsset": {
-      const curve = curveAsset(readExports(root, s.file), `${ctx} (${s.file})`);
+      const curve = curveAsset(readExports(root, s.file), `${ctx} (${s.file})`, { ignoreTangentWeights: s.ignoreTangentWeights });
       return s.xScale === undefined
         ? { value: curve, source: s.file }
         : { value: scaleCurve(curve, s.xScale), source: `${s.file} × ${s.xScale} on time` };

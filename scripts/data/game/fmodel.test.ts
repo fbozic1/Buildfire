@@ -26,6 +26,13 @@ describe("fmodel", () => {
     const bad = readExports(FIXTURE_ROOT, "Gameplay/Player/Data/StatCurves/TestCurveWeighted.json");
     expect(() => curveAsset(bad, T)).toThrow(/weighted tangents are not supported/);
   });
+  it("reads weighted keys without their weights only when the entry opts in", () => {
+    const w = readExports(FIXTURE_ROOT, "Gameplay/Player/Data/StatCurves/TestCurveWeighted.json");
+    const key = curveAsset(w, T, { ignoreTangentWeights: true }).keys[1];
+    expect(key).toEqual({ time: 10, value: 1, interp: "cubic", arriveTangent: 0.02, leaveTangent: 0.03 });
+    expect(Object.keys(key ?? {}).sort()).toEqual(["arriveTangent", "interp", "leaveTangent", "time", "value"]);
+    expect(() => curveAsset(w, T)).toThrow(/weighted tangents are not supported/);
+  });
   it("finds class defaults and exports by name", () => {
     const ex = readExports(FIXTURE_ROOT, "Gameplay/Elementals/BPTestElemental.json");
     expect(classDefaults(ex, T).BaseAirElectrocuteRange).toBe(1500);

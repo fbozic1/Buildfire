@@ -81,14 +81,15 @@ export function curveTableCurve(exports: FExport[], row: string, ctx: string): G
   return { keys };
 }
 
-export function curveAsset(exports: FExport[], ctx: string): GameCurve {
+// ignoreTangentWeights: opt-in per manifest entry for a curve whose weighted keys only bend a segment the engine never samples inside.
+export function curveAsset(exports: FExport[], ctx: string, opts: { ignoreTangentWeights?: boolean } = {}): GameCurve {
   const asset = exports.find((e) => e.Type === "CurveFloat");
   const raw = isRecord(asset?.Properties?.FloatCurve) ? asset.Properties.FloatCurve.Keys : undefined;
   if (!Array.isArray(raw) || raw.length === 0) throw new GameDataError(ctx, "(curve asset)", "Properties.FloatCurve.Keys", "no keys");
   const keys = raw.map((k: unknown, i: number) => {
     const o = isRecord(k) ? k : {};
     const f = `Properties.FloatCurve.Keys[${i}]`;
-    if (o.TangentWeightMode !== "RCTWM_WeightedNone") {
+    if (o.TangentWeightMode !== "RCTWM_WeightedNone" && !opts.ignoreTangentWeights) {
       throw new GameDataError(ctx, "(curve asset)", `${f}.TangentWeightMode`, "weighted tangents are not supported");
     }
     const interp = INTERP[String(o.InterpMode)];

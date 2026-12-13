@@ -16,7 +16,7 @@ export type EnemyEntry = { slug: string; enemyDataRow: string; blueprint: string
 export type ValueSource =
   | { kind: "curveRow"; file: string; row: string; levels: number[] }
   | { kind: "field"; ref: FieldRef }
-  | { kind: "curveAsset"; file: string; xScale?: number };
+  | { kind: "curveAsset"; file: string; xScale?: number; ignoreTangentWeights?: boolean };
 
 export type ValueEntry = { key: string; source: ValueSource; transform?: "shockChainFromPower" };
 
