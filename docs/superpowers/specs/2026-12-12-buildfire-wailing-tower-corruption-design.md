@@ -86,6 +86,7 @@ Vlasnik je razmotrio tri:
   - trošak, npr. „−3 % Main DPS“, „−25 % Backup DPS“, ili „No DPS effect“ s jednom rečenicom objašnjenja;
   - kontrolu Taken.
 - Uzete arcane ostaju u popisu na svom mjestu, označene i prigušene, s brojem ako je uzeta više puta.
+  - Mjesto je razina kopije koja je već uzeta. Redak uz to pokazuje razinu još jedne kopije, npr. „Taken ×1 · Another copy: Free“ (vlasnik, 13. 12. 2026., izabrao „Ostaje na mjestu“ nakon što je prva izvedba seljenjem retka zbunjivala).
 - Na računalu (1366 × 768) svih 24 redaka trebaju stati na jedan ekran, ili barem prve tri skupine, bez skrolanja. Zato su retci zbijeni, poput tablica u Libraryju.
 - Engleski tekst, kao ostatak stranice.
 
@@ -136,7 +137,8 @@ Imaju fiksnu razinu i jednu rečenicu objašnjenja, na engleskom.
 | Grounded | Mild | Claude |
 | Melee arcana (Numbed Fist u stringovima, Brittle Knuckles na wikiju) | Mild | Claude (melee nije u računu) |
 | Depleted Primary | Moderate | Claude (Main ranije ostane bez municije) |
-| Depleted Secondary, Depleted Demonic | Mild | Claude |
+| Depleted Secondary | Mild | Claude |
+| Depleted Demonic | Moderate | vlasnik, 13. 12. 2026.: „Stavi ga u moderate“ (izračun pokazuje oko −33 % štete po punjenju) |
 
 - Depleted za oružje koje je već Silent je Free.
 - Unutar razine arcane bez izračuna idu iza izračunatih, redom iz ove tablice.
@@ -150,6 +152,7 @@ Imaju fiksnu razinu i jednu rečenicu objašnjenja, na engleskom.
   - Za arcane bez izračuna druga kopija ne mijenja razinu.
 - Oznake se čuvaju u `localStorage` preglednika, odvojeno od builda. Preživljavaju ALT+TAB i osvježavanje, a ne idu u link.
 - New expedition briše sve oznake. Promjena builda u planeru ih ne briše, a popis se samo preračuna.
+- Tower pamti zadnji build koji je pokazao (u `localStorage`, kao link builda). Ako se stranica osvježi pa je planer prazan, Tower taj build vrati u planer. Novi build u planeru zamijeni zapamćeni (vlasnik, 13. 12. 2026.: „Neka zapamti do drugog runna“).
 
 ### 5.6 Savjeti
 
