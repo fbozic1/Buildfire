@@ -766,7 +766,13 @@
               - Vlasnikove odluke: pristup A (stil kao pravila, unutar njih najbolji rezultat); Torments uvijek slijedi prolaznost, bez „Any“ („Any može biti najgori build za određeni torment“); tablica zadanih stilova po Tormentu („Odgovara tablica“).
               - Dizajn: [specs/2026-12-13-buildfire-playstyles-design.md](specs/2026-12-13-buildfire-playstyles-design.md) (`bdc8026`, dopune `f75fa25`). Provjera graditelja nije trebala vlasnika; devet rubnih slučajeva riješio je Claude (§5.7). Vlasnik je odobrio dizajn („Odobravam dizajn, napiši plan“).
               - Plan prvog dijela: [plans/2026-12-13-buildfire-playstyles.md](plans/2026-12-13-buildfire-playstyles.md) (`09a210a`), 7 taskova: podaci o stamini, pravila stila, Torment pretraga i spremljeni buildovi, stranica Torments, builder (logika), builder (sučelje), `#/math`. Drugi dio (Hangfireova eksplozija) dobiva vlastiti plan.
-              - **Sljedeće:** vlasnik bira način izvedbe (preporuka Subagent-driven), pa nova grana od `main`.
+              - **Izvedba:** preko agenata, Subagent-driven (vlasnik, 13. 12. 2026.: „Preko agenta radimo, zapiši u memoriju ide compact“). Ništa još nije pokrenuto: nema grane ni ledgera.
+              - **Sljedeće, nakon compacta, na vlasnikovu riječ:**
+                - nova grana `playstyles` od `main`;
+                - SDD radni prostor i provjera plana;
+                - Task 1 (implementeri i recenzenti na Sonnetu);
+                - na kraju završni pregled na Fableu i provjera u pregledniku;
+                - pitanje vlasniku prije spajanja u `main`.
             - **Do 1.0 nema novog posla** (8. 12. 2026., vlasnik: „C, javim se kad izađe 1.0“).
               - Vlasnik koristi Buildfire u igri i bilježi sve čudno ili nejasno. To je ulaz za doradu za 1.0.
               - **Vlasnikov dojam iz igre, Torment IV** (12. 12. 2026.): predloženi build (Oracle s Blessed Aim beadovima) u igri ne radi dobro. Neprijatelji se stvore blizu, pa se ne može pucati izdaleka, a critovi se ne događaju tako često. Vlasnik će probati na karti gdje neprijatelji nisu tako jaki.
