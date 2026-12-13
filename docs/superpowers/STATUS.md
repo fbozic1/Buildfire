@@ -820,7 +820,9 @@
                   - Za znati:
                     - Hangfireov trajni DPS sada može biti veći od bursta, jer eksplozije ulaze samo u trajni.
                     - Backup se po postojećem pravilu mjeri na drugoj meti, pa se Backup Hangfire u Boss buildovima mjeri na Crowdu. Kartica za Backup pokazuje samo ukupni broj, bez retka „Slug explosions“.
-                  - **Sljedeće:** vlasnik odlučuje o spajanju u `main` (lokalno, fast-forward, bez pusha).
+                - **Spojeno u `main`** (vlasnik, 13. 12. 2026.: „Spoji u main“): fast-forward `6be4813` → `a59c905`, grana `hangfire-explosion` obrisana. Na spojenom `main`: 1178 testova, tsc čist.
+                  - Ništa nije pushano. `origin/main` je u međuvremenu dobio push u 14:00 i 14:22 (do `77ae6e1`, prvi dio), ne od Claudea; drugi dio je zasad samo lokalno.
+                - Stil igre (oba dijela) je time gotov. Ostaje za doradu za 1.0: ponovni testovi za Hangfire (gore) i vlasnikovo pravilo za Torment buildove (prolaznost umjesto DPS-a).
             - **Do 1.0 nema novog posla** (8. 12. 2026., vlasnik: „C, javim se kad izađe 1.0“).
               - Vlasnik koristi Buildfire u igri i bilježi sve čudno ili nejasno. To je ulaz za doradu za 1.0.
               - **Vlasnikov dojam iz igre, Torment IV** (12. 12. 2026.): predloženi build (Oracle s Blessed Aim beadovima) u igri ne radi dobro. Neprijatelji se stvore blizu, pa se ne može pucati izdaleka, a critovi se ne događaju tako često. Vlasnik će probati na karti gdje neprijatelji nisu tako jaki.
