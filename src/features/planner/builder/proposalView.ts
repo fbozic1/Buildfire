@@ -3,7 +3,7 @@ import { evaluateBuild, itemMathStatus } from "../../../engine";
 import type { ItemPick } from "../../../engine";
 import type { BuilderProposal } from "../../optimizer/builder";
 import { metricValues } from "../candidates";
-import { STYLE_DISTANCE_M, staminaLine, styleBeads, styleLine, type PlayStyle } from "../../optimizer/styles";
+import { STYLE_DISTANCE_M, staminaLine, styleLine, type PlayStyle } from "../../optimizer/styles";
 import { DASH, formatDelta, formatDps, formatMeters } from "../format";
 import { MYSTERIUM_LABELS, slotLabel } from "../labels";
 import type { GearSlot, PlannerState } from "../state";
@@ -19,6 +19,12 @@ export type ProposalView = {
   mainAfter: number;
   /** Only for "change". */
   summary: string | null;
+  /**
+   * The playstyle's rows, shown with every kind before its own content: the Style row, a Note row per note, then the
+   * stamina of the Main and the Backup. [] for "any", whose proposals have no notes.
+   */
+  styleRows: ProposalRow[];
+  /** The kind's own rows: the changes, or the Prophecies. */
   rows: ProposalRow[];
   /** "Kept: … (not in math)." or null. */
   kept: string | null;
@@ -70,15 +76,28 @@ export function proposalView(current: PlannerState, proposal: BuilderProposal, d
   const distanceDiffers = current.scenario.distance !== proposal.state.scenario.distance;
   const kind = weaponsDiffer || gearDiffers || beadsDiffer || distanceDiffers ? "change" : propheciesDiffer ? "prophecies" : "best";
 
+  // The playstyle's rows: the Style row, the notes, then the stamina of the Main and the Backup. They name only the
+  // style's beads that hold a rosary slot: a bead on the list without a slot does not remove a cost, and the notes
+  // name the beads the builder could not place.
+  const styleRows: ProposalRow[] = [];
+  if (style !== "any") {
+    const distance = proposal.state.scenario.distance ?? STYLE_DISTANCE_M[style];
+    const line = styleLine(style, distance, to.ring?.slug ?? null, proposal.placedStyleBeads, data);
+    if (line !== null) styleRows.push({ label: "Style", text: line });
+  }
+  for (const note of proposal.notes) styleRows.push({ label: "Note", text: note });
+  if (style !== "any") {
+    const stamina: [string, string | null][] = [["Main", to.weapons.main?.slug ?? null], ["Backup", to.weapons.backup?.slug ?? null]];
+    for (const [role, slug] of stamina) {
+      const text = slug === null ? null : staminaLine(slug, proposal.placedStyleBeads, data);
+      if (text !== null) styleRows.push({ label: `${role} stamina`, text });
+    }
+  }
+
   const rows: ProposalRow[] = [];
   const mainName = weaponName(data, to.weapons.main?.slug ?? null);
   const backupName = weaponName(data, to.weapons.backup?.slug ?? null);
 
-  if (style !== "any") {
-    const distance = proposal.state.scenario.distance ?? STYLE_DISTANCE_M[style];
-    const line = styleLine(style, distance, to.ring?.slug ?? null, styleBeads(style, [to.weapons.main?.slug ?? null, to.weapons.backup?.slug ?? null], data), data);
-    if (line !== null) rows.push({ label: "Style", text: line });
-  }
   if (distanceDiffers) {
     const before = current.scenario.distance === null ? "full-damage range" : formatMeters(current.scenario.distance);
     rows.push({ label: "Distance", text: `${before} \u2192 ${formatMeters(proposal.state.scenario.distance ?? Number.NaN)}` });
@@ -141,15 +160,6 @@ export function proposalView(current: PlannerState, proposal: BuilderProposal, d
     }
   }
 
-  if (style !== "any") {
-    const stamina: [string, string | null][] = [["Main", to.weapons.main?.slug ?? null], ["Backup", to.weapons.backup?.slug ?? null]];
-    for (const [role, slug] of stamina) {
-      const text = slug === null ? null : staminaLine(slug, to.beads, data);
-      if (text !== null) rows.push({ label: `${role} stamina`, text });
-    }
-  }
-  for (const note of proposal.notes) rows.push({ label: "Note", text: note });
-
   // The items outside the math that the proposal keeps; the panel says so.
   const keptNames: string[] = [];
   for (const slot of GEAR_SLOTS) {
@@ -168,6 +178,7 @@ export function proposalView(current: PlannerState, proposal: BuilderProposal, d
     mainBefore,
     mainAfter,
     summary: kind === "change" ? mainSummary(mainBefore, mainAfter) : null,
+    styleRows,
     rows,
     kept: keptNames.length > 0 ? `Kept: ${keptNames.join(", ")} (not in math).` : null,
   };

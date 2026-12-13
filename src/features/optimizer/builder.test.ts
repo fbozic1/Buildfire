@@ -178,6 +178,10 @@ describe("buildAround with a playstyle", () => {
     expect(buildAround(stateWith({ main: ["midas", 3], gnosis: 5 }), gameData)!.notes).toEqual([]);
   }, 30_000);
 
+  it("places no style beads for Any", () => {
+    expect(buildAround(stateWith({ main: ["oracle", 3], gnosis: 5, attributes: sniperLong }), gameData)!.placedStyleBeads).toEqual([]);
+  }, 30_000);
+
   it("Long range: locks the Main's unwieldy bead and measures at the style's distance", () => {
     const s = stateWith({ main: ["oracle", 3], gnosis: 5, attributes: sniperLong });
     const p = buildAround(s, gameData, { style: "long" })!;
@@ -200,6 +204,7 @@ describe("buildAround with a playstyle", () => {
     expect(gameData.gnosis.find((g) => g.level === 1)!.rosarySlots).toBe(2);
     const p = buildAround(s, gameData, { style: "hitAndRun" })!;
     expect(p.state.build.beads.slice(0, 2)).toEqual(["long-range-bead", "dash-stamina-bead"]);
+    expect(p.placedStyleBeads).toEqual(["long-range-bead", "dash-stamina-bead"]);
     expect(p.notes).toContain("No rosary slot left for Sprint Bead.");
     // The player's own bead has no slot, and stays on the list after the builder's beads.
     expect(p.state.build.beads.at(-1)).toBe("sprint-bead");
@@ -210,6 +215,7 @@ describe("buildAround with a playstyle", () => {
     expect(p).not.toBeNull();
     expect(p!.notes).toContain("Long Range Bead needs Blood 20 and Arsenal 40.");
     expect(p!.state.build.beads).not.toContain("long-range-bead");
+    expect(p!.placedStyleBeads).toEqual([]);
   }, 30_000);
 
   it("counts the requirements as met when the scenario ignores attributes", () => {
@@ -245,6 +251,7 @@ describe("buildAround with a playstyle", () => {
     expect(p.state.build.beads).toContain("long-range-bead");
     expect(p.state.build.beads).not.toContain("dash-stamina-bead");
     expect(p.notes).toContain("No rosary slot left for Dash Stamina Bead.");
+    expect(p.placedStyleBeads).toEqual(["long-range-bead"]);
   }, 30_000);
 
   it("Hit and run: keeps an in-math dash ring the player has, even one the search would not pick", () => {

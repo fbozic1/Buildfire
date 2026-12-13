@@ -240,11 +240,11 @@ describe("the builder in the planner", () => {
     const state: PlannerState = {
       ...ownersState, build: { ...ownersState.build, prophecies: real.state.build.prophecies },
     };
-    await client.resolve(0, answer({ state, prophecies: real.prophecies, notes: [] }));
+    await client.resolve(0, answer({ state, prophecies: real.prophecies, notes: [], placedStyleBeads: [] }));
     const region = await screen.findByRole("region", { name: /^Builder ·/ });
     expect(within(region).getByText("Your spells, items and beads are already the best for these weapons.")).toBeInTheDocument();
     // A row for each Prophecy (design 6.8).
-    const view = proposalView(ownersState, { state, prophecies: real.prophecies, notes: [] }, gameData);
+    const view = proposalView(ownersState, { state, prophecies: real.prophecies, notes: [], placedStyleBeads: [] }, gameData);
     const rows = [...region.querySelectorAll("dl > div")].map((row) => [
       row.querySelector("dt")?.textContent, row.querySelector("dd")?.textContent,
     ]);
@@ -264,7 +264,7 @@ describe("the builder in the planner", () => {
     const user = userEvent.setup();
     renderPlanner(ownersLink, client.client);
     await user.click(screen.getByRole("button", BUILD));
-    await client.resolve(0, answer({ state: ownersState, prophecies: [], notes: [] }));
+    await client.resolve(0, answer({ state: ownersState, prophecies: [], notes: [], placedStyleBeads: [] }));
     const region = await screen.findByRole("region", { name: /^Builder ·/ });
     expect(within(region).getByRole("heading", { level: 2 })).toHaveFocus();
     expect(within(region).getByText("Your build is already the best the builder finds for these weapons.")).toBeInTheDocument();
@@ -360,6 +360,46 @@ describe("the builder's style", () => {
     await user.click(within(style()).getByRole("radio", { name: "Close range" }));
     expect(panel()).toBeNull();
   });
+
+  it("still shows the style's rows and notes when the build is already the best (I2)", async () => {
+    // Oracle with attributes 0 and Hit and run: Apply the proposal, then build again with the same style.
+    const oracle = stateWith({ main: ["oracle", 3], gnosis: 5 });
+    const client = manualClient();
+    const user = userEvent.setup();
+    renderPlanner(`/b/${encodeLink(oracle, CURRENT_GAME_VERSION)}`, client.client);
+    await user.click(within(style()).getByRole("radio", { name: "Hit and run" }));
+    await user.click(screen.getByRole("button", BUILD));
+    await client.resolve(0, answer(aProposalFor(client.requests[0]!)));
+    await user.click(await screen.findByRole("button", { name: "Apply" }));
+    await user.click(screen.getByRole("button", BUILD));
+    expect(client.requests[1]?.style).toBe("hitAndRun");
+    const again = aProposalFor(client.requests[1]!);
+    const view = proposalView(client.requests[1]!.state, again, gameData, "hitAndRun");
+    expect(view.kind).toBe("best");
+    await client.resolve(1, answer(again));
+
+    const region = await screen.findByRole("region", { name: /^Builder ·/ });
+    expect(within(region).getByText("Your build is already the best the builder finds for these weapons.")).toBeInTheDocument();
+    const rows = [...region.querySelectorAll("dl > div")].map((row) => [
+      row.querySelector("dt")?.textContent, row.querySelector("dd")?.textContent,
+    ]);
+    expect(rows.filter(([label]) => label === "Note").map(([, text]) => text)).toEqual([
+      "Long Range Bead needs Blood 20 and Arsenal 40.", "Dash Stamina Bead needs Flesh 20 and Blood 30.",
+    ]);
+    expect(rows.map(([label]) => label)).toEqual(["Style", "Note", "Note", "Main stamina"]);
+    expect(rows).toEqual(view.styleRows.map((row) => [row.label, row.text]));
+    expect(within(region).getByRole("button", { name: "Close" })).toBeInTheDocument();
+    expect(within(region).queryByRole("button", { name: "Apply" })).toBeNull();
+
+    // With Any the same view shows no rows, as before.
+    await user.click(within(region).getByRole("button", { name: "Close" }));
+    await user.click(within(style()).getByRole("radio", { name: "Any" }));
+    await user.click(screen.getByRole("button", BUILD));
+    await client.resolve(2, answer({ state: client.requests[2]!.state, prophecies: [], notes: [], placedStyleBeads: [] }));
+    const plain = await screen.findByRole("region", { name: /^Builder ·/ });
+    expect(within(plain).getByText("Your build is already the best the builder finds for these weapons.")).toBeInTheDocument();
+    expect(plain.querySelector("dl")).toBeNull();
+  }, 30_000);
 });
 
 describe("focus when a change closes the proposal", () => {

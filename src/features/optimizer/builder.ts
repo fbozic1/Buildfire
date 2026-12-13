@@ -28,8 +28,11 @@ import { backupAllowed, DASH_RINGS, STYLE_DISTANCE_M, styleBeads, type PlayStyle
 // The Prophecies are then ranked on the proposed build. Pure: the game data comes in as a parameter, so the builder
 // also runs in the optimizer worker.
 
-/** `notes` say which rules of the playstyle the builder could not meet; empty for "any". */
-export type BuilderProposal = { state: PlannerState; prophecies: ProphecyChoice[]; notes: string[] };
+/**
+ * `notes` say which rules of the playstyle the builder could not meet; `placedStyleBeads` are the style's beads that
+ * hold a rosary slot in the proposal, in their order. Both are empty for "any".
+ */
+export type BuilderProposal = { state: PlannerState; prophecies: ProphecyChoice[]; notes: string[]; placedStyleBeads: string[] };
 
 const MYSTERIUM_III: Mysterium = 3;
 
@@ -53,11 +56,12 @@ function requirementsText(slug: string, data: GameData): string {
 /**
  * The beads a playstyle locks, in order: the style's beads whose requirements are met (the scenario may ignore them),
  * then the player's beads outside the math that hold a slot, as many as the rosary holds. A bead that is not met or
- * finds no slot gets a note; a player's bead with no slot is unslotted, as one that never held a slot is.
+ * finds no slot gets a note; a player's bead with no slot is unslotted, as one that never held a slot is. `placed` are
+ * the style's beads among the locked ones: the search puts the locked beads first, so they hold the rosary slots.
  */
 function styleLocks(
   state: PlannerState, data: GameData, style: PlayStyle, rosarySlots: number, outside: { locked: string[]; unslotted: string[] },
-): { locked: string[]; unslotted: string[]; notes: string[] } {
+): { locked: string[]; unslotted: string[]; notes: string[]; placed: string[] } {
   const { build, scenario } = state;
   const notes: string[] = [];
   const met: string[] = [];
@@ -66,12 +70,14 @@ function styleLocks(
     else notes.push(`${beadName(slug, data)} needs ${requirementsText(slug, data)}.`);
   }
   const wanted = [...new Set([...met, ...outside.locked])];
+  const locked = wanted.slice(0, rosarySlots);
   const dropped = wanted.slice(rosarySlots);
   for (const slug of dropped) notes.push(`No rosary slot left for ${beadName(slug, data)}.`);
   return {
-    locked: wanted.slice(0, rosarySlots),
+    locked,
     unslotted: [...outside.unslotted, ...dropped.filter((slug) => outside.locked.includes(slug))],
     notes,
+    placed: met.filter((slug) => locked.includes(slug)),
   };
 }
 
@@ -151,7 +157,7 @@ function stateFor(
  */
 function builderSpec(
   state: PlannerState, data: GameData, options: SearchOptions, style: PlayStyle = "any",
-): { spec: SearchSpec; notes: string[] } {
+): { spec: SearchSpec; notes: string[]; placed: string[] } {
   const { build } = state;
   const hitAndRun = style === "hitAndRun";
   // A Hit and run build keeps a dash ring of the player's as it is, and otherwise changes the ring, whatever it is now.
@@ -164,7 +170,9 @@ function builderSpec(
   const pools = options.pools ?? defaultPools(data);
   const rosarySlots = data.gnosis.find((g) => g.level === build.gnosis)?.rosarySlots ?? 1;
   const outside = beadsOutsideMath(state, data, rosarySlots);
-  const { locked, unslotted, notes } = style === "any" ? { ...outside, notes: [] } : styleLocks(state, data, style, rosarySlots, outside);
+  const { locked, unslotted, notes, placed } = style === "any"
+    ? { ...outside, notes: [], placed: [] }
+    : styleLocks(state, data, style, rosarySlots, outside);
   const spec: SearchSpec = {
     data,
     evaluate: options.evaluate ?? evaluateBuild,
@@ -179,7 +187,7 @@ function builderSpec(
     rosarySlots,
     gearSlots,
   };
-  return { spec, notes };
+  return { spec, notes, placed };
 }
 
 /**
@@ -228,10 +236,10 @@ function searchFrom(spec: SearchSpec, pick: TormentPick, attributes: Build["attr
 /** One pass of the builder with a playstyle: the search's own result for the pick's weapons, a dash ring for Hit and run. */
 function stylePass(
   state: PlannerState, data: GameData, options: SearchOptions, style: PlayStyle, pick: TormentPick,
-): { spec: SearchSpec; notes: string[]; pick: TormentPick } {
-  const { spec, notes } = builderSpec(state, data, options, style);
+): { spec: SearchSpec; notes: string[]; placed: string[]; pick: TormentPick } {
+  const { spec, notes, placed } = builderSpec(state, data, options, style);
   const found = searchFrom(spec, pick, state.build.attributes);
-  return { spec, notes, pick: (style === "hitAndRun" ? withRingFrom(spec, found, DASH_RINGS) : found).pick };
+  return { spec, notes, placed, pick: (style === "hitAndRun" ? withRingFrom(spec, found, DASH_RINGS) : found).pick };
 }
 
 /**
@@ -252,7 +260,8 @@ function buildInStyle(state: PlannerState, data: GameData, options: SearchOption
 
 /**
  * The best build around the state's weapons (design 6.2–6.6 and 6.10); null without a Main weapon. With a playstyle
- * it follows the style's rules and reports in `notes` those it could not meet.
+ * it follows the style's rules, reports in `notes` those it could not meet and in `placedStyleBeads` the style's beads
+ * it placed.
  */
 export function buildAround(
   state: PlannerState, data: GameData, options: SearchOptions & { style?: PlayStyle } = {},
@@ -264,6 +273,7 @@ export function buildAround(
   let spec: SearchSpec;
   let pick: TormentPick;
   let notes: string[];
+  let placedStyleBeads: string[];
   if (style === "any") {
     ({ spec } = builderSpec(state, data, options));
     const valuesOf = (s: PlannerState) => metricValues(spec.evaluate(s.build, s.scenario, data)).map(finiteOrZero);
@@ -276,17 +286,18 @@ export function buildAround(
       ? filled
       : withBestGear(spec, filled, valuesOf(spec.stateOf(filled)), build.attributes);
     notes = [];
+    placedStyleBeads = [];
   } else {
     // The player's distance counts with a style; without one the style's own is used.
     const styled: PlannerState = {
       ...state, scenario: { ...state.scenario, distance: state.scenario.distance ?? STYLE_DISTANCE_M[style] },
     };
-    ({ spec, pick, notes } = buildInStyle(styled, data, options, style, main));
+    ({ spec, pick, notes, placed: placedStyleBeads } = buildInStyle(styled, data, options, style, main));
   }
   const proposed = spec.stateOf(pick);
   // Below Gnosis IV there are no Prophecy slots, so the builder chooses no Prophecies (design 6.10) and leaves the
   // player's as they are. From Gnosis IV on, the Prophecies it ranks replace the player's (owner choice 11).
-  if (prophecySlots(build.gnosis, data) === 0) return { state: proposed, prophecies: [], notes };
+  if (prophecySlots(build.gnosis, data) === 0) return { state: proposed, prophecies: [], notes, placedStyleBeads };
   const prophecies = rankProphecies(proposed, data, spec.evaluate);
-  return { state: withProphecies(proposed, prophecies), prophecies, notes };
+  return { state: withProphecies(proposed, prophecies), prophecies, notes, placedStyleBeads };
 }

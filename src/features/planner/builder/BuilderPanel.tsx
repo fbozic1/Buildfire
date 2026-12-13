@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { formatDps } from "../format";
 import styles from "../Planner.module.css";
 import { useBuilder } from "./BuilderContext";
+import type { ProposalRow } from "./proposalView";
 
 const TITLE_ID = "builder-title";
 const ARROW = " → ";
@@ -72,9 +73,9 @@ function Proposal() {
     );
   }
 
-  const rows = view.rows.length > 0 && (
+  const list = (items: ProposalRow[]) => items.length > 0 && (
     <dl className={styles.builderRows}>
-      {view.rows.map((row, i) => (
+      {items.map((row, i) => (
         <div key={`${row.label}:${i}`} className={styles.builderRow}>
           <dt>{row.label}</dt>
           <dd className="num">{rowText(row.text)}</dd>
@@ -82,6 +83,7 @@ function Proposal() {
       ))}
     </dl>
   );
+  const rows = list(view.rows);
   const actions = (
     <div className={styles.builderActions}>
       <button type="button" className={`${styles.button} ${styles.primaryButton}`} onClick={apply}>Apply</button>
@@ -92,6 +94,8 @@ function Proposal() {
   return (
     <section ref={panel} tabIndex={-1} className={styles.builderPanel} aria-labelledby={TITLE_ID}>
       {heading(view.title)}
+      {/* The playstyle's rows, with every kind: the notes say which of its rules the builder could not meet. */}
+      {list(view.styleRows)}
       {view.kind === "change" && (
         <>
           <div className={styles.builderHead}>
