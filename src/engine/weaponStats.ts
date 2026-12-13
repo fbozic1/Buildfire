@@ -1,6 +1,7 @@
 import type { Clamp, GameCurve, GameValues, GameWeapon, GameWeaponTier, Weapon, WeaponOverride } from "../data/schema";
 import { classUptime, type AssumptionTracker } from "./assumptions";
 import { evalCurve, fullDamageDistance } from "./curves";
+import type { LodgedExplosion } from "./explosion";
 import { appliesTo, type ActiveEffect } from "./resolve";
 import type { PlayerStats } from "./stats";
 import type { Mysterium, Role } from "./types";
@@ -28,6 +29,8 @@ export type WeaponStats = {
   shellReload: GameWeapon["shellReload"];
   refill: { delay: number; minPerSecond: number; maxPerSecond: number; rampSeconds: number; easePower: number } | null;
   burst: { size: number; delayS: number } | null;
+  /** Hangfire's slugs explode on reload; null for any weapon without the three values or with no damage at this Mysterium. */
+  lodgedExplosion: LodgedExplosion | null;
 };
 
 export type WeaponStatsInput = {
@@ -91,6 +94,7 @@ export function weaponStats(input: WeaponStatsInput): WeaponStats {
       shellReload: null,
       refill: null,
       burst: null,
+      lodgedExplosion: null,
     };
   }
 
@@ -136,6 +140,18 @@ export function weaponStats(input: WeaponStatsInput): WeaponStats {
     const v = values[key]?.value;
     return v !== undefined && typeof v === "object" && !Array.isArray(v) ? v : null;
   };
+  /** One entry per Mysterium; missing when the array is shorter than the Mysterium or holds anything but numbers. */
+  const byMysterium = (key: string): number | null => {
+    const v = values[key]?.value;
+    const entry = Array.isArray(v) ? v[mysterium] : undefined;
+    return typeof entry === "number" ? entry : null;
+  };
+  const explosionDamage = byMysterium(`weapon.${game.slug}.explosionDamage`);
+  const explosionExtra = byMysterium(`weapon.${game.slug}.extraDamagePerTarget`);
+  const slugCurve = curveOf(`weapon.${game.slug}.slugCurve`);
+  const lodgedExplosion: LodgedExplosion | null = explosionDamage !== null && explosionDamage > 0 && explosionExtra !== null && slugCurve
+    ? { damage: explosionDamage, slugCurve, extraDamagePerTarget: explosionExtra, damageType: mysterium === 3 ? "Fire" : "Physical" }
+    : null;
   let damage = clamp(pick(game.damage, idx.damage, false), game.clamps.damage);
   let damageCurve: GameCurve | null = null;
   const rampSeconds = num(`weapon.${game.slug}.rampSeconds`);
@@ -197,5 +213,6 @@ export function weaponStats(input: WeaponStatsInput): WeaponStats {
     shellReload: game.shellReload,
     refill,
     burst: game.burst ? { size: game.burst.size, delayS: game.burst.delayS } : null,
+    lodgedExplosion,
   };
 }

@@ -23,6 +23,13 @@ describe("weaponStats", () => {
   });
   it("picks Hangfire's fire rate by Mysterium", () =>
     expect(([0, 1, 2, 3] as const).map((m) => +ws("hangfire", { mysterium: m }).rateOfFire.toFixed(3))).toEqual([1.818, 2.222, 2, 2.222]));
+  it("reads Hangfire's slug explosion by Mysterium", () => {
+    expect(ws("hangfire", { mysterium: 0 }).lodgedExplosion).toBeNull();
+    expect(ws("hangfire", { mysterium: 1 }).lodgedExplosion).toMatchObject({ damage: 30, extraDamagePerTarget: 0, damageType: "Physical" });
+    expect(ws("hangfire", { mysterium: 2 }).lodgedExplosion).toMatchObject({ extraDamagePerTarget: 0.25 });
+    expect(ws("hangfire", { mysterium: 3 }).lodgedExplosion).toMatchObject({ damageType: "Fire" });
+    expect(ws("midas", { mysterium: 3 }).lodgedExplosion).toBeNull();
+  });
   it("applies the clamps", () => {
     expect(ws("tribunal").rateOfFire).toBeCloseTo(1000 / 600, 9);
     expect(ws("striga").reloadSeconds).toBeCloseTo(3, 9);

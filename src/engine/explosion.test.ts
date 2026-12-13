@@ -1,0 +1,35 @@
+import { describe, expect, it } from "vitest";
+import { gameData } from "../data";
+import type { GameCurve } from "../data/schema";
+import { explosionPerMagazine, slugFactor, slugsPerTarget, type LodgedExplosion } from "./explosion";
+
+const curve = gameData.game.values["weapon.hangfire.slugCurve"]!.value as GameCurve;
+const m1: LodgedExplosion = { damage: 30, slugCurve: curve, extraDamagePerTarget: 0, damageType: "Physical" };
+const m2: LodgedExplosion = { ...m1, extraDamagePerTarget: 0.25 };
+
+describe("slug explosion", () => {
+  it("reads the curve at k for the first two slugs and half a step later after that", () => {
+    const f = [0, 1, 2, 3, 4, 5].map((k) => slugFactor(curve, k));
+    [1, 1, 0.6, 0.4, 0.3, 0.3].forEach((want, i) => expect(f[i]).toBeCloseTo(want, 9));
+  });
+  it("sums the explosions of one magazine", () => {
+    expect(explosionPerMagazine(m1, 6, 1)).toBeCloseTo(108, 9);
+    expect(explosionPerMagazine(m1, 6, 3)).toBeCloseTo(180, 9);
+  });
+  it("adds damage for every other target holding a slug", () => {
+    expect(explosionPerMagazine(m2, 6, 3)).toBeCloseTo(270, 9);
+    expect(explosionPerMagazine(m2, 6, 2)).toBeCloseTo(195, 9);
+    expect(explosionPerMagazine(m2, 6, 1)).toBeCloseTo(108, 9);
+  });
+  it("never uses more targets than slugs", () => expect(explosionPerMagazine(m2, 6, 10)).toBeCloseTo(405, 9));
+  it("is zero without slugs or targets", () => {
+    expect(explosionPerMagazine(m1, 0, 3)).toBe(0);
+    expect(explosionPerMagazine(m1, 6, 0)).toBe(0);
+  });
+  it("finds the most slugs one target gets", () => {
+    expect(slugsPerTarget(6, 1)).toBe(6);
+    expect(slugsPerTarget(6, 3)).toBe(2);
+    expect(slugsPerTarget(6, 4)).toBe(2);
+    expect(slugsPerTarget(0, 3)).toBe(0);
+  });
+});
