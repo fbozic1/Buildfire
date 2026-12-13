@@ -783,7 +783,15 @@
                   - prijedlog buildera: redak „Distance“ kad stil postavi udaljenost; „prije“ i „poslije“ mjere se na istoj udaljenosti; „Kept“ navodi samo ono što ostaje; redak stila i stamina koriste samo postavljene beadove;
                   - `#/math`: dvije dodatne rečenice o builderu sa stilom i točka u „Best builds“.
               - **Spojeno u `main`** (vlasnik, 13. 12. 2026.: „Spoji u main“): fast-forward `b108209` → `99041d4`, grana `playstyles` obrisana. Na spojenom `main`: 1150 testova, tsc čist. Ništa nije pushano; `main` je 17 commitova ispred `origin/main` (`origin/main` je dobio push u 11:35 i 12:13, ne od Claudea).
-              - **Sljedeće:** drugi dio (Hangfireova eksplozija) dobiva vlastiti plan: istraživanje u datotekama igre, vlasnikov test u Testing Groundu, pa model (§5.8).
+              - **Drugi dio: Hangfireova eksplozija** (vlasnik, 13. 12. 2026.: „Nastavi s drugim dijelom, Hangfire“).
+                - **Istraživanje datoteka igre (gotovo):** izvještaj `.superpowers/game-data/0.9.6/hangfire-report.md` (lokalno, nije u gitu).
+                  - Eksplozija nosi fiksnih 30 po metku od Mysteriuma I (`PerkAbilityData.json`, `Perk.HC.Heavy.ExplosionDamage`); na Mysteriumu 0 je 0. Ne ovisi o šteti pogotka (38).
+                  - Krivulja `HC_Heavy_PureDamagePerBulletScalingCurve` smanjuje eksplozije u istoj meti: 1,0 · 1,0 · 0,7 · 0,5 · 0,3 · 0,3, pa 6 metaka u jednu metu daje 114.
+                  - M2: svaka eksplozija ×(1 + 0,25 × (broj meta s metkom − 1)). M3: eksplozije su Fire i dodaju 50 build-upa.
+                  - Eksplozije počinju 0,31 s u animaciji reloada, jedna za drugom svakih 0,12 s, pa ne produljuju reload. Puna šteta do 1,5 m, do 4,5 m pada na ×0,1.
+                  - Otvoreno: dižu li bonusi builda tih 30; ima li crit; Burn nakon 1. ili 2. eksplozije.
+                - **Test u igri:** novi list „Hangfire“ u `data-raw/game/0.9.6/testovi-0.9.6.xlsx`, testovi H1–H5 (osnovna šteta i krivulja, više meta za M2, crit, bonus builda, Burn na M3). Rezerva prije upisa je u scratchpadu sesije.
+                - **Sljedeće:** vlasnik odigra H1–H5 i upiše rezultate; zatim kratki plan za model (§5.8.3) i izvedba.
             - **Do 1.0 nema novog posla** (8. 12. 2026., vlasnik: „C, javim se kad izađe 1.0“).
               - Vlasnik koristi Buildfire u igri i bilježi sve čudno ili nejasno. To je ulaz za doradu za 1.0.
               - **Vlasnikov dojam iz igre, Torment IV** (12. 12. 2026.): predloženi build (Oracle s Blessed Aim beadovima) u igri ne radi dobro. Neprijatelji se stvore blizu, pa se ne može pucati izdaleka, a critovi se ne događaju tako često. Vlasnik će probati na karti gdje neprijatelji nisu tako jaki.
