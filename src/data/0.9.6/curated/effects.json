@@ -746,7 +746,7 @@
     "kind": "weapon",
     "slug": "hangfire",
     "math": "partial",
-    "note": "M3: bullet explosions apply Burn (uptime medium); explosion damage is not counted.",
+    "note": "From Mysterium I each slug explodes on reload: 30 damage, less for later slugs in one target, ×1.5 spread over a crowd from Mysterium II. M3: the explosions are Fire and apply Burn (uptime medium). Splash on nearby enemies is not counted.",
     "effects": [
       {
         "type": "status",

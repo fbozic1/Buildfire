@@ -174,6 +174,9 @@ export function MathPage() {
       <p className={styles.text}>
         The burst and sustained DPS shown add Shock chains, Decay and hits on other Crowd enemies to the weapon's own hits.
       </p>
+      <p className={styles.text}>
+        {keepUnits("Hangfire's slugs explode when you reload, from Mysterium I: 30 damage each, with no crit and none of the build's damage bonuses, while Freeze, Stun, Burn and the target's resistance still apply. In one target the third slug deals 60 %, the fourth 40 % and later ones 30 %. From Mysterium II each explosion gains 25 % for every other target holding a slug, and on the Crowd target the slugs are spread over the main target and the extra enemies (A-CROWD). The explosions come during the reload, so they count in sustained DPS and in damage per full ammo, but not in burst DPS or time to kill (A-HANGFIRE, A-HANGFIRE-TAIL).")}
+      </p>
 
       <h2 className={styles.heading}>Status effects</h2>
       <p className={styles.text}>

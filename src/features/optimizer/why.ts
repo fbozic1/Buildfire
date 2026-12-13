@@ -16,7 +16,7 @@ export function whySentence(main: WeaponResult, bare: WeaponResult, keys: Readon
     if (Number.isFinite(value) && value >= THRESHOLD) reasons.push({ value, text });
   };
 
-  // Order here is the tie order: crit, bonus, chains, dots, crowd.
+  // Order here is the tie order: crit, bonus, chains, dots, crowd, explosions.
   if (bare.hit.critFactor > 0) add(main.hit.critFactor / bare.hit.critFactor - 1, (p) => `crits add +${p} per hit`);
   if (bare.hit.bonusFactor > 0) {
     add(main.hit.bonusFactor / bare.hit.bonusFactor - 1, (p) => `beads and items add +${p} damage`);
@@ -25,6 +25,7 @@ export function whySentence(main: WeaponResult, bare: WeaponResult, keys: Readon
     add(main.chainDps / main.sustainedDps, (p) => `Shock chains make up ${p} of the DPS`);
     add(main.dotDps / main.sustainedDps, (p) => `damage over time makes up ${p} of the DPS`);
     add(main.crowdHitDps / main.sustainedDps, (p) => `hits on other enemies make up ${p} of the DPS`);
+    add(main.explosionDps / main.sustainedDps, (p) => `slug explosions make up ${p} of the DPS`);
   }
   // Array.prototype.sort is stable, so equal values keep the order above.
   reasons.sort((a, b) => b.value - a.value);

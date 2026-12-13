@@ -60,6 +60,21 @@ describe("build column", () => {
     expect(withoutBar(within(screen.getByRole("complementary", { name: "Results" })).getAllByText(formatDps(dps)))).toHaveLength(1);
   });
 
+  it("shows Hangfire's slug explosions from Mysterium II, and none for Midas", async () => {
+    const user = userEvent.setup();
+    renderPlanner();
+    await pickMain(user, "Hangfire");
+    await user.selectOptions(screen.getByRole("combobox", { name: "Main Mysterium" }), "II");
+    const results = screen.getByRole("complementary", { name: "Results" });
+    const explosionDps = resultOf(withMain("hangfire", 2)).main!.explosionDps;
+    expect(explosionDps).toBeGreaterThan(0);
+    const row = within(results).getByText("Slug explosions").closest("div, li") as HTMLElement;
+    expect(row).toHaveTextContent(`+${formatDps(explosionDps)}`);
+    await user.click(screen.getByRole("button", { name: "Main: Hangfire" }));
+    await user.click(within(screen.getByRole("dialog", { name: "Choose Main weapon" })).getByRole("button", { name: "Midas" }));
+    expect(within(screen.getByRole("complementary", { name: "Results" })).queryByText("Slug explosions")).toBeNull();
+  });
+
   it("swaps Main and Backup", async () => {
     const user = userEvent.setup();
     renderPlanner();

@@ -62,6 +62,7 @@ export function WeaponRows() {
                 {main.chainDps > 0 && <Row name="Shock chains" value={`+${formatDps(main.chainDps)}`} />}
                 {main.dotDps > 0 && <Row name="Decay" value={`+${formatDps(main.dotDps)}`} />}
                 {main.crowdHitDps > 0 && <Row name="Crowd hits" value={`+${formatDps(main.crowdHitDps)}`} />}
+                {main.explosionDps > 0 && <Row name="Slug explosions" value={`+${formatDps(main.explosionDps)}`} />}
               </>
             )}
             <Note slug={main.slug} />

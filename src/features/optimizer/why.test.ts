@@ -14,6 +14,7 @@ type Over = {
   chainDps?: number;
   dotDps?: number;
   crowdHitDps?: number;
+  explosionDps?: number;
 };
 
 function result(o: Over = {}): WeaponResult {
@@ -41,7 +42,7 @@ function result(o: Over = {}): WeaponResult {
     sustainedDps: 100,
     chainDps: o.chainDps ?? 0,
     dotDps: o.dotDps ?? 0,
-    crowdHitDps: o.crowdHitDps ?? 0, explosionDps: 0,
+    crowdHitDps: o.crowdHitDps ?? 0, explosionDps: o.explosionDps ?? 0,
     ammoEconomy: 0,
     ttk: [],
   };
@@ -58,6 +59,10 @@ describe("whySentence", () => {
     expect(whySentence(result({ bonusFactor: 1.45, chainDps: 22 }), result(), NONE)).toBe(
       `Beads and items add +45${P} damage; Shock chains make up 22${P} of the DPS.`,
     );
+  });
+
+  it("names the slug explosions as a reason", () => {
+    expect(whySentence(result({ explosionDps: 30 }), result(), NONE)).toBe(`Slug explosions make up 30${P} of the DPS.`);
   });
 
   it("falls back when every reason is under 5 %", () => {
