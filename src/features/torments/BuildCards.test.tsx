@@ -272,13 +272,13 @@ describe("best-build cards", () => {
       expect(screen.queryByRole("list", { name: "Best builds" })).not.toBeInTheDocument();
     };
 
-    // 1. Lock the bead and answer: cards A.
+    // 1. Unlock the bead (it starts locked) and answer: cards A.
     await user.click(lockIv());
     expect(asked).toHaveLength(1);
     noCards();
     asked[0]!.answer(answerOf(crowd));
     await waitFor(() => cardsMatch(crowd, asked[0]!.settings));
-    const locked = asked[0]!.settings;
+    const unlocked = asked[0]!.settings;
 
     // 2. A new weak spot: while it waits and while it is pending, no cards (not even A).
     const field = screen.getByRole("spinbutton", { name: "Weak spot hits (%)" });
@@ -293,9 +293,9 @@ describe("best-build cards", () => {
     await user.clear(field);
     await user.type(field, "70");
     act(() => { vi.advanceTimersByTime(250); });
-    expect(asked.map((a) => a.settings.weakSpot)).toEqual([locked.weakSpot, 0.55, 0.7]);
+    expect(asked.map((a) => a.settings.weakSpot)).toEqual([unlocked.weakSpot, 0.55, 0.7]);
     const newest = asked.at(-1)!;
-    expect(newest.settings).toEqual({ ...locked, weakSpot: 0.7 });
+    expect(newest.settings).toEqual({ ...unlocked, weakSpot: 0.7 });
     noCards();
     newest.answer(answerOf(boss));
     await waitFor(() => cardsMatch(boss, newest.settings));
@@ -306,6 +306,25 @@ describe("best-build cards", () => {
     for (const card of cardsOf()) {
       expect(decode(hrefOf(card)).state.scenario.overrides).toEqual({ "A-WEAKSPOT": 0.7 });
     }
+  });
+
+  it("shows the style line and the stamina lines on a card", async () => {
+    const user = userEvent.setup();
+    const { client, asked } = manualClient();
+    renderAt("/torments/iv", client);
+    await user.click(screen.getByRole("radio", { name: "Long range" }));
+    expect(asked.at(-1)!.settings.style).toBe("long");
+    const pick = {
+      main: "oracle", backup: "echo", demonic: null, lightSpell: null, heavySpell: null, relic: null, fetish: null,
+      ring: null, beads: ["long-range-bead"],
+    };
+    asked.at(-1)!.answer(answerOf([{ pick, score: 1 }]));
+    await waitFor(() => expect(cardsOf()).toHaveLength(1));
+    const card = cardsOf()[0]!;
+    // The line names the beads the style requires for both weapons, whether or not this hand-made build holds them all.
+    expect(within(card).getByText(squash("Long range \u00B7 25\u00A0m \u00B7 Long Range Bead \u00B7 Short Range Bead"))).toBeInTheDocument();
+    expect(within(card).getByText("No stamina cost (Long Range Bead)")).toBeInTheDocument();
+    expect(within(card).getByText("Stamina: 13 per shot")).toBeInTheDocument();
   });
 
   it("asks 250 ms after the last weak-spot keystroke and shows Computing meanwhile, never the old cards", async () => {

@@ -3,6 +3,7 @@ import type { TormentModifierKey } from "../../data/schema";
 import { AlphaModifierPicker } from "../planner/AlphaModifierPicker";
 import { HOOK_LABELS } from "../planner/labels";
 import type { TormentSettings, TormentTarget } from "../optimizer/model";
+import type { TormentStyle } from "../optimizer/styles";
 import { BuildCards } from "./BuildCards";
 import { SettingsPanel } from "./SettingsPanel";
 import styles from "./Torments.module.css";
@@ -10,7 +11,7 @@ import styles from "./Torments.module.css";
 type Torment = (typeof gameData.torments)[number];
 
 export function TormentDetails({
-  torment, settings, typedWeakSpot, waiting, onToggleAlpha, onWeakSpot, onTarget, onToggleBead,
+  torment, settings, typedWeakSpot, waiting, onToggleAlpha, onWeakSpot, onTarget, onStyle, onToggleBead,
 }: {
   torment: Torment;
   /** What the builds are for; its weak spot is the typed one once that has stayed for a moment. */
@@ -22,6 +23,7 @@ export function TormentDetails({
   onToggleAlpha: (key: TormentModifierKey) => void;
   onWeakSpot: (weakSpot: number) => void;
   onTarget: (target: TormentTarget) => void;
+  onStyle: (style: TormentStyle) => void;
   onToggleBead: (slug: string) => void;
 }) {
   const numeral = gameData.gnosis.find((g) => g.level === torment.gnosis)?.numeral ?? String(torment.gnosis);
@@ -67,6 +69,9 @@ export function TormentDetails({
         lockedBeads={settings.lockedBeads}
         onWeakSpot={onWeakSpot}
         onTarget={onTarget}
+        style={settings.style}
+        alphaModifiers={settings.alphaModifiers}
+        onStyle={onStyle}
         onToggleBead={onToggleBead}
       />
       <BuildCards torment={torment} settings={settings} waiting={waiting} />

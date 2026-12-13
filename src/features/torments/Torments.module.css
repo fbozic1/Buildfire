@@ -223,6 +223,12 @@
   font-size: 0.9rem;
 }
 
+.styleNote {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
 /* Try again: the planner's quiet button. */
 .button {
   padding: 4px 12px;

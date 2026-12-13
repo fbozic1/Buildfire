@@ -1,18 +1,25 @@
 import { gameData } from "../../data";
+import { StyleSwitch } from "../../components/StyleSwitch";
+import type { TormentModifierKey } from "../../data/schema";
 import type { TormentTarget } from "../optimizer/model";
+import { defaultTormentStyle, STYLE_LABELS, TORMENT_STYLES, type TormentStyle } from "../optimizer/styles";
 import { NumberField } from "../planner/NumberField";
 import styles from "./Torments.module.css";
 
 type Torment = (typeof gameData.torments)[number];
 
-export function SettingsPanel({ torment, weakSpot, target, lockedBeads, onWeakSpot, onTarget, onToggleBead }: {
+export function SettingsPanel({ torment, weakSpot, target, style, alphaModifiers, lockedBeads, onWeakSpot, onTarget, onStyle, onToggleBead }: {
   torment: Torment;
   /** 0-1, as typed: the builds follow it once it has stayed for a moment. */
   weakSpot: number;
   target: TormentTarget;
+  style: TormentStyle;
+  /** The chosen Alpha modifiers: Alpha's default style depends on them. */
+  alphaModifiers: readonly TormentModifierKey[];
   lockedBeads: readonly string[];
   onWeakSpot: (weakSpot: number) => void;
   onTarget: (target: TormentTarget) => void;
+  onStyle: (style: TormentStyle) => void;
   onToggleBead: (slug: string) => void;
 }) {
   const targetButton = (value: TormentTarget, text: string) => (
@@ -31,6 +38,10 @@ export function SettingsPanel({ torment, weakSpot, target, lockedBeads, onWeakSp
         {targetButton("crowd", "Crowd")}
         {targetButton("boss", "Boss")}
       </div>
+      <StyleSwitch styles={TORMENT_STYLES} value={style} onChange={onStyle} />
+      <p className={styles.styleNote}>
+        Default for {torment.name}: {STYLE_LABELS[defaultTormentStyle(torment.id, alphaModifiers)]}.
+      </p>
       <label className={styles.weakSpotRow}>
         <span className="label">Weak spot hits</span>
         <span className={styles.weakSpotValue}>

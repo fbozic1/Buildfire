@@ -4,6 +4,7 @@ import { CURRENT_GAME_VERSION } from "../../data/version";
 import { AttributeSchema } from "../../data/schema";
 import { evaluateBuild } from "../../engine";
 import { bareState, tormentKeys, toPlannerState, type TormentSettings } from "../optimizer/model";
+import { staminaLine, STYLE_DISTANCE_M, styleBeads, styleLine } from "../optimizer/styles";
 import { prophecyShortName, rankProphecies, withProphecies } from "../optimizer/prophecies";
 import { whySentence } from "../optimizer/why";
 import { DASH, formatDps } from "../planner/format";
@@ -49,6 +50,14 @@ export function BuildCards({ torment, settings, waiting }: {
       why: main && bare ? whySentence(main, bare, keys) : null,
       weapons: [build.pick.main, build.pick.backup, build.pick.demonic]
         .filter((s): s is string => s !== null).map(nameOf).join(" · "),
+      style: styleLine(
+        settings.style, STYLE_DISTANCE_M[settings.style], build.pick.ring,
+        styleBeads(settings.style, [build.pick.main, build.pick.backup], gameData), gameData,
+      ),
+      stamina: [build.pick.main, build.pick.backup].flatMap((slug) => {
+        const line = slug === null ? null : staminaLine(slug, build.pick.beads, gameData);
+        return slug !== null && line !== null ? [{ weapon: nameOf(slug), line }] : [];
+      }),
       needs: needs.length > 0 ? `Needs ${needs.join(" · ")}` : "No attribute requirements",
       prophecies: choices.length > 0
         ? `Prophecies: ${choices.map((c) => prophecyShortName(c.name)).join(" · ")}` : null,
@@ -86,6 +95,12 @@ export function BuildCards({ torment, settings, waiting }: {
                 </p>
               )}
               <p className={styles.weapons}>{card.weapons}</p>
+              {card.style !== null && <p className={styles.needs}>{card.style}</p>}
+              {card.stamina.map((s) => (
+                <p key={s.weapon} className={styles.needs}>
+                  <span>{s.weapon}</span>{" \u00B7 "}<span>{s.line}</span>
+                </p>
+              ))}
               {card.prophecies !== null && <p className={styles.needs}>{card.prophecies}</p>}
               <p className={styles.needs}>{card.needs}</p>
               {card.why !== null && <p className={styles.why}>{card.why}</p>}

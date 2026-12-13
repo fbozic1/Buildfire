@@ -1,0 +1,43 @@
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.option {
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+/* The radio stays in the page for keyboards and readers; the label text is what is seen. */
+.input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.text {
+  display: block;
+  padding: 4px 8px;
+  color: var(--text);
+  text-align: center;
+  white-space: nowrap;
+  border: 1px solid var(--line-strong);
+  border-radius: 4px;
+}
+
+.input:checked + .text {
+  color: var(--gold-bright);
+  border-color: var(--gold);
+  background: var(--panel-2);
+}
+
+.input:focus-visible + .text {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}

@@ -4,7 +4,7 @@ import { gameData } from "../../data";
 import type { TormentModifierKey } from "../../data/schema";
 import type { TormentId } from "../../engine";
 import { defaultTormentSettings, defaultWeakSpot, type TormentSettings, type TormentTarget } from "../optimizer/model";
-import { defaultTormentStyle } from "../optimizer/styles";
+import { defaultTormentStyle, type TormentStyle } from "../optimizer/styles";
 import { partnerChosen } from "../planner/AlphaModifierPicker";
 import { MAX_ALPHA_MODIFIERS } from "../planner/state";
 import { TormentDetails } from "./TormentDetails";
@@ -18,8 +18,8 @@ type Shared = { weakSpot: number; target: TormentTarget };
 const WEAK_SPOT_WAIT_MS = 250;
 
 /**
- * Holds the state that goes with one Torment (Alpha modifiers, locked beads); it is keyed by Torment id, so changing
- * the Torment clears it. The weak spot and the target come from the page above and stay; the builds are for
+ * Holds the state that goes with one Torment (Alpha modifiers, the chosen style, locked beads); it is keyed by Torment
+ * id, so changing the Torment clears the modifiers and the chosen style and resets the locked beads to that Torment's defaults. The weak spot and the target come from the page above and stay; the builds are for
  * `settledWeakSpot`, the typed weak spot once it has stayed for WEAK_SPOT_WAIT_MS.
  */
 function TormentView({ id, shared, settledWeakSpot, waiting, onWeakSpot, onTarget }: {
@@ -34,14 +34,16 @@ function TormentView({ id, shared, settledWeakSpot, waiting, onWeakSpot, onTarge
   const torment = gameData.torments.find((t) => t.id === id);
   const [alphaChosen, setAlphaChosen] = useState<TormentModifierKey[]>([]);
   const [lockedBeads, setLockedBeads] = useState<string[]>(() => defaultTormentSettings(id as TormentId, gameData).lockedBeads);
+  // null until the player chooses: then the style follows the Torment's default (Alpha's depends on its modifiers).
+  const [chosenStyle, setChosenStyle] = useState<TormentStyle | null>(null);
   const settings = useMemo((): TormentSettings => ({
     torment: id as TormentId,
     alphaModifiers: alphaChosen,
     target: shared.target,
     weakSpot: settledWeakSpot,
-    style: defaultTormentStyle(id as TormentId, alphaChosen),
+    style: chosenStyle ?? defaultTormentStyle(id as TormentId, alphaChosen),
     lockedBeads,
-  }), [id, alphaChosen, shared.target, settledWeakSpot, lockedBeads]);
+  }), [id, alphaChosen, chosenStyle, shared.target, settledWeakSpot, lockedBeads]);
   if (!torment) {
     return (
       <div className={styles.details}>
@@ -67,6 +69,7 @@ function TormentView({ id, shared, settledWeakSpot, waiting, onWeakSpot, onTarge
       onToggleAlpha={toggle}
       onWeakSpot={onWeakSpot}
       onTarget={onTarget}
+      onStyle={setChosenStyle}
       onToggleBead={toggleBead}
     />
   );

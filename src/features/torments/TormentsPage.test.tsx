@@ -95,6 +95,48 @@ describe("TormentsPage", () => {
     expect(screen.getAllByRole("checkbox").filter((x) => (x as HTMLInputElement).checked)).toHaveLength(0);
   });
 
+  it("shows the Style switch on Torment IV with its default style chosen and the tip bead locked", () => {
+    renderAt("/torments/iv");
+    const group = screen.getByRole("radiogroup", { name: "Style" });
+    expect(within(group).getAllByRole("radio").map((r) => (r as HTMLInputElement).labels![0]!.textContent))
+      .toEqual(["Long range", "Close range", "Hit and run"]);
+    expect(within(group).getByRole("radio", { name: "Hit and run" })).toBeChecked();
+    expect(screen.getByText("Default for Torment IV: Hit and run.")).toBeInTheDocument();
+    expect(screen.getByRole("checkbox", { name: "Lock Ailment Immunity Bead (from tips)" })).toBeChecked();
+    expect(screen.queryByText(/Computing/)).not.toBeInTheDocument();
+    expect(screen.getByRole("list", { name: "Best builds" })).toBeInTheDocument();
+  });
+
+  it("asks for new builds when another style is chosen", async () => {
+    const user = userEvent.setup();
+    renderAt("/torments/iv");
+    await user.click(screen.getByRole("radio", { name: "Long range" }));
+    expect(screen.getByRole("radio", { name: "Long range" })).toBeChecked();
+    expect(screen.getByText("Computing the best builds…")).toBeInTheDocument();
+    expect(screen.getByText("Default for Torment IV: Hit and run.")).toBeInTheDocument();
+  });
+
+  it("makes Alpha follow its modifiers until a style is chosen, then keeps the chosen style", async () => {
+    const user = userEvent.setup();
+    renderAt("/torments/alpha");
+    const close = gameData.torments.flatMap((t) => t.modifiers).find((m) => m.key === "rangeRuleClose")!;
+    expect(screen.getByRole("radio", { name: "Hit and run" })).toBeChecked();
+    await user.click(screen.getByRole("checkbox", { name: close.text }));
+    expect(screen.getByRole("radio", { name: "Close range" })).toBeChecked();
+    const freeBox = () => screen.getAllByRole("checkbox")
+      .filter((x) => !(x as HTMLInputElement).disabled && !(x as HTMLInputElement).checked)[0]!;
+    await user.click(freeBox());
+    await user.click(freeBox());
+    expect(screen.getByRole("radio", { name: "Close range" })).toBeChecked();
+    expect(screen.getByText("Default for Torment Alpha: Close range.")).toBeInTheDocument();
+    await user.click(screen.getByRole("radio", { name: "Hit and run" }));
+    // Another modifier goes: the chosen style stays, though the default for the rest is still Close range.
+    await user.click(screen.getAllByRole("checkbox").filter((x) => (x as HTMLInputElement).checked && x.getAttribute("name") !== close.text
+      && (x as HTMLInputElement).labels?.[0]?.textContent !== close.text)[0]!);
+    expect(screen.getByRole("radio", { name: "Hit and run" })).toBeChecked();
+    expect(screen.getByText("Default for Torment Alpha: Close range.")).toBeInTheDocument();
+  });
+
   it("redirects an id in another case to the lowercase path", () => {
     renderAt("/torments/IV");
     expect(screen.getByTestId("path")).toHaveTextContent("/torments/iv");
