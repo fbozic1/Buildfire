@@ -272,6 +272,66 @@
     ],
     "source": "Gameplay/Player/Abilities/LightSpellAbilityData.json#Spell.Light.AIR_02.Power@1,2,3,4 × shock share / 100"
   },
+  "weapon.hangfire.explosionDamage": {
+    "value": [
+      0,
+      30,
+      30,
+      30
+    ],
+    "source": "Gameplay/Weapons/Perks/PerkAbilityData.json#Perk.HC.Heavy.ExplosionDamage@0,1,2,3"
+  },
+  "weapon.hangfire.extraDamagePerTarget": {
+    "value": [
+      0,
+      0,
+      0.25,
+      0.25
+    ],
+    "source": "Gameplay/Weapons/Perks/PerkAbilityData.json#Perk.HC.Heavy.ExtraDamagePerBullet@0,1,2,3"
+  },
+  "weapon.hangfire.slugCurve": {
+    "value": {
+      "keys": [
+        {
+          "time": 0,
+          "value": 1,
+          "interp": "cubic",
+          "arriveTangent": -0.00014638268,
+          "leaveTangent": -0.00014638268
+        },
+        {
+          "time": 1,
+          "value": 1,
+          "interp": "linear",
+          "arriveTangent": 0,
+          "leaveTangent": 0
+        },
+        {
+          "time": 2,
+          "value": 0.7,
+          "interp": "linear",
+          "arriveTangent": 0,
+          "leaveTangent": 0
+        },
+        {
+          "time": 3,
+          "value": 0.5,
+          "interp": "linear",
+          "arriveTangent": 0,
+          "leaveTangent": 0
+        },
+        {
+          "time": 4,
+          "value": 0.3,
+          "interp": "linear",
+          "arriveTangent": 0,
+          "leaveTangent": 0
+        }
+      ]
+    },
+    "source": "Gameplay/Weapons/Perks/InherentWeaponPerks/HandCannon/Heavy/HC_Heavy_PureDamagePerBulletScalingCurve.json"
+  },
   "weapon.koschei.refillDelay": {
     "value": 0.5,
     "source": "Gameplay/Weapons/Perks/InherentWeaponPerks/AutoRifle/Bone/Perk_AR_Bone.json#Default__Perk_AR_Bone_C.Properties.AutoReloadDelayAfterShot"

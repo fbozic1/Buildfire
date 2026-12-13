@@ -232,6 +232,10 @@ const SHOCK_CHAINS: ValueEntry[] = [
 ];
 
 const WEAPON_VALUES: ValueEntry[] = [
+  curveRow("weapon.hangfire.explosionDamage", "Gameplay/Weapons/Perks/PerkAbilityData.json", "Perk.HC.Heavy.ExplosionDamage", [0, 1, 2, 3]),
+  curveRow("weapon.hangfire.extraDamagePerTarget", "Gameplay/Weapons/Perks/PerkAbilityData.json", "Perk.HC.Heavy.ExtraDamagePerBullet", [0, 1, 2, 3]),
+  // Key 0 is weighted (cubic, 1.0 to 1.0, tangents about 0): the weights only bend the flat 0-1 segment, which the engine reads only at its ends.
+  { key: "weapon.hangfire.slugCurve", source: { kind: "curveAsset", file: "Gameplay/Weapons/Perks/InherentWeaponPerks/HandCannon/Heavy/HC_Heavy_PureDamagePerBulletScalingCurve.json", ignoreTangentWeights: true } },
   field("weapon.koschei.refillDelay", KOSCHEI, "Default__Perk_AR_Bone_C", "Properties.AutoReloadDelayAfterShot"),
   field("weapon.koschei.refillEasePower", KOSCHEI, "Default__Perk_AR_Bone_C", "Properties.AutoReloadEaseInPower"),
   curveRow("weapon.koschei.refillMaxPerSecond", "Gameplay/Weapons/Perks/PerkAbilityData.json", "Perk.AR.Bone.AmmoRefilledPerSecond", [0]),

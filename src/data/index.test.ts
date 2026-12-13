@@ -154,6 +154,14 @@ describe("assumption registry", () => {
     expect(byId.get("A-ROSARY-SLOTS")).not.toHaveProperty("source");
     for (const field of ["BeadSlotRequirements", "BPDimensionPlayerCharacter"]) expect(byId.get("A-ROSARY-SLOTS")?.rationale).toContain(field);
   });
+  it("holds Hangfire's slug explosion numbers from the game files", () => {
+    const v = gameData.game.values;
+    expect(v["weapon.hangfire.explosionDamage"]?.value).toEqual([0, 30, 30, 30]);
+    expect(v["weapon.hangfire.extraDamagePerTarget"]?.value).toEqual([0, 0, 0.25, 0.25]);
+    const keys = (v["weapon.hangfire.slugCurve"]?.value as { keys: { time: number; value: number }[] }).keys;
+    expect(keys.map((k) => k.time)).toEqual([0, 1, 2, 3, 4]);
+    [1, 1, 0.7, 0.5, 0.3].forEach((x, i) => expect(keys[i]?.value).toBeCloseTo(x));
+  });
   it("lists Tempest's linear damage ramp with the numbers of the game files", () => {
     const ramp = (key: string) => gameData.game.values[`weapon.tempest.${key}`]?.value;
     expect(byId.get("A-RAMP")).toMatchObject({ value: null, adjustable: false, status: "measured" });
