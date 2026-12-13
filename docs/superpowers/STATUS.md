@@ -753,13 +753,20 @@
                 - Provjera u stvarnom pregledniku našla je da na 1366 × 768 stane samo skupina Free. Nakon jednog kruga popravka (dva stupca od 1100 px, niži retci) stane cijeli popis od 24 retka. Zaglavlje s pet tabova stane na 390 i 360 px (na 360 px ostaju 2 px).
                 - Odluka kontrolera: osvježavanje stranice na tabu Tower isprazni planer, jer planer drži build samo u memoriji i u linku `#/b/…`. Oznake Taken ostaju. Vlasniku se na kraju nudi popravak.
                 - Prolaze testovi, typecheck i build (najveći chunk 393,31 kB), `torment-builds.json` je nepromijenjen, a Co-Authored-By nema.
-                - **Sljedeće:** završni pregled cijele grane (Fable), jedan val ispravaka ako treba, završna provjera, pa pitanje vlasniku o spajanju u `main`.
+                - Završni pregled (Fable): spremno uz ispravke. Jedan val ispravaka (`8d9438c`): Mild se više ne daje kletvi na slot koji je arcana već utišala; kletva na ulogu koju su izbrisale samo složene kopije je barem Mild s napomenom „Assumes repeated copies add up.“; „No DPS effect“ umjesto proturječnog teksta; Take onemogućen na 7; veći gumbi na mobitelu.
+                - Vlasnikove odluke (13. 12. 2026.), u `187d95d`: Tower pamti zadnji build i vraća ga nakon osvježavanja („Neka zapamti do drugog runna“); Depleted Demonic je Moderate („Stavi ga u moderate“); uzeta arcana ostaje na svom mjestu i pokazuje „Another copy:“ s razinom još jedne kopije (izabrao „Ostaje na mjestu“). Dizajn je ažuriran (`0854411`).
+                - Završna provjera na `0854411`: 1090 testova, typecheck i build čisti, `torment-builds.json` nepromijenjen, Co-Authored-By nema; preglednik: cijeli popis stane na 1366 × 768, zaglavlje na 390 i 360 px, osvježavanje vraća build i oznake.
+                - **Sljedeće:** vlasnik odlučuje o spajanju u `main`.
             - **Do 1.0 nema novog posla** (8. 12. 2026., vlasnik: „C, javim se kad izađe 1.0“).
               - Vlasnik koristi Buildfire u igri i bilježi sve čudno ili nejasno. To je ulaz za doradu za 1.0.
               - **Vlasnikov dojam iz igre, Torment IV** (12. 12. 2026.): predloženi build (Oracle s Blessed Aim beadovima) u igri ne radi dobro. Neprijatelji se stvore blizu, pa se ne može pucati izdaleka, a critovi se ne događaju tako često. Vlasnik će probati na karti gdje neprijatelji nisu tako jaki.
                 - Uzrok u Buildfireu: Torment IV računa kao da se uvijek puca s 18 m ili više (bez kazne za blizinu), a zadani udio pogodaka u weak spot je 40 %.
                 - Za doradu za 1.0: Torment III i IV trebaju računati s dijelom borbe na manje od 18 m (postavka ili razumna zadana vrijednost), a za Tormente treba razmotriti niži zadani weak spot. Već sada se „Weak spot hits“ može smanjiti na stranici Torments.
                 - Vlasnikov Oracle bio je na Mysteriumu 0, a Torment buildovi računaju s Mysteriumom III. Oracle je sada na M2 (12. 12. 2026.); vlasnik će ponovno probati na M3.
+                - **Vlasnikovo pravilo za Torment buildove** (13. 12. 2026.): cilj nije DPS, nego da se Torment prođe uz što manje ponavljanja („u što manje suza“, „da neko ne mora prolaziti 30 puta jedan torment“).
+                  - Dobro za Torment IV: Nemesis (crit, Burn, označava neprijatelje) i Hangfire (metci eksplodiraju nakon reloada, pa ispucaš 6 metaka, odmakneš se i reloadaš, a šteta pada dok si udaljen); Dynamo Ring (pucaš pa dash) i Eye of the Madwoman; prophecy „kolko tolko“, beadovi dobri.
+                  - Loše: Oracle i Hailstorm (i Echo s Hailstormom): neprijatelji se stvore u lice, nišanjenje sa scopeom troši staminu, pa je dash nakon što ti se zalijepe samoubojstvo.
+                  - Za doradu za 1.0: s vlasnikom promisliti kako se biraju Torment buildovi (sigurnost na blizinu, odgođena šteta poput Hangfirea, trošak stamine za nišanjenje i dash, predmeti za pokretljivost), prije podešavanja brojki.
               - Sitnice iz pregleda 5a i 5b idu u doradu za 1.0: gumb Close u pickeru, favicon, Arial na „Remove“, preljev duge napomene i panel 18 px ispod prozora.
               - Builder za oba oružja i stil igre čekaju da se vidi što 1.0 mijenja.
               - Vlasnik se javlja kad 1.0 izađe.
