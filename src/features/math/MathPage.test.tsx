@@ -41,12 +41,14 @@ describe("MathPage", () => {
     }
   });
 
-  it("explains how the best builds are chosen in five points", () => {
+  it("explains how the best builds are chosen in six points", () => {
     renderPage();
     const heading = screen.getByRole("heading", { level: 2, name: "Best builds" });
     const list = heading.nextElementSibling?.tagName === "UL" ? heading.nextElementSibling : heading.nextElementSibling?.nextElementSibling;
     expect(list?.tagName).toBe("UL");
-    expect(within(list as HTMLElement).getAllByRole("listitem")).toHaveLength(5);
+    expect(within(list as HTMLElement).getAllByRole("listitem")).toHaveLength(6);
+    expect(within(list as HTMLElement).getAllByRole("listitem")[0]).toHaveTextContent(
+      "Each Torment has a default playstyle, and its builds follow that playstyle's rules (see Playstyles).");
   });
 
   it("scopes the five rules to the Torments page and describes Better swaps separately", () => {
@@ -175,5 +177,28 @@ describe("MathPage", () => {
       "A taken one keeps its place, and its row shows the tier of another copy.");
     const rows = within(screen.getByRole("table", { name: "Assumptions" })).getAllByRole("row");
     expect(rows.some((r) => within(r).queryByText("A-CORRUPT-STACK"))).toBe(true);
+  });
+
+  it("explains the playstyles between The builder and Wailing Tower", () => {
+    renderPage();
+    const builder = screen.getByRole("heading", { level: 2, name: "The builder" });
+    const styles = screen.getByRole("heading", { level: 2, name: "Playstyles" });
+    const tower = screen.getByRole("heading", { level: 2, name: "Wailing Tower" });
+    expect(builder.compareDocumentPosition(styles) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(styles.compareDocumentPosition(tower) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(screen.getByText(/Within these rules the search picks the highest score, as before\./)).toBeInTheDocument();
+    expect(screen.getByText(/A distance you set in the planner stays/)).toHaveTextContent(
+      "With a playstyle other than Any, the builder always offers the best build it finds within these rules, even if your current build scores higher, " +
+      "and the proposal names any rule that your attributes or rosary slots cannot meet. A distance you set in the planner stays; otherwise Apply sets the playstyle's distance.");
+    const items = screen.getAllByRole("listitem").map((li) => li.textContent);
+    expect(items).toContain("Long range is measured at 25\u00A0m and takes a Main with long range.");
+    expect(items).toContain("Close range is measured at 7\u00A0m and takes a Main with close range.");
+    expect(items.some((t) => t?.startsWith("Hit and run is measured at 12\u00A0m and takes"))).toBe(true);
+    expect(items).toContain("Torment I: Close range");
+    expect(items).toContain("Torment IV: Hit and run");
+    expect(items).toContain(
+      "Torment Alpha: Close range when a modifier makes firearms deal normal damage only to close enemies, otherwise Hit and run.");
+    const rows = within(screen.getByRole("table", { name: "Assumptions" })).getAllByRole("row");
+    expect(rows.some((r) => within(r).queryByText("A-STYLE-RANGE"))).toBe(true);
   });
 });

@@ -3,6 +3,7 @@ import { gameData } from "../../data";
 import { STANDARD_WEAK_SPOT, sectionMultiplier } from "../../engine";
 import type { Assumption } from "../../data/schema";
 import { TIER_LIMITS } from "../tower/ranking";
+import { STYLE_DISTANCE_M, STYLE_LABELS, defaultTormentStyle } from "../optimizer/styles";
 import styles from "./MathPage.module.css";
 
 /** Keeps a number and its unit on one line. */
@@ -248,6 +249,7 @@ export function MathPage() {
         The Torments page looks for the build with the highest score. The search is a heuristic checked against exhaustive search on smaller item sets, not a proof of the best possible build. It follows these rules:
       </p>
       <ul className={styles.list}>
+        <li>Each Torment has a default playstyle, and its builds follow that playstyle's rules (see Playstyles).</li>
         <li>Attributes are exactly what the build's beads require, and the rest are 0. Your own attributes are not used.</li>
         <li>Each build gets Mysterium III on weapons, spells, relic, fetish and ring, and the Gnosis of the Torment, so 5 rosary slots.</li>
         <li>Every item that has a math hook is available, with no per-Gnosis availability. Arcana stay empty, as do melee and incense. Prophecies are filled by the rule under The builder.</li>
@@ -280,6 +282,28 @@ export function MathPage() {
       <p className={styles.text}>
         Each Prophecy is scored by the average Main DPS gain of the Arcana it can grant, measured at tier 0. Arcana outside the math count as 0. The slots fill best first: 3 at Gnosis IV, 5 at V and 7 at VI and VII, and none below IV. Only Prophecies that help are placed, so a slot can stay empty. Arcana themselves are never placed, because they are random in a run. This assumes that each Prophecy brings Arcana of its own type, which the in-game test G23 in the game data guide checks. The Torment builds get their Prophecies by the same rule.
       </p>
+
+      <h2 className={styles.heading}>Playstyles</h2>
+      <p className={styles.text}>
+        On the Torments page every Torment has a default playstyle, and you can pick another one. The builder offers the same playstyles and Any, which builds for damage alone, as before.
+      </p>
+      <ul className={styles.list}>
+        <li>{keepUnits(`${STYLE_LABELS.long} is measured at ${STYLE_DISTANCE_M.long} m and takes a Main with long range.`)}</li>
+        <li>{keepUnits(`${STYLE_LABELS.close} is measured at ${STYLE_DISTANCE_M.close} m and takes a Main with close range.`)}</li>
+        <li>{keepUnits(`${STYLE_LABELS.hitAndRun} is measured at ${STYLE_DISTANCE_M.hitAndRun} m and takes a Main with medium or better mobility, a ring that works on dash and the Dash Stamina Bead.`)}</li>
+      </ul>
+      <p className={styles.text}>
+        In every playstyle a sniper rifle comes with the Long Range Bead and a shotgun with the Short Range Bead. Without them every shot costs stamina, and a sniper rifle also costs stamina while aiming. Vigor lowers that cost, but it is not counted here. In Torments IV, V and VIII the Ailment Immunity Bead is locked by default. Within these rules the search picks the highest score, as before. The distances are an assumption (A-STYLE-RANGE).
+      </p>
+      <p className={styles.text}>
+        With a playstyle other than Any, the builder always offers the best build it finds within these rules, even if your current build scores higher, and the proposal names any rule that your attributes or rosary slots cannot meet. A distance you set in the planner stays; otherwise Apply sets the playstyle's distance.
+      </p>
+      <ul className={styles.list}>
+        {gameData.torments.filter((t) => t.id !== "alpha").map((t) => (
+          <li key={t.id}>{`${t.name}: ${STYLE_LABELS[defaultTormentStyle(t.id, [])]}`}</li>
+        ))}
+        <li>Torment Alpha: Close range when a modifier makes firearms deal normal damage only to close enemies, otherwise Hit and run.</li>
+      </ul>
 
       <h2 className={styles.heading}>Wailing Tower</h2>
       <p className={styles.text}>
