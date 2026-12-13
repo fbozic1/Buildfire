@@ -68,6 +68,23 @@ export function withTaken(state: PlannerState, taken: TakenCounts, data: GameDat
   return { ...state, build: { ...state.build, arcana: [...state.build.arcana, ...added] } };
 }
 
+/** Weapon curses and the role they act on; a zero in that role may only come from stacked copies. */
+const CURSE_ROLE: Record<string, Role> = {
+  "dulled-primary": "main", "dulled-secondary": "backup", "silent-secondary": "backup",
+  "dulled-demonic": "demonic", "silent-demonic": "demonic",
+};
+const STACK_NOTE = "Assumes repeated copies add up.";
+
+/** Slots that an arcanum in the list already silences. */
+function silencedSlots(arcana: readonly { slug: string }[], data: GameData): Set<string> {
+  const slots = new Set<string>();
+  for (const a of arcana) {
+    const entry = data.effects.find((e) => e.kind === "arcanum" && e.slug === a.slug);
+    for (const e of entry?.effects ?? []) if (e.type === "disableSlot") slots.add(e.slot);
+  }
+  return slots;
+}
+
 const clamp01 = (x: number) => Math.min(1, Math.max(0, x));
 
 export function rankCorruptions(state: PlannerState, taken: TakenCounts, data: GameData): RankedCorruption[] {
@@ -75,6 +92,8 @@ export function rankCorruptions(state: PlannerState, taken: TakenCounts, data: G
   const baseState = withTaken(state, taken, data);
   const baseResult = evaluateBuild(baseState.build, baseState.scenario, data);
   const [baseMain, baseBackup, baseDemonic] = metricValues(baseResult);
+  const silenced = silencedSlots(baseState.build.arcana, data);
+  const baseByRole: Record<Role, number> = { main: baseMain, backup: baseBackup, demonic: baseDemonic };
   const names = new Map(data.arcana.map((a) => [a.slug, a.name]));
   const row = (slug: string, tier: CorruptionTier, score: number | null, losses: CorruptionLosses | null, note: string | null): RankedCorruption =>
     ({ slug, name: names.get(slug) ?? slug, tier, score, losses, note, taken: taken[slug] ?? 0 });
@@ -92,9 +111,14 @@ export function rankCorruptions(state: PlannerState, taken: TakenCounts, data: G
       score < TIER_LIMITS.free ? "free" : score <= TIER_LIMITS.mild ? "mild" : score <= TIER_LIMITS.moderate ? "moderate" : "severe";
     let note: string | null = null;
     const min = MIN_MILD[slug];
-    if (min && min.slots.some((s) => state.build[s] !== null)) {
+    if (min && min.slots.some((s) => state.build[s] !== null && !silenced.has(s))) {
       if (tier === "free") tier = "mild";
       note = min.note;
+    }
+    const role = CURSE_ROLE[slug];
+    if (role && tier === "free" && baseResult[role] && !baseResult[role]!.disabled && baseByRole[role] === 0) {
+      tier = "mild";
+      note = STACK_NOTE;
     }
     computed.push(row(slug, tier, score, losses, note));
   }
@@ -119,6 +143,6 @@ export function costText(c: RankedCorruption): string {
     [c.losses.demonic, "Demonic damage per load"],
   ];
   const shown = parts.filter(([loss]) => loss > TIER_LIMITS.free).map(([loss, label]) => `\u2212${formatShare(loss)} ${label}`);
-  const text = shown.length > 0 ? shown.join(" \u00B7 ") : "No cost for this build";
-  return c.note ? `${text} \u00B7 ${c.note}` : text;
+  const text = shown.length > 0 ? shown.join(" \u00B7 ") : c.note ? `No DPS effect \u00B7 ${c.note}` : "No cost for this build";
+  return c.note && shown.length > 0 ? `${text} \u00B7 ${c.note}` : text;
 }

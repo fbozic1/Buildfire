@@ -38,7 +38,7 @@ export function useTaken(validSlugs: ReadonlySet<string>) {
     try {
       window.localStorage.setItem(TAKEN_KEY, JSON.stringify(taken));
     } catch {
-      // No storage: the marks live in memory only.
+      // No storage: the marks live in memory only while the Tower page stays open.
     }
   }, [taken]);
 

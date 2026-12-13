@@ -16,6 +16,8 @@ const find = (list: RankedCorruption[], slug: string): RankedCorruption => {
   if (!row) throw new Error(`no row for ${slug}`);
   return row;
 };
+const cyst = { slug: "blight-cyst", mysterium: 0 } as const;
+const vulture = (): PlannerState => state({ weapons: { main: midas, backup: null, demonic: "vulture" } });
 const withBackup = () => state({ weapons: { main: midas, backup: cricket, demonic: null } });
 
 describe("rankCorruptions", () => {
@@ -79,5 +81,49 @@ describe("rankCorruptions", () => {
     for (const c of rankCorruptions(state({}), { "silent-demonic": 1 }, gameData)) {
       if (c.losses) for (const v of Object.values(c.losses)) expect(Number.isFinite(v)).toBe(true);
     }
+  });
+});
+
+describe("rankCorruptions: silenced slots and stacked copies", () => {
+  const AT_LEAST_MILD = TIER_ORDER.indexOf("mild");
+  it("keeps Silent Light Spell and Dulled Witchcraft Free once the Light Spell is silenced", () => {
+    const list = rankCorruptions(state({ lightSpell: cyst }), { "silent-light-spell": 1 }, gameData);
+    expect(find(list, "silent-light-spell")).toMatchObject({ tier: "free", note: null });
+    expect(find(list, "dulled-witchcraft")).toMatchObject({ tier: "free", note: null });
+  });
+  it("keeps Dulled Witchcraft at least Mild while a Heavy Spell is equipped", () => {
+    const list = rankCorruptions(state({ lightSpell: cyst, heavySpell: { slug: "burning-stake", mysterium: 0 } }), { "silent-light-spell": 1 }, gameData);
+    expect(TIER_ORDER.indexOf(find(list, "dulled-witchcraft").tier)).toBeGreaterThanOrEqual(AT_LEAST_MILD);
+  });
+  it("treats a ring as filled until Silent Ring is taken", () => {
+    const s = state({ ring: { slug: "dynamo-ring", mysterium: 0 } });
+    const c = find(rankCorruptions(s, {}, gameData), "silent-ring");
+    expect(TIER_ORDER.indexOf(c.tier)).toBeGreaterThanOrEqual(AT_LEAST_MILD);
+    expect(c.note).toBe("Its other effects are lost too.");
+    expect(find(rankCorruptions(s, { "silent-ring": 1 }, gameData), "silent-ring")).toMatchObject({ tier: "free", note: null });
+  });
+  it("counts a Silent arcanum in the planner's own arcana like a taken one", () => {
+    const s = state({ lightSpell: cyst, arcana: [{ slug: "silent-light-spell", tier: 0 }] });
+    const list = rankCorruptions(s, {}, gameData);
+    expect(find(list, "silent-light-spell")).toMatchObject({ tier: "free", note: null });
+    expect(find(list, "dulled-witchcraft")).toMatchObject({ tier: "free", note: null });
+  });
+  it("does not call a curse Free when only stacked copies zero its role", () => {
+    const list = rankCorruptions(vulture(), { "dulled-demonic": 2 }, gameData);
+    for (const slug of ["dulled-demonic", "silent-demonic"]) {
+      expect(find(list, slug)).toMatchObject({ tier: "mild", note: "Assumes repeated copies add up." });
+    }
+    expect(costText(find(list, "dulled-demonic"))).toBe("No DPS effect \u00B7 Assumes repeated copies add up.");
+    const main = find(rankCorruptions(state({}), { "dulled-primary": 4 }, gameData), "dulled-primary");
+    expect(main).toMatchObject({ tier: "mild", note: "Assumes repeated copies add up." });
+  });
+});
+
+describe("costText", () => {
+  it("says No DPS effect when there is a note but no loss, and No cost without a note", () => {
+    const none = { main: 0, backup: 0, demonic: 0 };
+    const row = { slug: "x", name: "X", tier: "mild", score: 0, losses: none, taken: 0 } as const;
+    expect(costText({ ...row, note: "Some note." })).toBe("No DPS effect \u00B7 Some note.");
+    expect(costText({ ...row, note: null })).toBe("No cost for this build");
   });
 });

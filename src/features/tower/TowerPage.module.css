@@ -81,8 +81,9 @@
   border-bottom: none;
 }
 
-.rowTaken {
-  opacity: 0.55;
+.rowTaken .name,
+.rowTaken .cost {
+  opacity: 0.6;
 }
 
 .name {
@@ -160,5 +161,9 @@
 
   .actions {
     min-width: 0;
+  }
+
+  .button {
+    min-height: 28px;
   }
 }

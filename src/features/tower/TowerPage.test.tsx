@@ -65,6 +65,14 @@ describe("TowerPage", () => {
     expect(localStorage.getItem(TAKEN_KEY) ?? "{}").toBe("{}");
   });
 
+  it("stops at seven copies", async () => {
+    const user = userEvent.setup();
+    renderPage(true);
+    for (let i = 0; i < 7; i++) await user.click(screen.getByRole("button", { name: "Take Silent Ring" }));
+    expect(within(row("Silent Ring")).getByText("Taken \u00D77")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Take Silent Ring" })).toBeDisabled();
+  });
+
   it("remembers the taken arcana", () => {
     localStorage.setItem(TAKEN_KEY, JSON.stringify({ "silent-ring": 1 }));
     renderPage(true);

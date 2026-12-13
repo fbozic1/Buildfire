@@ -4,7 +4,7 @@ import { gameData } from "../../data";
 import { MYSTERIUM_LABELS } from "../planner/labels";
 import { usePlanner } from "../planner/PlannerContext";
 import { corruptedSlugs, costText, rankCorruptions, TIER_LABELS, TIER_ORDER } from "./ranking";
-import { useTaken } from "./takenStore";
+import { MAX_TAKEN, useTaken } from "./takenStore";
 import styles from "./TowerPage.module.css";
 
 const VALID_SLUGS: ReadonlySet<string> = new Set(corruptedSlugs(gameData));
@@ -71,7 +71,7 @@ export function TowerPage() {
                             <button type="button" className={styles.button} aria-label={`Undo ${c.name}`} onClick={() => undo(c.slug)}>{"\u2212"}</button>
                           </>
                         )}
-                        <button type="button" className={styles.button} aria-label={`Take ${c.name}`} onClick={() => take(c.slug)}>Take</button>
+                        <button type="button" className={styles.button} aria-label={`Take ${c.name}`} disabled={c.taken >= MAX_TAKEN} onClick={() => take(c.slug)}>Take</button>
                       </span>
                     </li>
                   ))}
