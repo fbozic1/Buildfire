@@ -821,7 +821,8 @@
                     - Hangfireov trajni DPS sada može biti veći od bursta, jer eksplozije ulaze samo u trajni.
                     - Backup se po postojećem pravilu mjeri na drugoj meti, pa se Backup Hangfire u Boss buildovima mjeri na Crowdu. Kartica za Backup pokazuje samo ukupni broj, bez retka „Slug explosions“.
                 - **Spojeno u `main`** (vlasnik, 13. 12. 2026.: „Spoji u main“): fast-forward `6be4813` → `a59c905`, grana `hangfire-explosion` obrisana. Na spojenom `main`: 1178 testova, tsc čist.
-                  - Ništa nije pushano. `origin/main` je u međuvremenu dobio push u 14:00 i 14:22 (do `77ae6e1`, prvi dio), ne od Claudea; drugi dio je zasad samo lokalno.
+                  - `origin/main` je u međuvremenu dobio push u 14:00 i 14:22 (do `77ae6e1`, prvi dio), ne od Claudea.
+                  - Drugi dio je pushan na GitHub na vlasnikovu riječ: prvo `77ae6e1..0169d12` (13. 12. 2026.: „Pushaj main na GitHub“), zatim ovaj ispravak STATUS-a („Ispravi STATUS i pushaj“). Prije pusha provjereno: svi commitovi od „Buildfire dev“, bez Co-Authored-By i bez osobnog e-maila.
                 - Stil igre (oba dijela) je time gotov. Ostaje za doradu za 1.0: ponovni testovi za Hangfire (gore) i vlasnikovo pravilo za Torment buildove (prolaznost umjesto DPS-a).
             - **Do 1.0 nema novog posla** (8. 12. 2026., vlasnik: „C, javim se kad izađe 1.0“).
               - Vlasnik koristi Buildfire u igri i bilježi sve čudno ili nejasno. To je ulaz za doradu za 1.0.
