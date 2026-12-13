@@ -794,7 +794,9 @@
                 - **Rezultati testa** (vlasnik, 13. 12. 2026.): 30 po metku potvrđeno; Mysterium 0 bez štete; bez crita i weak spota; Blessed Aim i Blessed Hits ne mijenjaju eksploziju; smrzavanje ×1,5 vrijedi; M2 ×1,25 (dvije mete) i ×1,5 (tri) potvrđeno, metci u zidu se ne broje; Burn na M3 kreće nakon prve eksplozije.
                   - Razlika: u istoj meti igra daje 30, 30, 18, 12 (faktori 1,0 · 1,0 · 0,6 · 0,4), a datoteka 0,7 i 0,5. To je ista krivulja očitana pola koraka kasnije od trećeg metka; peti i šesti metak bi tako bili 0,3 (pretpostavka, jer meta prije umre).
                   - Prikaz zaokružuje prema dolje (37,5 → 37).
-                - **Sljedeće:** vlasnikova odluka o meti „crowd“ (na koliko meta se dijeli spremnik), zatim kratki plan za model (§5.8.3) i izvedba.
+                - **Vlasnikova odluka** (13. 12. 2026.): meta „crowd“ dijeli spremnik na 3 mete po 2 metka (×1,5 od Mysteriuma II); boss je jedna meta.
+                - Dodatak dizajnu §5.8.1 (`2be34d6`) i plan [plans/2026-12-13-buildfire-hangfire-explosion.md](plans/2026-12-13-buildfire-hangfire-explosion.md) (`397ff8b`), 4 taska: brojevi iz datoteka igre, šteta po spremniku, eksplozije u rezultatu (s pretpostavkama i spremljenim buildovima), prikaz i `#/math`.
+                - **Sljedeće:** vlasnik pregleda plan i bira način izvedbe; zatim izvedba na novoj grani.
             - **Do 1.0 nema novog posla** (8. 12. 2026., vlasnik: „C, javim se kad izađe 1.0“).
               - Vlasnik koristi Buildfire u igri i bilježi sve čudno ili nejasno. To je ulaz za doradu za 1.0.
               - **Vlasnikov dojam iz igre, Torment IV** (12. 12. 2026.): predloženi build (Oracle s Blessed Aim beadovima) u igri ne radi dobro. Neprijatelji se stvore blizu, pa se ne može pucati izdaleka, a critovi se ne događaju tako često. Vlasnik će probati na karti gdje neprijatelji nisu tako jaki.
