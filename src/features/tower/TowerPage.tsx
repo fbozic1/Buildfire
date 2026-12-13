@@ -42,13 +42,16 @@ export function TowerPage() {
         </p>
       ) : (
         <>
-          <p className={styles.build}>
-            For: {buildParts.join(" \u00B7 ")} <Link to="/planner">Edit in planner</Link>
-          </p>
-          <div className={styles.bar}>
-            <button type="button" className={styles.button} onClick={reset}>New expedition</button>
-            <span className={styles.total}>Taken: {takenTotal}</span>
+          <div className={styles.top}>
+            <p className={styles.build}>
+              For: {buildParts.join(" \u00B7 ")} <Link to="/planner">Edit in planner</Link>
+            </p>
+            <div className={styles.bar}>
+              <button type="button" className={styles.button} onClick={reset}>New expedition</button>
+              <span className={styles.total}>Taken: {takenTotal}</span>
+            </div>
           </div>
+          <div className={styles.groups}>
           {TIER_ORDER.map((tier) => {
             const rows = ranked.filter((c) => c.tier === tier);
             if (rows.length === 0) return null;
@@ -76,6 +79,7 @@ export function TowerPage() {
               </section>
             );
           })}
+          </div>
           <section className={styles.tips} aria-labelledby="tower-tips">
             <h2 id="tower-tips" className={styles.groupTitle}>Tips</h2>
             <ul className={styles.tipList}>
