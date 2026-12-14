@@ -864,7 +864,11 @@
                   - Tri builda s različitim Mainom, s prosječnim DPS-om protiv neprijatelja vaulta, vremenom za čuvare, rečenicom „zašto“ i „Open in planner“.
                   - Prekidač stila (zadano Hit and run), spremljeni buildovi, svaki neprijatelj jednake težine, zamke samo u tekstu, odjeljak na `#/math`.
                 - **Vlasnikova odluka** (14. 12. 2026.: „Najmanji Gnosis vaulta, piši dizajn“): buildovi pretpostavljaju najmanji Gnosis vaulta.
-                - **Sljedeće:** nakon compacta Claude piše dizajn (`docs/superpowers/specs/`), zatim plan.
+                - **Dizajn** (`docs/superpowers/specs/2026-12-14-buildfire-vaults-design.md`, `e6c1545`): napisan nakon compacta i prošao provjeru graditelja.
+                  - Vlasnikov odgovor na jedino otvoreno pitanje (14. 12. 2026.: „Svi predmeti“): pretraga koristi i predmete koji se otključavaju na višem Gnosisu, uz napomenu na stranici.
+                  - Claudeov izbor: sva tri stila su spremljena, pa stranica nikad ne računa uživo. Pokus je pokazao do 18 s čekanja.
+                  - Prvi zadatak izvedbe: istraživanje scenarija `SCN_*_Vault` u datotekama igre (popisi, čuvari, dodatno zdravlje čuvara ×1,5–3,5).
+                - **Sljedeće:** vlasnik čita i odobrava dizajn, zatim plan.
               - Sitnice iz pregleda 5a i 5b idu u doradu za 1.0: gumb Close u pickeru, favicon, Arial na „Remove“, preljev duge napomene i panel 18 px ispod prozora.
               - Builder za oba oružja čeka da se vidi što 1.0 mijenja.
               - Vlasnik se javlja kad 1.0 izađe.
