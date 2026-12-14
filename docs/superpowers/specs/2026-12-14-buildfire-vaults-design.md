@@ -1,7 +1,7 @@
 # Buildfire: buildovi za Witch Vaultove — dizajn
 
 **Datum:** 14. 12. 2026.
-**Status:** nacrt, čeka vlasnikovo odobrenje.
+**Status:** odobren (vlasnik, 14. 12. 2026.: „Odobravam dizajn, napiši plan“).
 **Polazište:** `main` na `807ac66` (1179 testova). Podaci igre 0.9.6.
 
 ## 1. Namjera
