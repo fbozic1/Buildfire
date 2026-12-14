@@ -880,7 +880,21 @@
                   - Svih 6 zadataka gotovo i pregledano (`46c5d68` … `a72f023`), 1226 testova, build prolazi (najveći chunk 423 kB).
                   - Istraživanje: scenariji su povezani s vaultovima po vremenu. Čuvar Velmornea je prema datotekama igre High Executioner (2300 HP), a Executioner ostaje običan neprijatelj s wikija (pitanje za vlasnika). Koji čuvar dobiva koje dodatno zdravlje nije utvrđeno, pa se vremena računaju s osnovnim zdravljem.
                   - Provjera u pregledniku našla je da izbornik sa šest stavki ne stane na 390 i 360 px. Popravljeno u `Header.module.css` (na 360 px „Guide“ prelazi u drugi red).
-                - **Sljedeće:** završni pregled cijele grane, zatim vlasnikova odluka o spajanju.
+                  - **Završni pregled** (Fable): spajanje uz popravke. Popravljeno u jednom krugu (`44ef219` … `e54bfb0`), a ponovni pregled je čist:
+                    - Demonic se bira po prosjeku vaulta. Promijenila su se tri builda Outskirts Long range: Vulture je zamijenio Tempest;
+                    - link na wiki vidi se na svakom vaultu;
+                    - tekst kaže da se svaki neprijatelj računa sam, bez Shock lanaca i pogodaka po drugima;
+                    - test svježine provjerava i Prophecyje.
+                  - **Provjera:** 1228 testova, tsc čist, build prolazi (najveći chunk 423 kB).
+                  - **Otvoreno za vlasnika:**
+                    - Velmorne: ostaje li Executioner na popisu uz High Executionera?
+                    - Na 360 px „Guide“ prelazi u drugi red izbornika.
+                    - Vrijeme za čuvara na kartici (zdravlje ÷ trajni DPS) razlikuje se od Time to kill u planeru, koji broji samo pogotke.
+                  - **Za 1.0:**
+                    - test svježine ne primijeti promjenu Gnosisa vaulta;
+                    - potvrđena otpornost čuvara još nije u rečenici o otpornostima;
+                    - otvorene točke istraživanja: drugi `BossTag` u Scarlet Coastu, dva štićena bossa u Irongateu, skupine „Elites“ u Outskirtsu.
+                - **Sljedeće:** vlasnik bira spajanje grane `vaults` u `main`.
               - Sitnice iz pregleda 5a i 5b idu u doradu za 1.0: gumb Close u pickeru, favicon, Arial na „Remove“, preljev duge napomene i panel 18 px ispod prozora.
               - Builder za oba oružja čeka da se vidi što 1.0 mijenja.
               - Vlasnik se javlja kad 1.0 izađe.

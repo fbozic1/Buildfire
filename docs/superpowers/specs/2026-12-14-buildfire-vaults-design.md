@@ -270,6 +270,18 @@ Odjeljak „Witch Vaults“:
 
    Ako vlasnik želi drukčije za pojedini vault, to je jedan podatak u `vaults.json`.
 
+### 5.8 Izmjene tijekom izvedbe (14. 12. 2026.)
+
+- **Istraživanje datoteka igre:**
+  - Scenariji su povezani s vaultovima po vremenu: Island of the Damned = `SCN_Island_Vault`, Scarlet Coast = `SCN_Village_Vault`, Velmorne = `SCN_Town_Vault`, Outskirts = `SCN_Prologue_Vault`, Irongate Castle = `SCN_Castle_Vault`.
+  - Čuvar Velmornea je prema datotekama igre High Executioner (2300 HP), a ne Executioner. Executioner ostaje običan neprijatelj s wikija.
+  - Koji čuvar dobiva koje povećanje zdravlja nije u izvozu (logika je u prevedenom kodu), pa su sva povećanja `null`, a vremena se računaju s osnovnim zdravljem.
+  - Popisi neprijatelja ostaju s wikija (izvoz nema mape razina), a sve varijante su „normal“.
+- **Napomena iznad kartica**, nakon završnog pregleda (razlika prema planeru inače nije objašnjena), sad glasi: „Computed with Mysterium III against this vault's enemies, each measured alone, so Shock chains and hits on other enemies do not count. Some items may unlock at a higher Gnosis. The planner opens on the Crowd target, which resists nothing and counts those extra hits, so its numbers and Better swaps can differ.“
+- **Izvori:** link na wiki vidi se na svakom vaultu, i kad vault nema napomena. `#/math` navodi što dolazi iz datoteka igre, a što s wikija.
+- **Demonic** se bira po prosjeku vaulta, a ne po prvom neprijatelju s popisa.
+- **Izbornik** na 360 px prelazi u dva reda.
+
 ## 6. Odluke
 
 **Vlasnikove:**
