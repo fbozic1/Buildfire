@@ -398,7 +398,7 @@ Odjeljak „Witch Vaults“:
 **Popis otključavanja.** 99 predmeta, svaki s izvorom (wiki, datoteke igre, vlasnik). Beadovi se upisuju po istom pravilu kao oružja iz regija:
 - regija ili Witch Vault s poznatim Gnosisom otvaranja daje taj Gnosis;
 - beadovi samo iz Latent Orbova su na III, jer ih datoteke igre zaključavaju na Gnosisu 3;
-- Striga, Firebreath, Twinshade i 28 beadova nemaju podatak, pa se smatraju dostupnima. Vlasnik za Stragu: „Striga je ok, ostavi je“.
+- Striga, Firebreath, Twinshade i 28 beadova nemaju podatak, pa se smatraju dostupnima. Vlasnik za Strigu: „Striga je ok, ostavi je“.
 
 **Pretraga.**
 - Filtar ide nakon pravila stila, jer Hit and run inače vrati zaključane prstenove za dash. Torment buildovi su zato nepromijenjeni.
