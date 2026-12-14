@@ -224,9 +224,18 @@ describe("MathPage", () => {
     expect(styles.compareDocumentPosition(vaults) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     expect(vaults.compareDocumentPosition(tower) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     const text = screen.getByText(/^The Vaults tab ranks builds for each Witch Vault/);
-    expect(text).toHaveTextContent("each counted once and with the same weight (A-VAULT-WEIGHTS)");
-    expect(text).toHaveTextContent("divided by the Main's sustained DPS against it. Traps and puzzles are not in the math.");
-    expect(text).toHaveTextContent("Open in planner shows the build on the Crowd target, which resists nothing.");
+    expect(text.textContent).toBe(
+      "The Vaults tab ranks builds for each Witch Vault by the Main's sustained DPS averaged over the vault's enemies, "
+      + "guardians included, each counted once and with the same weight (A-VAULT-WEIGHTS). Each enemy is measured alone, "
+      + "so Shock chains and hits on other enemies do not count. A build is computed at the lowest Gnosis that opens the "
+      + "vault, so it fits that rosary and those Prophecy slots, with Mysterium III, the attributes its beads need, every "
+      + "item, no Torment and the playstyle's distance. Some items may unlock at a higher Gnosis. The playstyle rules are "
+      + "the same as on the Torments page. A guardian's time is its health, raised where the game files show the vault's "
+      + "boost (A-VAULT-BOSS-HP), divided by the Main's sustained DPS against it. Traps and puzzles are not in the math. "
+      + "Open in planner shows the build on the Crowd target, which resists nothing and counts those extra hits. The vault "
+      + "timers and Velmorne's guardian, the High Executioner, come from the game files; the enemy lists and notes come "
+      + "from the Witchfire wiki pages of the vaults.",
+    );
     expect(screen.getByText("Outskirts: Gnosis IV, 16 enemies")).toBeInTheDocument();
     const rows = within(screen.getByRole("table", { name: "Assumptions" })).getAllByRole("row");
     for (const id of ["A-VAULT-WEIGHTS", "A-VAULT-BOSS-HP"]) expect(rows.some((r) => within(r).queryByText(id))).toBe(true);

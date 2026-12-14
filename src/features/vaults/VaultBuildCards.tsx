@@ -55,8 +55,9 @@ export function VaultBuildCards({ vault, style }: { vault: Vault; style: Torment
     <section className={styles.builds}>
       <h2 className={styles.buildsTitle}>Best builds for {vault.name}</h2>
       <p className={styles.note}>
-        Computed with Mysterium III against this vault&apos;s enemies. Some items may unlock at a higher Gnosis.{" "}
-        The planner opens on the Crowd target, which resists nothing, so its numbers and Better swaps can differ.
+        Computed with Mysterium III against this vault&apos;s enemies, each measured alone, so Shock chains and hits on
+        other enemies do not count. Some items may unlock at a higher Gnosis. The planner opens on the Crowd target, which
+        resists nothing and counts those extra hits, so its numbers and Better swaps can differ.
         {guardiansUnknown && " Guardian times use base health; the vault may give guardians more."}
       </p>
       <ol className={styles.cards} aria-label="Best builds">

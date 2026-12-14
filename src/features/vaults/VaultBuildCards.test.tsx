@@ -77,8 +77,9 @@ describe("VaultBuildCards", () => {
     renderCards();
     expect(
       screen.getByText(
-        "Computed with Mysterium III against this vault's enemies. Some items may unlock at a higher Gnosis. "
-        + "The planner opens on the Crowd target, which resists nothing, so its numbers and Better swaps can differ. "
+        "Computed with Mysterium III against this vault's enemies, each measured alone, so Shock chains and hits on "
+        + "other enemies do not count. Some items may unlock at a higher Gnosis. The planner opens on the Crowd target, "
+        + "which resists nothing and counts those extra hits, so its numbers and Better swaps can differ. "
         + "Guardian times use base health; the vault may give guardians more.",
         { normalizer: (t) => t.replace(/\s+/g, " ").trim() },
       ),
