@@ -554,7 +554,7 @@
           "pick": {
             "main": "oracle",
             "backup": "hailstorm",
-            "demonic": "vulture",
+            "demonic": "tempest",
             "lightSpell": "pyre-skull",
             "heavySpell": "miasma",
             "relic": "painted-tooth",
@@ -578,7 +578,7 @@
           "pick": {
             "main": "hailstorm",
             "backup": "oracle",
-            "demonic": "vulture",
+            "demonic": "tempest",
             "lightSpell": "pyre-skull",
             "heavySpell": "miasma",
             "relic": "painted-tooth",
@@ -602,7 +602,7 @@
           "pick": {
             "main": "basilisk",
             "backup": "midas",
-            "demonic": "vulture",
+            "demonic": "tempest",
             "lightSpell": "stigma-diabolicum",
             "heavySpell": "miasma",
             "relic": "eye-of-the-madwoman",

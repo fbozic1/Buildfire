@@ -63,12 +63,16 @@ function uniqueEnemies(vault: Vault): Vault["enemies"] {
   return vault.enemies.filter((e) => !seen.has(e.slug) && seen.add(e.slug));
 }
 
-export function vaultResults(build: Build, scenario: Scenario, vault: Vault, data: GameData): VaultEnemyResult[] {
+/** The whole result against each of the vault's enemies, each evaluated once. */
+function enemyResults(build: Build, scenario: Scenario, vault: Vault, data: GameData): BuildResult[] {
   const gd = vaultGameData(vault, data);
-  return uniqueEnemies(vault).map((e) => {
-    const result = evaluateBuild(build, { ...scenario, target: "enemy", enemy: e.slug, variant: e.variant }, gd);
-    return { slug: e.slug, main: result.main, backup: result.backup };
-  });
+  return uniqueEnemies(vault).map((e) =>
+    evaluateBuild(build, { ...scenario, target: "enemy", enemy: e.slug, variant: e.variant }, gd));
+}
+
+export function vaultResults(build: Build, scenario: Scenario, vault: Vault, data: GameData): VaultEnemyResult[] {
+  const slugs = uniqueEnemies(vault).map((e) => e.slug);
+  return enemyResults(build, scenario, vault, data).map((r, i) => ({ slug: slugs[i]!, main: r.main, backup: r.backup }));
 }
 
 const mean = (values: readonly number[]) => (values.length === 0 ? 0 : values.reduce((a, b) => a + b, 0) / values.length);
@@ -79,17 +83,22 @@ export function vaultScore(build: Build, scenario: Scenario, vault: Vault, data:
   return mean(vaultResults(build, scenario, vault, data).map((r) => finite(r.main?.sustainedDps ?? 0)));
 }
 
-/** For the search: the result against the vault's first enemy, with main and backup sustainedDps replaced by their means. */
+/**
+ * For the search: the result against the vault's first enemy, with Main and Backup sustainedDps and Demonic ammoEconomy
+ * replaced by their means over the vault; a non-finite value counts as 0.
+ */
 export function vaultEvaluate(vault: Vault): typeof evaluateBuild {
   return (build, scenario, data) => {
-    const rows = vaultResults(build, scenario, vault, data);
-    const first = rows[0]!;
-    const base: BuildResult = evaluateBuild(
-      build, { ...scenario, target: "enemy", enemy: first.slug, variant: uniqueEnemies(vault)[0]!.variant }, vaultGameData(vault, data),
-    );
-    const withMean = (w: WeaponResult | null, pick: "main" | "backup"): WeaponResult | null =>
-      w && { ...w, sustainedDps: mean(rows.map((r) => finite(r[pick]?.sustainedDps ?? 0))) };
-    return { ...base, main: withMean(base.main, "main"), backup: withMean(base.backup, "backup") };
+    const results = enemyResults(build, scenario, vault, data);
+    const base = results[0]!;
+    const withMean = (role: "main" | "backup" | "demonic", field: "sustainedDps" | "ammoEconomy"): WeaponResult | null => {
+      const w = base[role];
+      return w && { ...w, [field]: mean(results.map((r) => finite(r[role]?.[field] ?? 0))) };
+    };
+    return {
+      ...base,
+      main: withMean("main", "sustainedDps"), backup: withMean("backup", "sustainedDps"), demonic: withMean("demonic", "ammoEconomy"),
+    };
   };
 }
 

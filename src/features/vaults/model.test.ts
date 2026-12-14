@@ -28,25 +28,32 @@ describe("vaultState", () => {
 });
 
 describe("scoring", () => {
-  const { build, scenario } = vaultState(FATUM, outskirts, "hitAndRun", gameData);
-  const mean = (pick: "main" | "backup") => {
-    const values = outskirts.enemies.map((e) =>
-      evaluateBuild(build, { ...scenario, target: "enemy", enemy: e.slug, variant: e.variant }, gameData)[pick]!.sustainedDps);
-    return values.reduce((a, b) => a + b, 0) / values.length;
-  };
+  const { build, scenario } = vaultState({ ...FATUM, demonic: "vulture" }, outskirts, "hitAndRun", gameData);
+  const perEnemy = (role: "main" | "backup" | "demonic", field: "sustainedDps" | "ammoEconomy") =>
+    outskirts.enemies.map((e) =>
+      evaluateBuild(build, { ...scenario, target: "enemy", enemy: e.slug, variant: e.variant }, gameData)[role]![field]);
+  const mean = (values: number[]) => values.reduce((a, b) => a + b, 0) / values.length;
   it("scores the mean Main DPS over the vault's enemies", () => {
     expect(outskirts.enemies).toHaveLength(16);
-    expect(vaultScore(build, scenario, outskirts, gameData)).toBeCloseTo(mean("main"), 9);
+    expect(vaultScore(build, scenario, outskirts, gameData)).toBeCloseTo(mean(perEnemy("main", "sustainedDps")), 9);
   });
-  it("gives the search the vault means for Main and Backup", () => {
+  it("gives the search the vault means for Main, Backup and Demonic", () => {
     const result = vaultEvaluate(outskirts)(build, scenario, gameData);
     expect(result.main!.sustainedDps).toBeCloseTo(vaultScore(build, scenario, outskirts, gameData), 9);
-    expect(result.backup!.sustainedDps).toBeCloseTo(mean("backup"), 9);
+    expect(result.backup!.sustainedDps).toBeCloseTo(mean(perEnemy("backup", "sustainedDps")), 9);
+    const demonic = perEnemy("demonic", "ammoEconomy");
+    expect(new Set(demonic).size).toBeGreaterThan(1);
+    expect(result.demonic!.ammoEconomy).toBeCloseTo(mean(demonic), 9);
   });
   it("counts an enemy once even when it is also the guardian", () => {
-    const results = vaultResults(build, scenario, outskirts, gameData);
+    const fallen = outskirts.enemies.find((e) => e.slug === "fallen-liberator")!;
+    const doubled: Vault = { ...outskirts, enemies: [...outskirts.enemies, fallen] };
+    expect(doubled.enemies).toHaveLength(17);
+    expect(doubled.guardians.map((g) => g.slug)).toContain("fallen-liberator");
+    const results = vaultResults(build, scenario, doubled, gameData);
     expect(results).toHaveLength(16);
     expect(new Set(results.map((r) => r.slug)).size).toBe(16);
+    expect(vaultScore(build, scenario, doubled, gameData)).toBe(vaultScore(build, scenario, outskirts, gameData));
   });
 });
 
