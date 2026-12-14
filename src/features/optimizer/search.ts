@@ -5,7 +5,7 @@ import type { PlannerState } from "../planner/state";
 import {
   toPlannerState, tormentKeys, tormentScore, type TormentBuild, type TormentPick, type TormentSettings,
 } from "./model";
-import { DASH_RINGS, DASH_STAMINA_BEAD, backupAllowed, mainAllowed, unwieldyBead } from "./styles";
+import { DASH_RINGS, DASH_STAMINA_BEAD, backupAllowed, mainAllowed, unwieldyBead, type TormentStyle } from "./styles";
 
 // The Torment build search (plan Decisions 5–8): for every standard weapon as Main, the items that raise the Torment
 // score most; the three best Mains then get the best Backup and Demonic weapon. Every number comes from the engine,
@@ -19,7 +19,8 @@ import { DASH_RINGS, DASH_STAMINA_BEAD, backupAllowed, mainAllowed, unwieldyBead
 //   it tries pairs of the PAIR_CANDIDATES best single changes, then triples of the TRIPLE_CANDIDATES best.
 //
 // The search itself is general (phase 4b plan decision 1): a SearchSpec says how a pick becomes a planner state, how
-// the engine's result is scored and what the search may change. The Torment search is one such spec.
+// the engine's result is scored and what the search may change. The Torment search is one such spec, the Witch Vault
+// search (src/features/vaults/search.ts) another.
 
 export type SearchPools = {
   mains: string[]; backups: string[]; demonics: string[]; beads: string[];
@@ -55,7 +56,7 @@ const BEAM_WIDTH = 3;
 const PAIR_CANDIDATES = 12;
 /** The best single changes whose triples the local search tries. */
 const TRIPLE_CANDIDATES = 8;
-/** Builds a Torment search returns, each with a different Main. */
+/** Builds searchBuilds returns, each with a different Main. */
 const TOP_BUILDS = 3;
 
 const nameOrder = new Intl.Collator("en");
@@ -429,35 +430,25 @@ export function bestWeapon(
   return best ? toFound(best.scored) : null;
 }
 
-// The Torment search.
+// The style's rules and the search for three Mains, shared by the Torment and the Witch Vault searches.
 
 /**
- * The Torment search's spec: its state and score, its Gnosis's rosary, every gear slot, and the style's rules: the
- * Mains that suit it, for Hit and run the dash rings and the Dash Stamina Bead locked besides the chosen beads.
+ * The style's rules for a search: the Mains that suit it, and for Hit and run the dash rings and the Dash Stamina Bead
+ * to lock.
  */
-function tormentSpec(settings: TormentSettings, data: GameData, options: SearchOptions): SearchSpec {
-  // The rosary holds as many beads as the Torment's Gnosis gives slots, as in the engine; the Main does not matter.
-  const { gnosis } = toPlannerState(emptyPick(""), settings, data).build;
-  const keys = tormentKeys(settings, data);
-  const hitAndRun = settings.style === "hitAndRun";
-  const base = options.pools ?? defaultPools(data);
+export function styleRules(style: TormentStyle, base: SearchPools, data: GameData): { pools: SearchPools; locked: string[] } {
+  const hitAndRun = style === "hitAndRun";
   return {
-    data,
-    evaluate: options.evaluate ?? evaluateBuild,
     pools: {
       ...base,
-      mains: base.mains.filter((slug) => mainAllowed(settings.style, slug, data)),
+      mains: base.mains.filter((slug) => mainAllowed(style, slug, data)),
       rings: hitAndRun ? [...DASH_RINGS] : base.rings,
     },
-    stateOf: (pick) => toPlannerState(pick, settings, data),
-    scoreOf: (result) => [tormentScore(result, keys)],
-    locked: [...new Set([...settings.lockedBeads, ...(hitAndRun ? [DASH_STAMINA_BEAD] : [])])],
-    rosarySlots: data.gnosis.find((g) => g.level === gnosis)?.rosarySlots ?? 1,
-    gearSlots: GEAR_SLOTS,
+    locked: hitAndRun ? [DASH_STAMINA_BEAD] : [],
   };
 }
 
-/** A Torment build: the pick and its Torment score, the Torment spec's only value. */
+/** A build: the pick and the spec's first value, its only one in the Torment and the Witch Vault specs. */
 function tormentBuild({ pick, score }: Found): TormentBuild {
   return { pick, score: score[0] ?? 0 };
 }
@@ -476,12 +467,12 @@ export function withRingFrom(spec: SearchSpec, found: Found, rings: readonly str
   return best ? toFound(best.scored) : found;
 }
 
-/** The best build for one Main in the Torment's spec: the Main's own unwieldy bead locked first, a Hit and run build with a dash ring. */
-function searchMain(spec: SearchSpec, settings: TormentSettings, main: string): Found {
+/** The best build for one Main in the spec: the Main's own unwieldy bead locked first, a Hit and run build with a dash ring. */
+function searchMain(spec: SearchSpec, style: TormentStyle, main: string): Found {
   const bead = unwieldyBead(main, spec.data);
   const locked = bead ? [...new Set([bead, ...spec.locked])] : spec.locked;
   const found = searchPick({ ...spec, locked }, emptyPick(main));
-  return settings.style === "hitAndRun" ? withRingFrom({ ...spec, locked }, found, DASH_RINGS) : found;
+  return style === "hitAndRun" ? withRingFrom({ ...spec, locked }, found, DASH_RINGS) : found;
 }
 
 /** Decision 8: the best Backup by its sustained DPS (on the other target), then the best Demonic by damage per load. A Backup with a stamina cost needs its bead in the build. */
@@ -493,21 +484,18 @@ function withWeapons(spec: SearchSpec, found: Found): Found {
     ?? withBackup;
 }
 
-/** The best build for one Main (Backup and Demonic empty), scored Main only. */
-export function bestPickFor(main: string, settings: TormentSettings, data: GameData, options: SearchOptions = {}): TormentBuild {
-  return tormentBuild(searchMain(tormentSpec(settings, data, options), settings, main));
-}
-
-/** Up to three builds with different Mains, best first, each with the best Backup and Demonic weapon. */
-export function searchTorment(settings: TormentSettings, data: GameData, options: SearchOptions = {}): TormentBuild[] {
-  const spec = tormentSpec(settings, data, options);
-  const nameOf = namesIn(data);
+/**
+ * Up to three builds with different Mains in the spec, best first, each with the best Backup and Demonic weapon. The
+ * spec already holds the style's rules (styleRules); `style` adds the Hit and run dash ring.
+ */
+export function searchBuilds(spec: SearchSpec, style: TormentStyle): TormentBuild[] {
+  const nameOf = namesIn(spec.data);
   const rankOf = (found: Found, order: number): Rank => ({
     values: found.score, assumptions: found.assumptions, names: [nameOf("weapon", found.pick.main)], orders: [order],
   });
   const byRank = (a: { rank: Rank }, b: { rank: Rank }) => compareRanks(a.rank, b.rank);
   const ranked = [...new Set(spec.pools.mains)].map((main, order) => {
-    const found = searchMain(spec, settings, main);
+    const found = searchMain(spec, style, main);
     return { order, found, rank: rankOf(found, order) };
   }).sort(byRank);
   // The whole build's score is the one returned, so the order is checked again on it.
@@ -516,4 +504,37 @@ export function searchTorment(settings: TormentSettings, data: GameData, options
     return { found: whole, rank: rankOf(whole, order) };
   }).sort(byRank);
   return complete.map(({ found }) => tormentBuild(found));
+}
+
+// The Torment search.
+
+/**
+ * The Torment search's spec: its state and score, its Gnosis's rosary, every gear slot, and the style's rules (see
+ * styleRules), whose locked bead comes after the chosen beads.
+ */
+function tormentSpec(settings: TormentSettings, data: GameData, options: SearchOptions): SearchSpec {
+  // The rosary holds as many beads as the Torment's Gnosis gives slots, as in the engine; the Main does not matter.
+  const { gnosis } = toPlannerState(emptyPick(""), settings, data).build;
+  const keys = tormentKeys(settings, data);
+  const rules = styleRules(settings.style, options.pools ?? defaultPools(data), data);
+  return {
+    data,
+    evaluate: options.evaluate ?? evaluateBuild,
+    pools: rules.pools,
+    stateOf: (pick) => toPlannerState(pick, settings, data),
+    scoreOf: (result) => [tormentScore(result, keys)],
+    locked: [...new Set([...settings.lockedBeads, ...rules.locked])],
+    rosarySlots: data.gnosis.find((g) => g.level === gnosis)?.rosarySlots ?? 1,
+    gearSlots: GEAR_SLOTS,
+  };
+}
+
+/** The best build for one Main (Backup and Demonic empty), scored Main only. */
+export function bestPickFor(main: string, settings: TormentSettings, data: GameData, options: SearchOptions = {}): TormentBuild {
+  return tormentBuild(searchMain(tormentSpec(settings, data, options), settings.style, main));
+}
+
+/** Up to three builds with different Mains, best first, each with the best Backup and Demonic weapon. */
+export function searchTorment(settings: TormentSettings, data: GameData, options: SearchOptions = {}): TormentBuild[] {
+  return searchBuilds(tormentSpec(settings, data, options), settings.style);
 }

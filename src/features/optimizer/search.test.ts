@@ -7,7 +7,7 @@ import {
   type TormentBuild, type TormentPick, type TormentSettings, type TormentTarget,
 } from "./model";
 import {
-  bestPickFor, defaultPools, searchPick, searchTorment, withRingFrom, type Found, type SearchPools, type SearchSpec,
+  bestPickFor, defaultPools, searchPick, searchTorment, styleRules, withRingFrom, type Found, type SearchPools, type SearchSpec,
 } from "./search";
 import { DASH_RINGS, DASH_STAMINA_BEAD, backupAllowed, mainAllowed, unwieldyBead } from "./styles";
 
@@ -189,6 +189,23 @@ describe("searchTorment by style", () => {
       if (bead) expect(pick.beads).toContain(bead);
       expect(pick.backup !== null && backupAllowed(pick.backup, pick.beads, data)).toBe(true);
     }
+  });
+});
+
+describe("styleRules", () => {
+  const base = defaultPools(data);
+
+  it("applies the style rules through styleRules", () => {
+    const hitAndRun = styleRules("hitAndRun", base, data);
+    expect(hitAndRun.pools.rings).toEqual([...DASH_RINGS]);
+    expect(hitAndRun.locked).toEqual(["dash-stamina-bead"]);
+    expect(hitAndRun.pools.mains).toEqual(base.mains.filter((slug) => mainAllowed("hitAndRun", slug, data)));
+
+    const close = styleRules("close", base, data);
+    expect(close.pools.rings).toEqual(base.rings);
+    expect(close.locked).toEqual([]);
+    expect(close.pools.mains).toEqual(base.mains.filter((slug) => mainAllowed("close", slug, data)));
+    expect(close.pools.mains.length).toBeLessThan(base.mains.length);
   });
 });
 
