@@ -4,7 +4,7 @@ import { rankProphecies } from "../optimizer/prophecies";
 import { defaultPools, type SearchPools } from "../optimizer/search";
 import { DASH_RINGS, mainAllowed, styleBeads, unwieldyBead } from "../optimizer/styles";
 import { findVault, vaultEvaluate, vaultScore, vaultState, type VaultBuild } from "./model";
-import { searchVault, unlockedPools } from "./search";
+import { searchVault, unlockedBy, unlockedPools } from "./search";
 
 const MAINS = ["fatum", "midas", "hangfire", "cricket", "oracle", "hailstorm"];
 const all = defaultPools(gameData);
@@ -27,10 +27,17 @@ const pools: SearchPools = {
 const outskirts = findVault("outskirts", gameData)!;
 const island = findVault("island-of-the-damned", gameData)!;
 const scarletCoast = findVault("scarlet-coast", gameData)!;
-/** The Gnosis at which an item unlocks; 0 for one with no unlock data, which counts as available. */
-const unlockLevel = (slug: string) => gameData.unlocks.find((u) => u.slug === slug)?.gnosis ?? 0;
 const slugsOf = ({ beads, ...rest }: VaultBuild["pick"]) =>
   [...Object.values(rest), ...beads].filter((slug): slug is string => slug !== null);
+
+describe("unlockedBy", () => {
+  it("leaves out the vault's own rewards", () => {
+    const velmorne = findVault("velmorne", gameData)!;
+    const irongate = findVault("irongate-castle", gameData)!;
+    expect(unlockedBy("blessed-fire-bead", velmorne, gameData)).toBe(false);
+    expect(unlockedBy("blessed-fire-bead", irongate, gameData)).toBe(true);
+  });
+});
 
 describe("unlockedPools", () => {
   it("keeps only items unlocked by the vault's Gnosis", () => {
@@ -83,21 +90,21 @@ describe("searchVault", () => {
 
   it("builds Island of the Damned from Gnosis I items only", () => {
     expect(pools.demonics).toEqual(expect.arrayContaining(["soul-eater", "tempest"]));
-    // No Demonic and no dash ring of the pools unlocks by Gnosis I, so the builds have none.
-    expect(pools.demonics.filter((slug) => unlockLevel(slug) <= 1)).toEqual([]);
-    expect(DASH_RINGS.filter((slug) => unlockLevel(slug) <= 1)).toEqual([]);
+    // No Demonic and no dash ring of the pools is available at Gnosis I, so the builds have none.
+    expect(pools.demonics.filter((slug) => unlockedBy(slug, island, gameData))).toEqual([]);
+    expect(DASH_RINGS.filter((slug) => unlockedBy(slug, island, gameData))).toEqual([]);
     expect(islandHitAndRun.length).toBeGreaterThan(0);
     for (const { pick } of islandHitAndRun) {
-      for (const slug of slugsOf(pick)) expect(unlockLevel(slug), slug).toBeLessThanOrEqual(1);
+      for (const slug of slugsOf(pick)) expect(unlockedBy(slug, island, gameData), slug).toBe(true);
       expect(pick.demonic).toBeNull();
       expect(pick.ring).toBeNull();
     }
   });
 
   it("leaves out a Main whose stamina bead is not unlocked yet", () => {
-    expect(unlockLevel("psychopomp")).toBeLessThanOrEqual(1);
+    expect(unlockedBy("psychopomp", island, gameData)).toBe(true);
     expect(unwieldyBead("psychopomp", gameData)).toBe("short-range-bead");
-    expect(unlockLevel("short-range-bead")).toBeGreaterThan(1);
+    expect(unlockedBy("short-range-bead", island, gameData)).toBe(false);
     const withPsychopomp = { ...pools, mains: [...MAINS, "psychopomp"], backups: [...MAINS, "psychopomp"] };
     const hitAndRun = searchVault(island, "hitAndRun", gameData, { pools: withPsychopomp });
     expect(hitAndRun.length).toBeGreaterThan(0);
@@ -105,7 +112,7 @@ describe("searchVault", () => {
     // No Close range Main of these pools fits Gnosis I, so there is no build.
     expect(searchVault(island, "close", gameData, { pools: withPsychopomp })).toEqual([]);
     // Where its bead is unlocked, Psychopomp stays and locks its Short Range Bead besides the Dash Stamina Bead.
-    expect(scarletCoast.gnosis).toBeGreaterThanOrEqual(unlockLevel("short-range-bead"));
+    expect(unlockedBy("short-range-bead", scarletCoast, gameData)).toBe(true);
     const coast = searchVault(scarletCoast, "hitAndRun", gameData, { pools: { ...pools, mains: ["psychopomp"] } });
     expect(coast).toHaveLength(1);
     expect(coast[0]!.pick.beads).toEqual(expect.arrayContaining(["short-range-bead", "dash-stamina-bead"]));

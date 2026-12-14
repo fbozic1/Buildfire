@@ -269,6 +269,15 @@ describe("unlocks", () => {
     const keys = gameData.unlocks.map((u) => `${u.gnosis} ${u.slug}`);
     expect(keys).toEqual([...keys].sort());
   });
+  it("ties each vault reward to its vault", () => {
+    for (const { slug, gnosis, vault } of gameData.unlocks) {
+      if (vault === undefined) continue;
+      const own = gameData.vaults.find((v) => v.id === vault);
+      expect(own, `${slug}: ${vault}`).toBeDefined();
+      expect(gnosis, slug).toBe(own?.gnosis);
+    }
+    expect(gameData.unlocks.find((u) => u.slug === "blessed-fire-bead")?.vault).toBe("velmorne");
+  });
 });
 
 describe("elements", () => {

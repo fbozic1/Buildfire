@@ -6,12 +6,11 @@ import { rankProphecies } from "../optimizer/prophecies";
 import { defaultPools } from "../optimizer/search";
 import { DASH_RINGS, TORMENT_STYLES, mainAllowed, styleBeads, unwieldyBead } from "../optimizer/styles";
 import { vaultEvaluate, vaultScore, vaultState } from "./model";
+import { unlockedBy } from "./search";
 import { storedVaultBuilds, storedVaultFile } from "./stored";
 
 const IDS = gameData.vaults.map((v) => v.id);
 const gnosisOf = (level: number) => gameData.gnosis.find((g) => g.level === level);
-/** Whether an item unlocks above this Gnosis; an item with no unlock data counts as available. */
-const lockedAbove = (slug: string, gnosis: number) => (gameData.unlocks.find((u) => u.slug === slug)?.gnosis ?? 0) > gnosis;
 
 describe("stored vault builds", () => {
   it("loads a file that passes the schema, for every vault", () => {
@@ -27,11 +26,11 @@ describe("stored vault builds", () => {
     for (const vault of gameData.vaults) {
       for (const style of TORMENT_STYLES) {
         const builds = storedVaultBuilds(vault.id, style)!;
-        // A Main passes when the style allows it and it is unlocked, and so is its stamina bead if it needs one.
+        // A Main passes when the style allows it and the vault has it, and its stamina bead too if it needs one.
         const passing = defaultPools(gameData).mains.filter((main) => {
           const bead = unwieldyBead(main, gameData);
-          return mainAllowed(style, main, gameData) && !lockedAbove(main, vault.gnosis)
-            && (bead === null || !lockedAbove(bead, vault.gnosis));
+          return mainAllowed(style, main, gameData) && unlockedBy(main, vault, gameData)
+            && (bead === null || unlockedBy(bead, vault, gameData));
         });
         // So none only when no Main passes.
         expect(builds, `${vault.id} ${style}`).toHaveLength(Math.min(3, passing.length));
@@ -45,7 +44,21 @@ describe("stored vault builds", () => {
       for (const style of TORMENT_STYLES) {
         for (const { pick: { beads, ...rest } } of storedVaultBuilds(vault.id, style) ?? []) {
           for (const slug of [...Object.values(rest), ...beads]) {
-            if (slug !== null) expect(lockedAbove(slug, vault.gnosis), `${vault.id} ${style}: ${slug}`).toBe(false);
+            if (slug !== null) expect(unlockedBy(slug, vault, gameData), `${vault.id} ${style}: ${slug}`).toBe(true);
+          }
+        }
+      }
+    }
+  });
+
+  it("never uses a reward of the vault itself", () => {
+    const rewards = gameData.unlocks.flatMap((u) => (u.vault === undefined ? [] : [[u.slug, u.vault] as const]));
+    const rewardOf = new Map(rewards);
+    for (const vault of gameData.vaults) {
+      for (const style of TORMENT_STYLES) {
+        for (const { pick: { beads, ...rest } } of storedVaultBuilds(vault.id, style) ?? []) {
+          for (const slug of [...Object.values(rest), ...beads]) {
+            if (slug !== null) expect(rewardOf.get(slug), `${vault.id} ${style}: ${slug}`).not.toBe(vault.id);
           }
         }
       }
@@ -101,8 +114,8 @@ describe("stored vault builds", () => {
 
   it("follows each style's rules", () => {
     for (const vault of gameData.vaults) {
-      // Without a dash ring unlocked by the vault's Gnosis, a Hit and run build has no ring.
-      const dashRing = DASH_RINGS.some((slug) => !lockedAbove(slug, vault.gnosis));
+      // Without a dash ring available in the vault, a Hit and run build has no ring.
+      const dashRing = DASH_RINGS.some((slug) => unlockedBy(slug, vault, gameData));
       for (const style of TORMENT_STYLES) {
         for (const { pick } of storedVaultBuilds(vault.id, style) ?? []) {
           expect(mainAllowed(style, pick.main, gameData)).toBe(true);

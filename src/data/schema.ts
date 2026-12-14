@@ -240,6 +240,8 @@ export const UnlockSchema = z.object({
   gnosis: z.number().int().min(0).max(7),
   /** Where the level comes from, e.g. "wiki: Gnosis", "wiki: Weapons", "wiki: Soul Eater (Marshland) + region", "owner". */
   source: z.string().min(1),
+  /** The id of the Witch Vault (as in `vaults`) whose reward the item is: locked in that vault, whatever the Gnosis. */
+  vault: SlugSchema.optional(),
 });
 export type Unlock = z.infer<typeof UnlockSchema>;
 

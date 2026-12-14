@@ -380,13 +380,13 @@
             "fetish": null,
             "ring": "dynamo-ring",
             "beads": [
-              "acute-ailment-bead",
-              "blessed-fire-bead",
+              "ailment-power-bead-i",
+              "blessed-aim-bead-ii",
               "blessed-hits-bead",
               "elemental-duration-bead-i"
             ]
           },
-          "score": 288.70006535273404,
+          "score": 278.1489282325025,
           "prophecies": []
         },
         {
@@ -398,15 +398,15 @@
             "heavySpell": "cornucopia",
             "relic": "eye-of-the-madwoman",
             "fetish": null,
-            "ring": "dynamo-ring",
+            "ring": "crown-of-fire",
             "beads": [
               "short-range-bead",
               "ammo-preservation-bead",
-              "blessed-fire-bead",
+              "blessed-aim-bead-ii",
               "blessed-hits-bead"
             ]
           },
-          "score": 274.4923737975818,
+          "score": 243.683549590477,
           "prophecies": []
         },
         {
@@ -415,18 +415,18 @@
             "backup": "fatum",
             "demonic": "falling-star",
             "lightSpell": "stigma-diabolicum",
-            "heavySpell": "ice-sphere",
+            "heavySpell": "burning-stake",
             "relic": "eye-of-the-madwoman",
             "fetish": null,
-            "ring": "dynamo-ring",
+            "ring": "crown-of-fire",
             "beads": [
+              "acute-ailment-bead",
               "ammo-preservation-bead",
-              "blessed-fire-bead",
               "blessed-hits-bead",
               "elemental-duration-bead-i"
             ]
           },
-          "score": 217.34422745772437,
+          "score": 204.0479781135558,
           "prophecies": []
         }
       ],
@@ -443,12 +443,12 @@
             "ring": "dynamo-ring",
             "beads": [
               "dash-stamina-bead",
-              "acute-ailment-bead",
-              "blessed-fire-bead",
+              "ailment-power-bead-i",
+              "blessed-hits-bead",
               "elemental-duration-bead-i"
             ]
           },
-          "score": 255.43692476407568,
+          "score": 244.24488260242208,
           "prophecies": []
         },
         {
@@ -457,7 +457,7 @@
             "backup": "fatum",
             "demonic": "falling-star",
             "lightSpell": "stigma-diabolicum",
-            "heavySpell": "cornucopia",
+            "heavySpell": "burning-stake",
             "relic": "eye-of-the-madwoman",
             "fetish": null,
             "ring": "dynamo-ring",
@@ -465,10 +465,10 @@
               "short-range-bead",
               "dash-stamina-bead",
               "ammo-preservation-bead",
-              "blessed-fire-bead"
+              "elemental-duration-bead-i"
             ]
           },
-          "score": 243.15992948515884,
+          "score": 224.67293073006022,
           "prophecies": []
         },
         {
@@ -480,15 +480,15 @@
             "heavySpell": "burning-stake",
             "relic": "eye-of-the-madwoman",
             "fetish": null,
-            "ring": "dynamo-ring",
+            "ring": "crown-of-fire",
             "beads": [
               "dash-stamina-bead",
               "acute-ailment-bead",
-              "blessed-fire-bead",
+              "ailment-power-bead-i",
               "elemental-duration-bead-i"
             ]
           },
-          "score": 192.49462569105063,
+          "score": 183.955596901625,
           "prophecies": []
         }
       ]
