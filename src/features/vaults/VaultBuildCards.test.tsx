@@ -107,6 +107,17 @@ describe("VaultBuildCards", () => {
     }
   });
 
+  it("shows only Main and Backup when no Demonic is unlocked", () => {
+    const island = findVault("island-of-the-damned", gameData)!;
+    const { pick } = storedVaultBuilds(island.id, "hitAndRun")![0]!;
+    expect(pick.demonic).toBeNull();
+    const weaponName = (slug: string | null) => gameData.weapons.find((w) => w.slug === slug)!.name;
+    const line = [pick.main, pick.backup].map(weaponName).join(" · ");
+    render(<MemoryRouter><VaultBuildCards vault={island} style="hitAndRun" /></MemoryRouter>);
+    // Exact text: the weapon line holds the two names and no third.
+    expect(within(cardsOf()[0]!).getByText(line).textContent).toBe(line);
+  });
+
   it("says so when a playstyle has no build at the vault's Gnosis", () => {
     const island = findVault("island-of-the-damned", gameData)!;
     expect(storedVaultBuilds(island.id, "close")).toEqual([]);
