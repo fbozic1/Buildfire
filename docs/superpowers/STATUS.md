@@ -868,7 +868,15 @@
                   - Vlasnikov odgovor na jedino otvoreno pitanje (14. 12. 2026.: „Svi predmeti“): pretraga koristi i predmete koji se otključavaju na višem Gnosisu, uz napomenu na stranici.
                   - Claudeov izbor: sva tri stila su spremljena, pa stranica nikad ne računa uživo. Pokus je pokazao do 18 s čekanja.
                   - Prvi zadatak izvedbe: istraživanje scenarija `SCN_*_Vault` u datotekama igre (popisi, čuvari, dodatno zdravlje čuvara ×1,5–3,5).
-                - **Sljedeće:** vlasnik čita i odobrava dizajn, zatim plan.
+                - **Dizajn odobren** (vlasnik, 14. 12. 2026.: „Odobravam dizajn, napiši plan“).
+                - **Plan** (`docs/superpowers/plans/2026-12-14-buildfire-vaults.md`, `b52eb34`), 6 zadataka:
+                  1. istraživanje datoteka igre i `vaults.json`;
+                  2. ocjena vaulta;
+                  3. vault pretraga (`styleRules`, `searchBuilds`, `searchVault`);
+                  4. spremljeni buildovi (`npm run data:vaults`);
+                  5. stranica Vaults;
+                  6. `#/math` i provjera u pregledniku.
+                - **Sljedeće:** vlasnik pregleda plan i izabere način izvedbe.
               - Sitnice iz pregleda 5a i 5b idu u doradu za 1.0: gumb Close u pickeru, favicon, Arial na „Remove“, preljev duge napomene i panel 18 px ispod prozora.
               - Builder za oba oružja čeka da se vidi što 1.0 mijenja.
               - Vlasnik se javlja kad 1.0 izađe.
