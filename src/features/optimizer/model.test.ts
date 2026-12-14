@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { evaluateBuild } from "../../engine";
 import { gameData } from "../../data";
 import {
-  bareState, defaultTormentSettings, defaultWeakSpot, isDefaultTormentSettings, requiredAttributes, toPlannerState, tormentKeys, tormentScore,
+  bareState, defaultTormentSettings, defaultWeakSpot, isDefaultTormentSettings, pickBuild, requiredAttributes, toPlannerState, tormentKeys, tormentScore,
   type TormentPick, type TormentSettings,
 } from "./model";
 
@@ -166,5 +166,12 @@ describe("tormentScore", () => {
     expect(tormentScore({ ...r, main: { ...r.main!, sustainedDps: Infinity } }, new Set())).toBe(0);
     expect(tormentScore({ ...r, main: { ...r.main!, sustainedDps: NaN } }, new Set())).toBe(0);
     expect(tormentScore({ ...r, main: { ...r.main!, sustainedDps: 5, ammoEconomy: -1 } }, new Set(["noAmmoDrops"]))).toBe(0);
+  });
+});
+
+describe("pickBuild", () => {
+  it("builds a pick through pickBuild as toPlannerState did", () => {
+    const settings = { ...defaultTormentSettings("iv", gameData), style: "hitAndRun" as const, lockedBeads: ["dash-stamina-bead"] };
+    expect(toPlannerState(pick, settings, gameData).build).toEqual(pickBuild(pick, [...settings.lockedBeads], 5, gameData));
   });
 });

@@ -112,9 +112,10 @@ function gnosisOf(settings: TormentSettings, data: GameData): Build["gnosis"] {
 
 const m3 = (slug: string | null) => (slug === null ? null : { slug, mysterium: MYSTERIUM_III });
 
-export function toPlannerState(pick: TormentPick, settings: TormentSettings, data: GameData): PlannerState {
-  const beads = [...new Set([...settings.lockedBeads, ...pick.beads])];
-  const build: Build = {
+/** The pick as a build: the locked beads first, then the pick's, the attributes they require, everything at Mysterium III. */
+export function pickBuild(pick: TormentPick, lockedBeads: readonly string[], gnosis: Build["gnosis"], data: GameData): Build {
+  const beads = [...new Set([...lockedBeads, ...pick.beads])];
+  return {
     ...emptyBuild(),
     weapons: { main: m3(pick.main), backup: m3(pick.backup), demonic: pick.demonic },
     lightSpell: m3(pick.lightSpell),
@@ -124,9 +125,12 @@ export function toPlannerState(pick: TormentPick, settings: TormentSettings, dat
     ring: m3(pick.ring),
     beads,
     attributes: requiredAttributes(beads, data),
-    gnosis: gnosisOf(settings, data),
+    gnosis,
   };
-  return { build, scenario: scenarioFor(settings, data) };
+}
+
+export function toPlannerState(pick: TormentPick, settings: TormentSettings, data: GameData): PlannerState {
+  return { build: pickBuild(pick, settings.lockedBeads, gnosisOf(settings, data), data), scenario: scenarioFor(settings, data) };
 }
 
 /** Only the Main (Mysterium III), no beads and attributes 0: the baseline for the "why" sentence. */
