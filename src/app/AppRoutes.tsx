@@ -1,6 +1,7 @@
 import { Link, Navigate, Outlet, Route, Routes, useLocation } from "react-router";
 import { Footer } from "../components/Footer";
 import { Header } from "../components/Header";
+import { gameData } from "../data";
 import { GuidePage } from "../features/guide/GuidePage";
 import { LibraryPage } from "../features/library/LibraryPage";
 import { MathPage } from "../features/math/MathPage";
@@ -53,7 +54,7 @@ export function AppRoutes({ optimizerClient }: { optimizerClient?: OptimizerClie
           <Route path="b/:payload" element={<PlannerPage />} />
           <Route path="torments" element={<Navigate to="/torments/i" replace />} />
           <Route path="torments/:id" element={<TormentsPage />} />
-          <Route path="vaults" element={<Navigate to="/vaults/island-of-the-damned" replace />} />
+          <Route path="vaults" element={<Navigate to={`/vaults/${gameData.vaults[0]!.id}`} replace />} />
           <Route path="vaults/:id" element={<VaultsPage />} />
           <Route path="library" element={<Navigate to="/library/weapons" replace />} />
           <Route path="library/:category" element={<LibraryPage />} />
