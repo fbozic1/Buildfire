@@ -48,6 +48,18 @@ describe("VaultsPage", () => {
     expect(screen.queryByText("Notes from the Witchfire wiki")).not.toBeInTheDocument();
   });
 
+  it("links the wiki source even without notes", () => {
+    const irongate = findVault("irongate-castle", gameData)!;
+    expect(irongate.notes).toEqual([]);
+    renderAt("/vaults/irongate-castle");
+    expect(screen.queryByText("Notes from the Witchfire wiki")).not.toBeInTheDocument();
+    const link = screen.getByRole("link", { name: "Source: Witchfire Wiki" });
+    expect(link).toHaveAttribute("href", irongate.sources.wiki);
+    expect(link).toHaveAttribute("target", "_blank");
+    expect(link).toHaveAttribute("rel", "noreferrer");
+    expect(screen.getByText(resistanceSentence(irongate, gameData)).nextElementSibling).toBe(link.closest("p"));
+  });
+
   it("defaults to the vault's style and switches between stored builds", async () => {
     renderAt("/vaults/outskirts");
     expect(screen.getByRole("radio", { name: "Hit and run" })).toBeChecked();

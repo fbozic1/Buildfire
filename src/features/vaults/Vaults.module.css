@@ -94,9 +94,14 @@
   padding-left: 18px;
 }
 
-.tips a {
+.tips a,
+.source a {
   color: var(--text-muted);
   font-size: 0.9rem;
+}
+
+.source {
+  margin: 0 0 16px;
 }
 
 @media (max-width: 900px) {

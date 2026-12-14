@@ -15,6 +15,7 @@ export function VaultDetails({ vault, style, onStyle }: {
 }) {
   const numeral = gameData.gnosis.find((g) => g.level === vault.gnosis)?.numeral ?? String(vault.gnosis);
   const enemies = [...new Set(vault.enemies.map((e) => e.slug))].map(enemyName);
+  const source = <a href={vault.sources.wiki} target="_blank" rel="noreferrer">Source: Witchfire Wiki</a>;
   return (
     <div className={styles.details}>
       <h1 className={styles.title}>{vault.name}</h1>
@@ -25,14 +26,16 @@ export function VaultDetails({ vault, style, onStyle }: {
       </p>
       <p className={styles.meta}>Enemies: {enemies.join(" \u00B7 ")}</p>
       <p className={styles.meta}>{resistanceSentence(vault, gameData)}</p>
-      {vault.notes.length > 0 && (
+      {vault.notes.length > 0 ? (
         <section className={styles.tips}>
           <h2 className="label">Notes from the Witchfire wiki</h2>
           <ul>
             {vault.notes.map((note) => <li key={note}>{note}</li>)}
           </ul>
-          <a href={vault.sources.wiki} target="_blank" rel="noreferrer">Source: Witchfire Wiki</a>
+          {source}
         </section>
+      ) : (
+        <p className={styles.source}>{source}</p>
       )}
       <div className={styles.switch}>
         <StyleSwitch styles={TORMENT_STYLES} value={style} onChange={onStyle} />
