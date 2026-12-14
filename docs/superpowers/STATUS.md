@@ -865,7 +865,8 @@
                     - Prophecyji se ne filtriraju po otključavanju;
                     - Striga možda dobije uvjet;
                     - 28 beadova bez podatka.
-                  - **Sljedeće:** vlasnik bira spajanje grane `vault-unlocks` u `main`.
+                  - **Spojeno u `main` i pushano** (vlasnik, 14. 12. 2026.: „Spoji u main i pushaj“): fast-forward `c5e31b4` → `afa00f9`, grana `vault-unlocks` obrisana. Na spojenom `main`: 1244 testa.
+                    - Push na GitHub nosi i ovaj zapis. Prije pusha provjereno: svi commitovi od „Buildfire dev“, bez Co-Authored-By i bez osobnog e-maila.
               - **Buildovi i vodič za Witch Vaultove** (vlasnik, 14. 12. 2026.: build za Outskirts Vault, pa „guide kako smo za tormente samo za vaultove“, nekoliko buildova po vaultu ako je moguće, s objašnjenjem zašto).
                 - **Build za Outskirts Vault (gotov, bez promjena u repou):**
                   - Složen skriptom u scratchpadu: Torment pretraga bez modifikatora (Gnosis V, Mysterium III), ocjena je prosječni Main DPS protiv 16 neprijatelja iz vaulta (svaki kao izabrani neprijatelj).
