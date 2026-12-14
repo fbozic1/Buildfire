@@ -207,6 +207,44 @@ describe("assumption registry", () => {
   });
 });
 
+describe("vaults", () => {
+  const vaults = gameData.vaults;
+  const assumption = (id: string) => gameData.assumptions.find((a) => a.id === id);
+  it("lists the five Witch Vaults by Gnosis", () => {
+    expect(vaults.map((v) => v.id)).toEqual(["island-of-the-damned", "scarlet-coast", "velmorne", "outskirts", "irongate-castle"]);
+    vaults.slice(1).forEach((v, i) => expect(v.gnosis, v.id).toBeGreaterThanOrEqual(vaults[i]!.gnosis));
+  });
+  it("names only enemies that both enemy lists know", () => {
+    const wiki = new Set(gameData.enemies.map((e) => e.slug));
+    const game = new Set(gameData.game.enemies.map((e) => e.slug));
+    for (const v of vaults)
+      for (const slug of [...v.enemies.map((e) => e.slug), ...v.guardians.map((g) => g.slug)]) {
+        expect(wiki.has(slug), `${v.id}: ${slug} in enemies.json`).toBe(true);
+        expect(game.has(slug), `${v.id}: ${slug} in game/enemies.json`).toBe(true);
+      }
+  });
+  it("lists each enemy once and every guardian among the enemies", () => {
+    for (const v of vaults) {
+      const slugs = v.enemies.map((e) => e.slug);
+      expect(new Set(slugs).size, v.id).toBe(slugs.length);
+      for (const g of v.guardians) expect(slugs, `${v.id}: ${g.slug}`).toContain(g.slug);
+    }
+  });
+  it("defaults every vault to Hit and run", () => {
+    for (const v of vaults) expect(v.defaultStyle, v.id).toBe("hitAndRun");
+  });
+  it("cites the wiki page of every vault", () => {
+    for (const v of vaults) expect(v.sources.wiki.startsWith("https://witchfire.wiki.gg/wiki/"), v.id).toBe(true);
+  });
+  it("matches the guardian-health assumption to the data", () => {
+    const tied = vaults.some((v) => v.guardians.some((g) => g.healthMultiplier !== null));
+    expect(assumption("A-VAULT-BOSS-HP")?.status).toBe(tied ? "game-files" : "assumed");
+  });
+  it("registers the vault assumptions", () => {
+    expect(assumption("A-VAULT-WEIGHTS")).toMatchObject({ value: null, adjustable: false, status: "assumed", usedIn: "Vaults" });
+  });
+});
+
 describe("elements", () => {
   it("holds the wiki constants", () =>
     expect(gameData.elements).toMatchObject({

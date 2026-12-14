@@ -610,5 +610,27 @@
     "status": "assumed",
     "usedIn": "Weapon numbers",
     "rationale": "A target usually dies before its fifth explosion, so the value was not measured. It is the game-file curve read the same way as for the third and fourth slug."
+  },
+  {
+    "id": "A-VAULT-WEIGHTS",
+    "title": "Vault enemy weights",
+    "explanation": "Every enemy on a vault's list counts once and with the same weight in the vault's average DPS, guardians included.",
+    "value": null,
+    "display": "Equal",
+    "adjustable": false,
+    "status": "assumed",
+    "usedIn": "Vaults",
+    "rationale": "How often each enemy appears in a vault is not known, so no enemy is weighted above another."
+  },
+  {
+    "id": "A-VAULT-BOSS-HP",
+    "title": "Vault guardian health",
+    "explanation": "Guardian times use base health. The Holy Sister (Scarlet Coast), the High Executioner (Velmorne), the Fallen Liberator and the Drowned Captain (Outskirts) and the Warrior Priest (Irongate Castle) all count with their base health from the game files. The vault may give them more, so a guardian can take longer than its time shows.",
+    "value": null,
+    "display": "Base health",
+    "adjustable": false,
+    "status": "assumed",
+    "usedIn": "Vaults",
+    "rationale": "The game files hold four guardian health boosts in ArenaScenarios/Preset/VillageVault, each an instant effect whose Modifiers multiply MaxHealth: BossHealthBoostEffect (×1.75), BossHealthBoostFireResistanceEffect (×3.5, plus FireResistance +0.9), BossHealthBoost_Prologue (×2.3) and BossHealthBoost_Prologue2 (×1.5). The vault scenarios apply them with BP_ApplyGameplayEffectToSelf in compiled script that the export does not include, so no boost can be tied to a guardian. By name the two Prologue boosts belong to the Outskirts Vault (SCN_Prologue_Vault), but the files do not say which of its two guardians gets which."
   }
 ]

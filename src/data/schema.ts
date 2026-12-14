@@ -174,7 +174,7 @@ export const DataMetaSchema = z.object({
 });
 export type DataMeta = z.infer<typeof DataMetaSchema>;
 
-// Curated data (Gnosis levels and Torments) and the full game-data bundle.
+// Curated data (Gnosis levels, Torments and Witch Vaults) and the full game-data bundle.
 
 export const GnosisLevelSchema = z.object({
   level: z.number().int().min(0).max(7),
@@ -215,6 +215,24 @@ export const TormentSchema = z.object({
   tipBeads: z.array(SlugSchema),
 });
 export type Torment = z.infer<typeof TormentSchema>;
+
+export const VaultEnemySchema = z.object({ slug: SlugSchema, variant: z.enum(["normal", "elite", "ascended", "eliteAscended"]) });
+export const VaultGuardianSchema = z.object({
+  slug: SlugSchema,
+  /** The vault's MaxHealth multiplier for this guardian; null when the game files do not tie one to it. */
+  healthMultiplier: z.number().positive().nullable(),
+  /** Final resistances (0-1) the vault gives this guardian, replacing the game enemy's; {} when none is confirmed. */
+  resistances: z.object({ physical: z.number(), fire: z.number(), earth: z.number(), water: z.number(), air: z.number() }).partial().strict(),
+});
+export const VaultSchema = z.object({
+  id: SlugSchema, name: z.string().min(1), gnosis: z.number().int().min(1).max(7),
+  timerSeconds: z.number().int().positive(), defaultStyle: z.enum(["long", "close", "hitAndRun"]),
+  guardians: z.array(VaultGuardianSchema), enemies: z.array(VaultEnemySchema).min(1), notes: z.array(z.string().min(1)),
+  sources: z.object({ wiki: z.url(), gameFiles: z.string().min(1).nullable() }),
+});
+export type Vault = z.infer<typeof VaultSchema>;
+export type VaultGuardian = z.infer<typeof VaultGuardianSchema>;
+export type VaultEnemy = z.infer<typeof VaultEnemySchema>;
 
 // Curated engine data: assumption registry, element constants, weapon overrides and effect entries.
 
@@ -580,6 +598,7 @@ export const GameDataSchema = z.object({
   omens: z.array(OmenSchema),
   gnosis: z.array(GnosisLevelSchema).length(8),
   torments: z.array(TormentSchema).length(9),
+  vaults: z.array(VaultSchema).length(5),
   assumptions: z.array(AssumptionSchema),
   elements: ElementsSchema,
   weaponOverrides: z.array(WeaponOverrideSchema),

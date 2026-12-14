@@ -1,0 +1,139 @@
+[
+  {
+    "id": "island-of-the-damned",
+    "name": "Island of the Damned",
+    "gnosis": 1,
+    "timerSeconds": 390,
+    "defaultStyle": "hitAndRun",
+    "guardians": [],
+    "enemies": [
+      { "slug": "arcabusier", "variant": "normal" },
+      { "slug": "hollow-wretch", "variant": "normal" },
+      { "slug": "musketeer", "variant": "normal" },
+      { "slug": "swordsman", "variant": "normal" },
+      { "slug": "thrall", "variant": "normal" }
+    ],
+    "notes": [
+      "Madness Traps are exclusive to this vault. Exposure to them rapidly increases Madness."
+    ],
+    "sources": {
+      "wiki": "https://witchfire.wiki.gg/wiki/Island_of_the_Damned_Vault",
+      "gameFiles": "Preset/SCN_Island_Vault.json"
+    }
+  },
+  {
+    "id": "scarlet-coast",
+    "name": "Scarlet Coast",
+    "gnosis": 3,
+    "timerSeconds": 480,
+    "defaultStyle": "hitAndRun",
+    "guardians": [
+      { "slug": "holy-sister", "healthMultiplier": null, "resistances": {} }
+    ],
+    "enemies": [
+      { "slug": "assassin", "variant": "normal" },
+      { "slug": "cultist", "variant": "normal" },
+      { "slug": "cultist-archer", "variant": "normal" },
+      { "slug": "grenadier", "variant": "normal" },
+      { "slug": "holy-sister", "variant": "normal" },
+      { "slug": "husk-archer", "variant": "normal" },
+      { "slug": "musketeer", "variant": "normal" }
+    ],
+    "notes": [
+      "Snapdragons are exclusive to this vault. When deactivated, they neutralize the Poisonous Flowers around them."
+    ],
+    "sources": {
+      "wiki": "https://witchfire.wiki.gg/wiki/Scarlet_Coast_Vault",
+      "gameFiles": "Preset/SCN_Village_Vault.json"
+    }
+  },
+  {
+    "id": "velmorne",
+    "name": "Velmorne",
+    "gnosis": 3,
+    "timerSeconds": 1200,
+    "defaultStyle": "hitAndRun",
+    "guardians": [
+      { "slug": "high-executioner", "healthMultiplier": null, "resistances": {} }
+    ],
+    "enemies": [
+      { "slug": "attercop", "variant": "normal" },
+      { "slug": "bladesman", "variant": "normal" },
+      { "slug": "blunderbusser", "variant": "normal" },
+      { "slug": "crossbowman", "variant": "normal" },
+      { "slug": "executioner", "variant": "normal" },
+      { "slug": "grenadier", "variant": "normal" },
+      { "slug": "halberdier", "variant": "normal" },
+      { "slug": "high-executioner", "variant": "normal" },
+      { "slug": "mercenary", "variant": "normal" },
+      { "slug": "thrall", "variant": "normal" },
+      { "slug": "townswoman", "variant": "normal" }
+    ],
+    "notes": [
+      "Bypassing the gate without paying its Witchfire cost stops the chests from spawning in the final room."
+    ],
+    "sources": {
+      "wiki": "https://witchfire.wiki.gg/wiki/Velmorne_Vault",
+      "gameFiles": "Preset/SCN_Town_Vault.json"
+    }
+  },
+  {
+    "id": "outskirts",
+    "name": "Outskirts",
+    "gnosis": 4,
+    "timerSeconds": 1500,
+    "defaultStyle": "hitAndRun",
+    "guardians": [
+      { "slug": "fallen-liberator", "healthMultiplier": null, "resistances": {} },
+      { "slug": "drowned-captain", "healthMultiplier": null, "resistances": {} }
+    ],
+    "enemies": [
+      { "slug": "bladesman", "variant": "normal" },
+      { "slug": "blunderbusser", "variant": "normal" },
+      { "slug": "buckler-swordsman", "variant": "normal" },
+      { "slug": "crossbowman", "variant": "normal" },
+      { "slug": "cultist-archer", "variant": "normal" },
+      { "slug": "executioner", "variant": "normal" },
+      { "slug": "gravedigger", "variant": "normal" },
+      { "slug": "grenadier", "variant": "normal" },
+      { "slug": "halberdier", "variant": "normal" },
+      { "slug": "handgunner", "variant": "normal" },
+      { "slug": "holy-sister", "variant": "normal" },
+      { "slug": "maceman", "variant": "normal" },
+      { "slug": "musketeer", "variant": "normal" },
+      { "slug": "warrior-priest", "variant": "normal" },
+      { "slug": "fallen-liberator", "variant": "normal" },
+      { "slug": "drowned-captain", "variant": "normal" }
+    ],
+    "notes": [
+      "To open the entrance, destroy four pylons in other regions, each only with its matching element: Scarlet Coast (Fire), Irongate Castle (Air), Velmorne (Earth) and Marshland (Water)."
+    ],
+    "sources": {
+      "wiki": "https://witchfire.wiki.gg/wiki/Outskirts_Vault",
+      "gameFiles": "Preset/SCN_Prologue_Vault.json"
+    }
+  },
+  {
+    "id": "irongate-castle",
+    "name": "Irongate Castle",
+    "gnosis": 5,
+    "timerSeconds": 900,
+    "defaultStyle": "hitAndRun",
+    "guardians": [
+      { "slug": "warrior-priest", "healthMultiplier": null, "resistances": {} }
+    ],
+    "enemies": [
+      { "slug": "arcabusier", "variant": "normal" },
+      { "slug": "blunderbusser", "variant": "normal" },
+      { "slug": "revenant", "variant": "normal" },
+      { "slug": "screecher", "variant": "normal" },
+      { "slug": "warrior-priest", "variant": "normal" },
+      { "slug": "wretch", "variant": "normal" }
+    ],
+    "notes": [],
+    "sources": {
+      "wiki": "https://witchfire.wiki.gg/wiki/Irongate_Castle_Vault",
+      "gameFiles": "Preset/SCN_Castle_Vault.json"
+    }
+  }
+]
