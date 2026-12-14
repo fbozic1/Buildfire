@@ -876,7 +876,11 @@
                   4. spremljeni buildovi (`npm run data:vaults`);
                   5. stranica Vaults;
                   6. `#/math` i provjera u pregledniku.
-                - **Sljedeće:** vlasnik pregleda plan i izabere način izvedbe.
+                - **Izvedba** (vlasnik, 14. 12. 2026.: „Preko agenata radimo“), na grani `vaults`:
+                  - Svih 6 zadataka gotovo i pregledano (`46c5d68` … `a72f023`), 1226 testova, build prolazi (najveći chunk 423 kB).
+                  - Istraživanje: scenariji su povezani s vaultovima po vremenu. Čuvar Velmornea je prema datotekama igre High Executioner (2300 HP), a Executioner ostaje običan neprijatelj s wikija (pitanje za vlasnika). Koji čuvar dobiva koje dodatno zdravlje nije utvrđeno, pa se vremena računaju s osnovnim zdravljem.
+                  - Provjera u pregledniku našla je da izbornik sa šest stavki ne stane na 390 i 360 px. Popravljeno u `Header.module.css` (na 360 px „Guide“ prelazi u drugi red).
+                - **Sljedeće:** završni pregled cijele grane, zatim vlasnikova odluka o spajanju.
               - Sitnice iz pregleda 5a i 5b idu u doradu za 1.0: gumb Close u pickeru, favicon, Arial na „Remove“, preljev duge napomene i panel 18 px ispod prozora.
               - Builder za oba oružja čeka da se vidi što 1.0 mijenja.
               - Vlasnik se javlja kad 1.0 izađe.
