@@ -13,6 +13,7 @@
     "data:fetch": "tsx scripts/data/fetch-wiki.ts",
     "data:game": "tsx scripts/data/fetch-game.ts",
     "data:torments": "tsx scripts/torments/precompute.ts",
+    "data:vaults": "tsx scripts/vaults/precompute.ts",
     "guide:shots": "tsx scripts/guide/shots.ts"
   },
   "dependencies": {
