@@ -886,15 +886,16 @@
                     - tekst kaže da se svaki neprijatelj računa sam, bez Shock lanaca i pogodaka po drugima;
                     - test svježine provjerava i Prophecyje.
                   - **Provjera:** 1228 testova, tsc čist, build prolazi (najveći chunk 423 kB).
-                  - **Otvoreno za vlasnika:**
-                    - Velmorne: ostaje li Executioner na popisu uz High Executionera?
-                    - Na 360 px „Guide“ prelazi u drugi red izbornika.
-                    - Vrijeme za čuvara na kartici (zdravlje ÷ trajni DPS) razlikuje se od Time to kill u planeru, koji broji samo pogotke.
+                  - **Vlasnikovi odgovori** (14. 12. 2026.: „1. DA, 2. Jedan red, 3. To je ok“):
+                    - Executioner ostaje običan neprijatelj Velmornea, uz High Executionera kao čuvara.
+                    - Izbornik je i na 360 px u jednom redu (`dab6493`, uži razmaci ispod 480 px). U pregledniku na 1366, 390 i 360 px nema prelijevanja, a izgled na računalu je isti.
+                    - Vrijeme za čuvara na kartici ostaje zdravlje ÷ trajni DPS, iako se razlikuje od Time to kill u planeru.
                   - **Za 1.0:**
                     - test svježine ne primijeti promjenu Gnosisa vaulta;
                     - potvrđena otpornost čuvara još nije u rečenici o otpornostima;
                     - otvorene točke istraživanja: drugi `BossTag` u Scarlet Coastu, dva štićena bossa u Irongateu, skupine „Elites“ u Outskirtsu.
-                - **Sljedeće:** vlasnik bira spajanje grane `vaults` u `main`.
+                - **Spojeno u `main` i pushano** (vlasnik, 14. 12. 2026.: „Spoji u main i pushaj“): fast-forward `604c940` → `dab6493`, grane `vaults` i `header-one-row` obrisane. Na spojenom `main`: 1228 testova.
+                  - Push na GitHub nosi i ovaj zapis. Prije pusha provjereno: svi commitovi od „Buildfire dev“, bez Co-Authored-By i bez osobnog e-maila.
               - Sitnice iz pregleda 5a i 5b idu u doradu za 1.0: gumb Close u pickeru, favicon, Arial na „Remove“, preljev duge napomene i panel 18 px ispod prozora.
               - Builder za oba oružja čeka da se vidi što 1.0 mijenja.
               - Vlasnik se javlja kad 1.0 izađe.
