@@ -854,7 +854,18 @@
                   - Izvedba preko agenata na grani `vault-unlocks`, oba zadatka gotova i pregledana (`fb33042` … `22c0cd3`), 1240 testova:
                     - popis otključavanja: 99 predmeta s izvorom (wiki, datoteke igre, vlasnik); 28 beadova, Striga, Firebreath i Twinshade bez podatka (smatraju se dostupnima; vlasnik: „Striga je ok“);
                     - vault buildovi samo s otključanim predmetima; Island of the Damned (I) nema Close range build (Echo i Psychopomp trebaju Short Range Bead s III), a stranica to kaže; na Gnosisu I nema Demonica, prstena, relica ni fetiša.
-                  - **Sljedeće:** završni pregled grane, zatim vlasnikova odluka o spajanju i pushu.
+                  - **Završni pregled** (Fable): spajanje uz popravke. Popravljeno u jednom krugu (`a3b48a0` … `d2b53a0`), a ponovni pregled je čist:
+                    - vlastita nagrada vaulta u tom je vaultu zaključana, pa šest Velmorne buildova više nema Blessed Fire Bead;
+                    - test kartice na Gnosisu I;
+                    - tekst na `#/math`.
+                  - **Vlasnikovi odgovori:** „Striga je ok, ostavi je“ i „Neka ostane bez Close range builda“ (Island).
+                  - **Provjera:** 1244 testa, tsc čist, build prolazi (najveći chunk 430 kB), Torment buildovi nepromijenjeni.
+                  - **Za 1.0:**
+                    - Dash Stamina Bead se ne provjerava prema popisu otključavanja (danas nema podatak);
+                    - Prophecyji se ne filtriraju po otključavanju;
+                    - Striga možda dobije uvjet;
+                    - 28 beadova bez podatka.
+                  - **Sljedeće:** vlasnik bira spajanje grane `vault-unlocks` u `main`.
               - **Buildovi i vodič za Witch Vaultove** (vlasnik, 14. 12. 2026.: build za Outskirts Vault, pa „guide kako smo za tormente samo za vaultove“, nekoliko buildova po vaultu ako je moguće, s objašnjenjem zašto).
                 - **Build za Outskirts Vault (gotov, bez promjena u repou):**
                   - Složen skriptom u scratchpadu: Torment pretraga bez modifikatora (Gnosis V, Mysterium III), ocjena je prosječni Main DPS protiv 16 neprijatelja iz vaulta (svaki kao izabrani neprijatelj).

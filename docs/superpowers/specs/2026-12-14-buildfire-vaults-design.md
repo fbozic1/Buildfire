@@ -392,3 +392,22 @@ Odjeljak „Witch Vaults“:
 - dopušteno je manje od tri builda;
 - popis je zasebna kurirana datoteka, a ne polje u podacima predmeta;
 - točan tekst iz točke 4.
+
+### 10.1 Odluke tijekom izvedbe (14. 12. 2026.)
+
+**Popis otključavanja.** 99 predmeta, svaki s izvorom (wiki, datoteke igre, vlasnik). Beadovi se upisuju po istom pravilu kao oružja iz regija:
+- regija ili Witch Vault s poznatim Gnosisom otvaranja daje taj Gnosis;
+- beadovi samo iz Latent Orbova su na III, jer ih datoteke igre zaključavaju na Gnosisu 3;
+- Striga, Firebreath, Twinshade i 28 beadova nemaju podatak, pa se smatraju dostupnima. Vlasnik za Stragu: „Striga je ok, ostavi je“.
+
+**Pretraga.**
+- Filtar ide nakon pravila stila, jer Hit and run inače vrati zaključane prstenove za dash. Torment buildovi su zato nepromijenjeni.
+- Main kojemu je bead za staminu (Long ili Short Range Bead) zaključan nije dopušten.
+- Nagrada vaulta u tom je istom vaultu zaključana (polje `vault` u popisu), npr. Blessed Fire Bead u Velmorneu.
+- Ako nijedan prsten za dash nije otključan, Hit and run build nema prstena.
+
+**Stil bez ijednog builda.** Sprema se 0 buildova, a stranica umjesto kartica kaže: „No {style} build at Gnosis {numeral}: each Main for this playstyle unlocks later or needs a bead that does.“
+- To zamjenjuje „najmanje jedan“ iz točke 3.
+- Island of the Damned nema Close range build: Echo i Psychopomp trebaju Short Range Bead s III. Vlasnik: „Neka ostane bez Close range builda“.
+
+**`#/math`** kaže da razine dolaze s wikija i iz datoteka igre, da su vlastite nagrade vaulta zaključane i da na niskom Gnosisu stil može ostati bez prstena za dash, bez Demonica ili bez ijednog builda.
