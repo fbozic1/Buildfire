@@ -310,6 +310,8 @@ Odjeljak „Witch Vaults“:
 
 ## 7. Predmeti koji se otključavaju kasnije (vlasnik, 14. 12. 2026.: „Svi predmeti“)
 
+> **Zamijenjeno odlukom iz §10** (vlasnik, 14. 12. 2026.: „Svi predmeti po Gnosisu“). Tekst ispod ostaje kao zapis prve odluke.
+
 - **Pitanje nakon provjere graditelja.** Smiju li buildovi koristiti predmete koji se otključavaju na višem Gnosisu od vaultovog? Primjeri iz `gnosis.json`: Basilisk i Ricochet na II, Nemesis na III, Tempest na IV. Popis je stariji od 0.9.0 i navodi samo 14 predmeta.
 - **Odluka:** pretraga koristi sve predmete, kao na Torments.
 - **Napomena iznad kartica:** „Some items may unlock at a higher Gnosis.“
@@ -333,3 +335,60 @@ Odjeljak „Witch Vaults“:
 - Datoteke su UTF-8 s LF.
 - `data-raw/` se samo čita: ništa se odande ne pokreće i ne uvozi, a skripte rade iz scratchpada s putanjama kao argumentima.
 - Provjera u stvarnom pregledniku: stranica Vaults na 1366, 390 i 360 px, na vlastitom portu 5174.
+
+## 10. Dopuna: predmeti po Gnosisu (14. 12. 2026.)
+
+**Povod.** Nakon spajanja vlasnik je javio: „Demonic weapon je soul eater, to se tek dobije na Marshlands koji je tek na gnosis 4“.
+- Soul Eater je Demonic u 30 od 45 spremljenih buildova, a Tempest u ostalih 15. Oba dolaze tek na Gnosisu IV.
+- Island of the Damned (I), Scarlet Coast (III) i Velmorne (III) zato nude Demonic koji igrač tamo još nema.
+
+**Odluka** (vlasnik, 14. 12. 2026.: „Svi predmeti po Gnosisu“): vault build koristi samo predmete koji su otključani do najmanjeg Gnosisa vaulta. Zamjenjuje §7.
+
+**Što znamo** (wiki, 14. 12. 2026.):
+- **Stranica Gnosis** u odjeljcima „Unlocks“ navodi oružja, čarolije i čarobne predmete za Gnosis I–IV, npr.:
+  - I: Hailstorm, Hangfire, Hypnosis, Psychopomp;
+  - II: Falling Star, Vulture, Whisper, Crown of Fire, Iron Cross;
+  - III: Cricket, Midas, Nemesis, Dynamo Ring;
+  - IV: Tempest, Painted Tooth, Shadowmist Ring.
+- **Za Gnosis V–VII** stranica ne navodi predmete.
+- **Tablica oružja** (stranica Weapons) ima stupac Gnosis i slaže se sa stranicom Gnosis.
+  - Angelus i Echo su na Gnosisu 0.
+  - 12 oružja nema razinu („—“): Corpse Eater, Fatum, Heart Eater, Hunger, Judgment, Koschei, Martyr, Oracle, Rotweaver, Soul Eater, Striga i Tribunal. Ona se dobivaju u regijama, npr. Soul Eater „by unsealing three Latent Orbs of Marshland“.
+- **Beadovi i fetiši** nisu u tim popisima.
+- **Naš `gnosis.json`** je stariji od 0.9.0 i navodi samo dio toga.
+
+**Što se gradi:**
+1. **Popis otključavanja.** Kurirana datoteka `src/data/0.9.6/curated/unlocks.json` sa zod shemom. Za svaki predmet koji ima podatak sadrži slug, Gnosis (0–7) i izvor.
+   - Izvori:
+     - stranica Gnosis i tablica oružja s wikija;
+     - za oružja iz regija, stranica oružja (gdje se dobiva) i Gnosis na kojem se ta regija otvara;
+     - vlasnikov podatak: Soul Eater na Gnosisu IV.
+   - Datoteke igre se istraže samo čitanjem, za slučaj da sadrže uvjete otključavanja. Nalaz s izvorom ide u izvještaj.
+   - Predmet bez podatka smatra se dostupnim.
+2. **Vault pretraga** iz kandidata izbacuje predmete kojima je Gnosis otključavanja veći od Gnosisa vaulta:
+   - oružja (Main, Backup, Demonic);
+   - čarolije;
+   - predmete;
+   - beadove.
+
+   Spremljeni buildovi se izračunaju ponovno.
+3. **Manje od tri builda.** Ako na niskom Gnosisu stil nema tri dopuštena Maina, sprema se koliko ih ima (najmanje jedan), a stranica prikazuje toliko kartica. Ako nijedan Demonic nije otključan, build nema Demonica.
+4. **Tekst.**
+   - Na kartici i na `#/math` rečenicu „Some items may unlock at a higher Gnosis.“ zamjenjuje „Uses only items unlocked by Gnosis {numeral}; items we have no unlock data for count as available.“
+   - Odjeljak na `#/math` navodi izvor popisa.
+5. **Testovi:**
+   - nijedan spremljeni vault build ne koristi predmet otključan iznad Gnosisa vaulta;
+   - Soul Eater je na Gnosisu IV;
+   - svaki slug u popisu postoji u podacima.
+
+**Ne mijenja se:**
+- Torment buildovi: Gnosis V i više, a wiki iznad IV ne navodi predmete;
+- planer;
+- builder;
+- tablica Gnosisa u Libraryju: stari tekst `gnosis.json` osvježava se s 1.0.
+
+**Claudeove odluke** (vlasnik ih može ispraviti):
+- predmet bez podatka je dostupan;
+- dopušteno je manje od tri builda;
+- popis je zasebna kurirana datoteka, a ne polje u podacima predmeta;
+- točan tekst iz točke 4.
