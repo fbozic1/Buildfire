@@ -53,3 +53,20 @@
   font-size: 14px;
   color: var(--text-muted);
 }
+
+/* Narrow screens: tighter sides and gaps, and the menu may wrap, so all six items stay on screen. */
+@media (max-width: 480px) {
+  .header {
+    padding-left: max(16px, env(safe-area-inset-left));
+    padding-right: max(16px, env(safe-area-inset-right));
+  }
+
+  .nav {
+    flex-wrap: wrap;
+    gap: 4px 16px;
+  }
+
+  .link {
+    padding: 6px 0;
+  }
+}
