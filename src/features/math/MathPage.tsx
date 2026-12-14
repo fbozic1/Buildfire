@@ -308,6 +308,16 @@ export function MathPage() {
         <li>Torment Alpha: Close range when a modifier makes firearms deal normal damage only to close enemies, otherwise Hit and run.</li>
       </ul>
 
+      <h2 className={styles.heading}>Witch Vaults</h2>
+      <p className={styles.text}>
+        {keepUnits("The Vaults tab ranks builds for each Witch Vault by the Main's sustained DPS averaged over the vault's enemies, guardians included, each counted once and with the same weight (A-VAULT-WEIGHTS). A build is computed at the lowest Gnosis that opens the vault, so it fits that rosary and those Prophecy slots, with Mysterium III, the attributes its beads need, every item, no Torment and the playstyle's distance. Some items may unlock at a higher Gnosis. The playstyle rules are the same as on the Torments page. A guardian's time is its health, raised where the game files show the vault's boost (A-VAULT-BOSS-HP), divided by the Main's sustained DPS against it. Traps and puzzles are not in the math. Open in planner shows the build on the Crowd target, which resists nothing.")}
+      </p>
+      <ul className={styles.list}>
+        {gameData.vaults.map((v) => (
+          <li key={v.id}>{`${v.name}: Gnosis ${gameData.gnosis.find((g) => g.level === v.gnosis)?.numeral ?? v.gnosis}, ${new Set(v.enemies.map((e) => e.slug)).size} enemies`}</li>
+        ))}
+      </ul>
+
       <h2 className={styles.heading}>Wailing Tower</h2>
       <p className={styles.text}>
         {keepUnits(`The Tower tab ranks the Corrupted Arcana for the build in the planner. Each one is measured by adding it to the build, together with the ones you marked as taken. A taken one keeps its place, and its row shows the tier of another copy. Its score is the loss of Main DPS, plus half the loss of Backup DPS, plus a quarter of the loss of Demonic damage per load. Below ${limitPct(TIER_LIMITS.free)} it is Free, up to ${limitPct(TIER_LIMITS.mild)} Mild, up to ${limitPct(TIER_LIMITS.moderate)} Moderate, and above that Severe. Arcana that change no damage, such as Health Halved or Stamina Halved, have a fixed tier. Direct spell damage is not in the math, so a curse on a filled spell or item slot is at least Mild. The same arcanum taken twice counts twice (A-CORRUPT-STACK).`)}

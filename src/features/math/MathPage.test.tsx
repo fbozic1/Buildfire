@@ -215,4 +215,20 @@ describe("MathPage", () => {
     expect(paragraph).toContain(`otherwise Apply sets the playstyle's distance. ${sentence}`);
     expect(paragraph.endsWith(sentence)).toBe(true);
   });
+
+  it("explains the vault builds between Playstyles and Wailing Tower", () => {
+    renderPage();
+    const styles = screen.getByRole("heading", { level: 2, name: "Playstyles" });
+    const vaults = screen.getByRole("heading", { level: 2, name: "Witch Vaults" });
+    const tower = screen.getByRole("heading", { level: 2, name: "Wailing Tower" });
+    expect(styles.compareDocumentPosition(vaults) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(vaults.compareDocumentPosition(tower) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    const text = screen.getByText(/^The Vaults tab ranks builds for each Witch Vault/);
+    expect(text).toHaveTextContent("each counted once and with the same weight (A-VAULT-WEIGHTS)");
+    expect(text).toHaveTextContent("divided by the Main's sustained DPS against it. Traps and puzzles are not in the math.");
+    expect(text).toHaveTextContent("Open in planner shows the build on the Crowd target, which resists nothing.");
+    expect(screen.getByText("Outskirts: Gnosis IV, 16 enemies")).toBeInTheDocument();
+    const rows = within(screen.getByRole("table", { name: "Assumptions" })).getAllByRole("row");
+    for (const id of ["A-VAULT-WEIGHTS", "A-VAULT-BOSS-HP"]) expect(rows.some((r) => within(r).queryByText(id))).toBe(true);
+  });
 });
