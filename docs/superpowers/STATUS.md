@@ -846,6 +846,25 @@
                   - Sitnica za kasnije: kartica Rotweavera u Tormentu IV i dalje kaže „crits add +25 % per hit“, iako pogoci na 12 m ne rade štetu.
                   - **Spojeno u `main` i pushano** (vlasnik, 13. 12. 2026.: „Spoji u main i pushaj“): fast-forward `c5278d2` → `491654a`, grana `t4-range` obrisana. Na spojenom `main`: 1179 testova, tsc čist.
                     - Push na GitHub nosi i ovaj zapis. Prije pusha provjereno: svi commitovi od „Buildfire dev“, bez Co-Authored-By i bez osobnog e-maila.
+              - **Buildovi i vodič za Witch Vaultove** (vlasnik, 14. 12. 2026.: build za Outskirts Vault, pa „guide kako smo za tormente samo za vaultove“, nekoliko buildova po vaultu ako je moguće, s objašnjenjem zašto).
+                - **Build za Outskirts Vault (gotov, bez promjena u repou):**
+                  - Složen skriptom u scratchpadu: Torment pretraga bez modifikatora (Gnosis V, Mysterium III), ocjena je prosječni Main DPS protiv 16 neprijatelja iz vaulta (svaki kao izabrani neprijatelj).
+                  - Preporuka (Hit and run, 12 m): Fatum / Midas / Soul Eater, Stigma Diabolicum, Miasma, Painted Tooth, Crown of Fire; beadovi Dash Stamina, Acute Ailment, Ailment Power I, Blessed Fire, Elemental Duration I. Prosjek 288 DPS; Fallen Liberator oko 15 s, Drowned Captain oko 7 s.
+                  - Ostali stilovi: Close range Fatum / Cricket 320, Long range Oracle / Hailstorm 216. Vlasnik je dobio link na planer.
+                  - Better swaps u planeru predlaže Miasma → Iron Cross, jer generička meta Crowd nema otpornosti. U vaultu je Miasma bolja: majori odolijevaju Physical i Fire 25–35 %, Freeze traje 75 % kraće, a na Earth nitko ne odolijeva.
+                - **Istraživanje (wiki, svih 5 stranica su u nastajanju, bez taktika):**
+                  - Island of the Damned: Gnosis I, 6:30, obični neprijatelji, Madness Traps.
+                  - Scarlet Coast: Gnosis III, 8:00, Holy Sister.
+                  - Velmorne: Gnosis III, 20:00, Executioner.
+                  - Outskirts: Gnosis IV, 25:00, Fallen Liberator i Drowned Captain.
+                  - Irongate Castle: Gnosis V, 15:00, Warrior Priest.
+                  - Svi neprijatelji s popisa vaultova postoje u podacima iz igre.
+                - **Prijedlog** (Claude, 14. 12. 2026.):
+                  - Kartica „Vaults“ uz Torments, sa zaglavljem vaulta (Gnosis, vrijeme, čuvari, neprijatelji, rečenica o otpornostima).
+                  - Tri builda s različitim Mainom, s prosječnim DPS-om protiv neprijatelja vaulta, vremenom za čuvare, rečenicom „zašto“ i „Open in planner“.
+                  - Prekidač stila (zadano Hit and run), spremljeni buildovi, svaki neprijatelj jednake težine, zamke samo u tekstu, odjeljak na `#/math`.
+                - **Vlasnikova odluka** (14. 12. 2026.: „Najmanji Gnosis vaulta, piši dizajn“): buildovi pretpostavljaju najmanji Gnosis vaulta.
+                - **Sljedeće:** nakon compacta Claude piše dizajn (`docs/superpowers/specs/`), zatim plan.
               - Sitnice iz pregleda 5a i 5b idu u doradu za 1.0: gumb Close u pickeru, favicon, Arial na „Remove“, preljev duge napomene i panel 18 px ispod prozora.
               - Builder za oba oružja čeka da se vidi što 1.0 mijenja.
               - Vlasnik se javlja kad 1.0 izađe.
