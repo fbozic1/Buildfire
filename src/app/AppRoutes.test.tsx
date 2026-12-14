@@ -23,7 +23,7 @@ describe("AppRoutes", () => {
     renderAt("/planner");
     expect(screen.getByRole("link", { name: "Buildfire" })).toBeInTheDocument();
     const nav = screen.getByRole("navigation", { name: "Main" });
-    const names = ["Planner", "Torments", "Tower", "Library", "Guide"];
+    const names = ["Planner", "Torments", "Vaults", "Tower", "Library", "Guide"];
     for (const name of names) {
       expect(within(nav).getByRole("link", { name })).toBeInTheDocument();
     }
@@ -31,10 +31,14 @@ describe("AppRoutes", () => {
     expect(screen.getByText("game v0.9.6 · wiki + game files")).toBeInTheDocument();
   });
   it.each([
-    ["/", "Planner"], ["/planner", "Planner"], [LINK, "Planner"], ["/torments", "Torment I"], ["/tower", "Wailing Tower"], ["/math", "How it's calculated"], ["/guide", "Guide"],
+    ["/", "Planner"], ["/planner", "Planner"], [LINK, "Planner"], ["/torments", "Torment I"], ["/vaults/outskirts", "Outskirts"], ["/tower", "Wailing Tower"], ["/math", "How it's calculated"], ["/guide", "Guide"],
   ])("renders the page heading at %s", (path, title) => {
     renderAt(path);
     expect(screen.getByRole("heading", { level: 1, name: title })).toBeInTheDocument();
+  });
+  it("redirects /vaults to /vaults/island-of-the-damned", () => {
+    renderAt("/vaults");
+    expect(screen.getByTestId("path")).toHaveTextContent("/vaults/island-of-the-damned");
   });
   it("shows Copy link in the header on the planner's routes only", () => {
     const routes: [string, boolean][] = [

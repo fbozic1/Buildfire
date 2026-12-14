@@ -9,6 +9,7 @@ import type { OptimizerClient } from "../features/optimizer/queue";
 import { PlannerProvider } from "../features/planner/PlannerContext";
 import { PlannerPage } from "../features/planner/PlannerPage";
 import { TormentsPage } from "../features/torments/TormentsPage";
+import { VaultsPage } from "../features/vaults/VaultsPage";
 import { TowerPage } from "../features/tower/TowerPage";
 import { AppErrorBoundary } from "./AppErrorBoundary";
 import { RouteErrorBoundary } from "./RouteErrorBoundary";
@@ -52,6 +53,8 @@ export function AppRoutes({ optimizerClient }: { optimizerClient?: OptimizerClie
           <Route path="b/:payload" element={<PlannerPage />} />
           <Route path="torments" element={<Navigate to="/torments/i" replace />} />
           <Route path="torments/:id" element={<TormentsPage />} />
+          <Route path="vaults" element={<Navigate to="/vaults/island-of-the-damned" replace />} />
+          <Route path="vaults/:id" element={<VaultsPage />} />
           <Route path="library" element={<Navigate to="/library/weapons" replace />} />
           <Route path="library/:category" element={<LibraryPage />} />
           <Route path="guide" element={<GuidePage />} />

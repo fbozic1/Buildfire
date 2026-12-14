@@ -7,6 +7,7 @@ import styles from "./Header.module.css";
 const NAV_ITEMS = [
   { to: "/planner", label: "Planner" },
   { to: "/torments", label: "Torments" },
+  { to: "/vaults", label: "Vaults" },
   { to: "/tower", label: "Tower" },
   { to: "/library", label: "Library" },
   { to: "/guide", label: "Guide" },
