@@ -851,7 +851,10 @@
                   - Odluka: „Svi predmeti po Gnosisu“. Vault build koristi samo predmete otključane do Gnosisa vaulta; predmet bez podatka smatra se dostupnim.
                   - Wiki ima popis otključavanja po Gnosisu (stranice Gnosis i Weapons). 12 oružja se dobiva u regijama i treba im utvrditi regiju.
                   - Dizajn §10 i plan `docs/superpowers/plans/2026-12-14-buildfire-vault-unlocks.md` (`1e35bbc`), 2 zadatka.
-                  - **Sljedeće:** vlasnik pregleda plan i izabere način izvedbe.
+                  - Izvedba preko agenata na grani `vault-unlocks`, oba zadatka gotova i pregledana (`fb33042` … `22c0cd3`), 1240 testova:
+                    - popis otključavanja: 99 predmeta s izvorom (wiki, datoteke igre, vlasnik); 28 beadova, Striga, Firebreath i Twinshade bez podatka (smatraju se dostupnima; vlasnik: „Striga je ok“);
+                    - vault buildovi samo s otključanim predmetima; Island of the Damned (I) nema Close range build (Echo i Psychopomp trebaju Short Range Bead s III), a stranica to kaže; na Gnosisu I nema Demonica, prstena, relica ni fetiša.
+                  - **Sljedeće:** završni pregled grane, zatim vlasnikova odluka o spajanju i pushu.
               - **Buildovi i vodič za Witch Vaultove** (vlasnik, 14. 12. 2026.: build za Outskirts Vault, pa „guide kako smo za tormente samo za vaultove“, nekoliko buildova po vaultu ako je moguće, s objašnjenjem zašto).
                 - **Build za Outskirts Vault (gotov, bez promjena u repou):**
                   - Složen skriptom u scratchpadu: Torment pretraga bez modifikatora (Gnosis V, Mysterium III), ocjena je prosječni Main DPS protiv 16 neprijatelja iz vaulta (svaki kao izabrani neprijatelj).
