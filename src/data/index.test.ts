@@ -261,6 +261,10 @@ describe("unlocks", () => {
     for (const slug of slugs) expect(known.has(slug), slug).toBe(true);
     expect(new Set(slugs).size).toBe(slugs.length);
   });
+  it("puts region beads at their region's Gnosis", () => {
+    expect(level("blessed-fire-bead")).toBe(3);
+    expect(level("short-range-bead")).toBe(3);
+  });
   it("lists the entries by Gnosis, then by slug", () => {
     const keys = gameData.unlocks.map((u) => `${u.gnosis} ${u.slug}`);
     expect(keys).toEqual([...keys].sort());
