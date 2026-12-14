@@ -846,6 +846,12 @@
                   - Sitnica za kasnije: kartica Rotweavera u Tormentu IV i dalje kaže „crits add +25 % per hit“, iako pogoci na 12 m ne rade štetu.
                   - **Spojeno u `main` i pushano** (vlasnik, 13. 12. 2026.: „Spoji u main i pushaj“): fast-forward `c5278d2` → `491654a`, grana `t4-range` obrisana. Na spojenom `main`: 1179 testova, tsc čist.
                     - Push na GitHub nosi i ovaj zapis. Prije pusha provjereno: svi commitovi od „Buildfire dev“, bez Co-Authored-By i bez osobnog e-maila.
+                - **Dopuna: predmeti po Gnosisu** (vlasnik, 14. 12. 2026.):
+                  - Povod: „Demonic weapon je soul eater, to se tek dobije na Marshlands koji je tek na gnosis 4“. Soul Eater i Tempest bili su u svim vault buildovima, i na Gnosisu I i III.
+                  - Odluka: „Svi predmeti po Gnosisu“. Vault build koristi samo predmete otključane do Gnosisa vaulta; predmet bez podatka smatra se dostupnim.
+                  - Wiki ima popis otključavanja po Gnosisu (stranice Gnosis i Weapons). 12 oružja se dobiva u regijama i treba im utvrditi regiju.
+                  - Dizajn §10 i plan `docs/superpowers/plans/2026-12-14-buildfire-vault-unlocks.md` (`1e35bbc`), 2 zadatka.
+                  - **Sljedeće:** vlasnik pregleda plan i izabere način izvedbe.
               - **Buildovi i vodič za Witch Vaultove** (vlasnik, 14. 12. 2026.: build za Outskirts Vault, pa „guide kako smo za tormente samo za vaultove“, nekoliko buildova po vaultu ako je moguće, s objašnjenjem zašto).
                 - **Build za Outskirts Vault (gotov, bez promjena u repou):**
                   - Složen skriptom u scratchpadu: Torment pretraga bez modifikatora (Gnosis V, Mysterium III), ocjena je prosječni Main DPS protiv 16 neprijatelja iz vaulta (svaki kao izabrani neprijatelj).
