@@ -2,8 +2,9 @@ import { describe, expect, it } from "vitest";
 import { gameData } from "../../data";
 import { CURRENT_GAME_VERSION } from "../../data/version";
 import { defaultWeakSpot } from "../optimizer/model";
+import { rankProphecies } from "../optimizer/prophecies";
 import { DASH_RINGS, TORMENT_STYLES, mainAllowed, styleBeads } from "../optimizer/styles";
-import { vaultScore, vaultState } from "./model";
+import { vaultEvaluate, vaultScore, vaultState } from "./model";
 import { storedVaultBuilds, storedVaultFile } from "./stored";
 
 const IDS = gameData.vaults.map((v) => v.id);
@@ -39,6 +40,21 @@ describe("stored vault builds", () => {
             throw new Error("Stored vault builds are stale: run npm run data:vaults");
           }
           expect(b.score).toBeCloseTo(fresh, 9);
+        }
+      }
+    }
+  });
+
+  it("keeps the stored Prophecies fresh", () => {
+    for (const vault of gameData.vaults) {
+      for (const style of TORMENT_STYLES) {
+        for (const b of storedVaultBuilds(vault.id, style) ?? []) {
+          const state = vaultState(b.pick, vault, style, gameData);
+          const fresh = rankProphecies(state, gameData, vaultEvaluate(vault)).map((c) => c.slug);
+          if (fresh.length !== b.prophecies.length || fresh.some((slug, i) => slug !== b.prophecies[i])) {
+            throw new Error("Stored vault builds are stale: run npm run data:vaults");
+          }
+          expect(b.prophecies).toEqual(fresh);
         }
       }
     }
