@@ -16,6 +16,7 @@ import omens from "./0.9.6/omens.json";
 import gnosis from "./0.9.6/curated/gnosis.json";
 import torments from "./0.9.6/curated/torments.json";
 import vaults from "./0.9.6/curated/vaults.json";
+import unlocks from "./0.9.6/curated/unlocks.json";
 import assumptions from "./0.9.6/curated/assumptions.json";
 import elements from "./0.9.6/curated/elements.json";
 import weaponOverrides from "./0.9.6/curated/weapon-overrides.json";
@@ -32,7 +33,7 @@ const values = GameValuesSchema.parse(gameValues);
 
 export const gameData: GameData = GameDataSchema.parse({
   meta, weapons, beads, arcana, spells, magicalItems, melee, enemies, incense, prophecies, omens, gnosis, torments,
-  vaults, assumptions, elements, weaponOverrides, effects: resolveGameRefs(effects, values),
+  vaults, unlocks, assumptions, elements, weaponOverrides, effects: resolveGameRefs(effects, values),
   game: {
     meta: gameMeta, weapons: gameWeapons, enemies: gameEnemies, stats: gameStats, statuses: gameStatuses,
     torments: gameTorments, values,

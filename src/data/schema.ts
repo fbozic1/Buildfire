@@ -174,7 +174,7 @@ export const DataMetaSchema = z.object({
 });
 export type DataMeta = z.infer<typeof DataMetaSchema>;
 
-// Curated data (Gnosis levels, Torments and Witch Vaults) and the full game-data bundle.
+// Curated data (Gnosis levels, Torments, Witch Vaults and item unlocks) and the full game-data bundle.
 
 export const GnosisLevelSchema = z.object({
   level: z.number().int().min(0).max(7),
@@ -233,6 +233,15 @@ export const VaultSchema = z.object({
 export type Vault = z.infer<typeof VaultSchema>;
 export type VaultGuardian = z.infer<typeof VaultGuardianSchema>;
 export type VaultEnemy = z.infer<typeof VaultEnemySchema>;
+
+/** The Gnosis at which an item unlocks. Items not listed have no unlock data and count as available. */
+export const UnlockSchema = z.object({
+  slug: SlugSchema,
+  gnosis: z.number().int().min(0).max(7),
+  /** Where the level comes from, e.g. "wiki: Gnosis", "wiki: Weapons", "wiki: Soul Eater (Marshland) + region", "owner". */
+  source: z.string().min(1),
+});
+export type Unlock = z.infer<typeof UnlockSchema>;
 
 // Curated engine data: assumption registry, element constants, weapon overrides and effect entries.
 
@@ -599,6 +608,7 @@ export const GameDataSchema = z.object({
   gnosis: z.array(GnosisLevelSchema).length(8),
   torments: z.array(TormentSchema).length(9),
   vaults: z.array(VaultSchema).length(5),
+  unlocks: z.array(UnlockSchema),
   assumptions: z.array(AssumptionSchema),
   elements: ElementsSchema,
   weaponOverrides: z.array(WeaponOverrideSchema),

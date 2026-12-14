@@ -245,6 +245,28 @@ describe("vaults", () => {
   });
 });
 
+describe("unlocks", () => {
+  const level = (slug: string) => gameData.unlocks.find((u) => u.slug === slug)?.gnosis;
+  it("puts Soul Eater at Gnosis IV", () => expect(level("soul-eater")).toBe(4));
+  it("puts the wiki's Gnosis IV weapons at IV", () => expect(level("tempest")).toBe(4));
+  it("puts the starting weapons at 0", () => {
+    expect(level("angelus")).toBe(0);
+    expect(level("echo")).toBe(0);
+  });
+  it("names only items the data knows, once each", () => {
+    const known = new Set(
+      [...gameData.weapons, ...gameData.spells, ...gameData.magicalItems, ...gameData.beads].map((i) => i.slug),
+    );
+    const slugs = gameData.unlocks.map((u) => u.slug);
+    for (const slug of slugs) expect(known.has(slug), slug).toBe(true);
+    expect(new Set(slugs).size).toBe(slugs.length);
+  });
+  it("lists the entries by Gnosis, then by slug", () => {
+    const keys = gameData.unlocks.map((u) => `${u.gnosis} ${u.slug}`);
+    expect(keys).toEqual([...keys].sort());
+  });
+});
+
 describe("elements", () => {
   it("holds the wiki constants", () =>
     expect(gameData.elements).toMatchObject({
