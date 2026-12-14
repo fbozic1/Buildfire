@@ -467,12 +467,15 @@ export function withRingFrom(spec: SearchSpec, found: Found, rings: readonly str
   return best ? toFound(best.scored) : found;
 }
 
-/** The best build for one Main in the spec: the Main's own unwieldy bead locked first, a Hit and run build with a dash ring. */
+/**
+ * The best build for one Main in the spec: the Main's own unwieldy bead locked first, a Hit and run build with a ring
+ * from the spec's rings, which styleRules made the dash rings (none when the pool has none).
+ */
 function searchMain(spec: SearchSpec, style: TormentStyle, main: string): Found {
   const bead = unwieldyBead(main, spec.data);
   const locked = bead ? [...new Set([bead, ...spec.locked])] : spec.locked;
   const found = searchPick({ ...spec, locked }, emptyPick(main));
-  return style === "hitAndRun" ? withRingFrom({ ...spec, locked }, found, DASH_RINGS) : found;
+  return style === "hitAndRun" ? withRingFrom({ ...spec, locked }, found, spec.pools.rings) : found;
 }
 
 /** Decision 8: the best Backup by its sustained DPS (on the other target), then the best Demonic by damage per load. A Backup with a stamina cost needs its bead in the build. */

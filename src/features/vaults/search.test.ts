@@ -2,9 +2,9 @@ import { beforeAll, describe, expect, it } from "vitest";
 import { gameData } from "../../data";
 import { rankProphecies } from "../optimizer/prophecies";
 import { defaultPools, type SearchPools } from "../optimizer/search";
-import { mainAllowed, styleBeads } from "../optimizer/styles";
+import { DASH_RINGS, mainAllowed, styleBeads, unwieldyBead } from "../optimizer/styles";
 import { findVault, vaultEvaluate, vaultScore, vaultState, type VaultBuild } from "./model";
-import { searchVault } from "./search";
+import { searchVault, unlockedPools } from "./search";
 
 const MAINS = ["fatum", "midas", "hangfire", "cricket", "oracle", "hailstorm"];
 const all = defaultPools(gameData);
@@ -26,6 +26,26 @@ const pools: SearchPools = {
 };
 const outskirts = findVault("outskirts", gameData)!;
 const island = findVault("island-of-the-damned", gameData)!;
+const scarletCoast = findVault("scarlet-coast", gameData)!;
+/** The Gnosis at which an item unlocks; 0 for one with no unlock data, which counts as available. */
+const unlockLevel = (slug: string) => gameData.unlocks.find((u) => u.slug === slug)?.gnosis ?? 0;
+const slugsOf = ({ beads, ...rest }: VaultBuild["pick"]) =>
+  [...Object.values(rest), ...beads].filter((slug): slug is string => slug !== null);
+
+describe("unlockedPools", () => {
+  it("keeps only items unlocked by the vault's Gnosis", () => {
+    const unlocked = unlockedPools(all, 1, gameData);
+    const every = Object.values(unlocked).flat();
+    for (const slug of ["soul-eater", "tempest", "vulture", "midas"]) expect(every).not.toContain(slug);
+    for (const slug of ["hangfire", "angelus"]) expect(every).toContain(slug);
+    for (const key of Object.keys(all) as (keyof SearchPools)[]) {
+      for (const slug of unlocked[key]) expect(all[key]).toContain(slug);
+    }
+    // A slug with no unlock data stays.
+    const unlisted = all.beads.find((slug) => !gameData.unlocks.some((u) => u.slug === slug))!;
+    expect(unlocked.beads).toContain(unlisted);
+  });
+});
 
 describe("searchVault", () => {
   let outskirtsHitAndRun: VaultBuild[] = [];
@@ -51,17 +71,44 @@ describe("searchVault", () => {
 
   it("fits the rosary and the Prophecy slots of Gnosis I", () => {
     expect(island.gnosis).toBe(1);
-    expect(islandHitAndRun).toHaveLength(3);
-    // Psychopomp locks its Short Range Bead besides the Dash Stamina Bead, so the locked beads take both slots.
-    const both = searchVault(island, "hitAndRun", gameData, { pools: { ...pools, mains: ["psychopomp"] } });
-    expect(both).toHaveLength(1);
-    for (const { pick, prophecies } of [...islandHitAndRun, ...both]) {
+    // Of the narrowed Hit and run Mains only Hangfire unlocks by Gnosis I.
+    expect(islandHitAndRun.map((b) => b.pick.main)).toEqual(["hangfire"]);
+    for (const { pick, prophecies } of islandHitAndRun) {
       const { beads } = vaultState(pick, island, "hitAndRun", gameData).build;
       expect(beads.length).toBeLessThanOrEqual(2);
       expect(beads).toContain("dash-stamina-bead");
       expect(prophecies).toEqual([]);
     }
-    expect(both[0]!.pick.beads).toContain("short-range-bead");
+  });
+
+  it("builds Island of the Damned from Gnosis I items only", () => {
+    expect(pools.demonics).toEqual(expect.arrayContaining(["soul-eater", "tempest"]));
+    // No Demonic and no dash ring of the pools unlocks by Gnosis I, so the builds have none.
+    expect(pools.demonics.filter((slug) => unlockLevel(slug) <= 1)).toEqual([]);
+    expect(DASH_RINGS.filter((slug) => unlockLevel(slug) <= 1)).toEqual([]);
+    expect(islandHitAndRun.length).toBeGreaterThan(0);
+    for (const { pick } of islandHitAndRun) {
+      for (const slug of slugsOf(pick)) expect(unlockLevel(slug), slug).toBeLessThanOrEqual(1);
+      expect(pick.demonic).toBeNull();
+      expect(pick.ring).toBeNull();
+    }
+  });
+
+  it("leaves out a Main whose stamina bead is not unlocked yet", () => {
+    expect(unlockLevel("psychopomp")).toBeLessThanOrEqual(1);
+    expect(unwieldyBead("psychopomp", gameData)).toBe("short-range-bead");
+    expect(unlockLevel("short-range-bead")).toBeGreaterThan(1);
+    const withPsychopomp = { ...pools, mains: [...MAINS, "psychopomp"], backups: [...MAINS, "psychopomp"] };
+    const hitAndRun = searchVault(island, "hitAndRun", gameData, { pools: withPsychopomp });
+    expect(hitAndRun.length).toBeGreaterThan(0);
+    expect(hitAndRun.map((b) => b.pick.main)).not.toContain("psychopomp");
+    // No Close range Main of these pools fits Gnosis I, so there is no build.
+    expect(searchVault(island, "close", gameData, { pools: withPsychopomp })).toEqual([]);
+    // Where its bead is unlocked, Psychopomp stays and locks its Short Range Bead besides the Dash Stamina Bead.
+    expect(scarletCoast.gnosis).toBeGreaterThanOrEqual(unlockLevel("short-range-bead"));
+    const coast = searchVault(scarletCoast, "hitAndRun", gameData, { pools: { ...pools, mains: ["psychopomp"] } });
+    expect(coast).toHaveLength(1);
+    expect(coast[0]!.pick.beads).toEqual(expect.arrayContaining(["short-range-bead", "dash-stamina-bead"]));
   });
 
   it("ranks up to three Prophecies at Gnosis IV", () => {

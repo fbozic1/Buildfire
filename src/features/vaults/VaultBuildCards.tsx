@@ -5,7 +5,7 @@ import type { Vault } from "../../data/schema";
 import { CURRENT_GAME_VERSION } from "../../data/version";
 import { AttributeSchema } from "../../data/schema";
 import { prophecyShortName } from "../optimizer/prophecies";
-import { staminaLine, STYLE_DISTANCE_M, styleBeads, styleLine, type TormentStyle } from "../optimizer/styles";
+import { staminaLine, STYLE_DISTANCE_M, STYLE_LABELS, styleBeads, styleLine, type TormentStyle } from "../optimizer/styles";
 import { DASH, formatDps } from "../planner/format";
 import { encodeLink } from "../planner/link";
 import { guardianSeconds, vaultResults, vaultState, vaultWhy } from "./model";
@@ -50,39 +50,48 @@ export function VaultBuildCards({ vault, style }: { vault: Vault; style: Torment
     };
   }), [vault, style]);
   const guardiansUnknown = vault.guardians.some((g) => g.healthMultiplier === null);
+  const numeral = gameData.gnosis.find((g) => g.level === vault.gnosis)?.numeral ?? String(vault.gnosis);
 
   return (
     <section className={styles.builds}>
       <h2 className={styles.buildsTitle}>Best builds for {vault.name}</h2>
       <p className={styles.note}>
         Computed with Mysterium III against this vault&apos;s enemies, each measured alone, so Shock chains and hits on
-        other enemies do not count. Some items may unlock at a higher Gnosis. The planner opens on the Crowd target, which
-        resists nothing and counts those extra hits, so its numbers and Better swaps can differ.
+        other enemies do not count. Uses only items unlocked by Gnosis {numeral}; items we have no unlock data for count
+        as available. The planner opens on the Crowd target, which resists nothing and counts those extra hits, so its
+        numbers and Better swaps can differ.
         {guardiansUnknown && " Guardian times use base health; the vault may give guardians more."}
       </p>
-      <ol className={styles.cards} aria-label="Best builds">
-        {cards.map((card) => (
-          <li key={card.rank} className={styles.card}>
-            <p className="label">#{card.rank}</p>
-            <p className="label">Vault DPS</p>
-            <p className={`num ${styles.bigNumber}`}>{formatDps(card.score)}</p>
-            {card.guardians !== null && <p className={styles.needs}>{card.guardians}</p>}
-            <p className={styles.weapons}>{card.weapons}</p>
-            {card.style !== null && <p className={styles.needs}>{card.style}</p>}
-            {card.stamina.map((s) => (
-              <p key={s.weapon} className={styles.needs}>
-                <span>{s.weapon}</span>{" \u00B7 "}<span>{s.line}</span>
-              </p>
-            ))}
-            {card.prophecies !== null && <p className={styles.needs}>{card.prophecies}</p>}
-            <p className={styles.needs}>{card.needs}</p>
-            <p className={styles.why}>{card.why}</p>
-            <Link to={card.href} className={styles.open} aria-label={`Open in planner, build #${card.rank}`}>
-              Open in planner
-            </Link>
-          </li>
-        ))}
-      </ol>
+      {cards.length === 0 ? (
+        <p className={styles.note}>
+          No {STYLE_LABELS[style]} build at Gnosis {numeral}: each Main for this playstyle unlocks later or needs a bead
+          that does.
+        </p>
+      ) : (
+        <ol className={styles.cards} aria-label="Best builds">
+          {cards.map((card) => (
+            <li key={card.rank} className={styles.card}>
+              <p className="label">#{card.rank}</p>
+              <p className="label">Vault DPS</p>
+              <p className={`num ${styles.bigNumber}`}>{formatDps(card.score)}</p>
+              {card.guardians !== null && <p className={styles.needs}>{card.guardians}</p>}
+              <p className={styles.weapons}>{card.weapons}</p>
+              {card.style !== null && <p className={styles.needs}>{card.style}</p>}
+              {card.stamina.map((s) => (
+                <p key={s.weapon} className={styles.needs}>
+                  <span>{s.weapon}</span>{" \u00B7 "}<span>{s.line}</span>
+                </p>
+              ))}
+              {card.prophecies !== null && <p className={styles.needs}>{card.prophecies}</p>}
+              <p className={styles.needs}>{card.needs}</p>
+              <p className={styles.why}>{card.why}</p>
+              <Link to={card.href} className={styles.open} aria-label={`Open in planner, build #${card.rank}`}>
+                Open in planner
+              </Link>
+            </li>
+          ))}
+        </ol>
+      )}
     </section>
   );
 }

@@ -5,6 +5,7 @@ import { gameData, versionChanges } from "../../data";
 import { CURRENT_GAME_VERSION } from "../../data/version";
 import { evaluateBuild } from "../../engine";
 import { prophecyShortName } from "../optimizer/prophecies";
+import { STYLE_LABELS, TORMENT_STYLES } from "../optimizer/styles";
 import { formatDps } from "../planner/format";
 import { decodeLink } from "../planner/link";
 import { findVault, guardianSeconds, vaultResults, vaultState } from "./model";
@@ -78,11 +79,42 @@ describe("VaultBuildCards", () => {
     expect(
       screen.getByText(
         "Computed with Mysterium III against this vault's enemies, each measured alone, so Shock chains and hits on "
-        + "other enemies do not count. Some items may unlock at a higher Gnosis. The planner opens on the Crowd target, "
-        + "which resists nothing and counts those extra hits, so its numbers and Better swaps can differ. "
-        + "Guardian times use base health; the vault may give guardians more.",
+        + "other enemies do not count. Uses only items unlocked by Gnosis IV; items we have no unlock data for count as "
+        + "available. The planner opens on the Crowd target, which resists nothing and counts those extra hits, so its "
+        + "numbers and Better swaps can differ. Guardian times use base health; the vault may give guardians more.",
         { normalizer: (t) => t.replace(/\s+/g, " ").trim() },
       ),
     ).toBeInTheDocument();
+  });
+
+  it("shows as many cards as stored builds", () => {
+    for (const vault of gameData.vaults) {
+      const numeral = gameData.gnosis.find((g) => g.level === vault.gnosis)!.numeral;
+      for (const style of TORMENT_STYLES) {
+        const { unmount } = render(<MemoryRouter><VaultBuildCards vault={vault} style={style} /></MemoryRouter>);
+        const count = storedVaultBuilds(vault.id, style)!.length;
+        const none = `No ${STYLE_LABELS[style]} build at Gnosis ${numeral}: each Main for this playstyle unlocks later or `
+          + "needs a bead that does.";
+        if (count > 0) {
+          expect(cardsOf(), `${vault.id} ${style}`).toHaveLength(count);
+          expect(screen.queryByText(none)).not.toBeInTheDocument();
+        } else {
+          expect(screen.queryByRole("list", { name: "Best builds" }), `${vault.id} ${style}`).not.toBeInTheDocument();
+          expect(screen.getByText(none)).toBeInTheDocument();
+        }
+        unmount();
+      }
+    }
+  });
+
+  it("says so when a playstyle has no build at the vault's Gnosis", () => {
+    const island = findVault("island-of-the-damned", gameData)!;
+    expect(storedVaultBuilds(island.id, "close")).toEqual([]);
+    render(<MemoryRouter><VaultBuildCards vault={island} style="close" /></MemoryRouter>);
+    expect(screen.queryByRole("list", { name: "Best builds" })).not.toBeInTheDocument();
+    expect(
+      screen.getByText("No Close range build at Gnosis I: each Main for this playstyle unlocks later or needs a bead that does."),
+    ).toBeInTheDocument();
+    expect(screen.getByText(/^Computed with Mysterium III/)).toHaveTextContent("Uses only items unlocked by Gnosis I;");
   });
 });

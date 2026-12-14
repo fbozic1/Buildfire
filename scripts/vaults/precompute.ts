@@ -18,8 +18,9 @@ function main(): void {
       const t0 = performance.now();
       const builds = searchVault(vault, style, gameData);
       const ms = Math.round(performance.now() - t0);
-      console.log(`${vault.id} ${style}: ${ms} ms`);
-      if (builds.length !== 3) throw new Error(`Vault ${vault.id} ${style}: expected 3 builds, got ${builds.length}`);
+      console.log(`${vault.id} ${style}: ${builds.length} builds, ${ms} ms`);
+      // Fewer than three, or none, when few Mains suit the style at the vault's Gnosis (design 10).
+      if (builds.length > 3) throw new Error(`Vault ${vault.id} ${style}: expected at most 3 builds, got ${builds.length}`);
       entry[style] = builds;
     }
     vaults[vault.id] = entry;
