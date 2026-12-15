@@ -923,6 +923,7 @@
                 - Sve slike su ponovno snimljene: 25 datoteka, 1,30 MB. `shotSpecs.ts` je dobio `padBottom` i zasebno mjesto oznake za mobitel (`phone`).
                 - Za znati: nova slika ili oznaka prije snimanja treba privremeni zapis u `shots.json`, jer se aplikacija bez njega ne otvara (opisano u README-u).
                 - Provjera: 1247 testova, tsc čist, build prolazi. U pregledniku na 1366, 390 i 360 px nema prelijevanja ni grešaka, a sve oznake imaju svoj redak. Izračun svih 48 kombinacija Tormenta I–VIII, mete i stila daje po tri builda, kako Guide i piše.
+                - **Spojeno u `main` i pushano** (vlasnik, 15. 12. 2026.: „Spoji u main i pushaj“): fast-forward `4019d4f` → `cd80231`, grana `guide-refresh` obrisana. Na spojenom `main`: 1247 testova. Push na GitHub nosi i ovaj zapis.
               - Sitnice iz pregleda 5a i 5b idu u doradu za 1.0: gumb Close u pickeru, favicon, Arial na „Remove“, preljev duge napomene i panel 18 px ispod prozora.
               - Builder za oba oružja čeka da se vidi što 1.0 mijenja.
               - Vlasnik se javlja kad 1.0 izađe.
