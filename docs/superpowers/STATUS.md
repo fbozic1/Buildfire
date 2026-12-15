@@ -917,6 +917,12 @@
                     - otvorene točke istraživanja: drugi `BossTag` u Scarlet Coastu, dva štićena bossa u Irongateu, skupine „Elites“ u Outskirtsu.
                 - **Spojeno u `main` i pushano** (vlasnik, 14. 12. 2026.: „Spoji u main i pushaj“): fast-forward `604c940` → `dab6493`, grane `vaults` i `header-one-row` obrisane. Na spojenom `main`: 1228 testova.
                   - Push na GitHub nosi i ovaj zapis. Prije pusha provjereno: svi commitovi od „Buildfire dev“, bez Co-Authored-By i bez osobnog e-maila.
+              - **Torment buildovi bez filtra otključavanja** (vlasnik, 15. 12. 2026.: „ne znamo kako će neko raditi torment, može baš ide raditi VI pa onda III … neka ostane kako je zapravo“): buildovi i dalje koriste sve predmete, i nagrade drugih Tormenta (Tribunal iz VI, Static Ring iz V). Filtar se ne predlaže ponovno. Guide to sada i kaže.
+              - **Dorada Guidea** (vlasnik, 15. 12. 2026.: „Doraditi“, pa „Odgovara, kreni s Guideom“), na grani `guide-refresh`:
+                - Stil igre je objašnjen kod oružja, buildera i Tormenta. Novi su odjeljci „Witch Vaults“ (slika Outskirtsa) i „Wailing Tower“ (slika s jednom uzetom Arcanom).
+                - Sve slike su ponovno snimljene: 25 datoteka, 1,30 MB. `shotSpecs.ts` je dobio `padBottom` i zasebno mjesto oznake za mobitel (`phone`).
+                - Za znati: nova slika ili oznaka prije snimanja treba privremeni zapis u `shots.json`, jer se aplikacija bez njega ne otvara (opisano u README-u).
+                - Provjera: 1247 testova, tsc čist, build prolazi. U pregledniku na 1366, 390 i 360 px nema prelijevanja ni grešaka, a sve oznake imaju svoj redak. Izračun svih 48 kombinacija Tormenta I–VIII, mete i stila daje po tri builda, kako Guide i piše.
               - Sitnice iz pregleda 5a i 5b idu u doradu za 1.0: gumb Close u pickeru, favicon, Arial na „Remove“, preljev duge napomene i panel 18 px ispod prozora.
               - Builder za oba oružja čeka da se vidi što 1.0 mijenja.
               - Vlasnik se javlja kad 1.0 izađe.
