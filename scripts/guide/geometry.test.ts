@@ -23,6 +23,9 @@ describe("padBox", () => {
   it("clamps to the right edge of the document", () => {
     expect(padBox({ x: 1300, y: 100, width: 60, height: 20 }, 16, page)).toEqual({ x: 1284, y: 84, width: 82, height: 52 });
   });
+  it("takes its own room under the box", () => {
+    expect(padBox({ x: 100, y: 100, width: 60, height: 20 }, 16, page, 7)).toEqual({ x: 84, y: 84, width: 92, height: 43 });
+  });
 });
 
 describe("anchorPoint", () => {

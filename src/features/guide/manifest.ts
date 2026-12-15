@@ -11,6 +11,8 @@ export const SHOT_IDS = [
   "builder",
   "share",
   "torments",
+  "vaults",
+  "tower",
   "library",
 ] as const;
 
@@ -18,7 +20,7 @@ export type ShotId = (typeof SHOT_IDS)[number];
 
 export const MARKER_COUNTS: Readonly<Record<ShotId, number>> = {
   gnosis: 2,
-  weapons: 5,
+  weapons: 6,
   picker: 3,
   attributes: 3,
   results: 6,
@@ -26,7 +28,9 @@ export const MARKER_COUNTS: Readonly<Record<ShotId, number>> = {
   swaps: 2,
   builder: 4,
   share: 3,
-  torments: 3,
+  torments: 4,
+  vaults: 4,
+  tower: 4,
   library: 4,
 };
 

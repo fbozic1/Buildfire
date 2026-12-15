@@ -34,6 +34,7 @@ export function GuidePage() {
           <><strong>Backup</strong>: measured on the other target.</>,
           <><strong>Demonic</strong>: shown as damage per load.</>,
           <><strong>Main Mysterium</strong>: as in your run; the Backup has its own.</>,
+          <><strong>Style</strong>: the playstyle the builder follows. <strong>Any</strong> goes for damage alone.</>,
           <><strong>Build the rest around these weapons</strong>: fills spells, gear, beads and Prophecies for you.</>,
         ]}
       />
@@ -96,8 +97,9 @@ export function GuidePage() {
       <h2 className={styles.heading}>Make it better</h2>
       <p className={styles.text}>
         <strong>Better swaps</strong> suggests single changes. <strong>Build the rest around these weapons</strong>{" "}
-        builds everything else around your weapons, for your attributes and Gnosis. <strong>Apply</strong> changes your
-        build, and the browser's Back button brings your old one back.
+        builds everything else around your weapons, for your attributes and Gnosis. Pick a playstyle first if you have
+        one: the builder then follows its distance and its rules. <strong>Apply</strong> changes your build, and the
+        browser's Back button brings your old one back.
       </p>
       <GuideFigure
         id="swaps"
@@ -135,17 +137,52 @@ export function GuidePage() {
 
       <h2 className={styles.heading}>Torments</h2>
       <p className={styles.text}>
-        Every Torment has three best builds, for a Crowd and for a Boss, each with a different Main weapon. Choose the
-        Torment from the list, and <strong>Open in planner</strong> opens a build in the planner. See{" "}
+        Every Torment has three best builds for each playstyle, for a Crowd and for a Boss, each with a different Main
+        weapon. They use every item, so a build may have one you have not unlocked yet. Choose the Torment from the
+        list, and <strong>Open in planner</strong> opens a build in the planner. See{" "}
         <Link to="/torments">Torments</Link>.
       </p>
       <GuideFigure
         id="torments"
         alt="A Torment's settings and its first best build."
         legend={[
-          <><strong>Crowd</strong> or <strong>Boss</strong>, and the settings the builds use.</>,
+          <><strong>Crowd</strong> or <strong>Boss</strong>: the target the builds are for.</>,
+          <><strong>Style</strong>: the playstyle the builds follow. Each Torment has its own default.</>,
           "One of the three best builds.",
           <><strong>Open in planner</strong>: loads it into the planner.</>,
+        ]}
+      />
+
+      <h2 className={styles.heading}>Witch Vaults</h2>
+      <p className={styles.text}>
+        Every Witch Vault has its timer, guardians and enemies, and up to three best builds for each playstyle. These
+        use only items unlocked by the Gnosis the vault needs. Items we have no unlock data for count as available. See{" "}
+        <Link to="/vaults">Vaults</Link>.
+      </p>
+      <GuideFigure
+        id="vaults"
+        alt="A vault's Gnosis, timer, guardians and enemies, the playstyles and its first best build."
+        legend={[
+          "The Gnosis the vault needs, its timer, guardians and enemies.",
+          <><strong>Style</strong>: the playstyle the builds follow. Each vault has its own default.</>,
+          <><strong>Vault DPS</strong>: what a build's Main does on average against the vault's enemies.</>,
+          <><strong>Open in planner</strong>: loads it into the planner.</>,
+        ]}
+      />
+
+      <h2 className={styles.heading}>Wailing Tower</h2>
+      <p className={styles.text}>
+        <Link to="/tower">Tower</Link> ranks the Corrupted Arcana for the build in your planner, cheapest first. Mark
+        the ones you take, and the rest are ranked again.
+      </p>
+      <GuideFigure
+        id="tower"
+        alt="The Tower's ranking for the planner's build, with one Corrupted Arcanum taken."
+        legend={[
+          "Your build, from the planner.",
+          <>How much the Arcana cost you: <strong>Free</strong> ones come first, <strong>Severe</strong> ones last.</>,
+          <><strong>Take</strong>: marks one you took.</>,
+          <><strong>New expedition</strong>: clears everything you marked.</>,
         ]}
       />
 

@@ -13,13 +13,13 @@ export function unionBox(boxes: readonly Box[]): Box {
   return { x: left, y: top, width: right - left, height: bottom - top };
 }
 
-/** Grows the box by `pad` on every side, limited to the document. */
-export function padBox(box: Box, pad: number, page: { width: number; height: number }): Box {
+/** Grows the box by `pad` on every side, or by `bottom` under it, limited to the document. */
+export function padBox(box: Box, pad: number, page: { width: number; height: number }, bottom = pad): Box {
   const left = Math.max(0, box.x - pad);
   const top = Math.max(0, box.y - pad);
   const right = Math.min(page.width, box.x + box.width + pad);
-  const bottom = Math.min(page.height, box.y + box.height + pad);
-  return { x: left, y: top, width: right - left, height: bottom - top };
+  const end = Math.min(page.height, box.y + box.height + bottom);
+  return { x: left, y: top, width: right - left, height: end - top };
 }
 
 export function anchorPoint(box: Box, anchor: Anchor): { x: number; y: number } {

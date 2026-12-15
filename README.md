@@ -90,6 +90,7 @@ Run it after a change to the app's look or to the data, for example for game ver
 - An image may have at most 200,000 bytes, and all of them together 2,500,000. The script lowers the WebP quality from 80 to 50 to fit, and stops when an image is still too large.
 - It stops with a message when a weapon of the example build is missing or renamed in the data (the tests of `scripts/guide/shotSpecs.ts` fail for that too), and when two numbers of a shot would be closer than 36 px.
 - It writes to `src/features/guide/.shots-staging/` first, and replaces the images and `shots.json` only when every shot has succeeded. A failed run leaves the old ones as they were.
+- A new shot, or a new number on an old one, needs a stand-in entry in `shots.json` before the run: the app reads that file when it starts and does not open while an entry or a number is missing. Copy another shot's entry and give it the right count of numbers; the run replaces it.
 - Ctrl+C stops the preview and Edge it started before it exits.
 - At the end it stops the preview and Edge it started, by process id, prints each file with its size, and checks that port 5174 and Edge's debugging port are free.
 

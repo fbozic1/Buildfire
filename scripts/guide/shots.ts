@@ -386,7 +386,8 @@ async function shoot(page: Cdp, spec: ShotSpec, kind: Kind, url: string): Promis
   const viewport = kind === "phone" ? PHONE : spec.desktopViewport;
   await load(page, name, url, viewport, kind);
   for (const action of spec.actions) await act(page, name, action);
-  const targets = spec.markers.map((m) => m.target);
+  const spots = spec.markers.map((m) => (kind === "phone" && m.phone) || m);
+  const targets = spots.map((s) => s.target);
   await waitReady(page, name, [...spec.crop, ...targets]);
   // The bar is fixed to the screen: its own shot is captured in the viewport.
   const inViewport = spec.id === "bar";
@@ -398,7 +399,7 @@ async function shoot(page: Cdp, spec: ShotSpec, kind: Kind, url: string): Promis
 
   const toMeasure: Measured[] = [
     ...spec.crop.map((selector) => ({ selector, text: false })),
-    ...spec.markers.map((m) => ({ selector: m.target, text: m.measure === "text" })),
+    ...spots.map((s) => ({ selector: s.target, text: s.measure === "text" })),
   ];
   const measured = await evaluate<{ boxes: (Box | null)[]; page: Size; viewport: Size; scrollY: number }>(
     page, measureScript(toMeasure));
@@ -408,12 +409,13 @@ async function shoot(page: Cdp, spec: ShotSpec, kind: Kind, url: string): Promis
     return box;
   });
   if (measured.scrollY !== 0) throw new Error(`${name}: the page is scrolled to ${measured.scrollY}, not 0`);
-  const crop = padBox(snapOut(unionBox(boxes.slice(0, spec.crop.length))), PAD, inViewport ? measured.viewport : measured.page);
+  const crop = padBox(snapOut(unionBox(boxes.slice(0, spec.crop.length))), PAD, inViewport ? measured.viewport : measured.page, spec.padBottom);
   const markers = spec.markers.map((m, i) => {
+    const spot = spots[i]!;
     try {
-      return { n: m.n, ...markerPercent(anchorPoint(boxes[spec.crop.length + i]!, m.anchor), crop) };
+      return { n: m.n, ...markerPercent(anchorPoint(boxes[spec.crop.length + i]!, spot.anchor), crop) };
     } catch (error) {
-      throw new Error(`${name}: marker ${m.n} (${m.target}): ${(error as Error).message}`);
+      throw new Error(`${name}: marker ${m.n} (${spot.target}): ${(error as Error).message}`);
     }
   });
   const closest = closestMarkers(markers, crop);

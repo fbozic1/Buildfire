@@ -52,6 +52,8 @@ export function oldVersionPayload(fullPayload: string): string {
 /** A click on the first element a CSS selector finds, or on the first enabled button whose text is exactly `clickButton`. */
 export type Action = { click: string } | { clickButton: string };
 
+export type MarkerSpot = { target: string; anchor: Anchor; measure?: "text" };
+
 export type ShotSpec = {
   id: ShotId;
   variants: readonly ("desktop" | "phone")[];
@@ -63,16 +65,21 @@ export type ShotSpec = {
   actions: readonly Action[];
   /** The crop is the union of the first element each selector finds. */
   crop: readonly string[];
+  /** CSS px under the crop, when the usual ones would show a strip of the next element. */
+  padBottom?: number;
   /**
    * Each number sits on the anchor of the first element its selector finds. With `measure: "text"` the anchor is on that
-   * element's text, measured with a DOM Range, for an element much wider than its text.
+   * element's text, measured with a DOM Range, for an element much wider than its text. `phone` is another spot for the
+   * phone's image, where the layout leaves no room at the first one.
    */
-  markers: readonly { n: number; target: string; anchor: Anchor; measure?: "text" }[];
+  markers: readonly (MarkerSpot & { n: number; phone?: MarkerSpot })[];
   desktopViewport: { width: number; height: number };
 };
 
 const DESKTOP = { width: 1366, height: 768 };
 const DESKTOP_TALL = { width: 1366, height: 1400 };
+/** Under the 1100 px where the Tower's groups go into two columns: a crop of two columns would cut the right one. */
+const DESKTOP_ONE_COLUMN = { width: 960, height: 768 };
 const BOTH = ["desktop", "phone"] as const;
 
 const BUILDER_BUTTON = "Build the rest around these weapons";
@@ -92,7 +99,13 @@ const PICKER = '[role="dialog"]';
 /** The link banner: the live region has `display: contents`, its child div is the visible box (ruling R-P1). */
 const BANNER = 'div[role="status"] > div';
 const SETTINGS = 'section[aria-label="Settings"]';
+/** The playstyles, in the builder's start, a Torment's settings and a vault. */
+const STYLES = '[role="radiogroup"][aria-label="Style"]';
 const FIRST_CARD = 'ol[aria-label="Best builds"] > li:first-child';
+/** The Tower's line about the planner's build: the only paragraph with a link to the planner. */
+const TOWER_BUILD = 'p:has(> a[href="#/planner"])';
+const TOWER_RESET = `${TOWER_BUILD} + div > button`;
+const TOWER_GROUP = 'section[aria-labelledby^="tower-tier-"]';
 const TABLE = '[role="region"] table';
 
 export const SHOT_SPECS: readonly ShotSpec[] = [
@@ -122,7 +135,9 @@ export const SHOT_SPECS: readonly ShotSpec[] = [
       { n: 3, target: `${FIREARMS} button[aria-label^="Demonic:"]`, anchor: "top-right" },
       // The Main's Mysterium select comes first: it follows the Main slot.
       { n: 4, target: `${FIREARMS} select`, anchor: "after" },
-      { n: 5, target: `${FIREARMS} button[aria-describedby="builder-note"]`, anchor: "right" },
+      // After the last playstyle: the row of playstyles is as wide as the section, so its own edge is the section's.
+      { n: 5, target: `${FIREARMS} ${STYLES} > label:last-child`, anchor: "after" },
+      { n: 6, target: `${FIREARMS} button[aria-describedby="builder-note"]`, anchor: "right" },
     ],
     desktopViewport: DESKTOP,
   },
@@ -241,10 +256,48 @@ export const SHOT_SPECS: readonly ShotSpec[] = [
     crop: [SETTINGS, FIRST_CARD],
     markers: [
       { n: 1, target: `${SETTINGS} [role="group"][aria-label="Target"]`, anchor: "top-right" },
-      { n: 2, target: FIRST_CARD, anchor: "top-right" },
-      { n: 3, target: `${FIRST_CARD} > a`, anchor: "after" },
+      { n: 2, target: `${SETTINGS} ${STYLES}`, anchor: "top-right" },
+      { n: 3, target: FIRST_CARD, anchor: "top-right" },
+      { n: 4, target: `${FIRST_CARD} > a`, anchor: "after" },
     ],
     desktopViewport: DESKTOP,
+  },
+  {
+    id: "vaults",
+    variants: BOTH,
+    state: { route: "/vaults/outskirts" },
+    actions: [],
+    crop: ["main h1", FIRST_CARD],
+    markers: [
+      { n: 1, target: "main h1 + p", anchor: "after", measure: "text" },
+      { n: 2, target: `${STYLES} > label:last-child`, anchor: "after" },
+      { n: 3, target: `${FIRST_CARD} > p.num`, anchor: "after", measure: "text" },
+      { n: 4, target: `${FIRST_CARD} > a`, anchor: "after" },
+    ],
+    desktopViewport: DESKTOP,
+  },
+  {
+    id: "tower",
+    variants: BOTH,
+    state: "full",
+    // Through the header's link: a fresh load of #/tower has no build in the planner. New expedition first, since the
+    // browser keeps what an earlier variant took.
+    actions: [
+      { click: 'nav[aria-label="Main"] a[href="#/tower"]' },
+      { clickButton: "New expedition" },
+      { clickButton: "Take" },
+    ],
+    crop: ["main h1", TOWER_RESET, `${TOWER_GROUP}:nth-of-type(2)`],
+    // The next group's title starts 8 px under the second group.
+    padBottom: 7,
+    markers: [
+      { n: 1, target: TOWER_BUILD, anchor: "after", measure: "text" },
+      { n: 2, target: `${TOWER_GROUP} > h2`, anchor: "after", measure: "text" },
+      { n: 3, target: `${TOWER_GROUP} li:first-child button[aria-label^="Take "]`, anchor: "top-right" },
+      // On a phone the button's corner is under the build's weapons, so the number goes after the count beside it.
+      { n: 4, target: TOWER_RESET, anchor: "top-right", phone: { target: `${TOWER_RESET} + span`, anchor: "after" } },
+    ],
+    desktopViewport: DESKTOP_ONE_COLUMN,
   },
   {
     id: "library",
